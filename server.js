@@ -1,0 +1,148 @@
+import express from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+import aHandler from './api/a.js';
+import goHandler from './api/go.js';
+import chatHandler from './api/chat.js';
+import resolveUrlHandler from './api/resolve-url.js';
+import trackClickHandler from './api/track-click.js';
+import sitemapHandler from './api/sitemap.js';
+import upsertDealHandler from './api/internal/deals/upsert.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = __dirname;
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = '0.0.0.0';
+
+app.disable('x-powered-by');
+
+// Parse JSON and text/plain bodies (navigator.sendBeacon sends text/plain)
+app.use(express.json({ limit: '1mb' }));
+app.use(express.text({ type: 'text/plain', limit: '1mb' }));
+app.use(express.urlencoded({ extended: true }));
+
+// Helper to wrap async Vercel-style handlers safely
+function wrapHandler(handler) {
+  return async (req, res, next) => {
+    try {
+      await handler(req, res);
+    } catch (err) {
+      next(err);
+    }
+  };
+}
+
+// ── Redirects (from vercel.json) ─────────────────────────────────────────────
+app.get(['/mobiles.html', '/mobiles'], (_req, res) => {
+  res.redirect(301, '/home.html');
+});
+
+// ── API & Shortlink Routes (from vercel.json) ────────────────────────────────
+app.all(['/api/resolve-url', '/api/resolve'], wrapHandler(resolveUrlHandler));
+app.all('/api/chat', wrapHandler(chatHandler));
+app.all('/api/track-click', wrapHandler(trackClickHandler));
+app.all('/api/sitemap', wrapHandler(sitemapHandler));
+app.all('/api/internal/deals/upsert', wrapHandler(upsertDealHandler));
+app.get(['/go/:asin', '/go'], wrapHandler(goHandler));
+app.get(['/a/:asin', '/a'], wrapHandler(aHandler));
+
+// ── Page Rewrites (from vercel.json) ─────────────────────────────────────────
+app.get('/privacy', (_req, res) => {
+  res.sendFile(path.join(ROOT_DIR, 'privacy-policy.html'));
+});
+
+app.get('/terms', (_req, res) => {
+  res.sendFile(path.join(ROOT_DIR, 'terms-of-service.html'));
+});
+
+// ── Block Internal / Non-Public Paths ────────────────────────────────────────
+const BLOCKED_PREFIXES = [
+  '/api/',
+  '/dealbot/',
+  '/decision_models/',
+  '/sales-desk/',
+  '/scripts/',
+  '/tests/',
+  '/reports/',
+  '/.github/',
+  '/node_modules/',
+];
+
+const BLOCKED_FILES = new Set([
+  '/server.js',
+  '/package.json',
+  '/package-lock.json',
+  '/vercel.json',
+  '/pyproject.toml',
+  '/requirements.txt',
+  '/run_once.py',
+  '/.env',
+  '/.env.local',
+  '/.env.example',
+  '/.gitignore',
+  '/.gitattributes',
+  '/.vercelignore',
+]);
+
+app.use((req, res, next) => {
+  const reqPath = req.path.toLowerCase();
+  if (
+    BLOCKED_FILES.has(reqPath) ||
+    reqPath.startsWith('/.env') ||
+    reqPath.startsWith('/.git') ||
+    BLOCKED_PREFIXES.some((prefix) => reqPath.startsWith(prefix)) ||
+    (reqPath.startsWith('/data/') && !reqPath.endsWith('.json'))
+  ) {
+    return res.status(404).sendFile(path.join(ROOT_DIR, '404.html'));
+  }
+  next();
+});
+
+// ── Cache & CORS Headers (from vercel.json) ──────────────────────────────────
+app.use('/data', (_req, res, next) => {
+  res.setHeader('Cache-Control', 'public, max-age=60, must-revalidate');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  next();
+});
+
+app.use((req, res, next) => {
+  if (/\.(css|js)$/i.test(req.path) || req.path === '/' || req.path === '/index.html') {
+    res.setHeader('Cache-Control', 'public, max-age=60, must-revalidate');
+  }
+  next();
+});
+
+// ── Static Files with Clean URLs (cleanUrls: true) ───────────────────────────
+app.use(
+  express.static(ROOT_DIR, {
+    extensions: ['html'],
+    index: 'index.html',
+    dotfiles: 'ignore',
+  })
+);
+
+// ── 404 Fallback ─────────────────────────────────────────────────────────────
+app.use((_req, res) => {
+  const notFoundPath = path.join(ROOT_DIR, '404.html');
+  if (fs.existsSync(notFoundPath)) {
+    return res.status(404).sendFile(notFoundPath);
+  }
+  res.status(404).send('Not Found');
+});
+
+// ── Error Handler ────────────────────────────────────────────────────────────
+app.use((err, _req, res, _next) => {
+  console.error('[Server Error]', err);
+  if (!res.headersSent) {
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+});
+
+app.listen(PORT, HOST, () => {
+  console.log(`BharatBazaro server running at http://${HOST}:${PORT}`);
+});

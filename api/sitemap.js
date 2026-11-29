@@ -1,9 +1,13 @@
 // api/sitemap.js
 // Dynamic XML sitemap endpoint for BharatBazaro programmatic SEO.
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-module.exports = (req, res) => {
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export default function handler(req, res) {
   const rootDir = path.resolve(__dirname, '..');
   const sitemapPath = path.join(rootDir, 'sitemap.xml');
   const today = new Date().toISOString().split('T')[0];
@@ -44,4 +48,4 @@ module.exports = (req, res) => {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
   return res.status(200).send(xml);
-};
+}

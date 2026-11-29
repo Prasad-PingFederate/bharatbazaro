@@ -1,0 +1,16 @@
+{
+  "name": "bharatbazaro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BharatBazaro — Amazon India deals, price drop radar, and BazarAI shopping concierge",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check api/a.js && node --check api/go.js && node --check api/chat.js && node --check api/resolve-url.js && node --check api/track-click.js && node --check api/sitemap.js && node --check api/internal/deals/upsert.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -52,12 +52,24 @@ def _brand_hit(d: Dict[str, Any], tokens: tuple) -> bool:
 
 def _seo_card(d: Dict[str, Any], idx: int) -> str:
     import html as html_lib
+    from dealbot.ssg_engine import _ssg_is_placeholder_title, _ssg_is_synthetic_mrp
 
-    title = html_lib.escape(str(d.get("title") or "Amazon India Deal"))
+    raw_title = html_lib.unescape(str(d.get("title") or "")).strip()
+    if _ssg_is_placeholder_title(raw_title):
+        return ""
+    title = html_lib.escape(raw_title)
     asin = str(d.get("asin") or "").strip()
-    price = _money(d.get("effective_price") or d.get("list_price") or d.get("price")) or "Check price"
-    mrp = _money(d.get("mrp") or d.get("original_price"))
-    disc = int(_deal_discount(d) or 0)
+    eff_price = int(round(float(d.get("effective_price") or d.get("list_price") or d.get("price") or 0)))
+    raw_mrp = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
+    raw_disc = int(_deal_discount(d) or 0)
+    if _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, d.get("mrp_verified")):
+        mrp = ""
+        disc = 0
+    else:
+        mrp = _money(raw_mrp)
+        disc = raw_disc if raw_disc > 0 else (int(round(((raw_mrp - eff_price) / raw_mrp) * 100)) if raw_mrp > eff_price else 0)
+
+    price = _money(eff_price) or "Check price"
     aff = str(d.get("affiliate_url") or "")
     if not aff and asin:
         aff = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-seo"
@@ -65,12 +77,17 @@ def _seo_card(d: Dict[str, Any], idx: int) -> str:
         aff = "https://www.amazon.in/?tag=dammaiprasad-21"
     aff = html_lib.escape(aff, quote=True)
     deal_href = f"/deal/{asin}.html" if asin else aff
-    img = html_lib.escape(str(d.get("image_url") or d.get("image") or f"{SITE}/og-banner.png"), quote=True)
+
+    svg_placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg=="
+    raw_img = str(d.get("image_url") or d.get("image") or "")
+    img = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img, quote=True)
+    img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
+
     prio = 'fetchpriority="high" decoding="async"' if idx < 3 else 'loading="lazy" decoding="async"'
     badge = (
         f'<span style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">{disc}% OFF</span>'
-        if disc
-        else ""
+        if disc > 0
+        else '<span style="background:#059669;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">VERIFIED DEAL</span>'
     )
     mrp_html = f'<del style="color:#94a3b8;font-size:13px;margin-left:6px;">{mrp}</del>' if mrp else ""
     return (
@@ -78,10 +95,10 @@ def _seo_card(d: Dict[str, Any], idx: int) -> str:
         f'<div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">{badge}'
         '<span style="color:#38bdf8;font-size:12px;">Verified live</span></div>'
         f'<a href="{deal_href}" style="display:block;text-align:center;background:#fff;border-radius:8px;padding:12px;margin-bottom:12px;">'
-        f'<img src="{img}" alt="{title}" width="200" height="200" {prio} style="object-fit:contain;max-height:180px;width:auto;margin:0 auto;" /></a>'
+        f'<img src="{img}" alt="{title}" width="200" height="200" {prio} onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';" style="object-fit:contain;max-height:180px;width:auto;margin:0 auto;" /></a>'
         f'<h2 style="font-size:15px;line-height:1.4;margin:0 0 10px;"><a href="{deal_href}" style="color:#f8fafc;text-decoration:none;">{title}</a></h2></div>'
         f'<div><div style="font-size:20px;font-weight:800;color:#22c55e;margin-bottom:12px;">{price} {mrp_html}</div>'
-        f'<a href="{aff}" target="_blank" rel="nofollow sponsored noopener" style="display:block;text-align:center;background:#f97316;color:#fff;font-weight:700;padding:10px;border-radius:8px;text-decoration:none;">Grab deal on Amazon</a></div></article>'
+        f'<a href="{aff}" target="_blank" rel="nofollow sponsored noopener" style="display:block;text-align:center;background:#f97316;color:#fff;font-weight:700;padding:10px;border-radius:8px;text-decoration:none;">View Deal on Amazon ↗</a></div></article>'
     )
 
 
@@ -127,7 +144,7 @@ def _shell(title: str, h1: str, subtitle: str, canonical: str, cards_html: str, 
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;">{cards_html}</div>
   </main>
   <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
-    <p>As an Amazon Associate, BharatBazaro earns from qualifying purchases. Prices can change.</p>
+    <p>As an Amazon Associate I earn from qualifying purchases. Prices and availability are subject to change.</p>
     <p><a href="/" style="color:#38bdf8;">Home</a> | <a href="/sitemap.xml" style="color:#38bdf8;">Sitemap</a></p>
   </footer>
 </body>

@@ -42,7 +42,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           ref: main
 
       - name: Set up Python
@@ -96,6 +96,8 @@ jobs:
           python run_once.py || true
           # Guarantee feed export and SSG pages even if Telegram publishing encountered network timeouts
           python -c "from dealbot.publisher import StateStore; from dealbot.web_exporter import export_web_data; export_web_data()" || true
+          # Check and dispatch deduplicated Customer Target-Price Drop Alerts
+          python scripts/check_price_alerts.py || true
 
       - name: Persist SQLite Database & Web Feeds (data/live_deals.json)
         if: always()
@@ -105,12 +107,12 @@ jobs:
           bash -c '
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add -A data/ deal/ deals/ brand/ guides/ 2>/dev/null || true
+            git add -A data/ deal/ deals/ brand/ guides/ collections/ 2>/dev/null || true
             git add *.html feed.xml sitemap.xml robots.txt llms.txt og-banner.png *.txt 2>/dev/null || true
             if ! git diff --staged --quiet; then
-              git pull --rebase -X theirs origin main || true
-              git commit -m "chore(radar): update live deals, programmatic SEO pages and sitemap" || true
-              git push origin main || git push origin HEAD:main || true
+              git commit -m "chore(radar): update live deals, programmatic SEO pages and sitemap [skip ci]" || true
+              git pull --rebase -X theirs origin main || (git rebase --abort 2>/dev/null || true; git pull --no-rebase -X ours origin main || true)
+              git push origin HEAD:main || git push origin main || true
               if [ -n "${{ secrets.VERCEL_DEPLOY_HOOK }}" ]; then
                 echo "Triggering Vercel Deploy Hook..."
                 curl -s -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}" || true
@@ -119,3 +121,4 @@ jobs:
               echo "Feed data and SEO pages unchanged."
             fi
           '
+

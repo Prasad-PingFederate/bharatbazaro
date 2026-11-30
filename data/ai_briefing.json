@@ -1,20 +1,7 @@
 {
-  "generated_at_ist": "2026-11-30 09:38 IST",
-  "generated_at_epoch": 1796011697,
+  "generated_at_ist": "2026-11-30 12:36 IST",
+  "generated_at_epoch": 1796022398,
   "top_loot_summary": [
-    {
-      "asin": "B0H8P1NCMN",
-      "title": "Amazon Deal B0H8P1NCMN",
-      "effective_price": 46490,
-      "mrp": 86990,
-      "discount_pct": 47,
-      "savings_inr": 40500,
-      "brand": "Amazon",
-      "category": "Electronics & Audio",
-      "affiliate_url": "https://www.amazon.in/dp/B0H8P1NCMN?tag=dammaiprasad-21&ascsubtag=bb-grid",
-      "deal_url": "https://bharatbazaro.com/deal/B0H8P1NCMN.html",
-      "coupon_text": null
-    },
     {
       "asin": "B0BC8P3X64",
       "title": "Amazfit GTR 4 Smart Watch with Bluetooth Calling, 150+ Sports Modes",
@@ -26,19 +13,6 @@
       "category": "Fashion & Footwear",
       "affiliate_url": "https://www.amazon.in/dp/B0BC8P3X64?tag=dammaiprasad-21&ascsubtag=bb-grid",
       "deal_url": "https://bharatbazaro.com/deal/B0BC8P3X64.html",
-      "coupon_text": null
-    },
-    {
-      "asin": "B0D41L64NR",
-      "title": "Amazon Deal B0D41L64NR",
-      "effective_price": 27740,
-      "mrp": 60990,
-      "discount_pct": 55,
-      "savings_inr": 33250,
-      "brand": "Amazon",
-      "category": "Electronics & Audio",
-      "affiliate_url": "https://www.amazon.in/dp/B0D41L64NR?tag=dammaiprasad-21&ascsubtag=bb-grid",
-      "deal_url": "https://bharatbazaro.com/deal/B0D41L64NR.html",
       "coupon_text": null
     },
     {
@@ -55,79 +29,47 @@
       "coupon_text": null
     },
     {
-      "asin": "B0FBLWG64W",
-      "title": "Amazon Deal B0FBLWG64W",
-      "effective_price": 14810,
-      "mrp": 22215,
-      "discount_pct": 33,
-      "savings_inr": 7405,
-      "brand": "Amazon",
-      "category": "Home & Kitchen",
-      "affiliate_url": "https://www.amazon.in/dp/B0FBLWG64W?tag=dammaiprasad-21&ascsubtag=bb-grid",
-      "deal_url": "https://bharatbazaro.com/deal/B0FBLWG64W.html",
+      "asin": "B09V4B6K5W",
+      "title": "Samsung Galaxy S23 FE 5G (Graphite, 8GB, 128GB Storage)",
+      "effective_price": 32999,
+      "mrp": 79999,
+      "discount_pct": 59,
+      "savings_inr": 47000,
+      "brand": "Samsung",
+      "category": "Mobiles & Accessories",
+      "affiliate_url": "https://www.amazon.in/dp/B09V4B6K5W?tag=dammaiprasad-21&ascsubtag=bb-grid",
+      "deal_url": "https://bharatbazaro.com/deal/B09V4B6K5W.html",
+      "coupon_text": null
+    },
+    {
+      "asin": "B008A2796G",
+      "title": "Fossil Grant Chronograph Dark Brown Leather Strap Mens Watch",
+      "effective_price": 6995,
+      "mrp": 13995,
+      "discount_pct": 50,
+      "savings_inr": 7000,
+      "brand": "Fossil",
+      "category": "Fashion & Footwear",
+      "affiliate_url": "https://www.amazon.in/dp/B008A2796G?tag=dammaiprasad-21&ascsubtag=bb-grid",
+      "deal_url": "https://bharatbazaro.com/deal/B008A2796G.html",
+      "coupon_text": null
+    },
+    {
+      "asin": "B0CHX24XGQ",
+      "title": "Acer Nitro V Gaming Laptop 13th Gen Intel Core i5 (RTX 4050 6GB Graphics, 144Hz)",
+      "effective_price": 69990,
+      "mrp": 92999,
+      "discount_pct": 25,
+      "savings_inr": 23009,
+      "brand": "Acer",
+      "category": "Laptops & Computing",
+      "affiliate_url": "https://www.amazon.in/dp/B0CHX24XGQ?tag=dammaiprasad-21&ascsubtag=bb-grid",
+      "deal_url": "https://bharatbazaro.com/deal/B0CHX24XGQ.html",
       "coupon_text": null
     }
   ],
   "best_coupon_deal": null,
-  "best_under_299": {
-    "id": "amazon:B00WUDU4FG",
-    "asin": "B00WUDU4FG",
-    "title": "Amazon Deal B00WUDU4FG",
-    "brand": "Amazon",
-    "brand_tier": "unbranded",
-    "category": "Fashion & Footwear",
-    "image_url": "https://m.media-amazon.com/images/P/B00WUDU4FG.jpg",
-    "base_affiliate_url": "https://www.amazon.in/dp/B00WUDU4FG?tag=dammaiprasad-21",
-    "affiliate_url": "https://www.amazon.in/dp/B00WUDU4FG?tag=dammaiprasad-21&ascsubtag=bb-grid",
-    "affiliate_url_grid": "https://www.amazon.in/dp/B00WUDU4FG?tag=dammaiprasad-21&ascsubtag=bb-grid",
-    "affiliate_url_seo": "https://www.amazon.in/dp/B00WUDU4FG?tag=dammaiprasad-21&ascsubtag=bb-seo",
-    "affiliate_url_bazarai": "https://www.amazon.in/dp/B00WUDU4FG?tag=dammaiprasad-21&ascsubtag=bb-bazarai",
-    "affiliate_url_shorts": "https://www.amazon.in/dp/B00WUDU4FG?tag=dammaiprasad-21&ascsubtag=bb-shorts",
-    "mrp": 448,
-    "list_price": 299,
-    "effective_price": 299,
-    "coupon_discount": null,
-    "coupon_text": null,
-    "promo_code": null,
-    "bank_offer": "Instant Card Discount Available",
-    "discount_pct": 33,
-    "effective_discount_pct": 33,
-    "savings_inr": 149,
-    "rating": 4.2,
-    "review_count": 1500,
-    "epc_score": 7.79,
-    "score": 7.79,
-    "trending_score": 7.79,
-    "buy_confidence": 75,
-    "price_context": "real_drop",
-    "historical_min": 299,
-    "historical_avg": 448,
-    "historical_max": 448,
-    "is_loot": false,
-    "is_diwali_steal": false,
-    "is_cookie_magnet": true,
-    "is_daily_essential": false,
-    "is_further_drop": false,
-    "source_count": 1,
-    "extra_offers": [],
-    "claim_steps": [
-      "Click affiliate link",
-      "Add to Amazon cart",
-      "Complete purchase"
-    ],
-    "expired": false,
-    "price_spiked": false,
-    "posted_to_telegram": true,
-    "video_eligible": false,
-    "posted_at_epoch": 1796011697,
-    "last_verified_at_epoch": 1796011697,
-    "last_verified_at_ist": "2026-11-30 09:38 IST",
-    "age_hours": 0.5,
-    "is_new": true,
-    "is_fresh": true,
-    "updated_at": "2026-11-29T14:43:39Z",
-    "updated_at_ist": "2026-11-30 09:38 IST"
-  },
+  "best_under_299": null,
   "best_tier1_deal": {
     "id": "amazon:B0CYQ4M4N5",
     "asin": "B0CYQ4M4N5",
@@ -135,7 +77,7 @@
     "brand": "Sony",
     "brand_tier": "tier1",
     "category": "Electronics & Audio",
-    "image_url": "https://m.media-amazon.com/images/P/B0CYQ4M4N5.jpg",
+    "image_url": "https://m.media-amazon.com/images/I/61kl4cvwrlL._SL600_.jpg",
     "base_affiliate_url": "https://www.amazon.in/dp/B0CYQ4M4N5?tag=dammaiprasad-21",
     "affiliate_url": "https://www.amazon.in/dp/B0CYQ4M4N5?tag=dammaiprasad-21&ascsubtag=bb-grid",
     "affiliate_url_grid": "https://www.amazon.in/dp/B0CYQ4M4N5?tag=dammaiprasad-21&ascsubtag=bb-grid",
@@ -143,17 +85,19 @@
     "affiliate_url_bazarai": "https://www.amazon.in/dp/B0CYQ4M4N5?tag=dammaiprasad-21&ascsubtag=bb-bazarai",
     "affiliate_url_shorts": "https://www.amazon.in/dp/B0CYQ4M4N5?tag=dammaiprasad-21&ascsubtag=bb-shorts",
     "mrp": 99900,
+    "mrp_verified": true,
     "list_price": 52990,
     "effective_price": 52990,
     "coupon_discount": null,
     "coupon_text": null,
     "promo_code": null,
-    "bank_offer": "Instant Card Discount Available",
+    "bank_offer": "Instant ₹3,000 Off on SBI Credit Card",
     "discount_pct": 47,
     "effective_discount_pct": 47,
     "savings_inr": 46910,
     "rating": 4.7,
-    "review_count": 1500,
+    "review_count": 14200,
+    "rating_verified": true,
     "epc_score": 365.17,
     "score": 365.17,
     "trending_score": 365.17,
@@ -180,12 +124,13 @@
     "video_eligible": false,
     "posted_at_epoch": 1796011696,
     "last_verified_at_epoch": 1796011696,
-    "last_verified_at_ist": "2026-11-30 09:38 IST",
-    "age_hours": 0.5,
+    "last_verified_at_ist": "2026-11-30 12:36 IST",
+    "age_hours": 3.0,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-11-29T14:43:39Z",
-    "updated_at_ist": "2026-11-30 09:38 IST"
+    "updated_at": "2026-11-30T07:06:38Z",
+    "updated_at_epoch": 1796011696,
+    "updated_at_ist": "2026-11-30 12:36 IST"
   },
   "category_highlights": {
     "mobiles": {
@@ -196,18 +141,18 @@
       "deal_url": "https://bharatbazaro.com/deal/B09V4B6K5W.html"
     },
     "electronics": {
-      "asin": "B0H8P1NCMN",
-      "title": "Amazon Deal B0H8P1NCMN",
-      "effective_price": 46490,
+      "asin": "B0CYQ4M4N5",
+      "title": "Sony Bravia 55 inches 4K Ultra HD Smart LED Google TV KD-55X74L",
+      "effective_price": 52990,
       "discount_pct": 47,
-      "deal_url": "https://bharatbazaro.com/deal/B0H8P1NCMN.html"
+      "deal_url": "https://bharatbazaro.com/deal/B0CYQ4M4N5.html"
     },
     "home": {
-      "asin": "B0FBLWG64W",
-      "title": "Amazon Deal B0FBLWG64W",
-      "effective_price": 14810,
-      "discount_pct": 33,
-      "deal_url": "https://bharatbazaro.com/deal/B0FBLWG64W.html"
+      "asin": "B091CR2FXY",
+      "title": "AGARO Regency Air Fryer 12L 1800W with 9 Preset Menus & Rotisserie",
+      "effective_price": 7499,
+      "discount_pct": 53,
+      "deal_url": "https://bharatbazaro.com/deal/B091CR2FXY.html"
     },
     "fashion": {
       "asin": "B0BC8P3X64",
@@ -217,17 +162,17 @@
       "deal_url": "https://bharatbazaro.com/deal/B0BC8P3X64.html"
     },
     "grocery": {
-      "asin": "B07874GHW2",
-      "title": "Amazon Deal B07874GHW2",
+      "asin": "B0D6NF542S",
+      "title": "Bombae Scentsutra Perfume Set for Women (30mlx3)",
       "effective_price": 999,
       "discount_pct": 50,
-      "deal_url": "https://bharatbazaro.com/deal/B07874GHW2.html"
+      "deal_url": "https://bharatbazaro.com/deal/B0D6NF542S.html"
     }
   },
   "market_stats": {
-    "total_deals": 250,
-    "loot_count": 110,
+    "total_deals": 181,
+    "loot_count": 77,
     "max_discount_pct": 89,
-    "total_savings_inr": 1006896
+    "total_savings_inr": 696926
   }
 }

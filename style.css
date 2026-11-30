@@ -5002,3 +5002,275 @@ html[data-theme="light"] .stat-num {
 .in-app-browser-banner.hidden {
   display: none !important;
 }
+
+/* ── 16. VOICE SEARCH, TARGET-PRICE ALERTS & DECLUTTERED CARDS ────────────── */
+.voice-search-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.voice-search-controls.hidden {
+  display: none !important;
+}
+
+.btn-voice-lang {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.18s ease;
+}
+
+.btn-voice-lang:hover {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: #10b981;
+}
+
+.btn-voice-mic {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-voice-mic:hover {
+  background: rgba(56, 189, 248, 0.24);
+  transform: scale(1.05);
+}
+
+.btn-voice-mic.listening {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #ef4444;
+  color: #ef4444;
+  animation: pulse-mic 1.2s infinite;
+}
+
+@keyframes pulse-mic {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.voice-status-banner {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.voice-status-banner.hidden {
+  display: none !important;
+}
+
+.associate-inline-disclosure {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+  font-style: italic;
+}
+
+/* Price Alert Button on Product Cards */
+.btn-price-alert {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #38bdf8;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.btn-price-alert:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.btn-price-alert.has-active-alert {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+[data-theme="light"] .btn-price-alert {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+[data-theme="light"] .btn-price-alert.has-active-alert {
+  background: #ecfdf5;
+  border-color: #34d399;
+  color: #047857;
+}
+
+/* Price Alert Modal */
+.price-alert-modal-card {
+  max-width: 500px;
+  width: 94%;
+}
+
+.price-alert-product-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--border-card);
+  margin-bottom: 16px;
+}
+
+[data-theme="light"] .price-alert-product-summary {
+  background: #f8fafc;
+}
+
+.price-alert-product-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 4px;
+  border: 1px solid var(--border-card);
+  flex-shrink: 0;
+}
+
+.price-alert-form-group {
+  margin-bottom: 14px;
+}
+
+.price-alert-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.price-alert-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-input, rgba(15, 23, 42, 0.7));
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+[data-theme="light"] .price-alert-input {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.price-alert-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-price-preset {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981;
+  cursor: pointer;
+}
+
+.btn-price-preset:hover {
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.price-alert-channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn-alert-channel {
+  padding: 9px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: rgba(30, 41, 59, 0.5);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+[data-theme="light"] .btn-alert-channel {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.btn-alert-channel.active {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+[data-theme="light"] .btn-alert-channel.active {
+  background: #ecfdf5;
+  border-color: #059669;
+  color: #047857;
+}
+
+.price-alert-status-msg {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.price-alert-status-msg.error {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.price-alert-status-msg.success {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+

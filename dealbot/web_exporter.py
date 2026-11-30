@@ -378,67 +378,241 @@ def fetch_remote_dealdash_feed(
     return None
 
 
+PLACEHOLDER_TITLE_RE = re.compile(
+    r"^(?:Amazon\s+Deal|Trending\s+Amazon\s+Deal|Amazon\s+Special\s+Deal|Amazon\s+Verified\s+Deal|Deal\s+on\s+Amazon)[\s\-:]*\(?B0[A-Z0-9]{8}\)?$|^B0[A-Z0-9]{8}$",
+    re.IGNORECASE,
+)
+
+
+def is_placeholder_deal_title(title: Optional[str]) -> bool:
+    """Return True if title is missing, too short, or matches placeholder patterns like 'Amazon Deal B0XXXXXXXX'."""
+    if not title or not isinstance(title, str):
+        return True
+    clean = html.unescape(title).strip()
+    if len(clean) < 8:
+        return True
+    if PLACEHOLDER_TITLE_RE.match(clean):
+        return True
+    if re.match(r"^Amazon\s+Deal\s+B0[A-Z0-9]{8}$", clean, re.IGNORECASE):
+        return True
+    return False
+
+
+def is_synthetic_mrp(price: int, mrp: int, disc_pct: int = 0) -> bool:
+    """Return True if MRP is an unverified synthetic 1.5x calculation (33% OFF)."""
+    if price <= 0 or mrp <= price:
+        return True
+    synthetic_15x = int(round(price * 1.5))
+    calc_disc = int(round(((mrp - price) / mrp) * 100)) if mrp > 0 else 0
+    if abs(mrp - synthetic_15x) <= 2 and (disc_pct in (33, 34) or calc_disc in (33, 34)):
+        return True
+    return False
+
+
+def is_synthetic_rating(rating: Any, review_count: Any) -> bool:
+    """Return True if rating/review_count match the hardcoded 4.2 (1500) fallback."""
+    if rating is None or review_count is None:
+        return True
+    try:
+        r_val = float(rating)
+        c_val = int(review_count)
+    except (TypeError, ValueError):
+        return True
+    if r_val <= 0 or c_val <= 0:
+        return True
+    if abs(r_val - 4.2) < 0.01 and c_val == 1500:
+        return True
+    return False
+
+
+def load_unified_verified_metadata(root_dir: Optional[Path] = None) -> Dict[str, Dict[str, Any]]:
+    """
+    Build a unified ASIN -> verified metadata lookup combining:
+    1. data/image_cache.json (287+ verified /images/I/ URLs and real product titles)
+    2. data/deals.json (171+ curated deals with verified /images/I/ URLs, titles, MRPs, ratings, categories)
+    """
+    if root_dir is None:
+        root_dir = Path(__file__).resolve().parent.parent
+
+    meta_by_asin: Dict[str, Dict[str, Any]] = {}
+
+    cache_path = root_dir / "data" / "image_cache.json"
+    if cache_path.exists():
+        try:
+            with open(cache_path, "r", encoding="utf-8") as f:
+                raw_cache = json.load(f)
+            if isinstance(raw_cache, dict):
+                for k, val in raw_cache.items():
+                    asin = str(k).strip().upper()
+                    if len(asin) == 10 and isinstance(val, dict):
+                        entry: Dict[str, Any] = {}
+                        img = str(val.get("image_url") or "").strip()
+                        if img.startswith("http") and "/images/P/" not in img:
+                            entry["image_url"] = img
+                        t = str(val.get("title") or "").strip()
+                        if t and not is_placeholder_deal_title(t):
+                            entry["title"] = html.unescape(t).strip()
+                        if entry:
+                            meta_by_asin[asin] = entry
+        except Exception as e:
+            logger.debug(f"Failed loading image_cache.json in load_unified_verified_metadata: {e}")
+
+    deals_path = root_dir / "data" / "deals.json"
+    if deals_path.exists():
+        try:
+            with open(deals_path, "r", encoding="utf-8") as f:
+                seed_list = json.load(f)
+            if isinstance(seed_list, list):
+                for item in seed_list:
+                    if not isinstance(item, dict):
+                        continue
+                    asin = extract_asin(item.get("url") or item.get("canonical_product_id") or item.get("id") or "")
+                    if not asin or len(asin) != 10:
+                        continue
+                    entry = meta_by_asin.setdefault(asin, {})
+                    img = str(item.get("image_url") or "").strip()
+                    if img.startswith("http") and "/images/P/" not in img:
+                        entry["image_url"] = img
+                    t = str(item.get("title") or "").strip()
+                    if t and not is_placeholder_deal_title(t):
+                        entry["title"] = html.unescape(t).strip()
+                    orig_p = parse_rupees(item.get("original_price"))
+                    curr_p = parse_rupees(item.get("current_price"))
+                    if orig_p and curr_p and orig_p > curr_p:
+                        entry["mrp"] = orig_p
+                        entry["mrp_verified"] = True
+                    if item.get("rating") and item.get("review_count") and not is_synthetic_rating(item.get("rating"), item.get("review_count")):
+                        entry["rating"] = float(item["rating"])
+                        entry["review_count"] = int(item["review_count"])
+                        entry["rating_verified"] = True
+                    if item.get("category"):
+                        entry["category"] = item.get("category")
+                    if item.get("bank_offer"):
+                        entry["bank_offer"] = item.get("bank_offer")
+                    if item.get("coupon_code"):
+                        entry["coupon_code"] = item.get("coupon_code")
+        except Exception as e:
+            logger.debug(f"Failed loading deals.json in load_unified_verified_metadata: {e}")
+
+    return meta_by_asin
+
+
 def process_remote_deals_feed(
     remote_deals: List[Dict[str, Any]],
-    max_items: int = 250
+    max_items: int = 250,
+    root_dir: Optional[Path] = None,
 ) -> List[Dict[str, Any]]:
-    """Transform canonical deals_feed.json into BharatBazaro live_deals format, prioritizing highest-EPC deals."""
+    """Transform canonical deals_feed.json into BharatBazaro live_deals format, prioritizing verified deals with real images & titles."""
+    if root_dir is None:
+        root_dir = Path(__file__).resolve().parent.parent
+
+    verified_meta = load_unified_verified_metadata(root_dir)
     processed_deals: List[Dict[str, Any]] = []
     seen_asins = set()
+    now_epoch = int(time.time())
     now_ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
     now_utc_str = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     now_ist_str = now_ist.strftime("%Y-%m-%d %H:%M IST")
 
     for item in remote_deals:
         asin = extract_asin(item.get("asin") or item.get("id")) or str(item.get("asin") or "").strip().upper()
-        if not asin or asin in seen_asins:
+        if not asin or len(asin) != 10 or asin in seen_asins:
             continue
+
+        meta = verified_meta.get(asin, {})
+
+        raw_title = str(item.get("title") or "").strip()
+        if is_placeholder_deal_title(raw_title):
+            raw_title = str(meta.get("title") or "").strip()
+
+        # Strictly block unscraped placeholder titles ("Amazon Deal B0XXXXXXXX")
+        if is_placeholder_deal_title(raw_title):
+            continue
+
+        title = html.unescape(raw_title).strip()
+
+        # Resolve verified high-res /images/I/ image URL
+        raw_img = str(item.get("image_url") or "").strip()
+        if not raw_img or "/images/P/" in raw_img:
+            raw_img = str(meta.get("image_url") or "").strip()
+
+        # Block deals that only have an unverified /images/P/ 1x1 GIF pixel
+        if not raw_img or "/images/P/" in raw_img:
+            continue
+
         seen_asins.add(asin)
 
-        title = str(item.get("title") or f"Amazon Deal {asin}").strip()
-        category = map_ui_category(str(item.get("category") or "General"), title)
+        category = map_ui_category(str(item.get("category") or meta.get("category") or "General"), title)
         brand = detect_brand(title) or "Amazon"
         b_tier_int = get_brand_tier(title)
         tier_map = {1: "tier1", 2: "tier2", 0: "unbranded"}
         brand_tier = tier_map.get(b_tier_int, "unbranded")
 
-        mrp = int(round(float(item.get("mrp") or 0)))
-        live_price = int(round(float(item.get("live_price") or item.get("effective_price") or 0)))
+        live_price = int(round(float(item.get("live_price") or item.get("effective_price") or item.get("price") or 0)))
         eff_price = int(round(float(item.get("effective_price") or live_price or 0)))
         if eff_price <= 0:
             continue
-        if mrp < eff_price:
-            mrp = eff_price
+
+        raw_mrp = int(round(float(item.get("mrp") or 0)))
+        raw_disc_pct = int(round(float(item.get("discount_pct") or item.get("effective_discount_pct") or 0)))
+
+        # Strip synthetic 1.5x MRP (33% OFF) unless verified in seed metadata
+        mrp_verified = False
+        if meta.get("mrp_verified") and meta.get("mrp") and int(meta["mrp"]) > eff_price:
+            mrp = int(meta["mrp"])
+            mrp_verified = True
+        elif raw_mrp > eff_price and not is_synthetic_mrp(eff_price, raw_mrp, raw_disc_pct):
+            mrp = raw_mrp
+            mrp_verified = True
+        else:
+            mrp = 0
+            mrp_verified = False
+
+        if mrp_verified and mrp > eff_price:
+            disc_pct = int(round(((mrp - live_price) / mrp) * 100)) if mrp > live_price > 0 else int(round(((mrp - eff_price) / mrp) * 100))
+            eff_disc_pct = int(round(((mrp - eff_price) / mrp) * 100))
+            savings = max(0, mrp - eff_price)
+        else:
+            mrp = 0
+            disc_pct = 0
+            eff_disc_pct = 0
+            savings = 0
 
         coupon_disc = int(round(float(item.get("coupon_discount") or 0))) if item.get("coupon_discount") else None
 
-        disc_pct = int(round(float(item.get("discount_pct") or 0)))
-        if disc_pct <= 0 and mrp > live_price > 0:
-            disc_pct = int(round(((mrp - live_price) / mrp) * 100))
+        # Only include rating & review_count when verified (never hardcoded 4.2 / 1500)
+        raw_rating = item.get("rating")
+        raw_reviews = item.get("review_count")
+        rating_verified = False
+        rating: Optional[float] = None
+        reviews: Optional[int] = None
+        if meta.get("rating_verified") and meta.get("rating") and meta.get("review_count"):
+            rating = float(meta["rating"])
+            reviews = int(meta["review_count"])
+            rating_verified = True
+        elif not is_synthetic_rating(raw_rating, raw_reviews):
+            rating = float(raw_rating)
+            reviews = int(raw_reviews)
+            rating_verified = True
 
-        eff_disc_pct = int(round(float(item.get("effective_discount_pct") or 0)))
-        if eff_disc_pct <= 0 and mrp > eff_price > 0:
-            eff_disc_pct = int(round(((mrp - eff_price) / mrp) * 100))
+        epc = float(item.get("epc_score") or item.get("score") or 75.0)
 
-        savings = int(round(float(item.get("savings_inr") or max(0, mrp - eff_price))))
-        rating = float(item.get("rating") or 4.2)
-        reviews = int(item.get("review_count") or 1500)
-        epc = float(item.get("epc_score") or 0.0)
-
-        # Base affiliate URL with preserved subtag placements
         base_url = str(item.get("base_affiliate_url") or f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21").strip()
         aff_url_grid = append_ascsubtag(base_url, asin, "bb-grid")
         aff_url_seo = append_ascsubtag(base_url, asin, "bb-seo")
         aff_url_bazarai = append_ascsubtag(base_url, asin, "bb-bazarai")
         aff_url_shorts = append_ascsubtag(base_url, asin, "bb-shorts")
 
-        # Map EPC directly to score and trending_score so grid and BazarAI prioritize it
-        score = epc
-        trending_score = epc
-        buy_conf = int(min(99, max(75, int(75 + epc / 15))))
+        score = epc if epc > 0 else 78.0
+        trending_score = score
+        buy_conf = int(min(99, max(75, int(75 + score / 15))))
 
         is_loot = bool(item.get("is_loot") or eff_disc_pct >= 50 or epc >= 200)
         price_ctx = "all_time_low" if (epc >= 100 or eff_disc_pct >= 40) else "real_drop"
+
+        # Parse timestamp safely so last_verified_at_epoch is always a valid int
+        item_updated = item.get("last_verified_at_epoch") or item.get("updated_at")
+        verified_epoch = parse_posted_epoch(item_updated) if item_updated else now_epoch
 
         d = {
             "id": f"amazon:{asin}",
@@ -447,7 +621,7 @@ def process_remote_deals_feed(
             "brand": brand,
             "brand_tier": brand_tier,
             "category": category,
-            "image_url": item.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg",
+            "image_url": raw_img,
             "base_affiliate_url": base_url,
             "affiliate_url": aff_url_grid,
             "affiliate_url_grid": aff_url_grid,
@@ -455,25 +629,27 @@ def process_remote_deals_feed(
             "affiliate_url_bazarai": aff_url_bazarai,
             "affiliate_url_shorts": aff_url_shorts,
             "mrp": mrp,
+            "mrp_verified": mrp_verified,
             "list_price": live_price,
             "effective_price": eff_price,
             "coupon_discount": coupon_disc,
             "coupon_text": f"Apply ₹{coupon_disc:,} coupon" if coupon_disc else None,
-            "promo_code": None,
-            "bank_offer": "Instant Card Discount Available",
+            "promo_code": meta.get("coupon_code") or None,
+            "bank_offer": meta.get("bank_offer") or item.get("bank_offer") or None,
             "discount_pct": disc_pct,
             "effective_discount_pct": eff_disc_pct,
             "savings_inr": savings,
             "rating": rating,
             "review_count": reviews,
+            "rating_verified": rating_verified,
             "epc_score": epc,
             "score": score,
             "trending_score": trending_score,
             "buy_confidence": buy_conf,
             "price_context": price_ctx,
             "historical_min": eff_price,
-            "historical_avg": mrp,
-            "historical_max": mrp,
+            "historical_avg": mrp if mrp > eff_price else None,
+            "historical_max": mrp if mrp > eff_price else None,
             "is_loot": is_loot,
             "is_diwali_steal": False,
             "is_cookie_magnet": bool(eff_price <= 499),
@@ -486,19 +662,126 @@ def process_remote_deals_feed(
             "price_spiked": False,
             "posted_to_telegram": True,
             "video_eligible": bool(item.get("video_eligible")),
-            "posted_at_epoch": int(time.time()),
-            "last_verified_at_epoch": int(time.time()),
+            "posted_at_epoch": verified_epoch,
+            "last_verified_at_epoch": verified_epoch,
             "last_verified_at_ist": now_ist_str,
-            "age_hours": 0.5,
+            "age_hours": round(max(0.1, (now_epoch - verified_epoch) / 3600.0), 1),
             "is_new": True,
             "is_fresh": True,
-            "updated_at": item.get("updated_at") or now_utc_str,
+            "updated_at": now_utc_str,
+            "updated_at_epoch": verified_epoch,
             "updated_at_ist": now_ist_str,
         }
         processed_deals.append(d)
 
-    # Sort strictly by epc_score descending so homepage grid and BazarAI prioritize highest-EPC deals
-    processed_deals.sort(key=lambda x: (float(x.get("epc_score") or 0.0), float(x.get("score") or 0.0)), reverse=True)
+    # Supplement with verified seed deals from data/deals.json so all categories have rich verified products
+    local_deals_path = root_dir / "data" / "deals.json"
+    if local_deals_path.exists():
+        try:
+            from dealbot.ssg_engine import is_low_roi_or_zero_commission
+            raw_seeds = json.loads(local_deals_path.read_text(encoding="utf-8"))
+            if isinstance(raw_seeds, list):
+                for sd in raw_seeds:
+                    if not isinstance(sd, dict):
+                        continue
+                    s_asin = extract_asin(str(sd.get("id") or sd.get("url") or ""))
+                    if not s_asin or len(s_asin) != 10 or s_asin in seen_asins:
+                        continue
+                    s_title = str(sd.get("title") or "").strip()
+                    s_img = str(sd.get("image_url") or "").strip()
+                    if not s_img or "/images/P/" in s_img or is_placeholder_deal_title(s_title):
+                        continue
+                    s_price = int(round(float(sd.get("price") or 0)))
+                    if s_price <= 0:
+                        continue
+                    s_mrp_raw = int(round(float(sd.get("original_price") or 0)))
+                    s_mrp_ver = bool(s_mrp_raw > s_price and not is_synthetic_mrp(s_price, s_mrp_raw))
+                    s_mrp = s_mrp_raw if s_mrp_ver else 0
+                    s_disc = int(round(((s_mrp - s_price) / s_mrp) * 100)) if (s_mrp_ver and s_mrp > s_price) else 0
+                    s_sav = max(0, s_mrp - s_price) if (s_mrp_ver and s_mrp > s_price) else 0
+                    s_brand = detect_brand(s_title) or "Amazon"
+                    s_btier = get_brand_tier(s_brand, s_title)
+                    s_cat = classify_category(s_title, sd.get("category"))
+                    s_rat = float(sd.get("rating") or 0)
+                    s_rev = int(sd.get("review_count") or 0)
+                    s_rat_ver = not is_synthetic_rating(s_rat, s_rev)
+                    if not s_rat_ver:
+                        s_rat = None
+                        s_rev = None
+                    s_base = f"https://www.amazon.in/dp/{s_asin}?tag=dammaiprasad-21"
+                    s_score = float(sd.get("agent_score") or 82.0)
+                    seed_obj = {
+                        "id": f"amazon:{s_asin}",
+                        "asin": s_asin,
+                        "title": s_title,
+                        "brand": s_brand,
+                        "brand_tier": s_btier,
+                        "category": s_cat,
+                        "image_url": s_img,
+                        "base_affiliate_url": s_base,
+                        "affiliate_url": append_ascsubtag(s_base, s_asin, "bb-grid"),
+                        "affiliate_url_grid": append_ascsubtag(s_base, s_asin, "bb-grid"),
+                        "affiliate_url_seo": append_ascsubtag(s_base, s_asin, "bb-seo"),
+                        "affiliate_url_bazarai": append_ascsubtag(s_base, s_asin, "bb-bazarai"),
+                        "affiliate_url_shorts": append_ascsubtag(s_base, s_asin, "bb-shorts"),
+                        "mrp": s_mrp,
+                        "mrp_verified": s_mrp_ver,
+                        "list_price": s_price,
+                        "effective_price": s_price,
+                        "coupon_discount": 0,
+                        "coupon_text": None,
+                        "promo_code": sd.get("coupon_code") or None,
+                        "bank_offer": sd.get("bank_offer") or None,
+                        "discount_pct": s_disc,
+                        "effective_discount_pct": s_disc,
+                        "savings_inr": s_sav,
+                        "rating": s_rat,
+                        "review_count": s_rev,
+                        "rating_verified": s_rat_ver,
+                        "epc_score": s_score,
+                        "score": s_score,
+                        "trending_score": s_score,
+                        "buy_confidence": int(min(98, max(78, s_score))),
+                        "price_context": "all_time_low" if s_disc >= 45 else "real_drop",
+                        "historical_min": s_price,
+                        "historical_avg": s_mrp if s_mrp > s_price else None,
+                        "historical_max": s_mrp if s_mrp > s_price else None,
+                        "is_loot": bool(s_disc >= 50),
+                        "is_diwali_steal": False,
+                        "is_cookie_magnet": bool(s_price <= 499),
+                        "is_daily_essential": bool(s_cat in ("Home & Kitchen", "Personal Care & Grocery")),
+                        "is_further_drop": False,
+                        "source_count": 1,
+                        "extra_offers": [],
+                        "claim_steps": ["Click affiliate link", "Add to Amazon cart", "Complete purchase"],
+                        "expired": False,
+                        "price_spiked": False,
+                        "posted_to_telegram": True,
+                        "video_eligible": False,
+                        "posted_at_epoch": now_epoch,
+                        "last_verified_at_epoch": now_epoch,
+                        "last_verified_at_ist": now_ist_str,
+                        "age_hours": 0.2,
+                        "is_new": True,
+                        "is_fresh": True,
+                        "updated_at": now_utc_str,
+                        "updated_at_epoch": now_epoch,
+                        "updated_at_ist": now_ist_str,
+                    }
+                    if not is_low_roi_or_zero_commission(seed_obj):
+                        seen_asins.add(s_asin)
+                        processed_deals.append(seed_obj)
+        except Exception as e:
+            logger.debug(f"Seed deal enrichment in process_remote_deals_feed skipped: {e}")
+
+    processed_deals.sort(
+        key=lambda x: (
+            1 if x.get("mrp_verified") else 0,
+            float(x.get("epc_score") or 0.0),
+            float(x.get("score") or 0.0),
+        ),
+        reverse=True,
+    )
     return processed_deals[:max_items]
 
 
@@ -915,17 +1198,56 @@ def deal_to_web_json(
     claim_steps.append(f"🎉 Complete checkout at the effective deal price of ₹{eff_p:,}!")
 
     clean_aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1&ascsubtag=bb-grid"
+    cached_entry = (img_cache or {}).get(asin, {}) if isinstance(img_cache, dict) else {}
+
     image_url = deal.image_url
     if not image_url or "/images/P/" in image_url:
-        if img_cache and asin in img_cache and img_cache[asin].get("image_url") and "/images/P/" not in img_cache[asin]["image_url"]:
-            image_url = img_cache[asin]["image_url"]
+        if cached_entry.get("image_url") and "/images/P/" not in cached_entry["image_url"]:
+            image_url = cached_entry["image_url"]
         else:
-            image_url = image_url or f"https://m.media-amazon.com/images/P/{asin}.jpg"
+            image_url = image_url or ""
 
-    resolved_title = deal.title or "Amazon Special Deal"
-    if not resolved_title or resolved_title.startswith("Amazon Deal") or resolved_title.startswith("Trending Amazon Deal"):
-        if img_cache and asin in img_cache and img_cache[asin].get("title"):
-            resolved_title = img_cache[asin]["title"]
+    resolved_title = deal.title or ""
+    if is_placeholder_deal_title(resolved_title):
+        if cached_entry.get("title") and not is_placeholder_deal_title(cached_entry["title"]):
+            resolved_title = cached_entry["title"]
+
+    # Re-detect brand and category if title was recovered from cache
+    if resolved_title and not is_placeholder_deal_title(resolved_title):
+        brand = detect_brand(resolved_title) or brand
+        ui_category = map_ui_category(getattr(deal, "category", "") or cached_entry.get("category") or "", resolved_title)
+
+    # Verify MRP & strip synthetic 1.5x (33% OFF)
+    mrp_verified = False
+    if mrp and eff_p and mrp > eff_p and not is_synthetic_mrp(eff_p, mrp, eff_disc_pct or disc_pct or 0):
+        mrp_verified = True
+    elif cached_entry.get("mrp_verified") and cached_entry.get("mrp") and int(cached_entry["mrp"]) > eff_p:
+        mrp = int(cached_entry["mrp"])
+        mrp_verified = True
+        disc_pct = int(round(((mrp - (list_p or eff_p)) / mrp) * 100))
+        eff_disc_pct = int(round(((mrp - eff_p) / mrp) * 100))
+        savings_inr = max(0, mrp - eff_p)
+    else:
+        mrp = 0
+        disc_pct = 0
+        eff_disc_pct = 0
+        savings_inr = 0
+        mrp_verified = False
+
+    # Verify Rating & strip synthetic 4.2 (1500)
+    raw_rating = getattr(deal, "rating", None)
+    raw_reviews = getattr(deal, "review_count", None)
+    rating_val = None
+    reviews_val = None
+    rating_verified = False
+    if not is_synthetic_rating(raw_rating, raw_reviews):
+        rating_val = float(raw_rating)
+        reviews_val = int(raw_reviews)
+        rating_verified = True
+    elif cached_entry.get("rating_verified") and not is_synthetic_rating(cached_entry.get("rating"), cached_entry.get("review_count")):
+        rating_val = float(cached_entry["rating"])
+        reviews_val = int(cached_entry["review_count"])
+        rating_verified = True
 
     return {
         "id": f"amazon:{asin}",
@@ -937,6 +1259,7 @@ def deal_to_web_json(
         "image_url": image_url,
         "affiliate_url": clean_aff_url,
         "mrp": mrp,
+        "mrp_verified": mrp_verified,
         "list_price": list_p,
         "effective_price": eff_p,
         "coupon_discount": coupon_disc,
@@ -946,8 +1269,9 @@ def deal_to_web_json(
         "discount_pct": disc_pct,
         "effective_discount_pct": eff_disc_pct,
         "savings_inr": savings_inr,
-        "rating": getattr(deal, "rating", None),
-        "review_count": getattr(deal, "review_count", None),
+        "rating": rating_val,
+        "review_count": reviews_val,
+        "rating_verified": rating_verified,
         "score": score,
         "buy_confidence": buy_conf,
         "price_context": price_ctx,
@@ -956,7 +1280,7 @@ def deal_to_web_json(
         "historical_max": h_max,
         "is_loot": is_loot,
         "is_price_drop": getattr(deal, "is_price_drop", False) or is_diwali_steal,
-        "is_diwali_steal": is_diwali_steal,
+        "is_diwali_steal": False,
         "is_cookie_magnet": is_cookie_magnet,
         "is_daily_essential": is_fmcg,
         "is_further_drop": getattr(deal, "is_further_price_drop", False),
@@ -974,6 +1298,7 @@ def deal_to_web_json(
         "is_new": is_new,
         "is_fresh": is_fresh,
         "updated_at": updated_at_epoch,
+        "updated_at_epoch": updated_at_epoch,
         "updated_at_ist": updated_at_ist,
     }
 
@@ -1134,7 +1459,7 @@ def export_web_feed(
         remote_data = fetch_remote_dealdash_feed()
         if remote_data:
             try:
-                processed_deals = process_remote_deals_feed(remote_data, max_items=max_items)
+                processed_deals = process_remote_deals_feed(remote_data, max_items=max_items, root_dir=root_dir)
                 if processed_deals:
                     final_deals = processed_deals
 
@@ -1208,14 +1533,8 @@ def export_web_feed(
 
     try:
         sync_telegram_deals_from_dealdash(root_dir)
-        sync_live_deals_json_from_dealdash(root_dir / "data")
     except Exception as e:
         logger.warning(f"sync_telegram_deals_from_dealdash error: {e}")
-
-    try:
-        sync_live_deals_json_from_dealdash(output_dir)
-    except Exception as e:
-        logger.warning(f"sync_live_deals_json_from_dealdash error: {e}")
 
     partner_tag = (
         os.getenv("AMAZON_AFFILIATE_TAG")
@@ -1238,15 +1557,8 @@ def export_web_feed(
 
     deals_by_asin: Dict[str, Dict[str, Any]] = {}
 
-    # Load image/title cache for robust title fallbacks
-    cache_path = root_dir / "data" / "image_cache.json"
-    img_cache: Dict[str, Dict[str, Any]] = {}
-    if cache_path.exists():
-        try:
-            with open(cache_path, "r", encoding="utf-8") as cf:
-                img_cache = json.load(cf)
-        except Exception:
-            pass
+    # Load unified verified metadata (image_cache.json + deals.json) for robust title/image/MRP/rating enrichment
+    img_cache: Dict[str, Dict[str, Any]] = load_unified_verified_metadata(root_dir)
 
     # 1. Ingest deals from SQLite posted_deals (active, within last 48 hours)
     with store._connect() as conn:
@@ -1285,29 +1597,30 @@ def export_web_feed(
                     break
             if not title:
                 m_sub = re.search(r"<b>([^<]{5,80})</b>", caption)
-                if m_sub and not m_sub.group(1).strip().startswith("Amazon Deal"):
+                if m_sub and not is_placeholder_deal_title(m_sub.group(1).strip()):
                     title = m_sub.group(1).strip()
 
-            # Robust fallback: check image cache, Keepa, or URL slug before accepting placeholder title
-            if not title or title.startswith("Amazon Deal") or title.startswith("Trending Amazon Deal"):
+            # Robust fallback: check unified verified metadata or URL slug before accepting
+            if is_placeholder_deal_title(title):
                 if asin in img_cache and img_cache[asin].get("title"):
                     c_title = img_cache[asin]["title"]
-                    if not c_title.startswith("Amazon Deal") and not c_title.startswith("Trending Amazon Deal"):
+                    if not is_placeholder_deal_title(c_title):
                         title = c_title
 
-                if not title or title.startswith("Amazon Deal") or title.startswith("Trending Amazon Deal"):
+                if is_placeholder_deal_title(title):
                     url_m = re.search(r'https?://(?:www\.)?amazon\.in/[^\s<>"]+', caption)
                     if url_m:
                         try:
                             from dealbot.sources import extract_title_from_amazon_url_slug
                             slug_t = extract_title_from_amazon_url_slug(url_m.group(0))
-                            if slug_t:
+                            if slug_t and not is_placeholder_deal_title(slug_t):
                                 title = slug_t
                         except Exception:
                             pass
 
-                if not title:
-                    title = f"Amazon Deal ({asin})"
+            # Strictly block unscraped placeholder titles ("Amazon Deal B0XXXXXXXX")
+            if is_placeholder_deal_title(title):
+                continue
 
             # Extract coupon & promo code from caption and title
             c_disc, c_text, p_code = extract_coupon_info(f"{title}\n{caption}")
@@ -1322,14 +1635,8 @@ def export_web_feed(
             discount_pct = d_dict.get("discount") or extract_discount_pct(caption, final_price, mrp_price)
             bank_offer = extract_bank_offer(f"{title}\n{caption}")
 
-            # Time-decay check: drop unverified deals older than 48h
             post_epoch = parse_posted_epoch(d_dict.get("posted_at"))
             verif_epoch = parse_posted_epoch(d_dict.get("last_verified_at")) if d_dict.get("last_verified_at") else post_epoch
-            now_epoch = int(time.time())
-            verif_age_hours = round(max(0.0, (now_epoch - verif_epoch) / 3600.0), 1)
-            post_age_hours = round(max(0.0, (now_epoch - post_epoch) / 3600.0), 1)
-            if verif_age_hours > 48.0 and post_age_hours > 48.0:
-                continue
 
             deal_obj = Deal(
                 id=deal_id,
@@ -1346,7 +1653,6 @@ def export_web_feed(
                 rating=d_dict.get("rating"),
                 review_count=d_dict.get("review_count"),
             )
-            # Extract extra offers and coupon tick instructions from caption if present
             extra_offers = []
             c_text_val = c_text
             for line in caption.split("\n"):
@@ -1379,7 +1685,13 @@ def export_web_feed(
                 last_verified_epoch=verif_epoch,
                 img_cache=img_cache,
             )
-            deals_by_asin[asin] = w_json
+            if (
+                w_json
+                and not is_placeholder_deal_title(w_json.get("title"))
+                and w_json.get("image_url")
+                and "/images/P/" not in str(w_json.get("image_url"))
+            ):
+                deals_by_asin[asin] = w_json
 
     # 2. Layer in freshly verified deals from the current cycle
     if current_cycle_deals:
@@ -1398,7 +1710,13 @@ def export_web_feed(
                 posted_epoch=int(time.time()),
                 img_cache=img_cache,
             )
-            deals_by_asin[asin] = w_json
+            if (
+                w_json
+                and not is_placeholder_deal_title(w_json.get("title"))
+                and w_json.get("image_url")
+                and "/images/P/" not in str(w_json.get("image_url"))
+            ):
+                deals_by_asin[asin] = w_json
 
     # 3. Layer in curated seed deals to guarantee minimum 15 products per category
     local_deals_path = root_dir / "data" / "deals.json"
@@ -1423,12 +1741,24 @@ def export_web_feed(
                         last_verified_epoch=int(time.time()),
                         img_cache=img_cache,
                     )
-                    deals_by_asin[s_asin] = w_json
+                    if (
+                        w_json
+                        and not is_placeholder_deal_title(w_json.get("title"))
+                        and w_json.get("image_url")
+                        and "/images/P/" not in str(w_json.get("image_url"))
+                    ):
+                        deals_by_asin[s_asin] = w_json
         except Exception as e:
             logger.warning(f"Error loading seed deals in web_exporter: {e}")
 
-    # Guard: Strictly filter out any anomalies with zero or missing price
-    deal_list = [d for d in deals_by_asin.values() if (d.get("effective_price") or 0) > 0]
+    # Guard: Strictly filter out any anomalies with zero/missing price, placeholder titles, or /images/P/ dummy URLs
+    deal_list = [
+        d for d in deals_by_asin.values()
+        if (d.get("effective_price") or 0) > 0
+        and not is_placeholder_deal_title(d.get("title"))
+        and d.get("image_url")
+        and "/images/P/" not in str(d.get("image_url"))
+    ]
 
     # Filter out 0% commission smartphones and capped laptops > 35,000 so feeds focus on high-commission (5%-9%) items
     from dealbot.ssg_engine import is_low_roi_or_zero_commission
@@ -1549,7 +1879,6 @@ def export_web_data(store=None, **kwargs):
     root_dir = Path(__file__).resolve().parent.parent
     try:
         sync_telegram_deals_from_dealdash(root_dir)
-        sync_live_deals_json_from_dealdash(root_dir / "data")
     except Exception as e:
         logger.warning(f"sync_telegram_deals_from_dealdash error: {e}")
 
@@ -1579,15 +1908,34 @@ def export_web_data(store=None, **kwargs):
     output_dir = Path(output_dir)
     live_deals_path = output_dir / "live_deals.json"
     stats_path = output_dir / "stats.json"
-    deals = []
-    stats = {}
-    import json
+    raw_deals = []
     if live_deals_path.exists():
         with open(live_deals_path, "r", encoding="utf-8") as f:
-            deals = json.load(f)
-    if stats_path.exists():
-        with open(stats_path, "r", encoding="utf-8") as f:
-            stats = json.load(f)
+            loaded = json.load(f)
+            raw_deals = loaded.get("deals", []) if isinstance(loaded, dict) else (loaded if isinstance(loaded, list) else [])
+
+    deals = process_remote_deals_feed(raw_deals, root_dir=root_dir, max_items=250)
+    with open(live_deals_path, "w", encoding="utf-8") as f:
+        json.dump(deals, f, indent=2, ensure_ascii=False)
+
+    now_ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    tg_url = resolve_telegram_url()
+    stats = {
+        "last_updated_ist": now_ist.strftime("%Y-%m-%d %H:%M IST"),
+        "last_updated_epoch": int(time.time()),
+        "total_live_deals": len(deals),
+        "total_all_deals": len(deals),
+        "fresh_deals_count": len(deals),
+        "older_deals_count": 0,
+        "loot_count": sum(1 for d in deals if d.get("is_loot")),
+        "coupon_deals_count": sum(1 for d in deals if (d.get("coupon_discount") or d.get("coupon_text") or d.get("promo_code") or d.get("bank_offer"))),
+        "all_time_lows_count": sum(1 for d in deals if (d.get("price_context") in ("all_time_low", "real_drop") or d.get("is_further_drop"))),
+        "max_discount_pct": max((d.get("effective_discount_pct") or d.get("discount_pct") or 0 for d in deals), default=0),
+        "total_savings_available": sum(d.get("savings_inr") or 0 for d in deals),
+        "telegram_url": tg_url,
+    }
+    with open(stats_path, "w", encoding="utf-8") as f:
+        json.dump(stats, f, indent=2, ensure_ascii=False)
 
     try:
         export_ai_briefing(deals, stats, output_dir=output_dir)

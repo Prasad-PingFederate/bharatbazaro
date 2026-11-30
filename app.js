@@ -9,15 +9,21 @@
   // ── 1. GLOBAL STATE ────────────────────────────────────────────────────────
   const state = {
     allDeals: [],
+    imageCache: {},
     stats: {},
     filters: {
       search: '',
       tab: 'all',
       priceBucket: 'all',
+      maxVoicePrice: null,
       category: 'all',
       sort: 'score',
       hideExpired: true,
     },
+    top3Asins: new Set(),
+    priceAlerts: JSON.parse(localStorage.getItem('bb_price_alerts') || '{}'),
+    voiceLang: localStorage.getItem('bb_voice_lang') || 'en-IN',
+    voiceListening: false,
     cardDiscount: false, // Amazon Pay ICICI 5% Cashback Mode
     alertsEnabled: JSON.parse(localStorage.getItem('bb_alerts') ?? 'true'),
     activeModalRange: 90,
@@ -31,11 +37,14 @@
     keywordAlerts: JSON.parse(localStorage.getItem('bb_keyword_alerts') || '["earbuds", "smartwatch"]'),
     viewMode: localStorage.getItem('bb_view_mode') || 'grid',
     activeModalDeal: null,
+    activePriceAlertDeal: null,
     refreshIntervalSeconds: 60,
     countdownSeconds: 60,
     countdownTimer: null,
     syncTimerInterval: null,
   };
+
+  const SVG_FALLBACK_DATA_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==";
 
   const AMAZON_TAG = 'dammaiprasad-21';
   const BB_TAG = 'dammaiprasad-21';
@@ -217,6 +226,7 @@
     initAlertsUI();
     initViewMode();
     initKeywordAlerts();
+    initVoiceSearch();
     handleUrlRouting();
     setupEventListeners();
     fetchData(true);
@@ -374,25 +384,110 @@
     }
   });
 
-  // ── 6. DATA FETCHING (Requirement 2: Cache-Busting & Relative Sync) ─────────
+  // ── 6. DATA FETCHING (Cache-Busting, Image Cache & Sanitization) ────────────
+  function isPlaceholderTitle(title) {
+    if (window.BBDealHelpers && typeof window.BBDealHelpers.isPlaceholderDealTitle === 'function') {
+      return window.BBDealHelpers.isPlaceholderDealTitle(title);
+    }
+    const t = String(title || '').trim();
+    if (!t || t.length < 6) return true;
+    return /^(?:Amazon\s+(?:Verified\s+|India\s+)?Deal|Deal)\s*(?:[:\-]?\s*\(?\s*B0[A-Z0-9]{8}\s*\)?)$/i.test(t) ||
+      /^B0[A-Z0-9]{8}$/i.test(t);
+  }
+
+  function normalizeAndVerifyDeal(rawDeal) {
+    if (!rawDeal || typeof rawDeal !== 'object') return null;
+    const d = { ...rawDeal };
+    const asin = String(d.asin || '').trim().toUpperCase();
+    if (!asin || !/^B0[A-Z0-9]{8}$/i.test(asin)) return null;
+    d.asin = asin;
+
+    const cached = state.imageCache[asin] || {};
+    if (isPlaceholderTitle(d.title) && cached.title && !isPlaceholderTitle(cached.title)) {
+      d.title = String(cached.title).trim();
+    }
+    if (isPlaceholderTitle(d.title)) {
+      return null;
+    }
+
+    let imgUrl = String(d.image_url || '').trim();
+    if ((!imgUrl || imgUrl.includes('/images/P/')) && cached.image_url && !String(cached.image_url).includes('/images/P/')) {
+      imgUrl = String(cached.image_url).trim();
+    }
+    if (!imgUrl || imgUrl.includes('/images/P/')) {
+      return null;
+    }
+    d.image_url = imgUrl;
+
+    const effPrice = Number(d.effective_price || d.list_price || d.price || 0);
+    if (!Number.isFinite(effPrice) || effPrice <= 0) return null;
+    d.effective_price = effPrice;
+    d.list_price = Number(d.list_price || effPrice);
+
+    // Strip synthetic 1.5x MRP (33% OFF) and synthetic 4.2 (1500) ratings
+    if (window.BBDealHelpers && typeof window.BBDealHelpers.sanitizeDealPricingAndRatings === 'function') {
+      const sanitized = window.BBDealHelpers.sanitizeDealPricingAndRatings(d);
+      Object.assign(d, sanitized);
+    } else {
+      const mrp = Number(d.mrp || 0);
+      const isSynthMrp = mrp > 0 && (Math.abs(mrp - Math.round(effPrice * 1.5)) <= 2 || Math.abs(mrp - Math.floor(effPrice * 1.5)) <= 2) && d.mrp_verified !== true;
+      if (isSynthMrp || mrp <= effPrice) {
+        d.mrp = null;
+        d.mrp_verified = false;
+        d.discount_pct = 0;
+        d.effective_discount_pct = 0;
+        d.savings_inr = 0;
+      }
+      const rat = Number(d.rating || 0);
+      const rev = Number(d.review_count || 0);
+      if (Math.abs(rat - 4.2) < 0.01 && rev === 1500 && d.rating_verified !== true) {
+        d.rating = null;
+        d.review_count = null;
+        d.rating_verified = false;
+      }
+    }
+
+    // Parse timestamp safely so last_verified_at_epoch is always valid or null
+    const rawTs = d.last_verified_at_epoch || d.updated_at_epoch || d.posted_at_epoch || d.last_verified_at_ist || d.updated_at;
+    if (window.BBDealHelpers && typeof window.BBDealHelpers.parseTimestampToEpochSec === 'function') {
+      d.last_verified_at_epoch = window.BBDealHelpers.parseTimestampToEpochSec(rawTs);
+    }
+
+    return d;
+  }
+
   async function fetchData(isInitial = false) {
     if (el.refreshBtn) el.refreshBtn.classList.add('spinning');
     try {
-      // 60-second cache busting query
       const cacheBust = `?v=${Math.floor(Date.now() / 60000)}&_t=${Date.now()}`;
-      const [dealsRes, statsRes] = await Promise.all([
+      const fetches = [
         fetch(`data/live_deals.json${cacheBust}`).catch(() => null),
         fetch(`data/stats.json${cacheBust}`).catch(() => null),
-      ]);
+      ];
+      if (Object.keys(state.imageCache).length === 0) {
+        fetches.push(fetch(`data/image_cache.json${cacheBust}`).catch(() => null));
+      }
+      const [dealsRes, statsRes, imgCacheRes] = await Promise.all(fetches);
+
+      if (imgCacheRes && imgCacheRes.ok) {
+        try {
+          const cacheJson = await imgCacheRes.json();
+          if (cacheJson && typeof cacheJson === 'object') {
+            state.imageCache = cacheJson;
+          }
+        } catch (_e) {}
+      }
 
       if (dealsRes && dealsRes.ok) {
-        const fetchedDeals = await dealsRes.json();
-        // Guard: strictly filter out non-positive prices
-        const validDeals = Array.isArray(fetchedDeals)
-          ? fetchedDeals.filter(d => (d.effective_price || d.list_price || 0) > 0)
-          : [];
+        const fetchedPayload = await dealsRes.json();
+        const rawList = Array.isArray(fetchedPayload)
+          ? fetchedPayload
+          : (fetchedPayload && Array.isArray(fetchedPayload.deals) ? fetchedPayload.deals : []);
 
-        // Check for new ASINs
+        const validDeals = rawList
+          .map(normalizeAndVerifyDeal)
+          .filter(Boolean);
+
         if (state.knownAsins.size > 0) {
           const freshDeals = validDeals.filter(d => !state.knownAsins.has(d.asin));
           if (freshDeals.length > 0) {
@@ -401,6 +496,7 @@
         }
         validDeals.forEach(d => state.knownAsins.add(d.asin));
         state.allDeals = validDeals;
+        checkLocalBrowserPriceAlerts(validDeals);
       }
 
       if (statsRes && statsRes.ok) {
@@ -619,63 +715,97 @@
   function showAsinInspector(asin, customAffiliateUrl) {
     if (!el.asinInspectorCard) return;
     const deal = state.allDeals.find(d => d.asin === asin);
-
-    if (el.inspectorAsin) el.inspectorAsin.textContent = asin;
-    if (el.inspectorTitle) {
-      el.inspectorTitle.textContent = deal ? deal.title : `Amazon India Verified Product: ${asin}`;
-    }
-
-    updateInspectorChart(asin, state.activeInspectorRange);
-
     const partnerUrl = customAffiliateUrl || toSafeAffiliateUrl(asin, 'bb-analyzer');
-    if (el.inspectorBuyBtn) {
-      el.inspectorBuyBtn.href = partnerUrl;
-      el.inspectorBuyBtn.textContent = 'Open in Amazon App (Activate Deal) ↗';
-      el.inspectorBuyBtn.setAttribute('rel', 'sponsored noopener');
-    }
-    if (el.inspectorCopyBtn) {
-      el.inspectorCopyBtn.textContent = '📋 Copy Tracked Link';
-      el.inspectorCopyBtn.onclick = () => {
+    const titleText = deal ? deal.title : `Amazon India Verified Product: ${asin}`;
+
+    // Lazy-render ASIN Inspector DOM so placeholder "B0XXXXXXXX" never exists in initial HTML
+    el.asinInspectorCard.innerHTML = `
+      <div class="inspector-header">
+        <div class="inspector-badge">⚡ INSTANT AMAZON DEAL TRACKER</div>
+        <button id="closeInspectorBtn" class="btn-close-inspector" aria-label="Close Inspector">✕</button>
+      </div>
+      <div class="inspector-body">
+        <div class="inspector-info">
+          <div class="inspector-asin-chip">ASIN: <code id="inspectorAsin">${escapeHtml(asin)}</code></div>
+          <h3 data-nosnippet class="inspector-title" id="inspectorTitle">${escapeHtml(titleText)}</h3>
+          <p class="inspector-desc">Keepa price history chart and verified direct affiliate purchasing link generated on the fly:</p>
+          <div class="inspector-actions">
+            <a id="inspectorBuyBtn" href="${escapeHtml(partnerUrl)}" target="_blank" rel="sponsored noopener" class="btn btn-primary">
+              View Deal on Amazon ↗
+            </a>
+            <button id="inspectorCopyBtn" type="button" class="btn btn-secondary">
+              📋 Copy Tracked Link
+            </button>
+            <button id="inspectorWhatsAppBtn" type="button" class="btn btn-whatsapp" style="background:#25d366;color:#fff;font-weight:700;">
+              📲 Share to WhatsApp
+            </button>
+            <a id="inspectorKeepaBtn" href="https://keepa.com/#!product/10-${escapeHtml(asin)}" target="_blank" rel="noopener" class="btn btn-outline">
+              📈 Price History Chart ↗
+            </a>
+          </div>
+        </div>
+        <div class="inspector-graph-container">
+          <div class="inspector-timeframes">
+            <span class="timeframe-label">History:</span>
+            <button class="timeframe-btn ${state.activeInspectorRange === 30 ? 'active' : ''}" data-range="30">30 Days</button>
+            <button class="timeframe-btn ${state.activeInspectorRange === 90 ? 'active' : ''}" data-range="90">90 Days</button>
+            <button class="timeframe-btn ${state.activeInspectorRange === 365 ? 'active' : ''}" data-range="365">1 Year</button>
+          </div>
+          <img id="inspectorGraphImg" src="https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${state.activeInspectorRange}&v=${Date.now()}" alt="Keepa Price History Chart" class="inspector-graph-img" loading="lazy">
+        </div>
+      </div>
+    `;
+
+    const closeBtn = el.asinInspectorCard.querySelector('#closeInspectorBtn');
+    if (closeBtn) closeBtn.onclick = hideAsinInspector;
+
+    const copyBtn = el.asinInspectorCard.querySelector('#inspectorCopyBtn');
+    if (copyBtn) {
+      copyBtn.onclick = () => {
         navigator.clipboard.writeText(partnerUrl).then(() => {
-          const prev = el.inspectorCopyBtn.textContent;
-          el.inspectorCopyBtn.textContent = '✅ Copied!';
+          copyBtn.textContent = '✅ Copied!';
           showToast('Tracked affiliate link copied to clipboard!');
           setTimeout(() => {
-            el.inspectorCopyBtn.textContent = prev;
+            copyBtn.textContent = '📋 Copy Tracked Link';
           }, 2000);
         });
       };
     }
-    if (el.inspectorWhatsAppBtn) {
-      el.inspectorWhatsAppBtn.textContent = '📲 Share to WhatsApp';
-      el.inspectorWhatsAppBtn.onclick = () => {
+
+    const waBtn = el.asinInspectorCard.querySelector('#inspectorWhatsAppBtn');
+    if (waBtn) {
+      waBtn.onclick = () => {
         const text = `🔥 Check out this verified Amazon deal: ${partnerUrl}`;
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       };
     }
-    if (el.inspectorKeepaBtn) {
-      el.inspectorKeepaBtn.href = `https://keepa.com/#!product/10-${asin}`;
-      el.inspectorKeepaBtn.setAttribute('rel', 'noopener');
-    }
-    if (el.inspectorPhBtn) {
-      el.inspectorPhBtn.href = `https://keepa.com/#!product/10-${asin}`;
-      el.inspectorPhBtn.setAttribute('rel', 'noopener');
-    }
+
+    el.asinInspectorCard.querySelectorAll('.inspector-timeframes .timeframe-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const range = parseInt(btn.getAttribute('data-range'), 10) || 90;
+        updateInspectorChart(asin, range);
+      });
+    });
 
     el.asinInspectorCard.classList.remove('hidden');
   }
 
   function updateInspectorChart(asin, range) {
-    if (!el.inspectorGraphImg) return;
     state.activeInspectorRange = range;
-    el.inspectorGraphImg.src = `https://graph.keepa.com/pricehistory.png?asin=${asin}&domain=in&salesrank=1&range=${range}&v=${Date.now()}`;
+    const img = document.getElementById('inspectorGraphImg');
+    if (img) {
+      img.src = `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${range}&v=${Date.now()}`;
+    }
     document.querySelectorAll('.inspector-timeframes .timeframe-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-range') === String(range));
     });
   }
 
   function hideAsinInspector() {
-    if (el.asinInspectorCard) el.asinInspectorCard.classList.add('hidden');
+    if (el.asinInspectorCard) {
+      el.asinInspectorCard.classList.add('hidden');
+      el.asinInspectorCard.innerHTML = '';
+    }
   }
 
   // ── 9. FILTERING & SORTING ENGINE ──────────────────────────────────────────
@@ -759,17 +889,19 @@
         break;
     }
 
-    // 3. Price Bucket Filter
+    // 3. Price Bucket Filter + Voice Max Price Filter
     const pb = state.filters.priceBucket;
-    if (pb === '99') {
+    if (pb === '99' || pb === 'under-99') {
       result = result.filter(d => (d.effective_price || d.list_price) <= 99);
-    } else if (pb === '299') {
+    } else if (pb === '199' || pb === 'under-199') {
+      result = result.filter(d => (d.effective_price || d.list_price) <= 199);
+    } else if (pb === '299' || pb === 'under-299') {
       result = result.filter(d => (d.effective_price || d.list_price) <= 299);
     } else if (pb === 'under-399' || pb === '399') {
       result = result.filter(d => (d.effective_price || d.list_price || 999999) <= 399);
-    } else if (pb === '499') {
+    } else if (pb === '499' || pb === 'under-499') {
       result = result.filter(d => (d.effective_price || d.list_price) <= 499);
-    } else if (pb === '999') {
+    } else if (pb === '999' || pb === 'under-999') {
       result = result.filter(d => (d.effective_price || d.list_price) <= 999);
     } else if (pb === '2499') {
       result = result.filter(d => (d.effective_price || d.list_price) <= 2499);
@@ -782,29 +914,13 @@
       result = result.filter(d => (d.effective_price || d.list_price) > 2500);
     }
 
+    if (state.filters.maxVoicePrice && Number.isFinite(state.filters.maxVoicePrice) && state.filters.maxVoicePrice > 0) {
+      result = result.filter(d => (d.effective_price || d.list_price || 999999) <= state.filters.maxVoicePrice);
+    }
+
     // 4. Category Filter
     if (state.filters.category && state.filters.category !== 'all') {
-      const filterCat = state.filters.category.toLowerCase();
-      result = result.filter(d => {
-        if (!d.category) return false;
-        const dCat = d.category.toLowerCase();
-        if (filterCat === 'electronics' || filterCat === 'electronics & audio') {
-          return dCat.includes('electronic') || dCat.includes('audio') || dCat.includes('laptop');
-        }
-        if (filterCat === 'mobiles' || filterCat === 'mobiles & accessories') {
-          return dCat.includes('mobile');
-        }
-        if (filterCat === 'home' || filterCat === 'home & kitchen') {
-          return dCat.includes('home') || dCat.includes('kitchen');
-        }
-        if (filterCat === 'fashion' || filterCat === 'fashion & footwear') {
-          return dCat.includes('fashion') || dCat.includes('footwear');
-        }
-        if (filterCat === 'grocery' || filterCat === 'personal care & grocery') {
-          return dCat.includes('grocery') || dCat.includes('personal care') || dCat.includes('beauty');
-        }
-        return dCat === filterCat;
-      });
+      result = result.filter(d => dealMatchesCategory(d, state.filters.category));
     }
 
     // 5. Search Filter
@@ -975,66 +1091,118 @@
     `;
   }
 
+  function dealMatchesCategory(d, activeCat) {
+    if (!activeCat || activeCat === 'all') return true;
+    if (!d || !d.category) return false;
+    const filterCat = String(activeCat).toLowerCase().trim();
+    const dCat = String(d.category).toLowerCase().trim();
+    const title = String(d.title || '').toLowerCase();
+    if (filterCat === 'audio' || filterCat === 'audio & headphones') {
+      return dCat.includes('audio') || /\b(earbuds?|headphones?|neckband|speaker|soundbar|airdopes|tws)\b/i.test(title);
+    }
+    if (filterCat === 'electronics' || filterCat === 'electronics & audio') {
+      return dCat.includes('electronic') || dCat.includes('audio') || dCat.includes('laptop');
+    }
+    if (filterCat === 'mobiles' || filterCat === 'mobiles & accessories') {
+      return dCat.includes('mobile');
+    }
+    if (filterCat === 'home' || filterCat === 'home & kitchen') {
+      return dCat.includes('home') || dCat.includes('kitchen');
+    }
+    if (filterCat === 'fashion' || filterCat === 'fashion & footwear') {
+      return dCat.includes('fashion') || dCat.includes('footwear');
+    }
+    if (filterCat === 'grocery' || filterCat === 'personal care & grocery' || filterCat === 'beauty') {
+      return dCat.includes('grocery') || dCat.includes('personal care') || dCat.includes('beauty');
+    }
+    return dCat === filterCat || dCat.includes(filterCat);
+  }
+
   function renderTop3Spotlight(deals) {
+    state.top3Asins = new Set();
     if (!el.top3SpotlightStrip) return;
-    const isDefaultView = state.filters.tab === 'all' &&
-      state.filters.category === 'all' &&
+    const isSpotlightEligible = state.filters.tab === 'all' &&
       state.filters.priceBucket === 'all' &&
+      !state.filters.maxVoicePrice &&
       (!state.filters.search || state.filters.search.trim().length === 0);
 
-    if (!isDefaultView || !deals || deals.length < 3) {
+    if (!isSpotlightEligible || !deals || !deals.length) {
+      el.top3SpotlightStrip.style.display = 'none';
+      return;
+    }
+
+    const activeCat = state.filters.category || 'all';
+    const scopedPool = deduplicateDeals(deals).filter(d => {
+      const eff = d.effective_price || d.list_price || 0;
+      if (eff <= 0 || isPlaceholderTitle(d.title)) return false;
+      if (!d.image_url || String(d.image_url).includes('/images/P/')) return false;
+      if (activeCat === 'all' && isLowRoiOrZeroCommission(d)) return false;
+      return dealMatchesCategory(d, activeCat);
+    });
+
+    if (scopedPool.length < 3) {
       el.top3SpotlightStrip.style.display = 'none';
       return;
     }
     el.top3SpotlightStrip.style.display = 'block';
 
-    const pick1Candidates = [...deals].sort((a, b) => {
+    const pick1Candidates = [...scopedPool].sort((a, b) => {
       const aTier = a.brand_tier === 'tier1' ? 1 : 0;
       const bTier = b.brand_tier === 'tier1' ? 1 : 0;
       if (aTier !== bTier) return bTier - aTier;
       return (b.trending_score || b.score || 0) - (a.trending_score || a.score || 0);
     });
-    const pick1 = pick1Candidates[0] || deals[0];
+    const pick1 = pick1Candidates[0] || scopedPool[0];
 
-    const under300 = deals.filter(d => (d.effective_price || 999999) <= 299 && d.asin !== pick1.asin);
+    const under300 = scopedPool.filter(d => (d.effective_price || 999999) <= 299 && d.asin !== pick1.asin);
     let pick2 = null;
     if (under300.length) {
       pick2 = under300.sort((a, b) => (b.effective_discount_pct || 0) - (a.effective_discount_pct || 0))[0];
     } else {
-      const rem = deals.filter(d => d.asin !== pick1.asin);
-      pick2 = rem.sort((a, b) => (a.effective_price || 999999) - (b.effective_price || 999999))[0] || deals[1] || deals[0];
+      const rem = scopedPool.filter(d => d.asin !== pick1.asin);
+      pick2 = rem.sort((a, b) => (a.effective_price || 999999) - (b.effective_price || 999999))[0] || scopedPool[1];
     }
 
-    const couponDeals = deals.filter(d => ((d.coupon_discount || 0) > 0 || d.coupon_text) && d.asin !== pick1.asin && d.asin !== pick2.asin);
+    const couponDeals = scopedPool.filter(d => ((d.coupon_discount || 0) > 0 || d.coupon_text) && d.asin !== pick1.asin && d.asin !== pick2.asin);
     let pick3 = null;
     if (couponDeals.length) {
       pick3 = couponDeals[0];
     } else {
-      const rem2 = deals.filter(d => d.asin !== pick1.asin && d.asin !== pick2.asin);
-      pick3 = rem2.sort((a, b) => (b.effective_discount_pct || 0) - (a.effective_discount_pct || 0))[0] || deals[2] || deals[0];
+      const rem2 = scopedPool.filter(d => d.asin !== pick1.asin && d.asin !== pick2.asin);
+      pick3 = rem2.sort((a, b) => (b.effective_discount_pct || 0) - (a.effective_discount_pct || 0))[0] || scopedPool[2];
     }
+
+    const p2Price = pick2 ? (pick2.effective_price || pick2.list_price || 0) : 0;
+    const p2Ribbon = p2Price <= 199 ? '🪙 #1 STEAL UNDER ₹199' : (p2Price <= 499 ? '🪙 #1 STEAL UNDER ₹499' : '🔥 #1 SMART VALUE PICK');
+    const p3HasCoupon = pick3 && ((pick3.coupon_discount || 0) > 0 || pick3.coupon_text);
+    const p3Ribbon = p3HasCoupon ? '🎟️ #1 HIDDEN COUPON PICK' : '📉 #1 BIGGEST % DROP';
 
     const picks = [
       { ribbon: '🏆 #1 TOP VALUE DEAL', deal: pick1 },
-      { ribbon: '🪙 #1 Steal Under ₹199', deal: pick2 },
-      { ribbon: '🎟️ #1 HIDDEN COUPON PICK', deal: pick3 },
-    ];
+      { ribbon: p2Ribbon, deal: pick2 },
+      { ribbon: p3Ribbon, deal: pick3 },
+    ].filter(x => x && x.deal);
 
-    const svgPlaceholder = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='50%' font-size='32' text-anchor='middle' dominant-baseline='middle'>⚡</text></svg>";
+    picks.forEach(({ deal }) => {
+      if (deal && deal.asin) state.top3Asins.add(String(deal.asin).toUpperCase());
+    });
+
+    const catHeading = (activeCat && activeCat !== 'all')
+      ? `⚡ TOP 3 MUST-BUY PICKS — ${escapeHtml(activeCat.toUpperCase())}`
+      : `⚡ TODAY'S TOP 3 MUST-BUY PICKS`;
 
     const cardsHtml = picks.map(({ ribbon, deal }) => {
       const effPrice = deal.effective_price || deal.list_price || 0;
-      const mrp = deal.mrp || 0;
-      const disc = deal.effective_discount_pct || deal.discount_pct || 0;
+      const mrp = (deal.mrp_verified !== false && deal.mrp > effPrice) ? deal.mrp : 0;
+      const disc = mrp > effPrice ? (deal.effective_discount_pct || deal.discount_pct || 0) : 0;
       const affUrl = getAffiliateUrlWithSubtag(deal, 'bb-top3');
-      const dealUrl = `/deal/${deal.asin}.html`;
 
       return `
-        <div class="spotlight-mini-card">
+        <div class="spotlight-mini-card" data-asin="${escapeHtml(deal.asin)}">
           <div class="spotlight-ribbon">${ribbon}</div>
           <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
             <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
-              <img src="${escapeHtml(deal.image_url)}" alt="${escapeHtml(deal.title)}" style="max-height:60px; max-width:60px; object-fit:contain;" loading="lazy" onerror="this.src='${svgPlaceholder}';">
+              <img src="${escapeHtml(deal.image_url)}" alt="${escapeHtml(deal.title)}" style="max-height:60px; max-width:60px; object-fit:contain;" loading="lazy" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='${SVG_FALLBACK_DATA_URI}';}" onerror="this.onerror=null;this.src='${SVG_FALLBACK_DATA_URI}';">
             </a>
             <div style="flex:1; min-width:0;">
               <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
@@ -1048,8 +1216,9 @@
             </div>
           </div>
           <div style="display:flex; gap:8px;">
-            <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">🛒 Grab Now ↗</a>
-            <button class="btn-chart-deal btn-open-modal" data-asin="${escapeHtml(deal.asin)}" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">📈</button>
+            <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
+            <button type="button" class="btn-price-alert" data-asin="${escapeHtml(deal.asin)}" title="Set Target-Price Drop Alert" style="border-radius:var(--radius-full); padding:7px 10px;">🔔</button>
+            <button type="button" class="btn-chart-deal btn-open-modal" data-asin="${escapeHtml(deal.asin)}" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">📈</button>
           </div>
         </div>
       `;
@@ -1058,7 +1227,7 @@
     el.top3SpotlightStrip.innerHTML = `
       <div class="spotlight-header">
         <h2 class="spotlight-title">
-          <span>⚡ TODAY'S TOP 3 MUST-BUY PICKS</span>
+          <span>${catHeading}</span>
         </h2>
         <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Updated Live from 24/7 AI Radar</span>
       </div>
@@ -1078,28 +1247,7 @@
         pill.style.display = '';
         return;
       }
-      const filterCat = cat.toLowerCase();
-      const matchCount = allDeals.filter(d => {
-        if (!d.category) return false;
-        const dCat = d.category.toLowerCase();
-        if (filterCat === 'electronics' || filterCat === 'electronics & audio') {
-          return dCat.includes('electronic') || dCat.includes('audio') || dCat.includes('laptop');
-        }
-        if (filterCat === 'mobiles' || filterCat === 'mobiles & accessories') {
-          return dCat.includes('mobile');
-        }
-        if (filterCat === 'home' || filterCat === 'home & kitchen') {
-          return dCat.includes('home') || dCat.includes('kitchen');
-        }
-        if (filterCat === 'fashion' || filterCat === 'fashion & footwear') {
-          return dCat.includes('fashion') || dCat.includes('footwear');
-        }
-        if (filterCat === 'grocery' || filterCat === 'personal care & grocery') {
-          return dCat.includes('grocery') || dCat.includes('personal care') || dCat.includes('beauty');
-        }
-        return dCat === filterCat;
-      }).length;
-
+      const matchCount = allDeals.filter(d => dealMatchesCategory(d, cat)).length;
       if (matchCount < 3) {
         pill.style.display = 'none';
       } else {
@@ -1111,11 +1259,16 @@
   function renderDeals() {
     updateCategoryPillsVisibility();
     if (!el.dealsGrid) return;
-    const deals = getFilteredDeals();
+    const allFiltered = getFilteredDeals();
     const searchQuery = (state.filters.search || '').trim();
     const hasSearch = searchQuery.length >= 2;
 
     renderTop3Spotlight(state.allDeals);
+
+    // Deduplicate ASINs shown in Top 3 Must-Buy Picks so they never repeat in the main grid
+    const deals = (state.top3Asins && state.top3Asins.size > 0 && allFiltered.length > state.top3Asins.size)
+      ? allFiltered.filter(d => !state.top3Asins.has(String(d.asin || '').toUpperCase()))
+      : allFiltered;
 
     if (!deals.length) {
       if (el.visibleCount) el.visibleCount.textContent = '0';
@@ -1138,7 +1291,6 @@
 
     if (el.emptyState) el.emptyState.classList.add('hidden');
 
-    // Separate fresh deals (<= 24h) from historical older deals (> 24h)
     const freshDeals = deals.filter(d => (d.is_fresh !== false && (d.age_hours === undefined || d.age_hours <= 24.0)));
     const olderDeals = deals.filter(d => !(d.is_fresh !== false && (d.age_hours === undefined || d.age_hours <= 24.0)));
 
@@ -1150,7 +1302,6 @@
       }
       el.dealsGrid.innerHTML = html;
     } else {
-      // If no fresh deals are loaded yet, display older deals in primary feed with warning
       if (el.visibleCount) el.visibleCount.textContent = olderDeals.length;
       let html = olderDeals.map((deal, idx) => createDealCardHtml(deal, idx, true)).join('');
       if (hasSearch) {
@@ -1159,7 +1310,6 @@
       el.dealsGrid.innerHTML = html;
     }
 
-    // Render Collapsible Older Deals Section if both fresh and older exist
     const olderContainer = document.getElementById('olderDealsContainer');
     if (olderContainer) {
       if (freshDeals.length > 0 && olderDeals.length > 0) {
@@ -1265,12 +1415,17 @@
   }
 
   function createDealCardHtml(d, cardIndex = 0, isOlder = false) {
+    if (!d || isPlaceholderTitle(d.title)) return '';
     const isSaved = state.watchlist.has(d.asin);
     const effPrice = d.effective_price || d.list_price || 0;
     if (effPrice <= 0) return '';
-    const discPct = d.effective_discount_pct || d.discount_pct || 0;
+    const mrpVerified = d.mrp_verified !== false && d.mrp && d.mrp > effPrice;
+    const mrp = mrpVerified ? d.mrp : null;
+    const discPct = mrpVerified ? (d.effective_discount_pct || d.discount_pct || 0) : 0;
+    const savingsInr = mrpVerified ? (d.savings_inr || Math.max(0, mrp - effPrice)) : 0;
+    const ratingVerified = d.rating_verified !== false && d.rating && d.rating > 0;
+
     const realDealScore = computeDynamicDealScore(d);
-    const buyConf = (discPct < 25 && (d.buy_confidence || 0) >= 90) ? 84 : (d.buy_confidence || realDealScore || 75);
     const strictATL = isStrictAllTimeLow(d);
 
     // Affiliate link tracking with ascsubtag placement
@@ -1280,41 +1435,29 @@
     const affPriceUrl = getAffiliateUrlWithSubtag(d, 'bb-card-price');
     const affCouponUrl = getAffiliateUrlWithSubtag(d, 'bb-coupon-pill');
 
-    // Badges
+    // Decluttered Badges: Reel # + max 1 Primary Badge
     const badgesHtml = [];
     const reelsNum = cardIndex + 1;
     badgesHtml.push(`<span class="deal-reels-num" data-reels-num="${reelsNum}" title="Reel #${reelsNum}">#${reelsNum}</span>`);
 
+    let matchedKw = false;
     if (state.keywordAlerts && state.keywordAlerts.length > 0) {
       const textToMatch = `${d.title || ''} ${d.brand || ''} ${d.category || ''}`.toLowerCase();
-      const matchedKw = state.keywordAlerts.some(kw => kw && textToMatch.includes(kw.toLowerCase().trim()));
-      if (matchedKw) {
-        badgesHtml.unshift('<span class="badge-tag badge-keyword-match">🔔 MATCHES YOUR ALERT</span>');
-      }
+      matchedKw = state.keywordAlerts.some(kw => kw && textToMatch.includes(kw.toLowerCase().trim()));
     }
-    if (d.is_new || (d.age_hours !== undefined && d.age_hours <= 2.0)) {
-      badgesHtml.push('<span class="badge-tag badge-new">⚡ NEW</span>');
-    }
-    if (d.is_price_drop || (d.savings_inr && d.savings_inr >= 1000 && discPct >= 25)) {
-      badgesHtml.push('<span class="badge-tag badge-drop">⚡ TODAY\'S PRICE DROP</span>');
-    }
-    if (d.is_cookie_magnet) {
-      badgesHtml.push('<span class="badge-tag badge-magnet">⚡ VIRAL DAILY STEAL</span>');
-    }
-    if (strictATL && discPct >= 40) {
+
+    if (matchedKw) {
+      badgesHtml.push('<span class="badge-tag badge-keyword-match">🔔 MATCHES YOUR ALERT</span>');
+    } else if (strictATL && discPct >= 40) {
       badgesHtml.push('<span class="badge-tag badge-loot" style="background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; font-weight: 800;">🔥 ALL-TIME LOW LOOT</span>');
-    } else if (strictATL) {
-      badgesHtml.push('<span class="badge-tag badge-drop">📉 ALL-TIME LOW</span>');
-    } else if (d.is_loot) {
+    } else if (d.is_loot || discPct >= 50) {
       badgesHtml.push('<span class="badge-tag badge-loot">🚨 LOOT ALERT</span>');
-    } else if (d.is_further_drop || (d.historical_avg && effPrice <= d.historical_avg * 0.90)) {
-      badgesHtml.push('<span class="badge-tag badge-further">🔥 PRICE DROP</span>');
-    }
-    if (d.brand_tier === 'tier1') {
+    } else if ((d.coupon_discount && d.coupon_discount > 0) || d.coupon_text) {
+      badgesHtml.push('<span class="badge-tag badge-coupon">🎟️ COUPON DEAL</span>');
+    } else if (d.brand_tier === 'tier1') {
       badgesHtml.push('<span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>');
-    }
-    if (d.posted_to_telegram) {
-      badgesHtml.push('<span class="badge-tag badge-telegram">📲 Featured on Telegram</span>');
+    } else {
+      badgesHtml.push('<span class="badge-tag badge-drop">⚡ VERIFIED DROP</span>');
     }
 
     // Coupon Claim Checklist Banner
@@ -1329,38 +1472,19 @@
       `;
     }
 
-    // Extra Offers Chips (UPI Cashback, S&S, Combo Offers)
-    let extraOffersHtml = '';
-    if (d.extra_offers && d.extra_offers.length > 0) {
-      extraOffersHtml = `
-        <div class="extra-offers-row">
-          ${d.extra_offers.map(off => `<span class="extra-offer-chip">${escapeHtml(off)}</span>`).join('')}
-        </div>
-      `;
-    }
-
-    // Callouts (Coupon, Bank, Promo)
+    // Callouts (Max 1 primary callout to keep card decluttered)
     const calloutsHtml = [];
-    if (d.coupon_discount && d.coupon_discount > 0) {
-      calloutsHtml.push(`
-        <div class="callout-pill callout-coupon">
-          <span>🎟️ Includes ₹${formatNumber(d.coupon_discount)} On-Page Coupon</span>
-          <span style="font-weight:700;">Applied</span>
-        </div>
-      `);
-    }
-    if (d.bank_offer) {
-      calloutsHtml.push(`
-        <div class="callout-pill callout-bank" title="${escapeHtml(d.bank_offer)}">
-          <span>💳 ${escapeHtml(d.bank_offer.substring(0, 48))}...</span>
-        </div>
-      `);
-    }
     if (d.promo_code) {
       calloutsHtml.push(`
         <div class="callout-pill callout-promo btn-copy-promo" data-promo="${escapeHtml(d.promo_code)}" title="Click to copy promo code">
           <span>🎟️ Code: <code style="font-weight:700;">${escapeHtml(d.promo_code)}</code></span>
           <span class="promo-copy-action">📋 Tap to Copy</span>
+        </div>
+      `);
+    } else if (d.bank_offer) {
+      calloutsHtml.push(`
+        <div class="callout-pill callout-bank" title="${escapeHtml(d.bank_offer)}">
+          <span>💳 ${escapeHtml(d.bank_offer.substring(0, 48))}...</span>
         </div>
       `);
     }
@@ -1378,48 +1502,26 @@
       `;
     }
 
-    // Dynamic Deal Score Bar
-    let confClass = 'normal';
-    let confText = 'Verified Deal';
-    let confIcon = '🟡';
-    if (realDealScore >= 85) {
-      confClass = 'high';
-      confText = 'Exceptional Steal';
-      confIcon = '🟢';
-    } else if (realDealScore >= 70) {
-      confClass = 'medium';
-      confText = 'Strong Price Drop';
-      confIcon = '🟢';
-    } else if (realDealScore >= 55) {
-      confClass = 'normal';
-      confText = 'Good Value';
-      confIcon = '🟡';
-    }
-
-    // Historical comparison line
-    let trajectoryHtml = '';
-    if (d.historical_avg && d.historical_avg > effPrice) {
-      const dropAmount = d.historical_avg - effPrice;
-      trajectoryHtml = `<div class="historical-trajectory-text">📉 <b>₹${formatNumber(dropAmount)}</b> below tracked average (₹${formatNumber(d.historical_avg)})</div>`;
-    }
-
-    // BuyHatke Price Range Slider Bar
-    const lowRef = Math.min(effPrice, d.historical_min || effPrice);
-    const highRef = Math.max(d.mrp || 0, d.historical_max || (d.mrp || Math.round(effPrice * 1.35)));
-    const spread = Math.max(1, highRef - lowRef);
-    const posPct = Math.min(92, Math.max(4, Math.round(((effPrice - lowRef) / spread) * 100)));
-    const buyhatkeBarHtml = `
-      <div class="buyhatke-range-box" title="Current Price vs Historical Low & MRP">
-        <div class="range-labels-row">
-          <span class="range-lbl range-low">Low: ₹${formatNumber(lowRef)}</span>
-          <span class="range-lbl range-now">Now: ₹${formatNumber(effPrice)} ✅</span>
-          <span class="range-lbl range-high">MRP: ₹${formatNumber(highRef)}</span>
+    // BuyHatke Price Range Slider Bar (Only rendered when verified MRP > effPrice)
+    let buyhatkeBarHtml = '';
+    if (mrpVerified && mrp > effPrice) {
+      const lowRef = Math.min(effPrice, d.historical_min || effPrice);
+      const highRef = Math.max(mrp, d.historical_max || mrp);
+      const spread = Math.max(1, highRef - lowRef);
+      const posPct = Math.min(92, Math.max(4, Math.round(((effPrice - lowRef) / spread) * 100)));
+      buyhatkeBarHtml = `
+        <div class="buyhatke-range-box" title="Current Price vs Historical Low & MRP">
+          <div class="range-labels-row">
+            <span class="range-lbl range-low">Low: ₹${formatNumber(lowRef)}</span>
+            <span class="range-lbl range-now">Now: ₹${formatNumber(effPrice)} ✅</span>
+            <span class="range-lbl range-high">MRP: ₹${formatNumber(highRef)}</span>
+          </div>
+          <div class="range-track">
+            <div class="range-marker" style="left: ${posPct}%;" title="Now: ₹${formatNumber(effPrice)} (${posPct}% of range)">●</div>
+          </div>
         </div>
-        <div class="range-track">
-          <div class="range-marker" style="left: ${posPct}%;" title="Now: ₹${formatNumber(effPrice)} (${posPct}% of range)">●</div>
-        </div>
-      </div>
-    `;
+      `;
+    }
 
     // HotUKDeals Degree Meter
     const baseDegrees = Math.round((d.score || 70) * 2.4 + (d.is_loot ? 45 : 0) + ((d.coupon_discount || 0) > 0 ? 25 : 0));
@@ -1429,13 +1531,11 @@
     // GrabOn Trust Line
     let whyBuySummary = "Lowest tracked price + verified seller";
     if (d.coupon_discount && d.coupon_discount > 0) {
-      whyBuySummary = `Save ₹${formatNumber(d.savings_inr || 0)} + Extra ₹${formatNumber(d.coupon_discount)} Coupon`;
-    } else if (d.savings_inr && d.savings_inr >= 1000) {
-      whyBuySummary = `Save ₹${formatNumber(d.savings_inr)} below MRP (${discPct}% OFF)`;
+      whyBuySummary = `Extra ₹${formatNumber(d.coupon_discount)} Amazon Coupon`;
+    } else if (mrpVerified && savingsInr >= 500) {
+      whyBuySummary = `Save ₹${formatNumber(savingsInr)} below MRP (${discPct}% OFF)`;
     } else if (d.brand_tier === 'tier1') {
       whyBuySummary = `Genuine Tier-1 ${d.brand || 'brand'} at verified low`;
-    } else if (discPct >= 50) {
-      whyBuySummary = `Steep ${discPct}% verified drop`;
     }
     const isDealFresh = !isOlder && (d.is_fresh !== false && (d.age_hours === undefined || d.age_hours <= 24.0));
     const trustBadgeHtml = isDealFresh
@@ -1450,16 +1550,19 @@
       </div>
     `;
 
-    const verifiedSec = d.last_verified_at_epoch || d.updated_at || 0;
-    const timeAgoStr = verifiedSec ? getTimeAgo(verifiedSec) : 'Verified recently';
-    const isStalePrice = (d.age_hours !== undefined && d.age_hours > 6.0) || (verifiedSec && (Date.now() / 1000 - verifiedSec) > 21600);
-    const stalePriceHtml = isStalePrice ? `<div class="price-stale-note">Last checked price — Verify Live Price on Amazon ↗</div>` : '';
+    const rawTime = d.last_verified_at_epoch || d.updated_at_epoch || d.posted_at_epoch || d.last_verified_at_ist || d.updated_at;
+    const timeAgoStr = getTimeAgo(rawTime);
+
+    const activeAlert = state.priceAlerts && state.priceAlerts[d.asin];
+    const alertBtnClass = activeAlert ? 'btn-price-alert has-active-alert' : 'btn-price-alert';
+    const alertBtnLabel = activeAlert ? `🔔 Alert: ₹${formatNumber(activeAlert.target_price)}` : '🔔 Set Price Alert';
 
     // Core Web Vitals Image Tag
-    const imgAttr = (cardIndex < 3)
+    const imgAttr = (cardIndex < 4)
       ? 'fetchpriority="high" decoding="async" width="220" height="220"'
-      : 'loading="lazy" decoding="async" width="220" height="220"';
-    const svgPlaceholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==";
+      : (cardIndex < 12)
+        ? 'decoding="async" width="220" height="220"'
+        : 'loading="lazy" decoding="async" width="220" height="220"';
 
     return `
       <article class="deal-card ${d.is_loot ? 'is-loot' : ''}" data-asin="${escapeHtml(d.asin)}" id="deal-${reelsNum}" data-reels-num="${reelsNum}">
@@ -1471,7 +1574,7 @@
             <button class="btn-hotness-degree ${isUpvoted ? 'voted' : ''}" data-asin="${escapeHtml(d.asin)}" data-base="${baseDegrees}" title="Upvote deal hotness">
               🔥 <span class="degree-count">${currentDegrees}°</span>
             </button>
-            <span class="time-ago">${timeAgoStr}</span>
+            <span class="time-ago">${escapeHtml(timeAgoStr)}</span>
             <button class="btn-watchlist ${isSaved ? 'saved' : ''}" data-asin="${escapeHtml(d.asin)}" title="${isSaved ? 'Remove from Watchlist' : 'Save to Watchlist'}">
               ${isSaved ? '❤️' : '🤍'}
             </button>
@@ -1481,12 +1584,12 @@
         <div class="card-media">
           <div class="card-image-wrap">
             <a href="${escapeHtml(affImgUrl)}" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon.in">
-              <img src="${escapeHtml(d.image_url)}" alt="${escapeHtml(d.title)}" class="card-img" ${imgAttr} onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='${svgPlaceholder}';}" onerror="this.onerror=null;this.src='${svgPlaceholder}';">
+              <img src="${escapeHtml(d.image_url)}" alt="${escapeHtml(d.title)}" class="card-img" ${imgAttr} onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='${SVG_FALLBACK_DATA_URI}';}" onerror="this.onerror=null;this.src='${SVG_FALLBACK_DATA_URI}';">
             </a>
           </div>
           <div class="card-meta-bar">
             <span class="brand-chip">${escapeHtml(d.brand || d.category || 'Amazon')}</span>
-            ${d.rating ? `
+            ${ratingVerified ? `
               <div class="rating-chip">
                 <span>⭐ ${d.rating}</span>
                 ${d.review_count ? `<span class="reviews-count">(${formatReviewCount(d.review_count)})</span>` : ''}
@@ -1502,62 +1605,29 @@
 
           <!-- Price Waterfall -->
           <div class="price-waterfall-box">
-            <a href="${escapeHtml(affPriceUrl)}" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="Grab at this price on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+            <a href="${escapeHtml(affPriceUrl)}" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹${formatNumber(effPrice)}</span>
-              ${d.mrp && d.mrp > effPrice ? `<span class="original-mrp">₹${formatNumber(d.mrp)}</span>` : ''}
-              ${discPct ? `<span class="discount-badge">${discPct}% OFF</span>` : ''}
+              ${mrpVerified && mrp > effPrice ? `<span class="original-mrp">₹${formatNumber(mrp)}</span>` : ''}
+              ${mrpVerified && discPct > 0 ? `<span class="discount-badge">${discPct}% OFF</span>` : ''}
             </a>
-            ${d.savings_inr > 0 ? `<div class="savings-line">You save ₹${formatNumber(d.savings_inr)}</div>` : ''}
+            ${mrpVerified && savingsInr > 0 ? `<div class="savings-line">You save ₹${formatNumber(savingsInr)}</div>` : ''}
             ${cardPriceHtml}
-            ${stalePriceHtml}
           </div>
 
           ${buyhatkeBarHtml}
           ${couponClaimBanner}
-          ${extraOffersHtml}
           ${calloutsHtml.length ? `<div class="callouts-list">${calloutsHtml.join('')}</div>` : ''}
-
-          <!-- Buy Confidence Meter / Dynamic Deal Score -->
-          <div class="confidence-meter-box">
-            <div class="confidence-header">
-              <span class="confidence-label">
-                <span>${confIcon}</span>
-                <span>${confText}</span>
-              </span>
-              <span class="confidence-pct">Score: ${realDealScore}/100</span>
-            </div>
-            <div class="confidence-bar-bg">
-              <div class="confidence-bar-fill ${confClass}" style="width: ${realDealScore}%"></div>
-            </div>
-            ${trajectoryHtml}
-          </div>
-
           ${grabonTrustHtml}
         </div>
 
-        ${(d.promo_code || d.coupon_code) ? `
-            <button class="btn-copy-coupon-fast" onclick="event.stopPropagation(); copyCouponAndOpen('${escapeHtml(d.promo_code || d.coupon_code)}', '${escapeHtml(affBtnUrl)}', '${escapeHtml(d.asin)}')">
-              <span>✂️ COPY CODE & OPEN AMAZON ↗</span>
-            </button>
-          ` : ''}
-          ${(d.is_loot || discPct >= 50) ? `
-            <div class="bb-urgency-flash-bar">
-              <span>⏳ Ends in: <b class="bb-countdown-time">02h : 14m : 35s</b></span>
-              <span class="claim-pill">🔥 82% Claimed</span>
-            </div>
-            <div class="bb-live-viewers" data-seed="${escapeHtml(d.asin)}">
-              <span class="bb-pulse-dot"></span>
-              <span>👀 <b class="bb-viewers-count">14</b> people viewing now</span>
-            </div>
-          ` : ''}
-          <div class="card-footer">
+        <div class="card-footer">
           <a href="${escapeHtml(affBtnUrl)}" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>${(d.is_cookie_magnet) ? '🛒 Grab Daily Steal on Amazon ↗' : '🛒 Check Live Price on Amazon ↗'}</span>
+            <span>View Deal on Amazon ↗</span>
           </a>
-          <button class="btn-card-share" data-asin="${escapeHtml(d.asin)}" title="Share Deal via WhatsApp / Copy Link">
-            <span>📤 Share</span>
+          <button type="button" class="${alertBtnClass}" data-asin="${escapeHtml(d.asin)}" title="Set Target-Price Drop Alert">
+            <span>${escapeHtml(alertBtnLabel)}</span>
           </button>
-          <button class="btn-chart-deal btn-open-modal" data-asin="${escapeHtml(d.asin)}" title="View Price History & Keepa Chart">
+          <button type="button" class="btn-chart-deal btn-open-modal" data-asin="${escapeHtml(d.asin)}" title="View Price History & Keepa Chart">
             <span>📈 Chart</span>
           </button>
         </div>
@@ -1565,79 +1635,169 @@
     `;
   }
 
-  // ── 11. MODAL & CHART LOGIC (Requirement 4: Timeframes & AI Buy Verdict) ───
+  // ── 11. LAZY-RENDERED MODAL & CHART LOGIC ──────────────────────────────────
   function openDealModal(asin) {
     if (!asin) return;
     asin = asin.toUpperCase();
     let deal = state.allDeals.find(d => d.asin === asin);
     if (!deal) {
+      const cached = state.imageCache[asin] || {};
       deal = {
         asin: asin,
-        title: `Amazon Verified Deal (${asin})`,
-        effective_price: null,
-        list_price: null,
-        mrp: null,
+        title: cached.title || `Amazon India Product (${asin})`,
+        effective_price: cached.price || null,
+        list_price: cached.price || null,
+        mrp: cached.mrp || null,
+        mrp_verified: Boolean(cached.mrp && cached.price && cached.mrp > cached.price),
         affiliate_url: `https://www.amazon.in/dp/${asin}?tag=${AMAZON_TAG}&linkCode=ll1`,
-        image_url: `https://m.media-amazon.com/images/P/${asin}.jpg`,
+        image_url: cached.image_url || SVG_FALLBACK_DATA_URI,
         price_context: 'normal',
         buy_confidence: 85,
         claim_steps: [
-          "🛒 Click 'Grab Deal' to open the official Amazon India product page.",
-          "🎉 Complete checkout at the verified price on Amazon!"
+          "Click 'View Deal on Amazon ↗' to open the official Amazon India product page.",
+          "Complete checkout at the verified price on Amazon!"
         ]
       };
     }
 
     state.activeModalDeal = deal;
     const effPrice = deal.effective_price || deal.list_price || 0;
+    const mrpVerified = deal.mrp_verified !== false && deal.mrp && deal.mrp > effPrice;
+    const modalContainer = el.chartModal || document.getElementById('chartModal');
+    if (!modalContainer) return;
 
-    if (el.modalTitle) el.modalTitle.textContent = deal.title;
-    if (el.modalCurrentPrice) el.modalCurrentPrice.textContent = `₹${formatNumber(effPrice)}`;
-    if (el.modalMinPrice) el.modalMinPrice.textContent = deal.historical_min ? `₹${formatNumber(deal.historical_min)}` : 'Tracking';
-    if (el.modalAvgPrice) el.modalAvgPrice.textContent = deal.historical_avg ? `₹${formatNumber(deal.historical_avg)}` : 'Tracking';
-    if (el.modalMrpPrice) el.modalMrpPrice.textContent = deal.mrp ? `₹${formatNumber(deal.mrp)}` : 'N/A';
+    const steps = deal.claim_steps && deal.claim_steps.length > 0 ? deal.claim_steps : [
+      "Click 'View Deal on Amazon ↗' to open the official Amazon India product page.",
+      `Complete checkout at the verified price of ₹${formatNumber(effPrice)}!`
+    ];
+
+    modalContainer.innerHTML = `
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-badge">📈 PRICE INTELLIGENCE</span>
+            <h2 id="modalTitle" class="modal-title">${escapeHtml(deal.title)}</h2>
+          </div>
+          <button id="closeModalBtn" class="btn-close-modal" aria-label="Close Modal">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Current Deal Price</span>
+              <span data-nosnippet id="modalCurrentPrice" class="metric-value font-emerald">${effPrice ? `₹${formatNumber(effPrice)}` : 'Check on Amazon'}</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Tracked Historical Min</span>
+              <span data-nosnippet id="modalMinPrice" class="metric-value">${deal.historical_min ? `₹${formatNumber(deal.historical_min)}` : 'Tracking'}</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Tracked Average Price</span>
+              <span data-nosnippet id="modalAvgPrice" class="metric-value">${deal.historical_avg ? `₹${formatNumber(deal.historical_avg)}` : 'Tracking'}</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">MRP (List Price)</span>
+              <span data-nosnippet id="modalMrpPrice" class="metric-value text-muted">${mrpVerified ? `₹${formatNumber(deal.mrp)}` : 'Unverified'}</span>
+            </div>
+          </div>
+
+          <div class="modal-timeframes-bar">
+            <span class="timeframe-label">Keepa Timeframe:</span>
+            <div class="modal-timeframe-btns">
+              <button class="timeframe-btn ${state.activeModalRange === 30 ? 'active' : ''}" data-range="30">30 Days</button>
+              <button class="timeframe-btn ${state.activeModalRange === 90 ? 'active' : ''}" data-range="90">90 Days (Default)</button>
+              <button class="timeframe-btn ${state.activeModalRange === 365 ? 'active' : ''}" data-range="365">1 Year</button>
+            </div>
+          </div>
+
+          <div class="modal-chart-container">
+            <div class="chart-loading" id="chartLoading">Loading live Keepa Price Chart...</div>
+            <img id="modalChartImg" src="" alt="Keepa Price History Chart" class="modal-chart-img" loading="lazy">
+          </div>
+
+          <div class="modal-verdict-box" id="modalVerdictBox">
+            <div class="verdict-header">
+              <span class="verdict-icon">🤖</span>
+              <span class="verdict-title">Autonomous AI Buy Verdict</span>
+              <span class="verdict-pill" id="modalVerdictPill">HIGH CONFIDENCE</span>
+            </div>
+            <p class="verdict-text" id="modalVerdictText">Analyzing deal price dynamics...</p>
+          </div>
+
+          <div class="modal-claim-box" id="modalClaimBox">
+            <div class="claim-box-header">
+              <span class="claim-box-icon">💡</span>
+              <span class="claim-box-title" id="modalClaimTitle">How to Get This Price</span>
+            </div>
+            <ol class="claim-steps-list" id="modalClaimStepsList">
+              ${steps.map((step, idx) => `
+                <li class="claim-step-item">
+                  <span class="step-num">${idx + 1}</span>
+                  <span class="step-desc">${escapeHtml(step)}</span>
+                </li>
+              `).join('')}
+            </ol>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="modalSetAlertBtn" type="button" class="btn btn-outline">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <button id="modalShareBtn" type="button" class="btn btn-outline">
+            <span>📤 Share Deal</span>
+          </button>
+          <a id="modalBuyBtn" href="${escapeHtml(toSafeAffiliateUrl(deal.asin || deal.affiliate_url, 'bb-modal'))}" target="_blank" rel="sponsored noopener" class="btn btn-primary btn-lg">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+        </div>
+      </div>
+    `;
+
+    const closeBtn = modalContainer.querySelector('#closeModalBtn');
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+    const shareBtn = modalContainer.querySelector('#modalShareBtn');
+    if (shareBtn) shareBtn.addEventListener('click', () => shareDeal(deal));
+
+    const alertBtn = modalContainer.querySelector('#modalSetAlertBtn');
+    if (alertBtn) {
+      alertBtn.addEventListener('click', () => {
+        closeModal();
+        openPriceAlertModal(deal);
+      });
+    }
+
+    modalContainer.querySelectorAll('.modal-timeframe-btns .timeframe-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const range = parseInt(btn.getAttribute('data-range'), 10) || 90;
+        updateModalChart(asin, range);
+      });
+    });
 
     updateModalChart(asin, state.activeModalRange);
     renderModalAiVerdict(deal, effPrice);
 
-    // Populate How to Claim Checklist
-    if (el.modalClaimBox && el.modalClaimStepsList) {
-      const steps = deal.claim_steps && deal.claim_steps.length > 0 ? deal.claim_steps : [
-        "🛒 Click 'Grab Deal' to open the official Amazon India product page.",
-        `🎉 Complete checkout at the verified price of ₹${formatNumber(effPrice)}!`
-      ];
-      el.modalClaimStepsList.innerHTML = steps.map((step, idx) => `
-        <li class="claim-step-item">
-          <span class="step-num">${idx + 1}</span>
-          <span class="step-desc">${escapeHtml(step)}</span>
-        </li>
-      `).join('');
-      el.modalClaimBox.style.display = 'block';
-    }
-
-    if (el.modalBuyBtn) {
-      el.modalBuyBtn.href = toSafeAffiliateUrl(deal.asin || deal.affiliate_url, 'bb-modal');
-      el.modalBuyBtn.setAttribute('rel', 'sponsored noopener');
-    }
-
-    if (el.chartModal) el.chartModal.classList.remove('hidden');
+    modalContainer.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
 
   function updateModalChart(asin, range) {
     state.activeModalRange = range;
-    if (el.chartLoading) el.chartLoading.style.display = 'block';
-    if (el.modalChartImg) {
-      el.modalChartImg.style.opacity = '0.3';
-      el.modalChartImg.onload = () => {
-        if (el.chartLoading) el.chartLoading.style.display = 'none';
-        el.modalChartImg.style.opacity = '1';
+    const chartLoading = document.getElementById('chartLoading');
+    const modalChartImg = document.getElementById('modalChartImg');
+    if (chartLoading) chartLoading.style.display = 'block';
+    if (modalChartImg) {
+      modalChartImg.style.opacity = '0.3';
+      modalChartImg.onload = () => {
+        if (chartLoading) chartLoading.style.display = 'none';
+        modalChartImg.style.opacity = '1';
       };
-      el.modalChartImg.onerror = () => {
-        if (el.chartLoading) el.chartLoading.style.display = 'none';
-        el.modalChartImg.style.opacity = '1';
+      modalChartImg.onerror = () => {
+        if (chartLoading) chartLoading.style.display = 'none';
+        modalChartImg.style.opacity = '1';
       };
-      el.modalChartImg.src = `https://graph.keepa.com/pricehistory.png?asin=${asin}&domain=in&salesrank=1&range=${range}&v=${Date.now()}`;
+      modalChartImg.src = `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${range}&v=${Date.now()}`;
     }
 
     document.querySelectorAll('.modal-timeframe-btns .timeframe-btn').forEach(btn => {
@@ -1646,23 +1806,27 @@
   }
 
   function renderModalAiVerdict(deal, effPrice) {
-    if (!el.modalVerdictBox || !el.modalVerdictText) return;
-    const discPct = deal.effective_discount_pct || deal.discount_pct || 0;
+    const modalVerdictBox = document.getElementById('modalVerdictBox');
+    const modalVerdictText = document.getElementById('modalVerdictText');
+    const modalVerdictPill = document.getElementById('modalVerdictPill');
+    if (!modalVerdictBox || !modalVerdictText) return;
+    const mrpVerified = deal.mrp_verified !== false && deal.mrp && deal.mrp > effPrice;
+    const discPct = mrpVerified ? (deal.effective_discount_pct || deal.discount_pct || 0) : 0;
     const rawConf = deal.buy_confidence || 75;
     const buyConf = (discPct < 25 && rawConf >= 90) ? 84 : rawConf;
     const isAllTimeLow = deal.price_context === 'all_time_low' || (deal.historical_min && effPrice <= deal.historical_min);
     const belowAvg = deal.historical_avg && effPrice < deal.historical_avg;
 
-    if (el.modalVerdictPill) {
+    if (modalVerdictPill) {
       if (isAllTimeLow || deal.is_loot) {
-        el.modalVerdictPill.textContent = 'ALL-TIME LOW (PRIME BUY)';
-        el.modalVerdictPill.style.color = '#10b981';
+        modalVerdictPill.textContent = 'ALL-TIME LOW (PRIME BUY)';
+        modalVerdictPill.style.color = '#10b981';
       } else if (buyConf >= 85) {
-        el.modalVerdictPill.textContent = 'HIGH CONFIDENCE BUY';
-        el.modalVerdictPill.style.color = '#38bdf8';
+        modalVerdictPill.textContent = 'HIGH CONFIDENCE BUY';
+        modalVerdictPill.style.color = '#38bdf8';
       } else {
-        el.modalVerdictPill.textContent = 'STRONG VALUE';
-        el.modalVerdictPill.style.color = '#f59e0b';
+        modalVerdictPill.textContent = 'STRONG VALUE';
+        modalVerdictPill.style.color = '#f59e0b';
       }
     }
 
@@ -1674,18 +1838,462 @@
       const pctDrop = Math.round((diff / deal.historical_avg) * 100);
       verdictStr = `📉 <b>PRICED BELOW HISTORICAL AVERAGE:</b> Trading <b>₹${formatNumber(diff)}</b> below its tracked average of ₹${formatNumber(deal.historical_avg)} (${pctDrop}% extra discount). Strong buying window.`;
     } else if (deal.coupon_discount) {
-      verdictStr = `🎟️ <b>STACKABLE COUPON SAVINGS:</b> Includes a ₹${formatNumber(deal.coupon_discount)} on-page discount bringing effective price to ₹${formatNumber(effPrice)} (${deal.effective_discount_pct || deal.discount_pct}% off MRP ₹${formatNumber(deal.mrp)}).`;
+      verdictStr = `🎟️ <b>STACKABLE COUPON SAVINGS:</b> Includes a ₹${formatNumber(deal.coupon_discount)} on-page discount bringing effective price to ₹${formatNumber(effPrice)}.`;
+    } else if (mrpVerified) {
+      verdictStr = `✅ <b>VERIFIED VALUE:</b> Priced at ₹${formatNumber(effPrice)} with ${discPct}% discount from verified MRP (₹${formatNumber(deal.mrp)}). AI value score rated at ${deal.score || 70}/100.`;
     } else {
-      verdictStr = `✅ <b>VERIFIED VALUE:</b> Priced at ₹${formatNumber(effPrice)} with ${deal.effective_discount_pct || deal.discount_pct}% discount from MRP (₹${formatNumber(deal.mrp)}). AI value score rated at ${deal.score || 70}/100.`;
+      verdictStr = `✅ <b>VERIFIED LIVE PRICE:</b> Currently available at ₹${formatNumber(effPrice)} on Amazon India.`;
     }
 
-    el.modalVerdictText.innerHTML = verdictStr;
+    modalVerdictText.innerHTML = verdictStr;
   }
 
   function closeModal() {
-    if (el.chartModal) el.chartModal.classList.add('hidden');
+    const modalContainer = el.chartModal || document.getElementById('chartModal');
+    if (modalContainer) {
+      modalContainer.classList.add('hidden');
+      modalContainer.innerHTML = '';
+    }
     document.body.style.overflow = '';
     state.activeModalDeal = null;
+  }
+
+  // ── 11B. CUSTOMER TARGET-PRICE DROP ALERT MODAL & VOICE SEARCH ─────────────
+  function openPriceAlertModal(dealOrAsin) {
+    let deal = typeof dealOrAsin === 'object' ? dealOrAsin : state.allDeals.find(d => d.asin === String(dealOrAsin).toUpperCase());
+    if (!deal) return;
+    state.activePriceAlertDeal = deal;
+
+    const modal = document.getElementById('priceAlertModal');
+    if (!modal) return;
+
+    const effPrice = deal.effective_price || deal.list_price || 1000;
+    const existing = state.priceAlerts[deal.asin] || {};
+    const defaultTarget = existing.target_price || Math.max(49, Math.round(effPrice * 0.90));
+    const defaultChannel = existing.channel || 'browser';
+    const defaultContact = existing.contact && existing.contact !== 'local-browser' ? existing.contact : '';
+    const p10 = Math.max(49, Math.round(effPrice * 0.90));
+    const p20 = Math.max(49, Math.round(effPrice * 0.80));
+    const pAtl = Math.max(49, Math.round(Math.min(deal.historical_min || effPrice, effPrice * 0.85)));
+
+    modal.innerHTML = `
+      <div class="modal-card price-alert-modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-badge">🔔 TARGET-PRICE DROP ALERT</span>
+            <h2 id="priceAlertModalTitle" class="modal-title">Get Notified When Price Drops</h2>
+          </div>
+          <button id="closePriceAlertModalBtn" type="button" class="btn-close-modal" aria-label="Close Price Alert Modal">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="price-alert-product-summary">
+            <img src="${escapeHtml(deal.image_url || SVG_FALLBACK_DATA_URI)}" alt="${escapeHtml(deal.title)}" class="price-alert-product-img" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='${SVG_FALLBACK_DATA_URI}';}" onerror="this.onerror=null;this.src='${SVG_FALLBACK_DATA_URI}';">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:0.86rem; font-weight:700; color:var(--text-main); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(deal.title)}</div>
+              <div style="margin-top:4px; font-size:0.84rem; color:var(--text-secondary);">
+                Current Verified Price: <strong style="color:#10b981; font-size:0.98rem;">₹${formatNumber(effPrice)}</strong>
+              </div>
+            </div>
+          </div>
+
+          <form id="priceAlertForm" novalidate>
+            <div class="price-alert-form-group">
+              <label class="price-alert-label" for="priceAlertTargetInput">Your Target Buy Price (₹)</label>
+              <input type="number" id="priceAlertTargetInput" class="price-alert-input" min="1" max="10000000" step="1" value="${defaultTarget}" required>
+              <div class="price-alert-presets">
+                <button type="button" class="btn-price-preset" data-target="${p10}">-10% (₹${formatNumber(p10)})</button>
+                <button type="button" class="btn-price-preset" data-target="${p20}">-20% (₹${formatNumber(p20)})</button>
+                <button type="button" class="btn-price-preset" data-target="${pAtl}">Target Low (₹${formatNumber(pAtl)})</button>
+              </div>
+            </div>
+
+            <div class="price-alert-form-group">
+              <span class="price-alert-label">Alert Delivery Channel</span>
+              <div class="price-alert-channels" id="priceAlertChannels">
+                <button type="button" class="btn-alert-channel ${defaultChannel === 'browser' ? 'active' : ''}" data-channel="browser">🌐 Browser</button>
+                <button type="button" class="btn-alert-channel ${defaultChannel === 'email' ? 'active' : ''}" data-channel="email">✉️ Email</button>
+                <button type="button" class="btn-alert-channel ${defaultChannel === 'telegram' ? 'active' : ''}" data-channel="telegram">📲 Telegram</button>
+              </div>
+            </div>
+
+            <div class="price-alert-form-group ${defaultChannel === 'browser' ? 'hidden' : ''}" id="priceAlertContactGroup">
+              <label class="price-alert-label" id="priceAlertContactLabel" for="priceAlertContactInput">
+                ${defaultChannel === 'telegram' ? 'Telegram @username or Chat ID' : 'Your Email Address'}
+              </label>
+              <input type="text" id="priceAlertContactInput" class="price-alert-input" value="${escapeHtml(defaultContact)}"
+                placeholder="${defaultChannel === 'telegram' ? '@username or numeric chat ID' : 'you@example.com'}">
+            </div>
+
+            <div id="priceAlertStatusMsg" class="price-alert-status-msg hidden" role="status"></div>
+
+            <p style="font-size:0.74rem; color:var(--text-muted); margin:12px 0 0; line-height:1.45;">
+              We only send 1 deduplicated alert when the verified Amazon price drops to or below your target. Every alert includes a 1-click unsubscribe link. As an Amazon Associate I earn from qualifying purchases.
+            </p>
+
+            <div class="modal-footer" style="padding:14px 0 0; margin-top:14px;">
+              ${existing.target_price ? `<button type="button" id="deletePriceAlertBtn" class="btn btn-outline" style="color:#ef4444; border-color:rgba(239,68,68,0.4);">🗑️ Remove Alert</button>` : ''}
+              <button type="submit" id="savePriceAlertBtn" class="btn btn-primary" style="flex:1;">🔔 Activate Target-Price Alert</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    let selectedChannel = defaultChannel;
+    const targetInput = modal.querySelector('#priceAlertTargetInput');
+    const contactGroup = modal.querySelector('#priceAlertContactGroup');
+    const contactLabel = modal.querySelector('#priceAlertContactLabel');
+    const contactInput = modal.querySelector('#priceAlertContactInput');
+    const statusMsg = modal.querySelector('#priceAlertStatusMsg');
+
+    const closeBtn = modal.querySelector('#closePriceAlertModalBtn');
+    if (closeBtn) closeBtn.addEventListener('click', closePriceAlertModal);
+
+    modal.querySelectorAll('.btn-price-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (targetInput) targetInput.value = btn.getAttribute('data-target');
+      });
+    });
+
+    modal.querySelectorAll('.btn-alert-channel').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedChannel = btn.getAttribute('data-channel') || 'browser';
+        modal.querySelectorAll('.btn-alert-channel').forEach(b => b.classList.toggle('active', b === btn));
+        if (selectedChannel === 'browser') {
+          contactGroup.classList.add('hidden');
+        } else {
+          contactGroup.classList.remove('hidden');
+          if (selectedChannel === 'telegram') {
+            contactLabel.textContent = 'Telegram @username or Chat ID';
+            contactInput.placeholder = '@username or numeric chat ID';
+          } else {
+            contactLabel.textContent = 'Your Email Address';
+            contactInput.placeholder = 'you@example.com';
+          }
+        }
+      });
+    });
+
+    const deleteBtn = modal.querySelector('#deletePriceAlertBtn');
+    if (deleteBtn) {
+      deleteBtn.addEventListener('click', async () => {
+        const saved = state.priceAlerts[deal.asin];
+        delete state.priceAlerts[deal.asin];
+        localStorage.setItem('bb_price_alerts', JSON.stringify(state.priceAlerts));
+        if (saved && saved.id) {
+          try {
+            await fetch(`/api/price-alerts?id=${encodeURIComponent(saved.id)}`, { method: 'DELETE' });
+          } catch (_e) {}
+        }
+        closePriceAlertModal();
+        renderDeals();
+        showToast('🔕 Removed target-price alert.');
+      });
+    }
+
+    const form = modal.querySelector('#priceAlertForm');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const targetVal = Number(targetInput ? targetInput.value : 0);
+        const contactVal = (contactInput ? contactInput.value : '').trim();
+
+        if (!Number.isFinite(targetVal) || targetVal <= 0) {
+          statusMsg.textContent = 'Please enter a valid positive ₹ target price.';
+          statusMsg.className = 'price-alert-status-msg error';
+          return;
+        }
+        if (selectedChannel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactVal)) {
+          statusMsg.textContent = 'Please enter a valid email address.';
+          statusMsg.className = 'price-alert-status-msg error';
+          return;
+        }
+        if (selectedChannel === 'telegram' && !/^(?:@[a-zA-Z0-9_]{4,32}|-?\d{5,15})$/.test(contactVal)) {
+          statusMsg.textContent = 'Please enter a valid Telegram @username or numeric Chat ID.';
+          statusMsg.className = 'price-alert-status-msg error';
+          return;
+        }
+
+        if (selectedChannel === 'browser' && 'Notification' in window && Notification.permission === 'default') {
+          try {
+            await Notification.requestPermission();
+          } catch (_e) {}
+        }
+
+        const payload = {
+          asin: deal.asin,
+          title: deal.title,
+          targetPrice: Math.round(targetVal),
+          currentPrice: effPrice,
+          channel: selectedChannel,
+          contact: selectedChannel === 'browser' ? 'local-browser' : contactVal,
+        };
+
+        try {
+          const resp = await fetch('/api/price-alerts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            statusMsg.textContent = (data && data.error) || 'Could not save price alert.';
+            statusMsg.className = 'price-alert-status-msg error';
+            return;
+          }
+
+          state.priceAlerts[deal.asin] = {
+            id: data.alert.id,
+            asin: deal.asin,
+            title: deal.title,
+            target_price: Math.round(targetVal),
+            current_price: effPrice,
+            channel: selectedChannel,
+            contact: payload.contact,
+            unsubscribe_url: data.alert.unsubscribe_url,
+          };
+          localStorage.setItem('bb_price_alerts', JSON.stringify(state.priceAlerts));
+
+          statusMsg.textContent = `✓ Price alert active at ₹${formatNumber(Math.round(targetVal))} via ${selectedChannel.toUpperCase()}!`;
+          statusMsg.className = 'price-alert-status-msg success';
+          renderDeals();
+          showToast(`🔔 Target-Price Alert set for ₹${formatNumber(Math.round(targetVal))}!`);
+          setTimeout(() => {
+            closePriceAlertModal();
+          }, 950);
+        } catch (_err) {
+          // Offline / local fallback
+          state.priceAlerts[deal.asin] = {
+            id: `local_${deal.asin}`,
+            asin: deal.asin,
+            title: deal.title,
+            target_price: Math.round(targetVal),
+            current_price: effPrice,
+            channel: selectedChannel,
+            contact: payload.contact,
+          };
+          localStorage.setItem('bb_price_alerts', JSON.stringify(state.priceAlerts));
+          statusMsg.textContent = `✓ Saved target-price alert at ₹${formatNumber(Math.round(targetVal))}!`;
+          statusMsg.className = 'price-alert-status-msg success';
+          renderDeals();
+          setTimeout(() => {
+            closePriceAlertModal();
+          }, 950);
+        }
+      });
+    }
+
+    modal.onclick = (ev) => {
+      if (ev.target === modal) closePriceAlertModal();
+    };
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePriceAlertModal() {
+    const modal = document.getElementById('priceAlertModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.innerHTML = '';
+    }
+    document.body.style.overflow = '';
+    state.activePriceAlertDeal = null;
+  }
+
+  function checkLocalBrowserPriceAlerts(dealsList) {
+    if (!state.priceAlerts || !Array.isArray(dealsList)) return;
+    let updated = false;
+    dealsList.forEach(d => {
+      const alertObj = state.priceAlerts[d.asin];
+      if (!alertObj) return;
+      const eff = d.effective_price || d.list_price || 0;
+      if (eff > 0 && eff <= alertObj.target_price && alertObj.last_notified_price !== eff) {
+        alertObj.last_notified_price = eff;
+        updated = true;
+        showToast(`🔔 Price Drop Hit! ${d.title.substring(0, 38)}... is now ₹${formatNumber(eff)} (Target: ₹${formatNumber(alertObj.target_price)})`);
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification('BharatBazaro Target-Price Drop Alert!', {
+              body: `${d.title} dropped to ₹${formatNumber(eff)} (Your target: ₹${formatNumber(alertObj.target_price)}). As an Amazon Associate I earn from qualifying purchases.`,
+            });
+          } catch (_e) {}
+        }
+      }
+    });
+    if (updated) {
+      localStorage.setItem('bb_price_alerts', JSON.stringify(state.priceAlerts));
+    }
+  }
+
+  // ── 11C. WEB SPEECH API VOICE SEARCH (en-IN & hi-IN + Spoken Budget Intents)
+  function applyVoiceTranscript(transcript) {
+    const raw = String(transcript || '').trim();
+    if (!raw) return;
+
+    const parsed = (window.BBDealHelpers && typeof window.BBDealHelpers.parseVoiceBudgetIntent === 'function')
+      ? window.BBDealHelpers.parseVoiceBudgetIntent(raw)
+      : { rawTranscript: raw, query: raw, maxPrice: null, priceBucket: null, category: null };
+
+    const cleanQuery = parsed.query || '';
+    if (el.searchInput) {
+      el.searchInput.value = cleanQuery;
+    }
+    state.filters.search = cleanQuery;
+    state.filters.maxVoicePrice = parsed.maxPrice || null;
+
+    if (parsed.priceBucket) {
+      const bucketVal = parsed.priceBucket.replace('under-', '');
+      state.filters.priceBucket = bucketVal;
+      if (el.pricePills) {
+        el.pricePills.forEach(p => {
+          const dp = p.getAttribute('data-price');
+          p.classList.toggle('active', dp === bucketVal || dp === parsed.priceBucket);
+        });
+      }
+    } else if (parsed.maxPrice) {
+      state.filters.priceBucket = 'all';
+      if (el.pricePills) {
+        el.pricePills.forEach(p => p.classList.toggle('active', p.getAttribute('data-price') === 'all'));
+      }
+    }
+
+    if (parsed.category) {
+      state.filters.category = parsed.category;
+      if (el.catPills) {
+        el.catPills.forEach(p => {
+          p.classList.toggle('active', p.getAttribute('data-category') === parsed.category);
+        });
+      }
+    }
+
+    const banner = document.getElementById('voiceStatusBanner');
+    if (banner) {
+      const parts = [];
+      if (cleanQuery) parts.push(`Search: "${escapeHtml(cleanQuery)}"`);
+      if (parsed.maxPrice) parts.push(`Max Budget: ≤ ₹${formatNumber(parsed.maxPrice)}`);
+      if (parsed.category) parts.push(`Category: ${escapeHtml(parsed.category)}`);
+      banner.innerHTML = `
+        <span>🎤 Heard (${escapeHtml(state.voiceLang)}): <b>"${escapeHtml(raw)}"</b> ${parts.length ? `→ ${parts.join(' • ')}` : ''}</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" id="voiceAskBazarAiBtn" class="btn-voice-lang" title="Send spoken query to BazarAI">⚡ Ask BazarAI</button>
+          <button type="button" id="voiceClearIntentBtn" class="btn-voice-lang" title="Clear voice filter">✕</button>
+        </div>
+      `;
+      banner.classList.remove('hidden');
+
+      const askAiBtn = banner.querySelector('#voiceAskBazarAiBtn');
+      if (askAiBtn) {
+        askAiBtn.onclick = () => {
+          const launcher = document.getElementById('bazaroAiLauncher');
+          const drawer = document.getElementById('bazaroAiDrawer');
+          const aiInput = document.getElementById('bazaroAiInput');
+          const aiForm = document.getElementById('bazaroAiForm');
+          if (drawer && drawer.classList.contains('hidden') && launcher) launcher.click();
+          if (aiInput) {
+            aiInput.value = raw;
+            if (aiForm) aiForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+          }
+        };
+      }
+      const clearBtn = banner.querySelector('#voiceClearIntentBtn');
+      if (clearBtn) {
+        clearBtn.onclick = () => {
+          state.filters.maxVoicePrice = null;
+          state.filters.search = '';
+          if (el.searchInput) el.searchInput.value = '';
+          banner.classList.add('hidden');
+          renderDeals();
+        };
+      }
+    }
+
+    renderDeals();
+  }
+
+  window.triggerVoiceSearchQuery = applyVoiceTranscript;
+
+  function initVoiceSearch() {
+    const controls = document.getElementById('voiceSearchControls');
+    const langBtn = document.getElementById('voiceLangToggle');
+    const micBtn = document.getElementById('voiceSearchBtn');
+    if (!controls || !langBtn || !micBtn) return;
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec && !window.__BB_FORCE_VOICE_UI) {
+      controls.classList.add('hidden');
+      return;
+    }
+
+    const updateLangBtn = () => {
+      const isHindi = state.voiceLang === 'hi-IN';
+      langBtn.textContent = isHindi ? 'HI' : 'EN';
+      langBtn.setAttribute('data-lang', state.voiceLang);
+      langBtn.setAttribute('aria-label', isHindi ? 'Voice Search Language: Hindi (hi-IN)' : 'Voice Search Language: English (en-IN)');
+    };
+    updateLangBtn();
+
+    langBtn.addEventListener('click', () => {
+      state.voiceLang = state.voiceLang === 'en-IN' ? 'hi-IN' : 'en-IN';
+      localStorage.setItem('bb_voice_lang', state.voiceLang);
+      updateLangBtn();
+      showToast(`🎤 Voice Search language set to ${state.voiceLang === 'hi-IN' ? 'Hindi (hi-IN)' : 'English India (en-IN)'}`);
+    });
+
+    let recognition = null;
+    micBtn.addEventListener('click', () => {
+      const RecClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!RecClass) return;
+
+      if (state.voiceListening && recognition) {
+        try { recognition.stop(); } catch (_e) {}
+        return;
+      }
+
+      try {
+        recognition = new RecClass();
+        recognition.lang = state.voiceLang || 'en-IN';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = () => {
+          state.voiceListening = true;
+          micBtn.classList.add('listening');
+          const banner = document.getElementById('voiceStatusBanner');
+          if (banner) {
+            banner.innerHTML = `<span>🎙️ Listening (${escapeHtml(recognition.lang)})... Speak product & budget (e.g. "earbuds under 1500")</span>`;
+            banner.classList.remove('hidden');
+          }
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results?.[0]?.[0]?.transcript || '';
+          if (transcript) {
+            applyVoiceTranscript(transcript);
+          }
+        };
+
+        recognition.onerror = (event) => {
+          state.voiceListening = false;
+          micBtn.classList.remove('listening');
+          const banner = document.getElementById('voiceStatusBanner');
+          if (banner) {
+            banner.innerHTML = `<span>⚠️ Voice recognition (${escapeHtml(event.error || 'stopped')}). You can also type budget queries like "earbuds under 1500".</span>`;
+            banner.classList.remove('hidden');
+          }
+        };
+
+        recognition.onend = () => {
+          state.voiceListening = false;
+          micBtn.classList.remove('listening');
+        };
+
+        recognition.start();
+      } catch (_err) {
+        state.voiceListening = false;
+        micBtn.classList.remove('listening');
+      }
+    });
   }
 
   // ── 12. VIRAL SHARE (Requirement 5: WhatsApp / Telegram / Clipboard) ───────
@@ -2135,6 +2743,15 @@
           return;
         }
 
+        // Set Price Alert button click
+        const alertBtn = e.target.closest('.btn-price-alert');
+        if (alertBtn) {
+          e.preventDefault();
+          const asin = alertBtn.getAttribute('data-asin');
+          openPriceAlertModal(asin);
+          return;
+        }
+
         // Open Modal
         const modalBtn = e.target.closest('.btn-open-modal');
         if (modalBtn) {
@@ -2142,6 +2759,23 @@
           const asin = modalBtn.getAttribute('data-asin');
           openDealModal(asin);
           return;
+        }
+      });
+    }
+
+    // Delegated clicks inside Top 3 Spotlight Strip
+    if (el.top3SpotlightStrip) {
+      el.top3SpotlightStrip.addEventListener('click', e => {
+        const alertBtn = e.target.closest('.btn-price-alert');
+        if (alertBtn) {
+          e.preventDefault();
+          openPriceAlertModal(alertBtn.getAttribute('data-asin'));
+          return;
+        }
+        const modalBtn = e.target.closest('.btn-open-modal');
+        if (modalBtn) {
+          e.preventDefault();
+          openDealModal(modalBtn.getAttribute('data-asin'));
         }
       });
     }
@@ -2465,13 +3099,32 @@
     return String(num);
   }
 
-  function getTimeAgo(epochSec) {
-    if (!epochSec) return 'Verified recently';
+  function getTimeAgo(rawInput) {
+    if (window.BBDealHelpers && typeof window.BBDealHelpers.formatTimeAgo === 'function') {
+      return window.BBDealHelpers.formatTimeAgo(rawInput);
+    }
+    if (!rawInput) return 'Recently checked';
+    let epochSec = Number(rawInput);
+    if (!Number.isFinite(epochSec) || epochSec <= 0) {
+      const m = String(rawInput).trim().match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?\s*(?:IST)?$/i);
+      if (m) {
+        const utcMs = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) - (5.5 * 3600 * 1000);
+        epochSec = Math.floor(utcMs / 1000);
+      } else {
+        const parsed = Date.parse(String(rawInput));
+        if (Number.isFinite(parsed)) epochSec = Math.floor(parsed / 1000);
+      }
+    }
+    if (!Number.isFinite(epochSec) || epochSec <= 0) return 'Recently checked';
+    if (epochSec > 1e11) epochSec = Math.floor(epochSec / 1000);
     const elapsed = Math.floor(Date.now() / 1000) - epochSec;
+    if (!Number.isFinite(elapsed)) return 'Recently checked';
     if (elapsed < 300) return 'Just now';
     if (elapsed < 3600) return `${Math.floor(elapsed / 60)}m ago`;
     if (elapsed < 86400) return `${Math.floor(elapsed / 3600)}h ago`;
-    return `${Math.floor(elapsed / 86400)}d ago`;
+    const days = Math.floor(elapsed / 86400);
+    if (days > 365) return 'Recently checked';
+    return `${days}d ago`;
   }
 
   function decodeHtmlEntities(str) {
@@ -2544,7 +3197,4 @@ window.addEventListener("DOMContentLoaded", function () {
   } catch (e) {}
 });
 
-
-
-
-/* BB-LIGHT-CONTRAST-V2 */(function(){if(window.__bbV4)return;window.__bbV4=1;var st=document.createElement(`style`);st.textContent=`#bb-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:8px 20px;background:#ffffff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:9999}#bb-bar a{padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}#bb-bar a.bb-p{background:#059669!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border-color:#059669!important}#bb-disc{width:100%;text-align:center;padding:6px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0;color:#475569!important;-webkit-text-fill-color:#475569!important;font-size:12px;font-weight:500;font-family:sans-serif}body:not(.dark):not(.dark-mode) :is(button,a,span)[class*=active]{background:#059669!important;border-color:#059669!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}`;document.head.appendChild(st);function effBg(el){var r=250,g=248,b=245,ch=[];for(var x=el;x&&x!==document.documentElement;x=x.parentElement)ch.push(x);for(var i=ch.length-1;i>=0;i--){var cs=getComputedStyle(ch[i]);if(cs.webkitBackgroundClip===`text`||cs.backgroundClip===`text`)continue;var s=cs.backgroundColor;var m=s?s.match(/[0-9.]+/g):null;var a=m&&m.length>3?+m[3]:1;if((!m||a===0)&&cs.backgroundImage&&cs.backgroundImage.indexOf(`gradient`)!==-1){m=cs.backgroundImage.match(/[0-9.]+/g);if(m&&m.length>=4){m=[m[1],m[2],m[3],1];a=1;}}if(m&&m.length>=3&&a>0){r=+m[0]*a+r*(1-a);g=+m[1]*a+g*(1-a);b=+m[2]*a+b*(1-a);}}return (r*3+g*6+b)/10;}function fgI(el){var cs=getComputedStyle(el);var wf=cs.webkitTextFillColor;if(cs.webkitBackgroundClip===`text`||wf===`rgba(0, 0, 0, 0)`)return {lum:255,a:0};var s=wf||cs.color;var m=s?s.match(/[0-9.]+/g):null;if(!m||m.length<3)return {lum:0,a:1};var a=m.length>3?+m[3]:1;return {lum:(+m[0]*3+ +m[1]*6+ +m[2])/10,a:a};}function boostHighComm(){if(window.__bbBoosted)return;window.__bbBoosted=1;document.querySelectorAll(`button,a`).forEach(function(b){var t=(b.textContent||``).toLowerCase();var p=b.parentElement;if(!p)return;if(t.indexOf(`beauty`)!==-1||t.indexOf(`fashion`)!==-1||t.indexOf(`home & kitchen`)!==-1){if(p.children.length>3&&p.firstElementChild){p.insertBefore(b,p.children[1]||null);}}});document.querySelectorAll(`div,article`).forEach(function(c){if(c.children.length>=3&&c.children.length<=12&&c.parentElement&&c.parentElement.children.length>=4){var t=(c.textContent||``).toLowerCase();if(t.indexOf(`airdopes`)!==-1||t.indexOf(`earbuds`)!==-1||t.indexOf(`neckband`)!==-1||t.indexOf(`boult`)!==-1){c.parentElement.appendChild(c);}}});}function fix(){if(!document.getElementById(`bb-disc`)){var dc=document.createElement(`div`);dc.id=`bb-disc`;dc.textContent=`Disclosure: BharatBazaro is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you.`;document.body.prepend(dc);}var p=location.pathname||``;if(p!==`/`&&!p.endsWith(`/index.html`)&&!document.getElementById(`bb-bar`)){var b=document.createElement(`div`);b.id=`bb-bar`;b.innerHTML=`<a href=javascript:history.back() class=bb-p>&#8592; Back</a><a href=/index.html>&#127968; Home</a><a href=/beauty.html>&#10024; Beauty Deals</a><a href=/fashion.html>&#8986; Fashion & Watches</a><a href=/home.html>&#127969; Home & Kitchen</a>`;document.body.prepend(b);}boostHighComm();if(effBg(document.body)<150)return;document.querySelectorAll(`div,section,aside`).forEach(function(d){if(d.textContent&&d.textContent.indexOf(`Official Brand Loot Stores`)!==-1&&d.children.length<=6){d.style.setProperty(`background`,`#ffffff`,`important`);d.style.setProperty(`border`,`1px solid #e2e8f0`,`important`);}});document.querySelectorAll(`h1,h2,h3,h4,p,a,button,span,label,div`).forEach(function(e){if(e.id===`bb-bar`||e.id===`bb-disc`||(e.closest&&e.closest(`#bb-bar`)))return;if(e.tagName===`DIV`&&e.children.length>5)return;var bg=effBg(e),fg=fgI(e);if(bg<=145){e.style.setProperty(`color`,`#ffffff`,`important`);e.style.setProperty(`-webkit-text-fill-color`,`#ffffff`,`important`);e.style.setProperty(`opacity`,`1`,`important`);}else if(bg>155&&(fg.lum>135||fg.a<0.65)){e.style.setProperty(`color`,`#0f172a`,`important`);e.style.setProperty(`-webkit-text-fill-color`,`#0f172a`,`important`);e.style.setProperty(`opacity`,`1`,`important`);if(e.tagName===`BUTTON`||e.tagName===`A`){e.style.setProperty(`border-color`,`#cbd5e1`,`important`);}}});}if(document.readyState===`loading`)document.addEventListener(`DOMContentLoaded`,fix);else fix();window.addEventListener(`load`,fix);setInterval(fix,900);document.addEventListener(`click`,function(){setTimeout(fix,30);setTimeout(fix,180);});})();
+/* BB-LIGHT-CONTRAST-V2 */(function(){if(window.__bbV4)return;window.__bbV4=1;var st=document.createElement(`style`);st.textContent=`#bb-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:8px 20px;background:#ffffff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:9999}#bb-bar a{padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}#bb-bar a.bb-p{background:#059669!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border-color:#059669!important}#bb-disc{width:100%;text-align:center;padding:6px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0;color:#475569!important;-webkit-text-fill-color:#475569!important;font-size:12px;font-weight:500;font-family:sans-serif}body:not(.dark):not(.dark-mode) :is(button,a,span)[class*=active]{background:#059669!important;border-color:#059669!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}`;document.head.appendChild(st);function effBg(el){var r=250,g=248,b=245,ch=[];for(var x=el;x&&x!==document.documentElement;x=x.parentElement)ch.push(x);for(var i=ch.length-1;i>=0;i--){var cs=getComputedStyle(ch[i]);if(cs.webkitBackgroundClip===`text`||cs.backgroundClip===`text`)continue;var s=cs.backgroundColor;var m=s?s.match(/[0-9.]+/g):null;var a=m&&m.length>3?+m[3]:1;if((!m||a===0)&&cs.backgroundImage&&cs.backgroundImage.indexOf(`gradient`)!==-1){m=cs.backgroundImage.match(/[0-9.]+/g);if(m&&m.length>=4){m=[m[1],m[2],m[3],1];a=1;}}if(m&&m.length>=3&&a>0){r=+m[0]*a+r*(1-a);g=+m[1]*a+g*(1-a);b=+m[2]*a+b*(1-a);}}return (r*3+g*6+b)/10;}function fgI(el){var cs=getComputedStyle(el);var wf=cs.webkitTextFillColor;if(cs.webkitBackgroundClip===`text`||wf===`rgba(0, 0, 0, 0)`)return {lum:255,a:0};var s=wf||cs.color;var m=s?s.match(/[0-9.]+/g):null;if(!m||m.length<3)return {lum:0,a:1};var a=m.length>3?+m[3]:1;return {lum:(+m[0]*3+ +m[1]*6+ +m[2])/10,a:a};}function fix(){if(!document.getElementById(`bb-disc`)){var dc=document.createElement(`div`);dc.id=`bb-disc`;dc.textContent=`Disclosure: As an Amazon Associate I earn from qualifying purchases. BharatBazaro is reader-supported and may earn an affiliate commission at no extra cost to you.`;document.body.prepend(dc);}var p=location.pathname||``;if(p!==`/`&&!p.endsWith(`/index.html`)&&!document.getElementById(`bb-bar`)){var b=document.createElement(`div`);b.id=`bb-bar`;b.innerHTML=`<a href=javascript:history.back() class=bb-p>&#8592; Back</a><a href=/index.html>&#127968; Home</a><a href=/beauty.html>&#10024; Beauty Deals</a><a href=/fashion.html>&#8986; Fashion & Watches</a><a href=/home.html>&#127969; Home & Kitchen</a>`;document.body.prepend(b);}if(effBg(document.body)<150)return;document.querySelectorAll(`div,section,aside`).forEach(function(d){if(d.textContent&&d.textContent.indexOf(`Official Brand Loot Stores`)!==-1&&d.children.length<=6){d.style.setProperty(`background`,`#ffffff`,`important`);d.style.setProperty(`border`,`1px solid #e2e8f0`,`important`);}});document.querySelectorAll(`h1,h2,h3,h4,p,a,button,span,label,div`).forEach(function(e){if(e.id===`bb-bar`||e.id===`bb-disc`||(e.closest&&e.closest(`#bb-bar`)))return;if(e.tagName===`DIV`&&e.children.length>5)return;var bg=effBg(e),fg=fgI(e);if(bg<=145){e.style.setProperty(`color`,`#ffffff`,`important`);e.style.setProperty(`-webkit-text-fill-color`,`#ffffff`,`important`);e.style.setProperty(`opacity`,`1`,`important`);}else if(bg>155&&(fg.lum>135||fg.a<0.65)){e.style.setProperty(`color`,`#0f172a`,`important`);e.style.setProperty(`-webkit-text-fill-color`,`#0f172a`,`important`);e.style.setProperty(`opacity`,`1`,`important`);if(e.tagName===`BUTTON`||e.tagName===`A`){e.style.setProperty(`border-color`,`#cbd5e1`,`important`);}}});}if(document.readyState===`loading`)document.addEventListener(`DOMContentLoaded`,fix);else fix();window.addEventListener(`load`,fix);setInterval(fix,900);document.addEventListener(`click`,function(){setTimeout(fix,30);setTimeout(fix,180);});})();

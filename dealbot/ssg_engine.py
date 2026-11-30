@@ -441,17 +441,106 @@ def ensure_og_banner(root_dir: Path) -> Path:
     return banner_path
 
 
+_SSG_PLACEHOLDER_TITLE_RE = re.compile(
+    r"^(?:Amazon\s+Deal|Trending\s+Amazon\s+Deal|Amazon\s+Special\s+Deal|Amazon\s+Verified\s+Deal|Deal\s+on\s+Amazon)[\s\-:]*\(?B0[A-Z0-9]{8}\)?$|^B0[A-Z0-9]{8}$",
+    re.IGNORECASE,
+)
+
+
+def _ssg_is_placeholder_title(raw_title: str) -> bool:
+    clean = html_lib.unescape(str(raw_title or "")).strip()
+    if len(clean) < 8:
+        return True
+    if _SSG_PLACEHOLDER_TITLE_RE.match(clean):
+        return True
+    if re.match(r"^Amazon\s+Deal\s+B0[A-Z0-9]{8}$", clean, re.IGNORECASE):
+        return True
+    return False
+
+
+def _ssg_is_synthetic_mrp(eff_price: int, mrp: int, disc_pct: int, mrp_verified: Optional[bool] = None) -> bool:
+    if mrp_verified is False:
+        return True
+    if eff_price <= 0 or mrp <= eff_price:
+        return True
+    if mrp_verified is True:
+        return False
+    synthetic_15x = int(round(eff_price * 1.5))
+    calc_disc = int(round(((mrp - eff_price) / mrp) * 100)) if mrp > 0 else 0
+    if abs(mrp - synthetic_15x) <= 2 and (disc_pct in (33, 34) or calc_disc in (33, 34)):
+        return True
+    return False
+
+
+def _ssg_is_synthetic_rating(rating: Any, review_count: Any, rating_verified: Optional[bool] = None) -> bool:
+    if rating_verified is False:
+        return True
+    if rating is None or review_count is None:
+        return True
+    try:
+        r_val = float(rating)
+        c_val = int(review_count)
+    except (TypeError, ValueError):
+        return True
+    if r_val <= 0 or c_val <= 0:
+        return True
+    if rating_verified is not True and abs(r_val - 4.2) < 0.01 and c_val == 1500:
+        return True
+    return False
+
+
+def _ssg_parse_epoch_sec(raw_ts: Any) -> int:
+    if raw_ts is None or raw_ts == "":
+        return 0
+    if isinstance(raw_ts, (int, float)):
+        val = int(raw_ts)
+        if val <= 0:
+            return 0
+        return val // 1000 if val > 100_000_000_000 else val
+    s = str(raw_ts).strip()
+    if not s:
+        return 0
+    if re.fullmatch(r"\d+(?:\.\d+)?", s):
+        val = int(float(s))
+        return val // 1000 if val > 100_000_000_000 else val
+    m_ist = re.match(r"^(\d{4}-\d{2}-\d{2})[T\s]+(\d{2}:\d{2}(?::\d{2})?)\s*IST$", s, re.I)
+    if m_ist:
+        t_part = m_ist.group(2) if len(m_ist.group(2)) > 5 else f"{m_ist.group(2)}:00"
+        try:
+            dt = datetime.fromisoformat(f"{m_ist.group(1)}T{t_part}+05:30")
+            return int(dt.timestamp())
+        except Exception:
+            return 0
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return int(dt.timestamp())
+    except Exception:
+        return 0
+
+
 def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Optional[str] = None) -> str:
-    """Render a semantic HTML article matching client-side createDealCardHtml in app.js."""
+    """Render a decluttered, semantic HTML deal card matching client-side createDealCardHtml in app.js."""
     asin = html_lib.escape(str(d.get("asin") or "B0UNKNOWN0"))
-    title = html_lib.escape(html_lib.unescape(str(d.get("title") or "Amazon Deal")).strip())
-    eff_price = d.get("effective_price") or d.get("list_price") or 0
+    raw_title = html_lib.unescape(str(d.get("title") or "")).strip()
+    if _ssg_is_placeholder_title(raw_title):
+        return ""
+    title = html_lib.escape(raw_title)
+
+    eff_price = int(round(float(d.get("effective_price") or d.get("list_price") or d.get("price") or 0)))
     if eff_price <= 0:
         return ""
-    mrp = d.get("mrp") or 0
-    disc_pct = d.get("effective_discount_pct") or d.get("discount_pct") or 0
-    savings_inr = d.get("savings_inr") or 0
-    buy_conf = d.get("buy_confidence") or 75
+
+    raw_mrp = int(round(float(d.get("mrp") or 0)))
+    raw_disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+    if _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, d.get("mrp_verified")):
+        mrp = 0
+        disc_pct = 0
+        savings_inr = 0
+    else:
+        mrp = raw_mrp
+        disc_pct = raw_disc if raw_disc > 0 else int(round(((mrp - eff_price) / mrp) * 100))
+        savings_inr = max(0, mrp - eff_price)
+
     brand_chip = html_lib.escape(str(d.get("brand") or d.get("category") or "Amazon"))
 
     card_subtag = subtag or "bb-grid"
@@ -475,83 +564,74 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
     aff_price_url = html_lib.escape(raw_aff)
     aff_coupon_url = html_lib.escape(raw_aff)
 
-    image_url = html_lib.escape(str(d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"))
+    raw_img_url = str(d.get("image_url") or "")
+    svg_placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg=="
+    if not raw_img_url or "/images/P/" in raw_img_url:
+        image_url = svg_placeholder
+    else:
+        image_url = html_lib.escape(raw_img_url)
+
     is_loot = bool(d.get("is_loot"))
     deal_page_url = f"/deal/{asin}.html"
-
-    # 1-Click Web-to-Telegram Tracking URL
-    bot_username = os.getenv("TELEGRAM_BOT_USERNAME", "DealDash_ai_Bot").lstrip("@")
-    target_price = max(1, int(eff_price * 0.90))
-    raw_title_clean = re.sub(r"[^\w\s-]", "", str(d.get("title") or "deal")).strip()
-    kw_slug = "-".join(raw_title_clean.split()[:4]).lower() or "deal"
-    cat_slug = str(d.get("category") or "general").lower()[:12]
-    track_telegram_url = f"https://t.me/{bot_username}?start=track_{cat_slug}_{target_price}_{kw_slug}"
 
     real_deal_score = calculate_dynamic_deal_score(d)
     strict_atl = is_strict_all_time_low(d)
 
-    badges = []
-    reels_num = card_index + 1
-    badges.append(f'<span class="deal-reels-num" data-reels-num="{reels_num}" title="Reel / Post #{reels_num}">#{reels_num}</span>')
-    if d.get("is_new") or (d.get("age_hours") is not None and d.get("age_hours") <= 2.0):
-        badges.append('<span class="badge-tag badge-new">⚡ NEW</span>')
-    is_price_drop = bool(d.get("is_price_drop") or d.get("is_diwali_steal") or (savings_inr >= 1000 and disc_pct >= 25))
-    if is_price_drop:
-        badges.append('<span class="badge-tag badge-drop">⚡ TODAY\'S PRICE DROP</span>')
-    if d.get("is_cookie_magnet"):
-        badges.append('<span class="badge-tag badge-magnet">⚡ VIRAL DAILY STEAL</span>')
-    if strict_atl and (disc_pct >= 35 or d.get("is_loot") or d.get("lowest_badge") == "ALL-TIME LOW"):
-        badges.append('<span class="badge-tag badge-loot" style="background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; font-weight: 800;">🔥 LOOT / ALL-TIME LOW</span>')
-    elif strict_atl:
-        badges.append('<span class="badge-tag badge-drop">📉 ALL-TIME LOW</span>')
-    elif is_loot:
-        badges.append('<span class="badge-tag badge-loot">🚨 LOOT ALERT</span>')
-    elif d.get("is_further_drop"):
-        badges.append('<span class="badge-tag badge-further">🔥 FURTHER DROP</span>')
-    if d.get("brand_tier") == "tier1":
-        badges.append('<span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>')
-    if d.get("posted_to_telegram"):
-        badges.append('<span class="badge-tag badge-telegram">📲 Featured on Telegram</span>')
-    badges_html = "".join(badges)
+    # Declutter badges: max 1 primary badge per card
+    primary_badge = ""
+    if strict_atl and (disc_pct >= 35 or is_loot):
+        primary_badge = '<span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>'
+    elif is_loot and disc_pct >= 40:
+        primary_badge = '<span class="badge-tag badge-loot">🚨 LOOT ALERT</span>'
+    elif (d.get("coupon_discount") or 0) > 0 or d.get("coupon_text") or d.get("promo_code"):
+        primary_badge = '<span class="badge-tag badge-drop">🎟️ COUPON DEAL</span>'
+    elif disc_pct >= 30 or savings_inr >= 1000:
+        primary_badge = '<span class="badge-tag badge-drop">⚡ PRICE DROP</span>'
+    elif d.get("brand_tier") == "tier1":
+        primary_badge = '<span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>'
+    else:
+        primary_badge = '<span class="badge-tag badge-new">✓ VERIFIED DEAL</span>'
 
-    updated_at = d.get("last_verified_at_epoch") or d.get("updated_at")
-    if updated_at:
-        diff_sec = max(0, int(time.time() - updated_at))
-        if diff_sec < 300:
+    reels_num = card_index + 1
+
+    # Safe timestamp parsing (never NaNd ago)
+    verified_epoch = (
+        _ssg_parse_epoch_sec(d.get("last_verified_at_epoch"))
+        or _ssg_parse_epoch_sec(d.get("updated_at_epoch"))
+        or _ssg_parse_epoch_sec(d.get("updated_at"))
+        or _ssg_parse_epoch_sec(d.get("last_verified_at_ist"))
+        or _ssg_parse_epoch_sec(d.get("posted_at_epoch"))
+    )
+    if verified_epoch > 0:
+        diff_sec = max(0, int(time.time() - verified_epoch))
+        if diff_sec < 60:
             time_ago = "Just now"
         elif diff_sec < 3600:
             time_ago = f"{max(1, diff_sec // 60)}m ago"
         elif diff_sec < 86400:
             time_ago = f"{diff_sec // 3600}h ago"
-        else:
+        elif diff_sec < 86400 * 365:
             time_ago = f"{diff_sec // 86400}d ago"
-        is_stale_price = diff_sec > 21600 or (d.get("age_hours") is not None and d.get("age_hours") > 6.0)
+        else:
+            time_ago = "Recently checked"
     else:
-        time_ago = "Checked recently"
-        is_stale_price = True
+        time_ago = "Recently checked"
 
-    stale_price_note = '<div class="price-stale-note" style="font-size:0.75rem; color:#f59e0b; margin-top:2px;">Last checked price — Verify Live Price on Amazon ↗</div>' if is_stale_price else ''
-
-    # HotUKDeals Degree Meter
-    score_val = d.get("score") or 70
-    c_disc_val = d.get("coupon_discount") or 0
-    base_degrees = round(score_val * 2.4 + (45 if is_loot else 0) + (25 if c_disc_val > 0 else 0))
-    hotness_btn = f'''<button class="btn-hotness-degree" data-asin="{asin}" data-base="{base_degrees}" title="Upvote deal hotness">🔥 <span class="degree-count">{base_degrees}°</span></button>'''
-
+    # Verified-only rating & reviews
     rating = d.get("rating")
     review_count = d.get("review_count")
     rating_html = ""
-    if rating:
-        rev_str = f'<span class="reviews-count">({review_count:,})</span>' if review_count else ""
+    if not _ssg_is_synthetic_rating(rating, review_count, d.get("rating_verified")):
+        rev_str = f'<span class="reviews-count">({int(review_count):,})</span>'
         rating_html = f'''
             <div class="rating-chip">
-              <span>⭐ {rating}</span>
+              <span>⭐ {float(rating):.1f}</span>
               {rev_str}
             </div>'''
 
-    mrp_html = f'<span class="original-mrp">₹{mrp:,}</span>' if (mrp and mrp > eff_price) else ""
-    disc_html = f'<span class="discount-badge">{disc_pct}% OFF</span>' if disc_pct else ""
-    savings_html = f'<div class="savings-line">You save ₹{savings_inr:,}</div>' if savings_inr > 0 else ""
+    mrp_html = f'<span class="original-mrp">₹{mrp:,}</span>' if (mrp > eff_price) else ""
+    disc_html = f'<span class="discount-badge">{disc_pct}% OFF</span>' if (mrp > eff_price and disc_pct > 0) else ""
+    savings_html = f'<div class="savings-line">Save ₹{savings_inr:,} off verified MRP</div>' if savings_inr > 0 else ""
 
     coupon_claim_banner = ""
     coupon_disc = d.get("coupon_discount")
@@ -563,124 +643,46 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
         coupon_claim_banner = f'''
           <div class="coupon-claim-banner clickable-coupon-pill" data-aff="{aff_coupon_url}" data-promo="{html_lib.escape(str(promo_code or ''))}" title="Click to copy promo code and open Amazon deal">
             <span class="coupon-tick-icon">☑️</span>
-            <span class="coupon-claim-text">Tick <b>"{html_lib.escape(str(c_label))}"</b> on Amazon page {c_tag}</span>
+            <span class="coupon-claim-text">Tick <b>"{html_lib.escape(str(c_label))}"</b> on Amazon {c_tag}</span>
           </div>'''
 
-    extra_offers = d.get("extra_offers") or []
-    extra_offers_html = ""
-    if extra_offers:
-        chips = "".join(f'<span class="extra-offer-chip">{html_lib.escape(str(o))}</span>' for o in extra_offers)
-        extra_offers_html = f'''
-          <div class="extra-offers-row">
-            {chips}
-          </div>'''
-
-    callouts = []
-    if coupon_disc and coupon_disc > 0:
-        callouts.append(f'''
-          <div class="callout-pill callout-coupon">
-            <span>🎟️ Includes ₹{coupon_disc:,} On-Page Coupon</span>
-            <span style="font-weight:700;">Applied</span>
-          </div>''')
-    bank_offer = d.get("bank_offer")
-    if bank_offer:
-        callouts.append(f'''
-          <div class="callout-pill callout-bank" title="{html_lib.escape(str(bank_offer))}">
-            <span>💳 {html_lib.escape(str(bank_offer)[:48])}...</span>
-          </div>''')
-    if promo_code:
-        callouts.append(f'''
-          <div class="callout-pill callout-promo btn-copy-promo" data-promo="{html_lib.escape(str(promo_code))}" title="Click to copy promo code">
-            <span>🎟️ Code: <code style="font-weight:700;">{html_lib.escape(str(promo_code))}</code></span>
-            <span class="promo-copy-action">📋 Tap to Copy</span>
-          </div>''')
-    callouts_html = f'<div class="callouts-list">{"".join(callouts)}</div>' if callouts else ""
-
-    if real_deal_score >= 85:
-        conf_class = "high"
-        conf_text = "Exceptional Steal"
-        conf_icon = "🟢"
-    elif real_deal_score >= 70:
-        conf_class = "medium"
-        conf_text = "Strong Price Drop"
-        conf_icon = "🟢"
-    elif real_deal_score >= 55:
-        conf_class = "normal"
-        conf_text = "Good Value"
-        conf_icon = "🟡"
-    else:
-        conf_class = "normal"
-        conf_text = "Verified Deal"
-        conf_icon = "🟡"
-
-    hist_avg = d.get("historical_avg")
-    trajectory_html = ""
-    if hist_avg and hist_avg > eff_price:
-        drop_amt = hist_avg - eff_price
-        trajectory_html = f'<div class="historical-trajectory-text">📉 <b>₹{drop_amt:,}</b> below tracked average (₹{hist_avg:,})</div>'
-
-    # BuyHatke-Style Price Range Slider Bar
-    low_ref = min(eff_price, d.get("historical_min") or eff_price)
-    high_ref = max(mrp, d.get("historical_max") or (mrp or int(eff_price * 1.35)))
-    if high_ref <= low_ref:
-        high_ref = int(low_ref * 1.3)
-    spread = max(1, high_ref - low_ref)
-    pos_pct = min(92, max(4, round(((eff_price - low_ref) / spread) * 100)))
-    price_range_html = f'''
-          <div class="buyhatke-range-box" title="Current Price vs Historical Low & MRP">
+    # Historical context line (only shown when meaningful historical reference exists)
+    low_ref = int(d.get("historical_min") or eff_price)
+    high_ref = int(mrp if mrp > eff_price else (d.get("historical_max") or 0))
+    price_range_html = ""
+    if high_ref > eff_price and high_ref > low_ref:
+        spread = max(1, high_ref - low_ref)
+        pos_pct = min(92, max(4, round(((eff_price - low_ref) / spread) * 100)))
+        price_range_html = f'''
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
               <span class="range-lbl range-low">Low: ₹{low_ref:,}</span>
-              <span class="range-lbl range-now">Now: ₹{eff_price:,} ✅</span>
+              <span class="range-lbl range-now">Now: ₹{eff_price:,} ✓</span>
               <span class="range-lbl range-high">MRP: ₹{high_ref:,}</span>
             </div>
             <div class="range-track">
-              <div class="range-marker" style="left: {pos_pct}%;" title="Now: ₹{eff_price:,} ({pos_pct}% of range)">●</div>
+              <div class="range-marker" style="left: {pos_pct}%;">●</div>
             </div>
           </div>'''
-
-    # GrabOn-Style Trust Line
-    why_buy = "Lowest tracked price + verified seller"
-    if c_disc_val > 0 and savings_inr > 0:
-        why_buy = f"Save ₹{savings_inr:,} + Extra ₹{c_disc_val:,} Coupon"
-    elif savings_inr >= 1000:
-        why_buy = f"Save ₹{savings_inr:,} below MRP ({disc_pct}% OFF)"
-    elif d.get("brand_tier") == "tier1":
-        why_buy = f"Genuine Tier-1 {brand_chip} at verified low"
-    elif disc_pct >= 50:
-        why_buy = f"Steep {disc_pct}% verified drop"
-
-    is_deal_fresh = bool(d.get("is_fresh", True))
-    if d.get("age_hours") is not None and d.get("age_hours") > 24.0:
-        is_deal_fresh = False
-
-    trust_check_badge = '<span class="trust-check">✓ Verified Live on Amazon</span>' if is_deal_fresh else '<span class="trust-check trust-warning">⚠️ Price subject to change on Amazon</span>'
-
-    grabon_trust_html = f'''
-          <div class="grabon-trust-line">
-            {trust_check_badge}
-            <span class="trust-sep">•</span>
-            <span class="trust-reason">💡 <b>Why Buy:</b> {why_buy}</span>
+    else:
+        price_range_html = f'''
+          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
+            📉 Tracked Low: <b>₹{low_ref:,}</b> · AI Score: <b>{real_deal_score}/100</b>
           </div>'''
 
     loot_class = "is-loot" if is_loot else ""
-
-    svg_placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg=="
     img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
-
-    if card_index < 3:
-        img_tag = f'<img src="{image_url}" alt="{title}" class="card-img" fetchpriority="high" decoding="async" width="220" height="220" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">'
-    else:
-        img_tag = f'<img src="{image_url}" alt="{title}" class="card-img" loading="lazy" decoding="async" width="220" height="220" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">'
+    loading_attr = 'fetchpriority="high" decoding="async"' if card_index < 3 else 'loading="lazy" decoding="async"'
+    img_tag = f'<img src="{image_url}" alt="{title}" class="card-img" data-asin="{asin}" {loading_attr} width="220" height="220" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">'
 
     return f'''      <article class="deal-card {loot_class}" data-asin="{asin}" id="deal-{reels_num}" data-reels-num="{reels_num}">
         <div class="card-top">
           <div class="card-badges">
-            {badges_html}
+            {primary_badge}
           </div>
           <div class="card-top-actions">
-            {hotness_btn}
             <span class="time-ago">{time_ago}</span>
-            <button class="btn-watchlist" data-asin="{asin}" title="Save to Watchlist">
+            <button type="button" class="btn-watchlist" data-asin="{asin}" title="Save to Watchlist">
               🤍
             </button>
           </div>
@@ -688,7 +690,7 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
 
         <div class="card-media">
           <div class="card-image-wrap">
-            <a href="{aff_img_url}" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon.in">
+            <a href="{aff_img_url}" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
               {img_tag}
             </a>
           </div>
@@ -702,51 +704,27 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
             {title}
           </a>
 
-          <!-- Price Waterfall -->
           <div class="price-waterfall-box">
-            <a href="{aff_price_url}" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="Grab at this price on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+            <a href="{aff_price_url}" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹{eff_price:,}</span>
               {mrp_html}
               {disc_html}
             </a>
             {savings_html}
-            {stale_price_note}
           </div>
 
           {price_range_html}
           {coupon_claim_banner}
-          {extra_offers_html}
-          {callouts_html}
-
-          <!-- Buy Confidence Meter -->
-          <div class="confidence-meter-box">
-            <div class="confidence-header">
-              <span class="confidence-label">
-                <span>{conf_icon}</span>
-                <span>{conf_text}</span>
-              </span>
-              <span class="confidence-pct">Score: {real_deal_score}/100</span>
-            </div>
-            <div class="confidence-bar-bg">
-              <div class="confidence-bar-fill {conf_class}" style="width: {real_deal_score}%"></div>
-            </div>
-            {trajectory_html}
-          </div>
-
-          {grabon_trust_html}
         </div>
 
         <div class="card-footer">
           <a href="{aff_btn_url}" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>{'🛒 Grab Daily Steal on Amazon ↗' if d.get('is_cookie_magnet') else ('🛒 Check Live Price on Amazon ↗' if (buy_conf >= 80 or is_price_drop or eff_price >= 2000) else '🛒 Check Live Price on Amazon ↗')}</span>
+            <span>View Deal on Amazon ↗</span>
           </a>
-          <a href="{track_telegram_url}" target="_blank" rel="noopener noreferrer" class="btn-track-telegram" title="Track Price Drop on Telegram" style="padding: 8px 12px; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; color: #38bdf8; text-decoration: none; display: flex; align-items: center; gap: 4px; background: rgba(56, 189, 248, 0.08); white-space: nowrap;">
-            <span>🔔 Track</span>
-          </a>
-          <button class="btn-card-share" data-asin="{asin}" title="Share Deal via WhatsApp / Copy Link">
-            <span>📤 Share</span>
+          <button type="button" class="btn-price-alert" data-asin="{asin}" data-title="{title}" data-price="{eff_price}" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
           </button>
-          <a href="{deal_page_url}" class="btn-chart-deal" title="View Price History & Keepa Chart">
+          <a href="{deal_page_url}" class="btn-chart-deal" data-asin="{asin}" title="View Price History &amp; Keepa Chart">
             <span>📈 Chart</span>
           </a>
         </div>
@@ -1123,7 +1101,11 @@ def build_head_html(page_cfg: dict, page_deals: list) -> str:
 
 def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
     """Pre-render MySmartPrice-style Top 5 Quick-Compare HTML table for SEO & Featured Snippets."""
-    top5 = [d for d in deals if (d.get("effective_price") or d.get("list_price") or 0) > 0][:5]
+    top5 = [
+        d for d in deals
+        if (d.get("effective_price") or d.get("list_price") or 0) > 0
+        and not _ssg_is_placeholder_title(d.get("title") or "")
+    ][:5]
     if not top5:
         return ""
 
@@ -1131,9 +1113,11 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
     for rank, d in enumerate(top5, 1):
         asin = d.get("asin")
         title = html_lib.escape(html_lib.unescape(str(d.get("title") or "Amazon Deal")).strip())
-        eff_price = d.get("effective_price") or d.get("list_price") or 0
-        mrp = d.get("mrp") or 0
-        disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
+        eff_price = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
+        raw_mrp = int(round(float(d.get("mrp") or 0)))
+        raw_disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+        has_verified_disc = not _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, d.get("mrp_verified"))
+        disc_cell = f"{raw_disc}% OFF" if (has_verified_disc and raw_disc > 0) else "Verified Price"
         conf = d.get("buy_confidence") or 80
         aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top5"
         deal_url = f"/deal/{asin}.html"
@@ -1144,10 +1128,10 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
               <a href="{deal_url}" style="font-weight:600; color:var(--text-main); text-decoration:none;">{title}</a>
             </td>
             <td style="padding: 10px; font-weight:700; color:#10b981; white-space:nowrap;">₹{eff_price:,}</td>
-            <td style="padding: 10px; font-weight:700; color:#ef4444; white-space:nowrap;">{disc}% OFF</td>
+            <td style="padding: 10px; font-weight:700; color:#ef4444; white-space:nowrap;">{disc_cell}</td>
             <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🟢 {conf}%</span></td>
             <td style="padding: 10px; text-align:center; white-space:nowrap;">
-              <a href="{aff_url}" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="padding:5px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">🛒 View Deal ↗</a>
+              <a href="{aff_url}" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="padding:5px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">View Deal on Amazon ↗</a>
             </td>
           </tr>""")
 
@@ -1182,56 +1166,98 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
     </section>"""
 
 
-def render_top3_spotlight_strip(deals: List[Dict[str, Any]]) -> str:
-    """Render Wirecutter-style Top 3 Must-Buy Picks spotlight strip."""
-    if not deals or len(deals) < 3:
-        return ""
+def select_top3_picks(deals: List[Dict[str, Any]], active_category: Optional[str] = None) -> List[tuple]:
+    """Select up to 3 distinct Top Must-Buy Picks scoped to active_category."""
+    eligible = [
+        d for d in deals
+        if d.get("asin")
+        and (d.get("effective_price") or d.get("list_price") or 0) > 0
+        and not _ssg_is_placeholder_title(d.get("title") or "")
+        and d.get("image_url")
+        and "/images/P/" not in str(d.get("image_url"))
+    ]
+    if active_category and active_category != "all":
+        cat_filtered = [
+            d for d in eligible
+            if str(d.get("category") or "").lower() == active_category.lower()
+        ]
+        if len(cat_filtered) >= 3:
+            eligible = cat_filtered
 
-    shareable = [d for d in deals if d.get("is_loot") or _disc(d) >= 35]
-    pool = shareable or list(deals)
+    if len(eligible) < 3:
+        return []
+
+    shareable = [d for d in eligible if d.get("is_loot") or _disc(d) >= 35]
+    pool = shareable or list(eligible)
     pick1 = sorted(pool, key=visitor_rank, reverse=True)[0]
 
-    under_300 = [d for d in deals if (d.get("effective_price") or 999999) <= 299 and d != pick1]
-    if under_300:
-        pick2 = sorted(under_300, key=lambda d: (d.get("effective_discount_pct") or 0, -(d.get("effective_price") or 0)), reverse=True)[0]
+    under_499 = [d for d in eligible if (d.get("effective_price") or 999999) <= 499 and d.get("asin") != pick1.get("asin")]
+    if under_499:
+        pick2 = sorted(under_499, key=lambda d: (d.get("effective_discount_pct") or 0, -(d.get("effective_price") or 0)), reverse=True)[0]
     else:
-        rem = [d for d in deals if d != pick1]
-        pick2 = sorted(rem, key=lambda d: (d.get("effective_price") or 999999))[0] if rem else deals[0]
+        rem = [d for d in eligible if d.get("asin") != pick1.get("asin")]
+        pick2 = sorted(rem, key=visitor_rank, reverse=True)[0] if rem else eligible[0]
 
-    coupon_deals = [d for d in deals if ((d.get("coupon_discount") or 0) > 0 or d.get("coupon_text")) and d not in (pick1, pick2)]
+    p2_price = int(pick2.get("effective_price") or pick2.get("list_price") or 0)
+    p2_ribbon = "🪙 #1 STEAL UNDER ₹199" if p2_price <= 199 else ("🪙 #1 STEAL UNDER ₹499" if p2_price <= 499 else "🔥 #2 TRENDING VALUE PICK")
+
+    picked_ids = {pick1.get("asin"), pick2.get("asin")}
+    coupon_deals = [
+        d for d in eligible
+        if ((d.get("coupon_discount") or 0) > 0 or d.get("coupon_text"))
+        and d.get("asin") not in picked_ids
+    ]
     if coupon_deals:
         pick3 = coupon_deals[0]
+        p3_ribbon = "🎟️ #1 HIDDEN COUPON PICK"
     else:
-        rem2 = [d for d in deals if d not in (pick1, pick2)]
-        pick3 = sorted(rem2, key=lambda d: (d.get("effective_discount_pct") or 0), reverse=True)[0] if rem2 else deals[0]
+        rem2 = [d for d in eligible if d.get("asin") not in picked_ids]
+        pick3 = sorted(rem2, key=visitor_rank, reverse=True)[0] if rem2 else eligible[0]
+        p3_ribbon = "⚡ #3 LOWEST PRICE DROP"
 
-    picks = [
+    return [
         ("🏆 #1 TOP VALUE DEAL", pick1),
-        ("🪙 #1 Steal Under ₹199", pick2),
-        ("🎟️ #1 HIDDEN COUPON PICK", pick3),
+        (p2_ribbon, pick2),
+        (p3_ribbon, pick3),
     ]
 
+
+def render_top3_spotlight_strip(deals: List[Dict[str, Any]], active_category: Optional[str] = None) -> str:
+    """Render Wirecutter-style Top 3 Must-Buy Picks spotlight strip."""
+    picks = select_top3_picks(deals, active_category=active_category)
+    if not picks:
+        return ""
+
     cards_html = []
-    svg_placeholder = "data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\' viewBox=\'0 0 120 120\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'50%\' font-size=\'32\' text-anchor=\'middle\' dominant-baseline=\'middle\'>⚡</text></svg>"
+    svg_placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg=="
+    img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
 
     for ribbon, d in picks:
-        asin = d.get("asin") or ""
+        asin = html_lib.escape(str(d.get("asin") or ""))
         title = html_lib.escape(html_lib.unescape(str(d.get("title") or "Amazon Deal")).strip())
-        eff_price = d.get("effective_price") or d.get("list_price") or 0
-        mrp = d.get("mrp") or 0
-        disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
-        img = html_lib.escape(str(d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"))
+        eff_price = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
+        raw_mrp = int(round(float(d.get("mrp") or 0)))
+        raw_disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+        if _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, d.get("mrp_verified")):
+            mrp = 0
+            disc = 0
+        else:
+            mrp = raw_mrp
+            disc = raw_disc if raw_disc > 0 else int(round(((mrp - eff_price) / mrp) * 100))
+
+        raw_img = str(d.get("image_url") or "")
+        img = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img)
         aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3"
         deal_url = f"/deal/{asin}.html"
 
-        mrp_str = f'<span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹{mrp:,}</span>' if (mrp and mrp > eff_price) else ""
-        disc_str = f'<span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">{disc}% OFF</span>' if disc > 0 else ""
+        mrp_str = f'<span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹{mrp:,}</span>' if (mrp > eff_price) else ""
+        disc_str = f'<span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">{disc}% OFF</span>' if (mrp > eff_price and disc > 0) else ""
 
-        cards_html.append(f'''        <div class="spotlight-mini-card">
+        cards_html.append(f'''        <div class="spotlight-mini-card" data-asin="{asin}">
           <div class="spotlight-ribbon">{ribbon}</div>
           <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
             <a href="{aff_url}" target="_blank" rel="sponsored noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
-              <img src="{img}" alt="{title}" style="max-height:60px; max-width:60px; object-fit:contain;" loading="lazy" onerror="this.src=\'{svg_placeholder}\';">
+              <img src="{img}" alt="{title}" data-asin="{asin}" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">
             </a>
             <div style="flex:1; min-width:0;">
               <a href="{aff_url}" target="_blank" rel="sponsored noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
@@ -1245,8 +1271,9 @@ def render_top3_spotlight_strip(deals: List[Dict[str, Any]]) -> str:
             </div>
           </div>
           <div style="display:flex; gap:8px;">
-            <a href="{aff_url}" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">🛒 Grab Now ↗</a>
-            <a href="{deal_url}" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
+            <a href="{aff_url}" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
+            <button type="button" class="btn-price-alert" data-asin="{asin}" data-title="{title}" data-price="{eff_price}" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
+            <a href="{deal_url}" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
           </div>
         </div>''')
 
@@ -1315,14 +1342,12 @@ def generate_page_html(
     init_filter = page_cfg.get("initial_filter")
     init_max_price = page_cfg.get("initial_max_price")
 
-    # Ensure Electronics pill exists
     if 'data-category="Electronics & Audio"' not in html_out and '<button class="cat-pill active" data-category="all">All Categories</button>' in html_out:
         html_out = html_out.replace(
             '<button class="cat-pill active" data-category="all">All Categories</button>',
             '<button class="cat-pill active" data-category="all">All Categories</button>\n        <button class="cat-pill" data-category="Home & Kitchen">🏠 Home & Kitchen</button>\n        <button class="cat-pill" data-category="Personal Care & Grocery">🧴 Beauty &amp; Essentials</button>\n        <button class="cat-pill" data-category="Fashion & Footwear">👕 Fashion</button>\n        <button class="cat-pill" data-category="Electronics & Audio">⚡ Electronics</button>'
         )
 
-    # Reset active on category pills
     html_out = re.sub(r'class="cat-pill active"', 'class="cat-pill"', html_out)
     slug_to_cat = {
         "all": "all",
@@ -1335,7 +1360,6 @@ def generate_page_html(
     target_cat = slug_to_cat.get(cat_slug, "all") if cat_slug else "all"
     html_out = html_out.replace(f'class="cat-pill" data-category="{target_cat}"', f'class="cat-pill active" data-category="{target_cat}"')
 
-    # Reset and set active filter tab
     html_out = re.sub(r'class="filter-tab active"', 'class="filter-tab"', html_out)
     html_out = re.sub(r'class="filter-tab loot-tab active"', 'class="filter-tab loot-tab"', html_out)
     if init_filter == "loot":
@@ -1345,14 +1369,28 @@ def generate_page_html(
     else:
         html_out = html_out.replace('class="filter-tab" data-tab="all"', 'class="filter-tab active" data-tab="all"')
 
-    # Reset and set active price pill
     if init_max_price is not None:
         html_out = re.sub(r'class="price-pill active"', 'class="price-pill"', html_out)
         html_out = html_out.replace(f'class="price-pill" data-price="{init_max_price}"', f'class="price-pill active" data-price="{init_max_price}"')
 
-    # 6. Inject deals inside #dealsGrid
+    # 6. Select Top 3 Spotlight Picks (category-scoped) & deduplicate their ASINs from the main grid
+    top3_pool = page_deals if target_cat != "all" else (all_deals or page_deals)
+    top3_picks = select_top3_picks(top3_pool, active_category=target_cat)
+    top3_asins = {d.get("asin") for _, d in top3_picks if d.get("asin")}
+
+    if page_cfg.get("filename") == "index.html":
+        deduped_grid_deals = [d for d in page_deals if d.get("asin") not in top3_asins]
+        if not deduped_grid_deals:
+            deduped_grid_deals = page_deals
+    else:
+        deduped_grid_deals = page_deals
+
     page_subtag = page_cfg.get("subtag")
-    cards_html = "\n".join(render_deal_card_html(d, idx, subtag=page_subtag) for idx, d in enumerate(page_deals))
+    cards_html = "\n".join(
+        card_html
+        for idx, d in enumerate(deduped_grid_deals)
+        if (card_html := render_deal_card_html(d, idx, subtag=page_subtag))
+    )
     html_out = re.sub(
         r'(<div\s+id=["\']dealsGrid["\'][^>]*>).*?(</div>\s*<!--\s*Empty State)',
         rf'\g<1>\n{cards_html}\n    \g<2>',
@@ -1363,7 +1401,7 @@ def generate_page_html(
 
     # Inject Wirecutter Top 3 Spotlight Strip above #dealsGrid on index.html
     if page_cfg.get("filename") == "index.html" and page_deals:
-        top3_html = render_top3_spotlight_strip(all_deals or page_deals)
+        top3_html = render_top3_spotlight_strip(top3_pool, active_category=target_cat)
         if '<section id="top3SpotlightStrip"' in html_out:
             html_out = re.sub(
                 r'(?:\s*<!--\s*Wirecutter-Style[^\n]*-->)*\s*<section\s+id=["\']top3SpotlightStrip["\'][^>]*>.*?</section>',
@@ -1405,9 +1443,9 @@ def generate_page_html(
         )
 
     # 7. Visible count
-    html_out = re.sub(r'(<span\s+id=["\']visibleCount["\']\s+class=["\']font-bold["\']>)[^<]*(</span>)', f'\\g<1>{len(page_deals)}\\g<2>', html_out)
+    html_out = re.sub(r'(<span\s+id=["\']visibleCount["\']\s+class=["\']font-bold["\']>)[^<]*(</span>)', f'\\g<1>{len(deduped_grid_deals)}\\g<2>', html_out)
 
-    # 8. Ensure comprehensive footer links (Category + Price Stores + RSS)
+    # 8. Ensure comprehensive footer links & verbatim Amazon Associate disclosure
     if 'footer-stores' not in html_out:
         store_links_block = '''
         <div class="footer-links footer-stores" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px;">
@@ -1420,7 +1458,6 @@ def generate_page_html(
         </div>'''
         html_out = re.sub(r'(<div class="footer-links">.*?</div>)', r'\g<1>' + store_links_block, html_out, count=1, flags=re.DOTALL)
 
-    # Ensure home.html is in footer links
     if '<a href="/home.html"' not in html_out:
         html_out = html_out.replace(
             '<a href="/electronics.html" class="footer-link">⚡ Electronics</a>',
@@ -1430,6 +1467,14 @@ def generate_page_html(
         html_out = html_out.replace(
             '<a href="/grocery.html" class="footer-link">🧴 Grocery</a>',
             '<a href="/grocery.html" class="footer-link">🧴 Grocery</a>\n          <a href="/beauty.html" class="footer-link">💄 Beauty & Grooming</a>'
+        )
+
+    if "As an Amazon Associate I earn from qualifying purchases." not in html_out:
+        html_out = re.sub(
+            r'(<div class="footer-disclosure">\s*<p><i>)',
+            r'\g<1>As an Amazon Associate I earn from qualifying purchases. ',
+            html_out,
+            count=1
         )
 
     # 9. Clean any existing window.INITIAL_* scripts
@@ -1469,17 +1514,32 @@ def render_product_page_html(
     Includes Keepa price history chart, price waterfall, how-to-claim checklist, and rich Product JSON-LD schema.
     """
     asin = html_lib.escape(str(deal.get("asin") or ""))
-    raw_title = deal.get("title") or f"Amazon Deal ({asin})"
+    raw_title = html_lib.unescape(str(deal.get("title") or "")).strip()
+    if _ssg_is_placeholder_title(raw_title):
+        raw_title = f"Verified Deal on Amazon India ({asin})"
     title = html_lib.escape(raw_title)
-    eff_price = deal.get("effective_price") or deal.get("list_price") or 0
-    mrp = deal.get("mrp") or 0
-    disc_pct = deal.get("effective_discount_pct") or deal.get("discount_pct") or 0
-    savings_inr = deal.get("savings_inr") or (max(0, mrp - eff_price) if mrp > eff_price else 0)
+    eff_price = int(round(float(deal.get("effective_price") or deal.get("list_price") or 0)))
+    raw_mrp = int(round(float(deal.get("mrp") or 0)))
+    raw_disc = int(round(float(deal.get("effective_discount_pct") or deal.get("discount_pct") or 0)))
+    if _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, deal.get("mrp_verified")):
+        mrp = 0
+        disc_pct = 0
+        savings_inr = 0
+    else:
+        mrp = raw_mrp
+        disc_pct = raw_disc if raw_disc > 0 else int(round(((mrp - eff_price) / mrp) * 100))
+        savings_inr = max(0, mrp - eff_price)
+
     buy_conf = deal.get("buy_confidence") or 75
     brand = html_lib.escape(str(deal.get("brand") or deal.get("category") or "Amazon"))
     category = html_lib.escape(str(deal.get("category") or "Electronics & Audio"))
-    rating = deal.get("rating") or 4.3
-    review_count = deal.get("review_count") or 150
+
+    raw_rating = deal.get("rating")
+    raw_reviews = deal.get("review_count")
+    has_verified_rating = not _ssg_is_synthetic_rating(raw_rating, raw_reviews, deal.get("rating_verified"))
+    rating = float(raw_rating) if has_verified_rating else None
+    review_count = int(raw_reviews) if has_verified_rating else None
+
     is_expired = bool(deal.get("is_expired") or deal.get("status") == "expired")
 
     if deal.get("base_affiliate_url"):
@@ -1499,7 +1559,6 @@ def render_product_page_html(
             raw_aff = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-seo"
     affiliate_url = html_lib.escape(raw_aff)
 
-    # 1-Click Web-to-Telegram Tracking URL
     bot_username = os.getenv("TELEGRAM_BOT_USERNAME", "DealDash_ai_Bot").lstrip("@")
     target_price = max(1, int(eff_price * 0.90))
     raw_title_clean = re.sub(r"[^\w\s-]", "", str(deal.get("title") or "deal")).strip()
@@ -1507,19 +1566,20 @@ def render_product_page_html(
     cat_slug = str(deal.get("category") or "general").lower()[:12]
     track_telegram_url = f"https://t.me/{bot_username}?start=track_{cat_slug}_{target_price}_{kw_slug}"
 
-    image_url = html_lib.escape(str(deal.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"))
+    svg_placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg=="
+    raw_img = str(deal.get("image_url") or "")
+    image_url = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img)
     canonical = f"https://bharatbazaro.com/deal/{asin}.html"
 
-    page_title = f"{raw_title} — ₹{eff_price:,} ({disc_pct}% OFF) Lowest Price & Keepa Price History India | BharatBazaro"
-    meta_desc = f"Buy {raw_title} at ₹{eff_price:,} (MRP ₹{mrp:,}, Save ₹{savings_inr:,}) on Amazon India. Check 90-day Keepa price history chart, BuyHatke confidence score ({buy_conf}%), and hidden on-page coupons."
+    disc_title_part = f" ({disc_pct}% OFF)" if disc_pct > 0 else ""
+    page_title = f"{raw_title} — ₹{eff_price:,}{disc_title_part} Lowest Price & Keepa Price History India | BharatBazaro"
+    meta_desc = f"Buy {raw_title} at ₹{eff_price:,} on Amazon India. Check 90-day Keepa price history chart, BuyHatke confidence score ({buy_conf}%), and hidden on-page coupons."
 
     keepa_chart_url = f"https://graph.keepa.com/pricehistory.png?asin={asin}&domain=in&salesrank=1&range=90"
 
     hist_min = deal.get("historical_min") or eff_price
-    hist_avg = deal.get("historical_avg") or (int(eff_price * 1.18) if mrp <= eff_price else int((mrp + eff_price) / 2))
-    hist_max = deal.get("historical_max") or max(mrp, eff_price)
+    hist_avg = deal.get("historical_avg") or (mrp if mrp > eff_price else eff_price)
 
-    # Expired deal banner
     expired_banner_html = ""
     if is_expired:
         expired_banner_html = '''
@@ -1528,29 +1588,21 @@ def render_product_page_html(
       <p style="color: #cbd5e1; margin-top: 4px; font-size: 0.95rem;">This deal has ended or sold out. See top active alternatives below ranked by Expected Profit!</p>
     </div>'''
 
-    # Strict All-Time Low Gatekeeping
     real_deal_score = calculate_dynamic_deal_score(deal)
     strict_atl = is_strict_all_time_low(deal)
 
-    # Badges
-    badges = []
+    # Single primary badge
     if is_expired:
-        badges.append('<span class="badge-tag badge-expired" style="background: #ef4444; color: #fff;">⚠️ EXPIRED</span>')
-    if strict_atl and (disc_pct >= 35 or deal.get("is_loot") or deal.get("lowest_badge") == "ALL-TIME LOW"):
-        badges.append('<span class="badge-tag badge-loot" style="background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; font-weight: 800;">🔥 LOOT / ALL-TIME LOW</span>')
-    elif strict_atl:
-        badges.append('<span class="badge-tag badge-drop">📉 ALL-TIME LOW</span>')
+        badges_html = '<span class="badge-tag badge-expired" style="background: #ef4444; color: #fff;">⚠️ EXPIRED</span>'
+    elif strict_atl and (disc_pct >= 35 or deal.get("is_loot")):
+        badges_html = '<span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>'
     elif deal.get("is_loot"):
-        badges.append('<span class="badge-tag badge-loot">🚨 LOOT ALERT</span>')
-    elif deal.get("is_further_drop"):
-        badges.append('<span class="badge-tag badge-further">🔥 FURTHER DROP</span>')
-    if deal.get("brand_tier") == "tier1":
-        badges.append('<span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>')
-    if deal.get("posted_to_telegram"):
-        badges.append('<span class="badge-tag badge-telegram">📲 Featured on Telegram</span>')
-    badges_html = " ".join(badges)
+        badges_html = '<span class="badge-tag badge-loot">🚨 LOOT ALERT</span>'
+    elif deal.get("brand_tier") == "tier1":
+        badges_html = '<span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>'
+    else:
+        badges_html = '<span class="badge-tag badge-drop">✓ VERIFIED DEAL</span>'
 
-    # Coupon Claim & Copy Coupon Button HTML
     coupon_claim_html = ""
     promo_code = deal.get("promo_code") or deal.get("coupon_code")
     copy_coupon_btn_html = ""
@@ -1558,7 +1610,7 @@ def render_product_page_html(
         clean_promo = html_lib.escape(str(promo_code))
         copy_coupon_btn_html = f'''
         <button class="btn-copy-coupon-fast" onclick="copyCouponAndOpen('{clean_promo}', '{affiliate_url}', '{asin}')" title="Click to copy promo code and open Amazon deal">
-          <span>✂️ COPY CODE & OPEN AMAZON/FLIPKART ↗</span>
+          <span>✂️ COPY CODE &amp; VIEW DEAL ON AMAZON ↗</span>
         </button>'''
         coupon_claim_html = f'''
         <div class="coupon-claim-banner" style="margin: 16px 0; padding: 12px 16px; border-radius: 12px; background: rgba(16, 185, 129, 0.12); border: 1px dashed #10b981; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
@@ -1579,7 +1631,38 @@ def render_product_page_html(
               <span style="color: #34d399; font-weight: 600;">How to claim coupon: Tick <b>"{html_lib.escape(str(c_label))}"</b> checkbox on Amazon India product page before adding to cart.</span>
             </div>'''
 
-    # Structured Data (JSON-LD)
+    product_ld: Dict[str, Any] = {
+        "@type": "Product",
+        "@id": f"{canonical}#product",
+        "name": raw_title,
+        "image": raw_img if (raw_img and "/images/P/" not in raw_img) else "https://bharatbazaro.com/og-banner.png",
+        "description": meta_desc,
+        "sku": asin,
+        "brand": {
+            "@type": "Brand",
+            "name": brand
+        },
+        "offers": {
+            "@type": "Offer",
+            "url": affiliate_url,
+            "priceCurrency": "INR",
+            "price": str(eff_price),
+            "priceValidUntil": str(deal.get("expires_at") or "2026-12-31")[:10],
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": "https://schema.org/Discontinued" if is_expired else "https://schema.org/InStock",
+            "seller": {
+                "@type": "Organization",
+                "name": "Amazon India"
+            }
+        }
+    }
+    if has_verified_rating and rating and review_count:
+        product_ld["aggregateRating"] = {
+            "@type": "AggregateRating",
+            "ratingValue": f"{rating:.1f}",
+            "reviewCount": str(review_count)
+        }
+
     schema_data = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1621,44 +1704,16 @@ def render_product_page_html(
                     }
                 ]
             },
-            {
-                "@type": "Product",
-                "@id": f"{canonical}#product",
-                "name": raw_title,
-                "image": image_url,
-                "description": meta_desc,
-                "sku": asin,
-                "brand": {
-                    "@type": "Brand",
-                    "name": brand
-                },
-                "aggregateRating": {
-                    "@type": "AggregateRating",
-                    "ratingValue": str(rating),
-                    "reviewCount": str(review_count)
-                },
-                "offers": {
-                    "@type": "Offer",
-                    "url": affiliate_url,
-                    "priceCurrency": "INR",
-                    "price": str(eff_price),
-                    "priceValidUntil": str(deal.get("expires_at") or "2026-12-31")[:10],
-                    "itemCondition": "https://schema.org/NewCondition",
-                    "availability": "https://schema.org/Discontinued" if is_expired else "https://schema.org/InStock",
-                    "seller": {
-                        "@type": "Organization",
-                        "name": "Amazon India" if "amazon" in brand.lower() or "amazon" in affiliate_url.lower() else brand
-                    }
-                }
-            }
+            product_ld
         ]
     }
     schema_json = json.dumps(schema_data, indent=2, ensure_ascii=False)
 
-    # Related Deals / Alternatives Cards HTML (rank by Expected Profit)
     active_alternatives = [
         d for d in related_deals
-        if not (d.get("is_expired") or d.get("status") == "expired") and str(d.get("asin") or d.get("canonical_id") or d.get("id")) != asin
+        if not (d.get("is_expired") or d.get("status") == "expired")
+        and str(d.get("asin") or d.get("canonical_id") or d.get("id")) != asin
+        and not _ssg_is_placeholder_title(d.get("title") or "")
     ]
     try:
         from dealbot.profit_ranker import compute_expected_profit
@@ -1674,9 +1729,11 @@ def render_product_page_html(
     except Exception as exc:
         logger.debug("Failed sorting alternatives by profit: %s", exc)
 
-    alternatives_to_show = active_alternatives[:4] if is_expired else (active_alternatives[:6] or related_deals[:6])
+    alternatives_to_show = active_alternatives[:4] if is_expired else active_alternatives[:6]
     related_cards_html = "\n".join(render_deal_card_html(d, idx + 3) for idx, d in enumerate(alternatives_to_show))
     section_title = "🔥 Top Active Alternatives (Ranked by Expected Profit)" if is_expired else "🔥 Related Live Amazon Loot Deals"
+
+    live_total_count = stats.get("total_live_deals") or stats.get("total_all_deals") or max(1, len(related_deals) + 1)
 
     if is_expired:
         primary_cta_html = '''<a href="#alternatives" class="btn btn-secondary btn-lg" style="display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.15rem; font-weight: 800; padding: 16px 24px; text-decoration: none; text-align: center; border-radius: 12px; background: #475569; color: #fff;">
@@ -1690,30 +1747,46 @@ def render_product_page_html(
         go_url = f"/go/{asin}?channel=deal_page"
         go_sticky_url = f"/go/{asin}?channel=deal_page_sticky"
         primary_cta_html = f'''<a href="{go_url}" target="_blank" rel="sponsored noopener" onclick="if(navigator.sendBeacon){{navigator.sendBeacon('/api/track-click', JSON.stringify({{asin:'{asin}', price:{eff_price}, subtag:'bb-deal-page'}}));}}" class="btn btn-primary btn-lg" style="display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.2rem; font-weight: 800; padding: 18px 24px; text-decoration: none; text-align: center; border-radius: 12px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);">
-            <span>🛒 Grab Deal on Amazon.in @ ₹{eff_price:,} ↗</span>
+            <span>View Deal on Amazon ↗</span>
           </a>'''
         claim_btn_html = f'''<a href="{go_url}" target="_blank" rel="sponsored noopener" onclick="if(navigator.sendBeacon){{navigator.sendBeacon('/api/track-click', JSON.stringify({{asin:'{asin}', price:{eff_price}, subtag:'bb-deal-page'}}));}}" class="btn btn-primary btn-lg" style="display: inline-block; font-size: 1.15rem; font-weight: 800; padding: 16px 36px; text-decoration: none; border-radius: 12px; background: linear-gradient(135deg, #10b981, #059669); color: #fff;">
-          <span>🛒 Grab Deal on Amazon.in @ ₹{eff_price:,} ↗</span>
+          <span>View Deal on Amazon ↗</span>
         </a>'''
+        sticky_mrp_html = f'<span style="font-size: 0.8rem; text-decoration: line-through; color: var(--text-muted);">₹{mrp:,}</span>' if mrp > eff_price else ""
+        sticky_disc_html = f'<span style="font-size: 0.72rem; font-weight: 700; color: #f87171;">{disc_pct}% OFF</span>' if (mrp > eff_price and disc_pct > 0) else ""
         mobile_sticky_bar_html = f'''
-  <!-- Mobile Sticky Bottom Buy Bar (85%+ Mobile Traffic) -->
+  <!-- Mobile Sticky Bottom Buy Bar -->
   <aside class="mobile-sticky-buy-bar" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px); border-top: 1px solid rgba(255, 255, 255, 0.12); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 -4px 20px rgba(0,0,0,0.5);">
     <div style="display: flex; flex-direction: column;">
       <div style="display: flex; align-items: baseline; gap: 6px;">
         <span style="font-size: 1.25rem; font-weight: 800; color: #34d399; font-family: var(--font-mono);">₹{eff_price:,}</span>
-        <span style="font-size: 0.8rem; text-decoration: line-through; color: var(--text-muted);">₹{mrp:,}</span>
+        {sticky_mrp_html}
       </div>
-      <span style="font-size: 0.72rem; font-weight: 700; color: #f87171;">{disc_pct}% OFF</span>
+      {sticky_disc_html}
     </div>
     <div style="display: flex; gap: 8px;">
       <a href="{track_telegram_url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="padding: 8px 12px; font-size: 0.82rem; font-weight: 700; border-color: #38bdf8; color: #38bdf8; text-decoration: none; border-radius: 8px; white-space: nowrap;">
-        <span>🔔 Track</span>
+        <span>🔔 Set Price Alert</span>
       </a>
       <a href="{go_sticky_url}" target="_blank" rel="sponsored noopener" onclick="if(navigator.sendBeacon){{navigator.sendBeacon('/api/track-click', JSON.stringify({{asin:'{asin}', price:{eff_price}, subtag:'bb-sticky'}}));}}" class="btn btn-primary btn-sm" style="padding: 10px 18px; font-size: 0.95rem; font-weight: 800; border-radius: 8px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; text-decoration: none; box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4); white-space: nowrap;">
-        <span>🛒 Grab Deal on Amazon ↗</span>
+        <span>View Deal on Amazon ↗</span>
       </a>
     </div>
   </aside>'''
+
+    rating_header_html = (
+        f'<span style="color: #fbbf24; font-weight: 700; font-size: 0.9rem;">⭐ {rating:.1f} <span style="color: var(--text-muted); font-size: 0.8rem;">({review_count:,} reviews)</span></span>'
+        if (has_verified_rating and rating and review_count)
+        else ""
+    )
+    mrp_detail_html = f'<span class="original-mrp" style="font-size: 1.2rem; text-decoration: line-through; color: var(--text-muted);">₹{mrp:,}</span>' if mrp > eff_price else ""
+    disc_detail_html = f'<span class="discount-badge" style="background: #ef4444; color: #fff; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 0.95rem;">{disc_pct}% OFF</span>' if (mrp > eff_price and disc_pct > 0) else ""
+    savings_detail_html = (
+        f'<div class="savings-line" style="margin-top: 8px; color: #38bdf8; font-weight: 700; font-size: 1rem;">🎉 You save ₹{savings_inr:,} off verified MRP!</div>'
+        if savings_inr > 0
+        else ""
+    )
+    img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
 
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -1780,7 +1853,7 @@ def render_product_page_html(
           <span>💬 Join WhatsApp</span>
         </a>
         <a href="/" class="btn btn-outline btn-sm">
-          <span>🌐 Browse All Deals</span>
+          <span>← Back to All {live_total_count} Live Deals</span>
         </a>
       </div>
     </div>
@@ -1803,7 +1876,7 @@ def render_product_page_html(
           <div style="position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; z-index: 2;">
             {badges_html}
           </div>
-          <img src="{image_url}" alt="{title}" style="max-width: 100%; max-height: 380px; object-fit: contain; border-radius: var(--radius-md);" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){{this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'45%\' font-size=\'48\' text-anchor=\'middle\' dominant-baseline=\'middle\'>⚡</text><text x=\'50%\' y=\'72%\' font-size=\'13\' font-weight=\'bold\' fill=\'%2364748b\' text-anchor=\'middle\' font-family=\'sans-serif\'>Amazon Verified Deal</text></svg>';}}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'45%\' font-size=\'48\' text-anchor=\'middle\' dominant-baseline=\'middle\'>⚡</text><text x=\'50%\' y=\'72%\' font-size=\'13\' font-weight=\'bold\' fill=\'%2364748b\' text-anchor=\'middle\' font-family=\'sans-serif\'>Amazon Verified Deal</text></svg>';">
+          <img src="{image_url}" alt="{title}" data-asin="{asin}" style="max-width: 100%; max-height: 380px; object-fit: contain; border-radius: var(--radius-md);" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">
         </div>
         <div style="margin-top: 16px; font-size: 0.82rem; color: var(--text-muted);">
           Amazon ASIN: <code style="color: var(--color-cyan); font-family: var(--font-mono);">{asin}</code> · Brand: <b>{brand}</b>
@@ -1815,11 +1888,7 @@ def render_product_page_html(
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;">
           <div style="display: flex; align-items: center; gap: 12px;">
             <span class="brand-chip">{brand}</span>
-            <span style="color: #fbbf24; font-weight: 700; font-size: 0.9rem;">⭐ {rating} <span style="color: var(--text-muted); font-size: 0.8rem;">({review_count:,} reviews)</span></span>
-          </div>
-          <div class="bb-live-viewers" data-seed="{asin}">
-            <span class="bb-pulse-dot"></span>
-            <span>👀 <b class="bb-viewers-count">14</b> people viewing this deal right now</span>
+            {rating_header_html}
           </div>
         </div>
 
@@ -1827,23 +1896,15 @@ def render_product_page_html(
           {title}
         </h1>
 
-        <!-- Urgency Flash Sale Countdown Bar -->
-        <div class="bb-urgency-flash-bar">
-          <span>⏳ Flash Deal Ends in: <b class="bb-countdown-time">02h : 14m : 35s</b></span>
-          <span class="claim-pill">🔥 82% Claimed</span>
-        </div>
-
         <!-- Price Waterfall Card -->
         <div class="price-waterfall-box" style="margin-bottom: 20px; padding: 20px; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-card); border-radius: var(--radius-lg);">
           <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px;">Verified Effective Deal Price</div>
           <div class="price-main-row" style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;">
             <span class="effective-price" style="font-size: 2.2rem; font-weight: 800; color: #34d399; font-family: var(--font-mono);">₹{eff_price:,}</span>
-            <span class="original-mrp" style="font-size: 1.2rem; text-decoration: line-through; color: var(--text-muted);">₹{mrp:,}</span>
-            <span class="discount-badge" style="background: #ef4444; color: #fff; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 0.95rem;">{disc_pct}% OFF</span>
+            {mrp_detail_html}
+            {disc_detail_html}
           </div>
-          <div class="savings-line" style="margin-top: 8px; color: #38bdf8; font-weight: 700; font-size: 1rem;">
-            🎉 You save ₹{savings_inr:,} on this purchase!
-          </div>
+          {savings_detail_html}
         </div>
 
         {coupon_claim_html}
@@ -1858,7 +1919,7 @@ def render_product_page_html(
             <div style="height: 100%; width: {buy_conf}%; background: linear-gradient(90deg, #10b981, #06b6d4); border-radius: 999px;"></div>
           </div>
           <div style="margin-top: 8px; font-size: 0.8rem; color: var(--text-secondary);">
-            Evaluated across price history, coupon availability, brand reliability & review ratings.
+            Evaluated across price history, coupon availability &amp; brand reliability.
           </div>
         </div>
 
@@ -1868,13 +1929,13 @@ def render_product_page_html(
           {primary_cta_html}
           <div style="display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap;">
             <a href="{track_telegram_url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px; border-color: #38bdf8; color: #38bdf8; font-weight: 700;">
-              <span>🔔 Track on Telegram</span>
+              <span>🔔 Set Price Alert</span>
             </a>
-            <a href="https://api.whatsapp.com/send?text={html_lib.escape(f'🔥 Unbelievable Amazon Deal! {raw_title} at ₹{eff_price:,} ({disc_pct}% OFF): {canonical}')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px;">
+            <a href="https://api.whatsapp.com/send?text={html_lib.escape(f'🔥 Verified Amazon Deal: {raw_title} at ₹{eff_price:,}: {canonical}')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px;">
               <span>💬 Share WhatsApp</span>
             </a>
             <a href="/" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px;">
-              <span>🌐 All 50+ Live Deals</span>
+              <span>← Back to All {live_total_count} Live Deals</span>
             </a>
           </div>
         </div>
@@ -1886,7 +1947,7 @@ def render_product_page_html(
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
         <div>
           <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">
-            📈 90-Day Amazon Price History & Keepa Verification
+            📈 90-Day Amazon Price History &amp; Keepa Verification
           </h2>
           <p style="font-size: 0.88rem; color: var(--text-secondary);">
             Automated verification confirms whether this price drop is a genuine all-time low.
@@ -1916,12 +1977,12 @@ def render_product_page_html(
     <!-- How to Claim Checklist -->
     <section style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-xl); padding: 32px; margin-bottom: 40px;">
       <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 16px;">
-        💡 How to Claim this Loot Deal & Avoid Price Spikes
+        💡 How to Claim this Deal &amp; Avoid Price Spikes
       </h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
         <div style="background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: 12px; border: 1px solid var(--border-subtle);">
           <div style="font-size: 1.5rem; margin-bottom: 8px;">1️⃣</div>
-          <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Click Grab Deal</div>
+          <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">View Deal on Amazon</div>
           <div style="font-size: 0.85rem; color: var(--text-secondary);">Click the green Amazon button to open the product directly on Amazon.in.</div>
         </div>
         <div style="background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: 12px; border: 1px solid var(--border-subtle);">
@@ -1937,7 +1998,7 @@ def render_product_page_html(
         <div style="background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: 12px; border: 1px solid var(--border-subtle);">
           <div style="font-size: 1.5rem; margin-bottom: 8px;">4️⃣</div>
           <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Order Immediately</div>
-          <div style="font-size: 0.85rem; color: var(--text-secondary);">Loot deals and price errors sell out quickly or revert to original price.</div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary);">Verified price drops and coupons can expire or revert to original price at any time.</div>
         </div>
       </div>
 
@@ -1953,7 +2014,7 @@ def render_product_page_html(
           {section_title}
         </h2>
         <a href="/" style="color: var(--color-emerald-light); font-weight: 700; font-size: 0.9rem; text-decoration: none;">
-          View All Live Deals →
+          ← Back to All {live_total_count} Live Deals
         </a>
       </div>
       <div class="deals-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
@@ -1968,14 +2029,14 @@ def render_product_page_html(
       <div class="footer-top">
         <div class="footer-brand">
           <span class="brand-logo-small">⚡ Bharat<span class="brand-accent">Bazaro</span></span>
-          <p class="footer-tagline">24/7 AI-Powered Deal Radar & Amazon Price Error Discovery Engine.</p>
+          <p class="footer-tagline">24/7 AI-Powered Deal Radar &amp; Amazon Price Error Discovery Engine.</p>
         </div>
         <div class="footer-links">
           <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" class="footer-link">📢 Telegram Channel</a>
           <a href="https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" class="footer-link">💬 WhatsApp Deals</a>
           <a href="/deals.html" class="footer-link">🔥 Deals</a>
           <a href="/electronics.html" class="footer-link">⚡ Electronics</a>
-          <a href="/home.html" class="footer-link">🏠 Home & Kitchen</a>
+          <a href="/home.html" class="footer-link">🏠 Home &amp; Kitchen</a>
           <a href="/fashion.html" class="footer-link">👗 Fashion</a>
           <a href="/grocery.html" class="footer-link">🛒 Grocery</a>
         </div>
@@ -1990,7 +2051,7 @@ def render_product_page_html(
       </div>
 
       <div class="footer-disclosure">
-        <p><i>#ad Affiliate Disclosure: BharatBazaro.com is a participant in the Amazon Associates Programme, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. Prices, coupons, and product availability are subject to change by Amazon at any moment.</i></p>
+        <p><i>#ad Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. BharatBazaro.com is a participant in the Amazon Associates Programme, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. Prices, coupons, and product availability are subject to change by Amazon at any moment.</i></p>
       </div>
 
       <div class="footer-bottom">

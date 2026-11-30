@@ -10,6 +10,7 @@ import resolveUrlHandler from './api/resolve-url.js';
 import trackClickHandler from './api/track-click.js';
 import sitemapHandler from './api/sitemap.js';
 import upsertDealHandler from './api/internal/deals/upsert.js';
+import priceAlertsHandler from './api/price-alerts.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,6 +49,7 @@ app.all('/api/chat', wrapHandler(chatHandler));
 app.all('/api/track-click', wrapHandler(trackClickHandler));
 app.all('/api/sitemap', wrapHandler(sitemapHandler));
 app.all('/api/internal/deals/upsert', wrapHandler(upsertDealHandler));
+app.all('/api/price-alerts', wrapHandler(priceAlertsHandler));
 app.get(['/go/:asin', '/go'], wrapHandler(goHandler));
 app.get(['/a/:asin', '/a'], wrapHandler(aHandler));
 
@@ -64,7 +66,6 @@ app.get('/terms', (_req, res) => {
 const BLOCKED_PREFIXES = [
   '/api/',
   '/dealbot/',
-  '/decision_models/',
   '/sales-desk/',
   '/scripts/',
   '/tests/',
@@ -87,6 +88,7 @@ const BLOCKED_FILES = new Set([
   '/.gitignore',
   '/.gitattributes',
   '/.vercelignore',
+  '/data/price_alerts.json',
 ]);
 
 app.use((req, res, next) => {

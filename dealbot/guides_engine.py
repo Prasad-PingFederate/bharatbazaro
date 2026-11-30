@@ -309,11 +309,18 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
     }
 
     # Render comparison table
-    table_head = "".join(f"<th style='padding: 10px 14px; text-align: left; background: var(--bg-input); border: 1px solid var(--border-card); font-size: 0.85rem;'>{h}</th>" for h in spec["comparison_headers"])
-    table_rows = "".join(
-        f"<tr>{''.join(f'<td style=\"padding: 10px 14px; border: 1px solid var(--border-card); font-size: 0.85rem;\">{col}</td>' for col in row)}</tr>"
-        for row in spec["comparison_rows"]
+    table_head = "".join(
+        f"<th style='padding: 10px 14px; text-align: left; background: var(--bg-input); border: 1px solid var(--border-card); font-size: 0.85rem;'>{h}</th>"
+        for h in spec["comparison_headers"]
     )
+    row_html_list = []
+    for row in spec["comparison_rows"]:
+        cols_html = "".join(
+            f"<td style='padding: 10px 14px; border: 1px solid var(--border-card); font-size: 0.85rem;'>{col}</td>"
+            for col in row
+        )
+        row_html_list.append(f"<tr>{cols_html}</tr>")
+    table_rows = "".join(row_html_list)
 
     faqs_html = "".join(
         f"""

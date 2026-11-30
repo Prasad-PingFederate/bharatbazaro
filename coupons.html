@@ -1059,24 +1059,24 @@
       <!-- Stats Bar -->
       <div class="stats-grid" id="statsGrid">
         <div class="stat-card" id="statCardLiveDeals" role="button" tabindex="0" title="View all verified live deals">
-          <span class="stat-val" id="statLiveDeals">181</span>
+          <span class="stat-val" id="statLiveDeals">234</span>
           <span class="stat-label">Verified Live Deals</span>
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card loot-stat" id="statCardLoot" role="button" tabindex="0" title="Filter to Loot Alerts">
-          <span class="stat-val" id="statLootCount">77</span>
+          <span class="stat-val" id="statLootCount">87</span>
           <span class="stat-label">🚨 Loot Alerts</span>
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card" id="statCardMaxDiscount" role="button" tabindex="0"
           title="Sort by highest discount percentage">
-          <span class="stat-val" id="statMaxDiscount">89%</span>
+          <span class="stat-val" id="statMaxDiscount">94%</span>
           <span class="stat-label">Max Discount</span>
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card savings-stat" id="statCardSavings" role="button" tabindex="0"
           title="Sort by biggest rupee savings">
-          <span class="stat-val" id="statTotalSavings">₹6.97L</span>
+          <span class="stat-val" id="statTotalSavings">₹7.11L</span>
           <span class="stat-label">Total Savings Live</span>
           <span class="stat-hint">Click to view →</span>
         </div>
@@ -1101,7 +1101,7 @@
         <div class="filter-tabs-scroll">
           <button class="filter-tab" data-tab="all">
             <span>🔥 All Live Deals</span>
-            <span class="tab-count" id="countAll">181</span>
+            <span class="tab-count" id="countAll">234</span>
           </button>
           <button class="filter-tab daily-tab" data-tab="daily_essentials">
             <span>🧴 Daily Essentials &amp; Beauty Steals</span>
@@ -1113,19 +1113,19 @@
           </button>
           <button class="filter-tab drop-tab" data-tab="drops">
             <span>⚡ Today's Price Drops</span>
-            <span class="tab-count" id="countDrops">181</span>
+            <span class="tab-count" id="countDrops">234</span>
           </button>
           <button class="filter-tab loot-tab" data-tab="loot">
             <span>🚨 Loot Alerts</span>
-            <span class="tab-count" id="countLoot">77</span>
+            <span class="tab-count" id="countLoot">87</span>
           </button>
           <button class="filter-tab coupon-tab" data-tab="coupons">
             <span>🎟️ Hidden Coupons</span>
-            <span class="tab-count" id="countCoupons">181</span>
+            <span class="tab-count" id="countCoupons">4</span>
           </button>
           <button class="filter-tab brand-tab" data-tab="tier1">
             <span>🏆 Tier-1 Brands</span>
-            <span class="tab-count" id="countTier1">114</span>
+            <span class="tab-count" id="countTier1">143</span>
           </button>
           <button class="filter-tab watchlist-tab" data-tab="watchlist">
             <span>❤️ Saved Watchlist</span>
@@ -1242,82 +1242,94 @@
     
 
     <!-- Deals Grid Container -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <section id="top3SpotlightStrip" class="top3-spotlight-strip" aria-label="Today's Top 3 Must-Buy Picks">
+      <div class="spotlight-header">
+        <h2 class="spotlight-title">
+          <span>⚡ TODAY'S TOP 3 MUST-BUY PICKS</span>
+        </h2>
+        <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Updated Live from 24/7 AI Radar</span>
+      </div>
+      <div class="spotlight-cards-grid">
+        <div class="spotlight-mini-card" data-asin="B0G82MJ5J8">
+          <div class="spotlight-ribbon">🏆 #1 TOP VALUE DEAL</div>
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+            <a href="https://www.amazon.in/dp/B0G82MJ5J8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
+              <img src="https://m.media-amazon.com/images/I/31f61DFGGlL.jpg" alt="LOOT ALERT: Daylight Liquid Detergent 1L!" data-asin="B0G82MJ5J8" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+            <div style="flex:1; min-width:0;">
+              <a href="https://www.amazon.in/dp/B0G82MJ5J8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
+                LOOT ALERT: Daylight Liquid Detergent 1L!
+              </a>
+              <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹99</span>
+                <span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹499</span>
+                <span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">80% OFF</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="https://www.amazon.in/dp/B0G82MJ5J8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
+            <button type="button" class="btn-price-alert" data-asin="B0G82MJ5J8" data-title="LOOT ALERT: Daylight Liquid Detergent 1L!" data-price="99" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
+            <a href="/deal/B0G82MJ5J8.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
+          </div>
+        </div>
+        <div class="spotlight-mini-card" data-asin="B091CR2FPP">
+          <div class="spotlight-ribbon">🪙 #1 STEAL UNDER ₹499</div>
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+            <a href="https://www.amazon.in/dp/B091CR2FPP?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
+              <img src="https://m.media-amazon.com/images/I/81pOofXuCmL._SL600_.jpg" alt="Portronics Toad 23 Wireless Optical Mouse (2.4GHz with USB Nano Dongle)" data-asin="B091CR2FPP" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+            <div style="flex:1; min-width:0;">
+              <a href="https://www.amazon.in/dp/B091CR2FPP?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
+                Portronics Toad 23 Wireless Optical Mouse (2.4GHz with USB Nano Dongle)
+              </a>
+              <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹299</span>
+                <span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹4,999</span>
+                <span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">94% OFF</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="https://www.amazon.in/dp/B091CR2FPP?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
+            <button type="button" class="btn-price-alert" data-asin="B091CR2FPP" data-title="Portronics Toad 23 Wireless Optical Mouse (2.4GHz with USB Nano Dongle)" data-price="299" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
+            <a href="/deal/B091CR2FPP.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
+          </div>
+        </div>
+        <div class="spotlight-mini-card" data-asin="B08V5Q4X1E">
+          <div class="spotlight-ribbon">⚡ #3 LOWEST PRICE DROP</div>
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+            <a href="https://www.amazon.in/dp/B08V5Q4X1E?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
+              <img src="https://m.media-amazon.com/images/I/41WeWsbQClL._SL600_.jpg" alt="Wipro 16A WiFi Smart Plug with Energy Monitoring (For AC, Geysers)" data-asin="B08V5Q4X1E" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+            <div style="flex:1; min-width:0;">
+              <a href="https://www.amazon.in/dp/B08V5Q4X1E?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
+                Wipro 16A WiFi Smart Plug with Energy Monitoring (For AC, Geysers)
+              </a>
+              <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹899</span>
+                <span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹2,290</span>
+                <span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">61% OFF</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="https://www.amazon.in/dp/B08V5Q4X1E?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
+            <button type="button" class="btn-price-alert" data-asin="B08V5Q4X1E" data-title="Wipro 16A WiFi Smart Plug with Energy Monitoring (For AC, Geysers)" data-price="899" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
+            <a href="/deal/B08V5Q4X1E.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
+          </div>
+        </div>
+      </div>
+    </section>
     <div id="dealsGrid" class="deals-grid" data-anchor="deals-grid">
-      <article class="deal-card is-loot" data-asin="B0BC8P3X64" id="deal-1" data-reels-num="1">
+      <article class="deal-card is-loot" data-asin="B0CYQ4M4N5" id="deal-1" data-reels-num="1">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B0BC8P3X64" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B0BC8P3X64?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/812yiP5iTRL._SL600_.jpg" alt="Amazfit GTR 4 Smart Watch with Bluetooth Calling, 150+ Sports Modes" class="card-img" data-asin="B0BC8P3X64" fetchpriority="high" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Amazfit</span>
-            <div class="rating-chip">
-              <span>⭐ 4.3</span>
-              <span class="reviews-count">(5,800)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B0BC8P3X64?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Amazfit GTR 4 Smart Watch with Bluetooth Calling, 150+ Sports Modes">
-            Amazfit GTR 4 Smart Watch with Bluetooth Calling, 150+ Sports Modes
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0BC8P3X64?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹14,999</span>
-              <span class="original-mrp">₹23,999</span>
-              <span class="discount-badge">38% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹9,000 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹14,999</span>
-              <span class="range-lbl range-now">Now: ₹14,999 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹23,999</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B0BC8P3X64?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B0BC8P3X64" data-title="Amazfit GTR 4 Smart Watch with Bluetooth Calling, 150+ Sports Modes" data-price="14999" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B0BC8P3X64.html" class="btn-chart-deal" data-asin="B0BC8P3X64" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card is-loot" data-asin="B0CYQ4M4N5" id="deal-2" data-reels-num="2">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0CYQ4M4N5" title="Save to Watchlist">
               🤍
             </button>
@@ -1379,13 +1391,81 @@
           </a>
         </div>
       </article>
+      <article class="deal-card " data-asin="B0863TXGM3" id="deal-2" data-reels-num="2">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-drop">⚡ PRICE DROP</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B0863TXGM3" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/61qxva6x7jL._SL600_.jpg" alt="Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones" class="card-img" data-asin="B0863TXGM3" fetchpriority="high" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Sony</span>
+            <div class="rating-chip">
+              <span>⭐ 4.6</span>
+              <span class="reviews-count">(18,400)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones">
+            Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹19,990</span>
+              <span class="original-mrp">₹29,990</span>
+              <span class="discount-badge">33% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹10,000 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹19,990</span>
+              <span class="range-lbl range-now">Now: ₹19,990 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹29,990</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B0863TXGM3" data-title="Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones" data-price="19990" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B0863TXGM3.html" class="btn-chart-deal" data-asin="B0863TXGM3" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
       <article class="deal-card is-loot" data-asin="B008A2796G" id="deal-3" data-reels-num="3">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B008A2796G" title="Save to Watchlist">
               🤍
             </button>
@@ -1453,7 +1533,7 @@
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B091CR2FXY" title="Save to Watchlist">
               🤍
             </button>
@@ -1515,217 +1595,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0BN8H1L7K" id="deal-5" data-reels-num="5">
+      <article class="deal-card is-loot" data-asin="B0FN4K4MPY" id="deal-5" data-reels-num="5">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B0BN8H1L7K" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B0BN8H1L7K?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/51JqazFAMlL._SL600_.jpg" alt="DJI Mini 3 Lightweight and Foldable Camera Drone with 4K HDR Video" class="card-img" data-asin="B0BN8H1L7K" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">DJI</span>
-            <div class="rating-chip">
-              <span>⭐ 4.5</span>
-              <span class="reviews-count">(2,400)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B0BN8H1L7K?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="DJI Mini 3 Lightweight and Foldable Camera Drone with 4K HDR Video">
-            DJI Mini 3 Lightweight and Foldable Camera Drone with 4K HDR Video
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0BN8H1L7K?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹47,990</span>
-              <span class="original-mrp">₹69,990</span>
-              <span class="discount-badge">31% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹22,000 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹47,990</span>
-              <span class="range-lbl range-now">Now: ₹47,990 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹69,990</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B0BN8H1L7K?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B0BN8H1L7K" data-title="DJI Mini 3 Lightweight and Foldable Camera Drone with 4K HDR Video" data-price="47990" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B0BN8H1L7K.html" class="btn-chart-deal" data-asin="B0BN8H1L7K" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card " data-asin="B007X6J876" id="deal-6" data-reels-num="6">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-drop">⚡ PRICE DROP</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B007X6J876" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B007X6J876?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/61XgcIK8NTL._SL600_.jpg" alt="Ray-Ban Erika Round Unisex Sunglasses with 100% UV Protection" class="card-img" data-asin="B007X6J876" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Ray-Ban</span>
-            <div class="rating-chip">
-              <span>⭐ 4.4</span>
-              <span class="reviews-count">(14,200)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B007X6J876?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Ray-Ban Erika Round Unisex Sunglasses with 100% UV Protection">
-            Ray-Ban Erika Round Unisex Sunglasses with 100% UV Protection
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B007X6J876?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹4,990</span>
-              <span class="original-mrp">₹7,290</span>
-              <span class="discount-badge">32% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹2,300 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹4,990</span>
-              <span class="range-lbl range-now">Now: ₹4,990 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹7,290</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B007X6J876?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B007X6J876" data-title="Ray-Ban Erika Round Unisex Sunglasses with 100% UV Protection" data-price="4990" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B007X6J876.html" class="btn-chart-deal" data-asin="B007X6J876" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card " data-asin="B00B29VFR6" id="deal-7" data-reels-num="7">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-drop">⚡ PRICE DROP</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B00B29VFR6" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B00B29VFR6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/71dv+w-xJhL._SL600_.jpg" alt="Kent Grand RO Water Purifier 8L Storage with UV+UF+TDS Controller" class="card-img" data-asin="B00B29VFR6" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Kent</span>
-            <div class="rating-chip">
-              <span>⭐ 4.1</span>
-              <span class="reviews-count">(19,500)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B00B29VFR6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Kent Grand RO Water Purifier 8L Storage with UV+UF+TDS Controller">
-            Kent Grand RO Water Purifier 8L Storage with UV+UF+TDS Controller
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B00B29VFR6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹13,999</span>
-              <span class="original-mrp">₹20,500</span>
-              <span class="discount-badge">32% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹6,501 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹13,999</span>
-              <span class="range-lbl range-now">Now: ₹13,999 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹20,500</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B00B29VFR6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B00B29VFR6" data-title="Kent Grand RO Water Purifier 8L Storage with UV+UF+TDS Controller" data-price="13999" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B00B29VFR6.html" class="btn-chart-deal" data-asin="B00B29VFR6" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card is-loot" data-asin="B0FN4K4MPY" id="deal-8" data-reels-num="8">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0FN4K4MPY" title="Save to Watchlist">
               🤍
             </button>
@@ -1783,13 +1659,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B08HN6PCDJ" id="deal-9" data-reels-num="9">
+      <article class="deal-card " data-asin="B08HN6PCDJ" id="deal-6" data-reels-num="6">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B08HN6PCDJ" title="Save to Watchlist">
               🤍
             </button>
@@ -1851,13 +1727,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0BN8H1L7L" id="deal-10" data-reels-num="10">
+      <article class="deal-card " data-asin="B0BN8H1L7L" id="deal-7" data-reels-num="7">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0BN8H1L7L" title="Save to Watchlist">
               🤍
             </button>
@@ -1919,13 +1795,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B077S2W1G8" id="deal-11" data-reels-num="11">
+      <article class="deal-card " data-asin="B077S2W1G8" id="deal-8" data-reels-num="8">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B077S2W1G8" title="Save to Watchlist">
               🤍
             </button>
@@ -1987,13 +1863,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B08V5Q4X1C" id="deal-12" data-reels-num="12">
+      <article class="deal-card " data-asin="B08V5Q4X1C" id="deal-9" data-reels-num="9">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B08V5Q4X1C" title="Save to Watchlist">
               🤍
             </button>
@@ -2055,81 +1931,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0C4ZGF7P6" id="deal-13" data-reels-num="13">
+      <article class="deal-card " data-asin="B0BDJ6ZPH3" id="deal-10" data-reels-num="10">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B0C4ZGF7P6" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B0C4ZGF7P6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/61u68GiPZ5L._SL600_.jpg" alt="ASUS Vivobook 16 (2023) Thin and Light Laptop (Intel Core i3-1215U, 8GB, 512GB SSD)" class="card-img" data-asin="B0C4ZGF7P6" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Asus</span>
-            <div class="rating-chip">
-              <span>⭐ 4.1</span>
-              <span class="reviews-count">(1,820)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B0C4ZGF7P6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="ASUS Vivobook 16 (2023) Thin and Light Laptop (Intel Core i3-1215U, 8GB, 512GB SSD)">
-            ASUS Vivobook 16 (2023) Thin and Light Laptop (Intel Core i3-1215U, 8GB, 512GB SSD)
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0C4ZGF7P6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹34,990</span>
-              <span class="original-mrp">₹55,990</span>
-              <span class="discount-badge">38% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹21,000 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹34,990</span>
-              <span class="range-lbl range-now">Now: ₹34,990 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹55,990</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B0C4ZGF7P6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B0C4ZGF7P6" data-title="ASUS Vivobook 16 (2023) Thin and Light Laptop (Intel Core i3-1215U, 8GB, 512GB SSD)" data-price="34990" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B0C4ZGF7P6.html" class="btn-chart-deal" data-asin="B0C4ZGF7P6" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card " data-asin="B0BDJ6ZPH3" id="deal-14" data-reels-num="14">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0BDJ6ZPH3" title="Save to Watchlist">
               🤍
             </button>
@@ -2191,13 +1999,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0B8NTZ24L" id="deal-15" data-reels-num="15">
+      <article class="deal-card is-loot" data-asin="B0B8NTZ24L" id="deal-11" data-reels-num="11">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0B8NTZ24L" title="Save to Watchlist">
               🤍
             </button>
@@ -2259,13 +2067,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B07X2F1W7G" id="deal-16" data-reels-num="16">
+      <article class="deal-card is-loot" data-asin="B07X2F1W7G" id="deal-12" data-reels-num="12">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B07X2F1W7G" title="Save to Watchlist">
               🤍
             </button>
@@ -2327,217 +2135,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B00B4Z0Q3G" id="deal-17" data-reels-num="17">
+      <article class="deal-card is-loot" data-asin="B00W7D765E" id="deal-13" data-reels-num="13">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B00B4Z0Q3G" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B00B4Z0Q3G?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/41DtAQkxjfL._SL600_.jpg" alt="Woodland Mens Leather Casual Shoes Sneaker (Camel)" class="card-img" data-asin="B00B4Z0Q3G" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Woodland</span>
-            <div class="rating-chip">
-              <span>⭐ 4.3</span>
-              <span class="reviews-count">(28,400)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B00B4Z0Q3G?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Woodland Mens Leather Casual Shoes Sneaker (Camel)">
-            Woodland Mens Leather Casual Shoes Sneaker (Camel)
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B00B4Z0Q3G?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹2,695</span>
-              <span class="original-mrp">₹4,295</span>
-              <span class="discount-badge">37% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹1,600 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹2,695</span>
-              <span class="range-lbl range-now">Now: ₹2,695 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹4,295</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B00B4Z0Q3G?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B00B4Z0Q3G" data-title="Woodland Mens Leather Casual Shoes Sneaker (Camel)" data-price="2695" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B00B4Z0Q3G.html" class="btn-chart-deal" data-asin="B00B4Z0Q3G" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card " data-asin="B08B3Q1RQT" id="deal-18" data-reels-num="18">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-drop">⚡ PRICE DROP</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B08B3Q1RQT" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B08B3Q1RQT?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/51+aE8LPwKL._SL600_.jpg" alt="LG 27-inch 4K UHD IPS Monitor (HDR 10, AMD FreeSync, Dual HDMI)" class="card-img" data-asin="B08B3Q1RQT" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">LG</span>
-            <div class="rating-chip">
-              <span>⭐ 4.4</span>
-              <span class="reviews-count">(3,100)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B08B3Q1RQT?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="LG 27-inch 4K UHD IPS Monitor (HDR 10, AMD FreeSync, Dual HDMI)">
-            LG 27-inch 4K UHD IPS Monitor (HDR 10, AMD FreeSync, Dual HDMI)
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B08B3Q1RQT?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹22,999</span>
-              <span class="original-mrp">₹35,000</span>
-              <span class="discount-badge">34% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹12,001 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹22,999</span>
-              <span class="range-lbl range-now">Now: ₹22,999 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹35,000</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B08B3Q1RQT?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B08B3Q1RQT" data-title="LG 27-inch 4K UHD IPS Monitor (HDR 10, AMD FreeSync, Dual HDMI)" data-price="22999" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B08B3Q1RQT.html" class="btn-chart-deal" data-asin="B08B3Q1RQT" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card " data-asin="B0CGM17GYC" id="deal-19" data-reels-num="19">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-drop">⚡ PRICE DROP</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B0CGM17GYC" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B0CGM17GYC?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/71nTjURPnKL._SL600_.jpg" alt="GoPro HERO12 Black Waterproof Action Camera with Front LCD and Touch Screen" class="card-img" data-asin="B0CGM17GYC" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Gopro</span>
-            <div class="rating-chip">
-              <span>⭐ 4.4</span>
-              <span class="reviews-count">(3,100)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B0CGM17GYC?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="GoPro HERO12 Black Waterproof Action Camera with Front LCD and Touch Screen">
-            GoPro HERO12 Black Waterproof Action Camera with Front LCD and Touch Screen
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0CGM17GYC?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹34,990</span>
-              <span class="original-mrp">₹45,000</span>
-              <span class="discount-badge">22% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹10,010 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹34,990</span>
-              <span class="range-lbl range-now">Now: ₹34,990 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹45,000</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B0CGM17GYC?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B0CGM17GYC" data-title="GoPro HERO12 Black Waterproof Action Camera with Front LCD and Touch Screen" data-price="34990" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B0CGM17GYC.html" class="btn-chart-deal" data-asin="B0CGM17GYC" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card is-loot" data-asin="B00W7D765E" id="deal-20" data-reels-num="20">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B00W7D765E" title="Save to Watchlist">
               🤍
             </button>
@@ -2599,13 +2203,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0892R627P" id="deal-21" data-reels-num="21">
+      <article class="deal-card " data-asin="B0892R627P" id="deal-14" data-reels-num="14">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0892R627P" title="Save to Watchlist">
               🤍
             </button>
@@ -2667,81 +2271,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B08V5Q4X1A" id="deal-22" data-reels-num="22">
+      <article class="deal-card " data-asin="B0014C5WDO" id="deal-15" data-reels-num="15">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B08V5Q4X1A" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B08V5Q4X1A?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/71A3mVjh71L._SL600_.jpg" alt="Nike Mens Revolution 6 Running Shoes (Lightweight &amp; Breathable)" class="card-img" data-asin="B08V5Q4X1A" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Nike</span>
-            <div class="rating-chip">
-              <span>⭐ 4.2</span>
-              <span class="reviews-count">(24,900)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B08V5Q4X1A?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Nike Mens Revolution 6 Running Shoes (Lightweight &amp; Breathable)">
-            Nike Mens Revolution 6 Running Shoes (Lightweight &amp; Breathable)
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B08V5Q4X1A?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹2,499</span>
-              <span class="original-mrp">₹3,995</span>
-              <span class="discount-badge">37% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹1,496 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹2,499</span>
-              <span class="range-lbl range-now">Now: ₹2,499 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹3,995</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B08V5Q4X1A?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B08V5Q4X1A" data-title="Nike Mens Revolution 6 Running Shoes (Lightweight &amp; Breathable)" data-price="2499" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B08V5Q4X1A.html" class="btn-chart-deal" data-asin="B08V5Q4X1A" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card " data-asin="B0014C5WDO" id="deal-23" data-reels-num="23">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0014C5WDO" title="Save to Watchlist">
               🤍
             </button>
@@ -2803,13 +2339,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B08C1Q1W5X" id="deal-24" data-reels-num="24">
+      <article class="deal-card " data-asin="B08C1Q1W5X" id="deal-16" data-reels-num="16">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B08C1Q1W5X" title="Save to Watchlist">
               🤍
             </button>
@@ -2871,149 +2407,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0863TXGM3" id="deal-25" data-reels-num="25">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-drop">⚡ PRICE DROP</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B0863TXGM3" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/61qxva6x7jL._SL600_.jpg" alt="Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones" class="card-img" data-asin="B0863TXGM3" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Sony</span>
-            <div class="rating-chip">
-              <span>⭐ 4.6</span>
-              <span class="reviews-count">(18,400)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones">
-            Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹19,990</span>
-              <span class="original-mrp">₹29,990</span>
-              <span class="discount-badge">33% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹10,000 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹19,990</span>
-              <span class="range-lbl range-now">Now: ₹19,990 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹29,990</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B0863TXGM3" data-title="Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones" data-price="19990" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B0863TXGM3.html" class="btn-chart-deal" data-asin="B0863TXGM3" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card " data-asin="B098FH5P3C" id="deal-26" data-reels-num="26">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-drop">⚡ PRICE DROP</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B098FH5P3C" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B098FH5P3C?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/41zele08OyL._SL600_.jpg" alt="Bose QuietComfort 45 Bluetooth Wireless Noise Cancelling Headphones" class="card-img" data-asin="B098FH5P3C" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Bose</span>
-            <div class="rating-chip">
-              <span>⭐ 4.5</span>
-              <span class="reviews-count">(9,200)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B098FH5P3C?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Bose QuietComfort 45 Bluetooth Wireless Noise Cancelling Headphones">
-            Bose QuietComfort 45 Bluetooth Wireless Noise Cancelling Headphones
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B098FH5P3C?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹19,900</span>
-              <span class="original-mrp">₹29,900</span>
-              <span class="discount-badge">33% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹10,000 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹19,900</span>
-              <span class="range-lbl range-now">Now: ₹19,900 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹29,900</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B098FH5P3C?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B098FH5P3C" data-title="Bose QuietComfort 45 Bluetooth Wireless Noise Cancelling Headphones" data-price="19900" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B098FH5P3C.html" class="btn-chart-deal" data-asin="B098FH5P3C" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card is-loot" data-asin="B07WGNKGYK" id="deal-27" data-reels-num="27">
+      <article class="deal-card is-loot" data-asin="B07WGNKGYK" id="deal-17" data-reels-num="17">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B07WGNKGYK" title="Save to Watchlist">
               🤍
             </button>
@@ -3075,81 +2475,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B086386MRL" id="deal-28" data-reels-num="28">
-        <div class="card-top">
-          <div class="card-badges">
-            <span class="badge-tag badge-drop">⚡ PRICE DROP</span>
-          </div>
-          <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
-            <button type="button" class="btn-watchlist" data-asin="B086386MRL" title="Save to Watchlist">
-              🤍
-            </button>
-          </div>
-        </div>
-
-        <div class="card-media">
-          <div class="card-image-wrap">
-            <a href="https://www.amazon.in/dp/B086386MRL?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
-              <img src="https://m.media-amazon.com/images/I/71Eh-N0H6TL._SL600_.jpg" alt="Atomberg Renesa 1200mm BLDC Motor Smart Ceiling Fan with Remote" class="card-img" data-asin="B086386MRL" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-          </div>
-          <div class="card-meta-bar">
-            <span class="brand-chip">Atomberg</span>
-            <div class="rating-chip">
-              <span>⭐ 4.3</span>
-              <span class="reviews-count">(48,200)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <a href="https://www.amazon.in/dp/B086386MRL?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Atomberg Renesa 1200mm BLDC Motor Smart Ceiling Fan with Remote">
-            Atomberg Renesa 1200mm BLDC Motor Smart Ceiling Fan with Remote
-          </a>
-
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B086386MRL?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹3,699</span>
-              <span class="original-mrp">₹5,190</span>
-              <span class="discount-badge">29% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹1,491 off verified MRP</div>
-          </div>
-
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹3,699</span>
-              <span class="range-lbl range-now">Now: ₹3,699 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹5,190</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          
-        </div>
-
-        <div class="card-footer">
-          <a href="https://www.amazon.in/dp/B086386MRL?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
-          </a>
-          <button type="button" class="btn-price-alert" data-asin="B086386MRL" data-title="Atomberg Renesa 1200mm BLDC Motor Smart Ceiling Fan with Remote" data-price="3699" title="Set Target Price Drop Alert">
-            <span>🔔 Set Price Alert</span>
-          </button>
-          <a href="/deal/B086386MRL.html" class="btn-chart-deal" data-asin="B086386MRL" title="View Price History &amp; Keepa Chart">
-            <span>📈 Chart</span>
-          </a>
-        </div>
-      </article>
-      <article class="deal-card is-loot" data-asin="B0BF54979C" id="deal-29" data-reels-num="29">
+      <article class="deal-card is-loot" data-asin="B0BF54979C" id="deal-18" data-reels-num="18">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0BF54979C" title="Save to Watchlist">
               🤍
             </button>
@@ -3211,13 +2543,13 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0BC8P3X65" id="deal-30" data-reels-num="30">
+      <article class="deal-card is-loot" data-asin="B0BC8P3X65" id="deal-19" data-reels-num="19">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">2h ago</span>
+            <span class="time-ago">21h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0BC8P3X65" title="Save to Watchlist">
               🤍
             </button>
@@ -3279,6 +2611,750 @@
           </a>
         </div>
       </article>
+      <article class="deal-card is-loot" data-asin="B01M33555E" id="deal-20" data-reels-num="20">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B01M33555E" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B01M33555E?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/41LwRCQuY5L._SL600_.jpg" alt="Tommy Hilfiger Mens Leather Reversible Belt with Metal Pin Buckle" class="card-img" data-asin="B01M33555E" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Tommy Hilfiger</span>
+            <div class="rating-chip">
+              <span>⭐ 4.3</span>
+              <span class="reviews-count">(8,900)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B01M33555E?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Tommy Hilfiger Mens Leather Reversible Belt with Metal Pin Buckle">
+            Tommy Hilfiger Mens Leather Reversible Belt with Metal Pin Buckle
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B01M33555E?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹1,499</span>
+              <span class="original-mrp">₹2,999</span>
+              <span class="discount-badge">50% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹1,500 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹1,499</span>
+              <span class="range-lbl range-now">Now: ₹1,499 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹2,999</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B01M33555E?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B01M33555E" data-title="Tommy Hilfiger Mens Leather Reversible Belt with Metal Pin Buckle" data-price="1499" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B01M33555E.html" class="btn-chart-deal" data-asin="B01M33555E" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card is-loot" data-asin="B0B8NTZ24M" id="deal-21" data-reels-num="21">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B0B8NTZ24M" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B0B8NTZ24M?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/71rVO7Hji5L._SL600_.jpg" alt="Red Tape Mens Casual Sneaker Shoes with Memory Foam" class="card-img" data-asin="B0B8NTZ24M" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Red</span>
+            <div class="rating-chip">
+              <span>⭐ 4.0</span>
+              <span class="reviews-count">(34,000)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B0B8NTZ24M?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Red Tape Mens Casual Sneaker Shoes with Memory Foam">
+            Red Tape Mens Casual Sneaker Shoes with Memory Foam
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B0B8NTZ24M?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹1,399</span>
+              <span class="original-mrp">₹5,599</span>
+              <span class="discount-badge">75% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹4,200 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹1,399</span>
+              <span class="range-lbl range-now">Now: ₹1,399 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹5,599</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B0B8NTZ24M?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B0B8NTZ24M" data-title="Red Tape Mens Casual Sneaker Shoes with Memory Foam" data-price="1399" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B0B8NTZ24M.html" class="btn-chart-deal" data-asin="B0B8NTZ24M" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card is-loot" data-asin="B0B551YGY3" id="deal-22" data-reels-num="22">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B0B551YGY3" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B0B551YGY3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/51mMpyOBjPL._SL600_.jpg" alt="Noise ColorFit Pulse 2 Max 1.85 inch Display Bluetooth Calling Smart Watch" class="card-img" data-asin="B0B551YGY3" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Noise</span>
+            <div class="rating-chip">
+              <span>⭐ 4.0</span>
+              <span class="reviews-count">(112,000)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B0B551YGY3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Noise ColorFit Pulse 2 Max 1.85 inch Display Bluetooth Calling Smart Watch">
+            Noise ColorFit Pulse 2 Max 1.85 inch Display Bluetooth Calling Smart Watch
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B0B551YGY3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹1,299</span>
+              <span class="original-mrp">₹5,999</span>
+              <span class="discount-badge">78% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹4,700 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹1,299</span>
+              <span class="range-lbl range-now">Now: ₹1,299 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹5,999</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B0B551YGY3?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B0B551YGY3" data-title="Noise ColorFit Pulse 2 Max 1.85 inch Display Bluetooth Calling Smart Watch" data-price="1299" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B0B551YGY3.html" class="btn-chart-deal" data-asin="B0B551YGY3" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card is-loot" data-asin="B0B8NTZ24P" id="deal-23" data-reels-num="23">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B0B8NTZ24P" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B0B8NTZ24P?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/71ST17-c1TL._SL600_.jpg" alt="boAt Wave Call 2 Smart Watch with 1.83 inch HD Display &amp; Bluetooth Calling" class="card-img" data-asin="B0B8NTZ24P" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">boAt</span>
+            <div class="rating-chip">
+              <span>⭐ 3.9</span>
+              <span class="reviews-count">(48,000)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B0B8NTZ24P?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="boAt Wave Call 2 Smart Watch with 1.83 inch HD Display &amp; Bluetooth Calling">
+            boAt Wave Call 2 Smart Watch with 1.83 inch HD Display &amp; Bluetooth Calling
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B0B8NTZ24P?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹1,199</span>
+              <span class="original-mrp">₹6,990</span>
+              <span class="discount-badge">83% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹5,791 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹1,199</span>
+              <span class="range-lbl range-now">Now: ₹1,199 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹6,990</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B0B8NTZ24P?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B0B8NTZ24P" data-title="boAt Wave Call 2 Smart Watch with 1.83 inch HD Display &amp; Bluetooth Calling" data-price="1199" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B0B8NTZ24P.html" class="btn-chart-deal" data-asin="B0B8NTZ24P" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card " data-asin="B00A7PF1NY" id="deal-24" data-reels-num="24">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B00A7PF1NY" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B00A7PF1NY?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/51czWtAhOVL._SL600_.jpg" alt="Eureka Forbes Quick Clean DX Vacuum Cleaner 1200 Watt with Blower" class="card-img" data-asin="B00A7PF1NY" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Eureka Forbes</span>
+            <div class="rating-chip">
+              <span>⭐ 4.0</span>
+              <span class="reviews-count">(52,000)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B00A7PF1NY?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Eureka Forbes Quick Clean DX Vacuum Cleaner 1200 Watt with Blower">
+            Eureka Forbes Quick Clean DX Vacuum Cleaner 1200 Watt with Blower
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B00A7PF1NY?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹3,299</span>
+              <span class="original-mrp">₹5,499</span>
+              <span class="discount-badge">40% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹2,200 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹3,299</span>
+              <span class="range-lbl range-now">Now: ₹3,299 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹5,499</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B00A7PF1NY?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B00A7PF1NY" data-title="Eureka Forbes Quick Clean DX Vacuum Cleaner 1200 Watt with Blower" data-price="3299" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B00A7PF1NY.html" class="btn-chart-deal" data-asin="B00A7PF1NY" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card is-loot" data-asin="B0BF54979B" id="deal-25" data-reels-num="25">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B0BF54979B" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B0BF54979B?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/81zZ2LZ0SXL._SL600_.jpg" alt="Fire-Boltt Ninja Call Pro Plus 1.83 inch Smart Watch with AI Voice Assistant" class="card-img" data-asin="B0BF54979B" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Fire-Boltt</span>
+            <div class="rating-chip">
+              <span>⭐ 4.0</span>
+              <span class="reviews-count">(98,000)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B0BF54979B?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Fire-Boltt Ninja Call Pro Plus 1.83 inch Smart Watch with AI Voice Assistant">
+            Fire-Boltt Ninja Call Pro Plus 1.83 inch Smart Watch with AI Voice Assistant
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B0BF54979B?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹1,099</span>
+              <span class="original-mrp">₹9,999</span>
+              <span class="discount-badge">89% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹8,900 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹1,099</span>
+              <span class="range-lbl range-now">Now: ₹1,099 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹9,999</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B0BF54979B?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B0BF54979B" data-title="Fire-Boltt Ninja Call Pro Plus 1.83 inch Smart Watch with AI Voice Assistant" data-price="1099" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B0BF54979B.html" class="btn-chart-deal" data-asin="B0BF54979B" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card is-loot" data-asin="B085Z1F1M6" id="deal-26" data-reels-num="26">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B085Z1F1M6" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B085Z1F1M6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/51zx3xX0GVL._SL600_.jpg" alt="Cello Opalware Dazzle Tropical Lagoon Dinner Set 35 Pieces (White)" class="card-img" data-asin="B085Z1F1M6" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Cello</span>
+            <div class="rating-chip">
+              <span>⭐ 4.1</span>
+              <span class="reviews-count">(14,200)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B085Z1F1M6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Cello Opalware Dazzle Tropical Lagoon Dinner Set 35 Pieces (White)">
+            Cello Opalware Dazzle Tropical Lagoon Dinner Set 35 Pieces (White)
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B085Z1F1M6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹2,199</span>
+              <span class="original-mrp">₹4,990</span>
+              <span class="discount-badge">56% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹2,791 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹2,199</span>
+              <span class="range-lbl range-now">Now: ₹2,199 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹4,990</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B085Z1F1M6?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B085Z1F1M6" data-title="Cello Opalware Dazzle Tropical Lagoon Dinner Set 35 Pieces (White)" data-price="2199" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B085Z1F1M6.html" class="btn-chart-deal" data-asin="B085Z1F1M6" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card " data-asin="B07XLML2YS" id="deal-27" data-reels-num="27">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B07XLML2YS" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B07XLML2YS?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/41Uy-UnZYIL._SL600_.jpg" alt="TP-Link Tapo C200 360-degree 2MP 1080p Full HD Pan/Tilt WiFi Security Camera" class="card-img" data-asin="B07XLML2YS" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Amazon</span>
+            <div class="rating-chip">
+              <span>⭐ 4.4</span>
+              <span class="reviews-count">(142,000)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B07XLML2YS?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="TP-Link Tapo C200 360-degree 2MP 1080p Full HD Pan/Tilt WiFi Security Camera">
+            TP-Link Tapo C200 360-degree 2MP 1080p Full HD Pan/Tilt WiFi Security Camera
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B07XLML2YS?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹1,699</span>
+              <span class="original-mrp">₹3,299</span>
+              <span class="discount-badge">48% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹1,600 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹1,699</span>
+              <span class="range-lbl range-now">Now: ₹1,699 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹3,299</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B07XLML2YS?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B07XLML2YS" data-title="TP-Link Tapo C200 360-degree 2MP 1080p Full HD Pan/Tilt WiFi Security Camera" data-price="1699" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B07XLML2YS.html" class="btn-chart-deal" data-asin="B07XLML2YS" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card is-loot" data-asin="B07X9X4M8L" id="deal-28" data-reels-num="28">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B07X9X4M8L" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B07X9X4M8L?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/71KKh4Y1maL._SL600_.jpg" alt="Levi&#x27;s Mens 511 Slim Fit Stretch Jeans (Dark Indigo)" class="card-img" data-asin="B07X9X4M8L" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Levi&#x27;S</span>
+            <div class="rating-chip">
+              <span>⭐ 4.1</span>
+              <span class="reviews-count">(14,200)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B07X9X4M8L?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Levi&#x27;s Mens 511 Slim Fit Stretch Jeans (Dark Indigo)">
+            Levi&#x27;s Mens 511 Slim Fit Stretch Jeans (Dark Indigo)
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B07X9X4M8L?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹1,499</span>
+              <span class="original-mrp">₹3,299</span>
+              <span class="discount-badge">55% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹1,800 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹1,499</span>
+              <span class="range-lbl range-now">Now: ₹1,499 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹3,299</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B07X9X4M8L?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B07X9X4M8L" data-title="Levi&#x27;s Mens 511 Slim Fit Stretch Jeans (Dark Indigo)" data-price="1499" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B07X9X4M8L.html" class="btn-chart-deal" data-asin="B07X9X4M8L" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card is-loot" data-asin="B09WDP4MMK" id="deal-29" data-reels-num="29">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B09WDP4MMK" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B09WDP4MMK?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/8180eW0vSQL._SL600_.jpg" alt="Samsung 24-inch FHD Flat IPS Monitor (75Hz, AMD FreeSync, Borderless Design)" class="card-img" data-asin="B09WDP4MMK" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Samsung</span>
+            <div class="rating-chip">
+              <span>⭐ 4.3</span>
+              <span class="reviews-count">(12,800)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B09WDP4MMK?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Samsung 24-inch FHD Flat IPS Monitor (75Hz, AMD FreeSync, Borderless Design)">
+            Samsung 24-inch FHD Flat IPS Monitor (75Hz, AMD FreeSync, Borderless Design)
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B09WDP4MMK?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹7,999</span>
+              <span class="original-mrp">₹16,100</span>
+              <span class="discount-badge">50% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹8,101 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹7,999</span>
+              <span class="range-lbl range-now">Now: ₹7,999 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹16,100</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B09WDP4MMK?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B09WDP4MMK" data-title="Samsung 24-inch FHD Flat IPS Monitor (75Hz, AMD FreeSync, Borderless Design)" data-price="7999" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B09WDP4MMK.html" class="btn-chart-deal" data-asin="B09WDP4MMK" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
+      <article class="deal-card is-loot" data-asin="B07874GHW2" id="deal-30" data-reels-num="30">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+          </div>
+          <div class="card-top-actions">
+            <span class="time-ago">21h ago</span>
+            <button type="button" class="btn-watchlist" data-asin="B07874GHW2" title="Save to Watchlist">
+              🤍
+            </button>
+          </div>
+        </div>
+
+        <div class="card-media">
+          <div class="card-image-wrap">
+            <a href="https://www.amazon.in/dp/B07874GHW2?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon">
+              <img src="https://m.media-amazon.com/images/I/91QVr643OjL._SL1500_.jpg" alt="Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML" class="card-img" data-asin="B07874GHW2" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+          </div>
+          <div class="card-meta-bar">
+            <span class="brand-chip">Herbigiri</span>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <a href="https://www.amazon.in/dp/B07874GHW2?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="card-title" title="Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML">
+            Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML
+          </a>
+
+          <div class="price-waterfall-box">
+            <a href="https://www.amazon.in/dp/B07874GHW2?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+              <span class="effective-price">₹999</span>
+              <span class="original-mrp">₹1,999</span>
+              <span class="discount-badge">50% OFF</span>
+            </a>
+            <div class="savings-line">Save ₹1,000 off verified MRP</div>
+          </div>
+
+          
+          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
+            <div class="range-labels-row">
+              <span class="range-lbl range-low">Low: ₹999</span>
+              <span class="range-lbl range-now">Now: ₹999 ✓</span>
+              <span class="range-lbl range-high">MRP: ₹1,999</span>
+            </div>
+            <div class="range-track">
+              <div class="range-marker" style="left: 4%;">●</div>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="card-footer">
+          <a href="https://www.amazon.in/dp/B07874GHW2?tag=dammaiprasad-21&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+            <span>View Deal on Amazon ↗</span>
+          </a>
+          <button type="button" class="btn-price-alert" data-asin="B07874GHW2" data-title="Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML" data-price="999" title="Set Target Price Drop Alert">
+            <span>🔔 Set Price Alert</span>
+          </button>
+          <a href="/deal/B07874GHW2.html" class="btn-chart-deal" data-asin="B07874GHW2" title="View Price History &amp; Keepa Chart">
+            <span>📈 Chart</span>
+          </a>
+        </div>
+      </article>
     </div>
 
     <!-- Empty State -->
@@ -3292,6 +3368,8 @@
     <!-- Older Historical Deals Section (Collapsible) -->
     <div id="olderDealsContainer" class="older-deals-container hidden"></div>
 
+    <!-- MySmartPrice-Style Top 5 Quick-Compare Table -->
+    <!-- MySmartPrice-Style Top 5 Quick-Compare Table -->
     <!-- MySmartPrice-Style Top 5 Quick-Compare Table -->
     <!-- MySmartPrice-Style Top 5 Quick-Compare Table -->
     <!-- MySmartPrice-Style Top 5 Quick-Compare Table -->
@@ -3652,18 +3730,6 @@
           <tr style="border-bottom: 1px solid var(--border-card);">
             <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
             <td style="padding: 10px;">
-              <a href="/deal/B0BC8P3X64.html" style="font-weight:600; color:var(--text-main); text-decoration:none;">Amazfit GTR 4 Smart Watch with Bluetooth Calling, 150+ Sports Modes</a>
-            </td>
-            <td style="padding: 10px; font-weight:700; color:#10b981; white-space:nowrap;">₹14,999</td>
-            <td style="padding: 10px; font-weight:700; color:#ef4444; white-space:nowrap;">38% OFF</td>
-            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🟢 99%</span></td>
-            <td style="padding: 10px; text-align:center; white-space:nowrap;">
-              <a href="https://www.amazon.in/dp/B0BC8P3X64?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top5" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="padding:5px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">View Deal on Amazon ↗</a>
-            </td>
-          </tr>
-          <tr style="border-bottom: 1px solid var(--border-card);">
-            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
-            <td style="padding: 10px;">
               <a href="/deal/B0CYQ4M4N5.html" style="font-weight:600; color:var(--text-main); text-decoration:none;">Sony Bravia 55 inches 4K Ultra HD Smart LED Google TV KD-55X74L</a>
             </td>
             <td style="padding: 10px; font-weight:700; color:#10b981; white-space:nowrap;">₹52,990</td>
@@ -3671,6 +3737,18 @@
             <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🟢 99%</span></td>
             <td style="padding: 10px; text-align:center; white-space:nowrap;">
               <a href="https://www.amazon.in/dp/B0CYQ4M4N5?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top5" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="padding:5px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">View Deal on Amazon ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0863TXGM3.html" style="font-weight:600; color:var(--text-main); text-decoration:none;">Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones</a>
+            </td>
+            <td style="padding: 10px; font-weight:700; color:#10b981; white-space:nowrap;">₹19,990</td>
+            <td style="padding: 10px; font-weight:700; color:#ef4444; white-space:nowrap;">33% OFF</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🟢 81%</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0863TXGM3?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top5" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="padding:5px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">View Deal on Amazon ↗</a>
             </td>
           </tr>
           <tr style="border-bottom: 1px solid var(--border-card);">
@@ -3700,13 +3778,13 @@
           <tr style="border-bottom: 1px solid var(--border-card);">
             <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#5</td>
             <td style="padding: 10px;">
-              <a href="/deal/B0BN8H1L7K.html" style="font-weight:600; color:var(--text-main); text-decoration:none;">DJI Mini 3 Lightweight and Foldable Camera Drone with 4K HDR Video</a>
+              <a href="/deal/B0FN4K4MPY.html" style="font-weight:600; color:var(--text-main); text-decoration:none;">EPIC STEAL: Cult Walking Pad Treadmill!</a>
             </td>
-            <td style="padding: 10px; font-weight:700; color:#10b981; white-space:nowrap;">₹47,990</td>
-            <td style="padding: 10px; font-weight:700; color:#ef4444; white-space:nowrap;">31% OFF</td>
-            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🟢 89%</span></td>
+            <td style="padding: 10px; font-weight:700; color:#10b981; white-space:nowrap;">₹7,380</td>
+            <td style="padding: 10px; font-weight:700; color:#ef4444; white-space:nowrap;">82% OFF</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🟢 86%</span></td>
             <td style="padding: 10px; text-align:center; white-space:nowrap;">
-              <a href="https://www.amazon.in/dp/B0BN8H1L7K?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top5" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="padding:5px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">View Deal on Amazon ↗</a>
+              <a href="https://www.amazon.in/dp/B0FN4K4MPY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top5" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="padding:5px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">View Deal on Amazon ↗</a>
             </td>
           </tr>
           </tbody>

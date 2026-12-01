@@ -79,6 +79,10 @@ app.get(['/go/:asin', '/go'], wrapHandler(goHandler));
 app.get(['/a/:asin', '/a'], wrapHandler(aHandler));
 
 // ── Page Rewrites & Legacy Deal Recovery ─────────────────────────────────────
+app.get('/admin', (_req, res) => {
+  res.sendFile(path.join(ROOT_DIR, 'promote.html'));
+});
+
 app.get(['/db-explorer', '/db-explorer.html', '/admin/db', '/db'], (_req, res) => {
   res.sendFile(path.join(ROOT_DIR, 'db-explorer.html'));
 });

@@ -666,7 +666,12 @@
       }
 
       function renderTableTabs() {
-        const dbInfo = summaryData?.databases?.[currentDb];
+        const dbs = summaryData?.databases || {};
+        if (Object.keys(dbs).length === 0) {
+          tableTabs.innerHTML = '';
+          return;
+        }
+        const dbInfo = dbs[currentDb];
         if (!dbInfo) return;
         if (!dbInfo.tables.some(t => t.name === currentTable)) {
           currentTable = dbInfo.tables[0]?.name || 'posted_deals';
@@ -687,6 +692,12 @@
 
       async function loadTableData() {
         if (!adminToken) return;
+        if (summaryData && Object.keys(summaryData.databases || {}).length === 0) {
+          tableRowCounter.textContent = 'SQLite binary DBs are stored on the Node/GitHub server (JSON feeds & telemetry active above)';
+          sqliteTableHead.innerHTML = '';
+          sqliteTableBody.innerHTML = '<tr><td style="padding:18px;color:#94a3b8;">SQLite .sqlite3/.db files are excluded from serverless static builds; live deals, earnings progress, and click telemetry are shown above.</td></tr>';
+          return;
+        }
         const q = tableSearchInput.value.trim();
         const lim = limitSelect.value;
         tableRowCounter.textContent = 'Querying SQLite...';

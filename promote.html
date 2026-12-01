@@ -454,6 +454,86 @@
     .err { color: #fca5a5; font-size: 0.82rem; margin: 4px 0 0; }
     .admin-only-col { display: none; }
     body.admin-unlocked .admin-only-col { display: table-cell; }
+
+    /* 1-Click Multi-Channel Social Blast Card */
+    .blast-box {
+      background: linear-gradient(180deg, rgba(239, 106, 26, 0.1) 0%, #171512 100%);
+      border: 1.5px solid #ef6a1a;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 0 0 18px;
+    }
+    .blast-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .blast-deal-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+    .blast-thumb {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px;
+      flex-shrink: 0;
+      border: 1px solid #3a342c;
+    }
+    .blast-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .blast-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #3a342c;
+      background: #0e0d0b;
+      color: #f4efe6;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 0;
+    }
+    .blast-check-pill input {
+      width: 16px;
+      height: 16px;
+      min-height: auto;
+      margin: 0;
+      accent-color: #ef6a1a;
+    }
+    .blast-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .blast-fallback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #0e0d0b;
+      border: 1px solid #2b2620;
+      display: none;
+    }
+    .blast-link-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -616,8 +696,10 @@
           </p>
         </div>
         <div class="pack-actions">
-          <button type="button" class="post-green" id="btnCopyWhatsAppPack">💬 Copy &amp; Open WhatsApp Bundle</button>
-          <button type="button" class="post" id="btnCopyTelegramPack">✈️ Copy Telegram Bundle</button>
+          <button type="button" class="post-green" id="btnCopyWhatsAppOnly">📋 Copy WhatsApp Bundle</button>
+          <button type="button" class="ghost" id="btnCopyWhatsAppPack">💬 Copy &amp; Open WhatsApp</button>
+          <button type="button" class="post" id="btnCopyTelegramPack">📋 Copy Telegram Bundle</button>
+          <button type="button" class="ghost" id="btnOpenTelegramPack">✈️ Open Telegram</button>
           <button type="button" class="ghost" id="btnTogglePackPreview">Preview Bundle ▾</button>
         </div>
       </div>
@@ -677,6 +759,42 @@
       </label>
     </div>
 
+    <!-- 1-Click Promote All Channels (WhatsApp, X.com, Facebook, Instagram) -->
+    <section class="blast-box" id="blastAllSection" aria-label="1-Click All-Platform Promotion">
+      <div class="blast-top">
+        <div class="blast-deal-info">
+          <img id="blastDealThumb" class="blast-thumb" src="/icon-192.png" alt="Selected deal preview" style="display:none;">
+          <div>
+            <span class="kicker">🚀 Free Multi-Platform Promotion</span>
+            <h2 style="margin-top:2px;">1-Click Promote Across All Channels</h2>
+            <p class="note" id="blastDealLabel" style="font-size:0.82rem;margin:2px 0 0;">Select a deal above to prepare captions for WhatsApp, X.com, Facebook &amp; Instagram.</p>
+          </div>
+        </div>
+        <a id="btnOpenDealImage" href="#" target="_blank" rel="noopener noreferrer" class="nav-btn" style="display:none;">🖼️ Open Deal Photo (for IG/FB)</a>
+      </div>
+
+      <div class="blast-checks" aria-label="Select platforms to promote">
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="WhatsApp" checked> 💬 WhatsApp</label>
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="X" checked> 𝕏 X.com</label>
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="Facebook" checked> 📘 Facebook</label>
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="Instagram" checked> 📸 Instagram</label>
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="Telegram"> ✈️ Telegram</label>
+      </div>
+
+      <div class="blast-actions">
+        <button type="button" class="post" id="btnBlastAllChannels">🚀 Promote to All Selected (1-Click)</button>
+        <button type="button" class="post-green" id="btnCopyAllCaptions">📋 Copy All Captions (WA + X + FB + IG)</button>
+        <button type="button" class="ghost" id="btnToggleBlastCaptions">Show Platform Captions ▾</button>
+      </div>
+      <p id="blastStatusMsg" class="note" style="font-size:0.82rem;margin-top:8px;display:none;"></p>
+
+      <div id="blastFallbackBox" class="blast-fallback">
+        <div style="font-size:0.8rem;color:#a39888;font-weight:600;">1-Tap Platform Launchers &amp; Individual Caption Copy:</div>
+        <div id="blastLinkGrid" class="blast-link-grid"></div>
+        <pre id="blastCaptionsPreview" class="pack-preview" style="display:none;margin-top:10px;"></pre>
+      </div>
+    </section>
+
     <div id="doors"></div>
 
     <section class="card">
@@ -723,23 +841,23 @@
       },
       "r/Indiashopping": {
         net: "Reddit",
-        href: (t, u) => "https://www.reddit.com/r/Indiashopping/submit?title=" + q(t.split("\n")[0]) + "&url=" + q(u),
-        note: "Title and tracked short link filled when logged in."
+        href: (t, u, rawTitle) => "https://www.reddit.com/r/Indiashopping/submit?type=TEXT&title=" + q(rawTitle || t.split("\n")[0]) + "&text=" + q(t),
+        note: "Policy-safe Text Post linking to your bharatbazaro.com/deal page (never a bare 302 redirect). Pick the 'Deals / Offers' flair and space posts 2–4 hrs apart."
       },
       "r/dealsforindia": {
         net: "Reddit",
-        href: (t, u) => "https://www.reddit.com/r/dealsforindia/submit?title=" + q(t.split("\n")[0]) + "&url=" + q(u),
-        note: "Second Indian deals sub. Do not cross-post within the same hour."
+        href: (t, u, rawTitle) => "https://www.reddit.com/r/dealsforindia/submit?type=TEXT&title=" + q(rawTitle || t.split("\n")[0]) + "&text=" + q(t),
+        note: "Policy-safe Text Post with price breakdown & bharatbazaro.com/deal link. Use a Deals flair and avoid cross-posting within the same hour."
       },
       "Facebook": {
         net: "Facebook",
-        href: (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + q(u),
-        note: "Share dialog with direct short link."
+        href: (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + q(u) + "&quote=" + q(t),
+        note: "Opens Facebook share dialog with tracking link & copies full FB caption."
       },
       "Instagram": {
         net: "Instagram",
         href: () => "https://www.instagram.com/",
-        note: "Caption is copied. Paste into Instagram Story, Broadcast Channel or DM."
+        note: "Copies Instagram Story/Post caption with hashtags & tracking link. Paste in IG."
       },
       "DesiDime": {
         net: "Forum",
@@ -768,10 +886,28 @@
       const directToggle = document.getElementById("directAmazonLinkToggle");
       const useDirect = directToggle ? directToggle.checked : true;
       const sub = ch || "bb-promote";
+      if (net === "Reddit") {
+        return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}?utm_source=reddit&utm_medium=${encodeURIComponent(sub)}`;
+      }
       if (useDirect && net === "WhatsApp") {
         return `https://www.amazon.in/dp/${d.asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=${encodeURIComponent(sub)}`;
       }
       return shortLink(d, sub);
+    }
+
+    function cleanRedditTitle(d) {
+      const price = inr(d.effective_price);
+      const mrp = inr(d.mrp);
+      const disc = (d.effective_discount_pct || d.discount_pct || 0) + "%";
+      let raw = String(d.title || "Amazon India Deal").replace(/\s+/g, " ").trim();
+      // Trim keyword-stuffed Amazon SEO tails after pipes or excessive commas
+      raw = raw.split("|")[0].trim();
+      if (raw.length > 95) {
+        const cut = raw.slice(0, 95);
+        const lastSpace = cut.lastIndexOf(" ");
+        raw = (lastSpace > 45 ? cut.slice(0, lastSpace) : cut).replace(/[,\-\s]+$/, "") + "…";
+      }
+      return `${raw} at ${price} (${disc} off, MRP ${mrp})`;
     }
 
     function blurb(d, net) {
@@ -827,33 +963,75 @@
 
       if (net === "X") {
         const xLink = shortLink(d, "bb-x");
+        const badgeLine = isATL ? "⚡ All-Time Low!" : isLoot ? "🚨 Loot Drop!" : "🔥 Price Drop!";
+        const couponTag = coupon ? ` | 🎟️ ${String(coupon).slice(0, 28)}` : "";
+        const maxTitleLen = 78;
+        const shortTitle = name.length > maxTitleLen ? name.slice(0, maxTitleLen - 1) + "…" : name;
+        return [
+          `${badgeLine} ${price} (${disc} off, MRP ${mrp})${couponTag}`,
+          shortTitle,
+          `🛒 ${xLink}`,
+          `#AmazonIndia #LootDeal #DealsOfTheDay`
+        ].join("\n");
+      }
+
+      if (net === "Facebook") {
+        const fbLink = shortLink(d, "bb-fb");
         const lines = [
-          `🚨 Amazon Price Drop: ${price} (${disc} off, MRP ${mrp})`,
-          `${name.slice(0, 95)}...`,
+          `🔥 DEAL ALERT: ${disc} OFF — ${name}`,
           ``,
-        ];
-        if (coupon) lines.push(`🎟️ ${coupon}`);
-        if (isATL) lines.push(`⚡ Lowest price recorded!`);
-        lines.push(`🛒 Buy on Amazon: ${xLink}`);
-        lines.push(``);
-        lines.push(`#AmazonIndia #LootDeal #OnlineShopping #AmazonDeals #PriceDrop #DealsOfTheDay`);
+          `💰 Offer Price: ${price} (MRP ${mrp})`,
+          coupon ? `🎟️ Coupon: ${coupon} (Apply before checkout)` : ``,
+          bank ? `💳 Bank Offer: ${bank}` : ``,
+          isATL ? `⚡ Lowest price recorded on Amazon India!` : ``,
+          ``,
+          `🛒 Grab on Amazon India: ${fbLink}`,
+          ``,
+          `#AmazonIndia #LootDeal #OnlineShopping #DealsOfTheDay #IndiaDeals`
+        ].filter(Boolean);
+        return lines.join("\n");
+      }
+
+      if (net === "Instagram") {
+        const igLink = shortLink(d, "bb-ig");
+        const lines = [
+          `🚨 ${disc} OFF AMAZON STEAL! 🚨`,
+          `${name}`,
+          ``,
+          `💰 Now at ${price} (MRP ${mrp})`,
+          coupon ? `🎟️ Extra Coupon: ${coupon}` : ``,
+          isATL ? `⚡ ALL-TIME LOWEST PRICE!` : ``,
+          ``,
+          `🔗 Buy Link (Copy or add to Story Link Sticker):`,
+          igLink,
+          ``,
+          `#AmazonIndia #LootDeal #DealsOfTheDay #IndianShopping #BudgetFinds #OnlineShoppingIndia`
+        ].filter(Boolean);
         return lines.join("\n");
       }
 
       if (net === "Reddit" || net === "Forum") {
-        const rLink = shortLink(d, "bb-reddit");
-        return [
-          `${price} — ${name} (${disc} off, MRP ${mrp})`,
+        const rLink = net === "Reddit" ? getPromoteLink(d, "bb-reddit", "Reddit") : shortLink(d, "bb-forum");
+        const savings = d.mrp && d.mrp > d.effective_price ? inr(d.mrp - d.effective_price) : "";
+        const category = d.category ? `Category: ${d.category}` : "";
+        const lines = [
+          `Spotted a solid price drop on Amazon India for anyone looking in this category:`,
           ``,
-          bank ? `Bank: ${bank}` : ``,
-          coupon ? `Coupon: ${coupon}` : ``,
-          isATL ? `All-time lowest price recorded on tracker.` : ``,
-          d.rating ? `Rating: ${d.rating} stars.` : ``,
-          ``,
-          `Direct Amazon Deal Link: ${rLink}`,
-          ``,
-          `#AmazonIndia #LootDeal #OnlineShopping`
-        ].filter(Boolean).join("\n");
+          `**Product:** ${name}`,
+          `**Deal Price:** ${price}${d.mrp ? ` (MRP ${mrp}, ${disc} off${savings ? ` — saves ${savings}` : ""})` : ""}`,
+        ];
+        if (category) lines.push(`**${category.split(":")[0]}:** ${d.category}`);
+        if (bank) lines.push(`**Bank Offer:** ${bank}`);
+        if (coupon) lines.push(`**Coupon:** ${coupon} (check the coupon box on the product page before adding to cart)`);
+        if (isATL) lines.push(`**Price Check:** Currently at its lowest tracked price over the 90-day history.`);
+        if (d.rating) lines.push(`**Customer Rating:** ${d.rating}/5${d.reviews || d.review_count ? ` (${d.reviews || d.review_count}+ reviews)` : ""}`);
+        lines.push(``);
+        lines.push(`**90-Day Price History & Deal Breakdown:** ${rLink}`);
+        lines.push(``);
+        lines.push(`Has anyone here used this model recently or found a better bank discount stack on it?`);
+        lines.push(``);
+        lines.push(`*Disclosure: The breakdown page includes an affiliate link; I may earn a small commission at no extra cost to you.*`);
+        return lines.filter((l) => l !== null && l !== undefined).join("\n");
       }
 
       const defaultLink = shortLink(d, "bb-promote");
@@ -1187,27 +1365,52 @@
         net: g.net,
         custom: true,
         note: g.link ? "Opens your link and copies the text." : "Copies the text. Paste it into that app.",
-        href: function (t, u) {
+        href: function (t, u, rawTitle) {
           if (g.link) return g.link;
           if (g.net === "WhatsApp") return phone() ? "https://api.whatsapp.com/send?text=" + q(t) : "https://web.whatsapp.com/send?text=" + q(t);
           if (g.net === "X") return "https://x.com/intent/post?text=" + q(t);
           if (g.net === "Telegram") return "https://t.me/share/url?url=" + q(u) + "&text=" + q(t);
           if (g.net === "Facebook") return "https://www.facebook.com/sharer/sharer.php?u=" + q(u);
           if (g.net === "Instagram") return "https://www.instagram.com/";
-          return "https://www.reddit.com/submit?title=" + q(firstLine(t)) + "&url=" + q(u);
+          return "https://www.reddit.com/submit?type=TEXT&title=" + q(rawTitle || firstLine(t)) + "&text=" + q(t);
         }
       };
     }
 
     function firstLine(t) { return t.split("\n")[0]; }
 
+    async function copyTextToClipboard(text) {
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {}
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          ta.remove();
+        } catch (_) {}
+      }
+      return copied;
+    }
+
     async function post(name, spec, deal) {
       const net = spec.net;
       const text = blurb(deal, net);
-      const subtag = "bb-" + (net === "WhatsApp" ? "wa" : net === "Telegram" ? "tg" : net === "X" ? "x" : "promote").toLowerCase();
+      const subtag = "bb-" + (net === "WhatsApp" ? "wa" : net === "Telegram" ? "tg" : net === "X" ? "x" : net === "Reddit" ? "reddit" : "promote").toLowerCase();
       const url = getPromoteLink(deal, subtag, net);
+      const redditTitle = net === "Reddit" ? cleanRedditTitle(deal) : "";
 
-      try { await navigator.clipboard.writeText(text); } catch (e) {}
+      await copyTextToClipboard(text);
 
       if (navigator.sendBeacon) {
         try {
@@ -1234,7 +1437,7 @@
         } catch (_) {}
       }
 
-      const href = spec.href(text, url);
+      const href = spec.href(text, url, redditTitle);
       if (href) window.open(href, "_blank", "noopener,noreferrer");
       const btn = [...document.querySelectorAll("[data-post]")].find((el) => el.dataset.post === name);
       if (btn) btn.textContent = "Copied, opened";
@@ -1286,6 +1489,7 @@
         box.append(card);
       }
       document.getElementById("price").textContent = inr(deal.effective_price);
+      updateBlastPanel(deal);
 
       const dec = deal._dec || getDecision(deal);
       const payoutLine = document.getElementById("payoutLine");
@@ -1441,32 +1645,243 @@
       });
     });
 
-    document.getElementById("btnCopyWhatsAppPack").addEventListener("click", async () => {
-      if (!allDeals.length) return;
-      const packText = buildDailyBroadcastPack(allDeals, "WhatsApp");
-      try { await navigator.clipboard.writeText(packText); } catch (_) {}
+    function showPackPreview(text) {
       const preview = document.getElementById("packPreviewBox");
       if (preview) {
-        preview.textContent = packText;
+        preview.textContent = text;
         preview.style.display = "block";
       }
+    }
+
+    document.getElementById("btnCopyWhatsAppOnly").addEventListener("click", async () => {
+      if (!allDeals.length) return;
+      const btn = document.getElementById("btnCopyWhatsAppOnly");
+      const packText = buildDailyBroadcastPack(allDeals, "WhatsApp");
+      const ok = await copyTextToClipboard(packText);
+      showPackPreview(packText);
+      btn.textContent = ok ? "✅ Copied! Paste in WhatsApp" : "⬇️ Copy from Preview Box below";
+      setTimeout(() => { btn.textContent = "📋 Copy WhatsApp Bundle"; }, 3000);
+    });
+
+    document.getElementById("btnCopyWhatsAppPack").addEventListener("click", async () => {
+      if (!allDeals.length) return;
+      const btn = document.getElementById("btnCopyWhatsAppPack");
+      const packText = buildDailyBroadcastPack(allDeals, "WhatsApp");
+      await copyTextToClipboard(packText);
+      showPackPreview(packText);
+      btn.textContent = "✅ Copied! Opening WhatsApp…";
+      setTimeout(() => { btn.textContent = "💬 Copy & Open WhatsApp"; }, 3000);
+      // Desktop WhatsApp Web hangs or skips Channels when given >1000 char ?text= query URLs,
+      // so open clean WhatsApp Web on desktop (ready to Ctrl+V) and deep-link on mobile.
       const href = phone()
         ? "https://api.whatsapp.com/send?text=" + q(packText)
-        : "https://web.whatsapp.com/send?text=" + q(packText);
+        : "https://web.whatsapp.com/";
       window.open(href, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("btnCopyTelegramPack").addEventListener("click", async () => {
       if (!allDeals.length) return;
+      const btn = document.getElementById("btnCopyTelegramPack");
       const packText = buildDailyBroadcastPack(allDeals, "Telegram");
-      try { await navigator.clipboard.writeText(packText); } catch (_) {}
-      const preview = document.getElementById("packPreviewBox");
-      if (preview) {
-        preview.textContent = packText;
-        preview.style.display = "block";
-      }
-      document.getElementById("btnCopyTelegramPack").textContent = "✅ Bundle Copied! Opening Telegram...";
+      const ok = await copyTextToClipboard(packText);
+      showPackPreview(packText);
+      btn.textContent = ok ? "✅ Copied! Paste in Telegram" : "⬇️ Copy from Preview Box below";
+      setTimeout(() => { btn.textContent = "📋 Copy Telegram Bundle"; }, 3000);
+    });
+
+    document.getElementById("btnOpenTelegramPack").addEventListener("click", async () => {
+      if (!allDeals.length) return;
+      const packText = buildDailyBroadcastPack(allDeals, "Telegram");
+      await copyTextToClipboard(packText);
+      showPackPreview(packText);
       window.open("https://t.me/Flash_Deals_Flipkart_Amazon", "_blank", "noopener,noreferrer");
+    });
+
+    function getPlatformLaunchSpec(deal, plat) {
+      if (plat === "WhatsApp") {
+        const txt = blurb(deal, "WhatsApp");
+        return {
+          plat: "WhatsApp",
+          subtag: "bb-wa",
+          text: txt,
+          url: phone() ? "https://api.whatsapp.com/send?text=" + q(txt) : "https://web.whatsapp.com/",
+          channelKey: "WhatsApp (Highest Conversion)"
+        };
+      }
+      if (plat === "X") {
+        const txt = blurb(deal, "X");
+        return {
+          plat: "X",
+          subtag: "bb-x",
+          text: txt,
+          url: "https://x.com/intent/post?text=" + q(txt),
+          channelKey: "X (Twitter)"
+        };
+      }
+      if (plat === "Facebook") {
+        const txt = blurb(deal, "Facebook");
+        const u = shortLink(deal, "bb-fb");
+        return {
+          plat: "Facebook",
+          subtag: "bb-fb",
+          text: txt,
+          url: "https://www.facebook.com/sharer/sharer.php?u=" + q(u) + "&quote=" + q(txt),
+          channelKey: "Facebook"
+        };
+      }
+      if (plat === "Instagram") {
+        const txt = blurb(deal, "Instagram");
+        return {
+          plat: "Instagram",
+          subtag: "bb-ig",
+          text: txt,
+          url: "https://www.instagram.com/",
+          channelKey: "Instagram"
+        };
+      }
+      const txt = blurb(deal, "Telegram");
+      return {
+        plat: "Telegram",
+        subtag: "bb-tg",
+        text: txt,
+        url: "https://t.me/Flash_Deals_Flipkart_Amazon",
+        channelKey: "Flash Deals channel"
+      };
+    }
+
+    function buildAllCaptionsBundle(deal, platforms) {
+      return platforms.map((p) => {
+        const spec = getPlatformLaunchSpec(deal, p);
+        return `=== ${p.toUpperCase()} ===\n${spec.text}`;
+      }).join("\n\n--------------------------------\n\n");
+    }
+
+    function updateBlastPanel(deal) {
+      if (!deal) return;
+      const lbl = document.getElementById("blastDealLabel");
+      if (lbl) {
+        lbl.textContent = `${inr(deal.effective_price)} (${deal.effective_discount_pct || deal.discount_pct || 0}% OFF) · ${String(deal.title || "").slice(0, 74)}`;
+      }
+      const thumb = document.getElementById("blastDealThumb");
+      const imgBtn = document.getElementById("btnOpenDealImage");
+      if (deal.image_url && !String(deal.image_url).includes("/images/P/")) {
+        if (thumb) { thumb.src = deal.image_url; thumb.style.display = "block"; }
+        if (imgBtn) { imgBtn.href = deal.image_url; imgBtn.style.display = "inline-flex"; }
+      } else {
+        if (thumb) thumb.style.display = "none";
+        if (imgBtn) imgBtn.style.display = "none";
+      }
+
+      const grid = document.getElementById("blastLinkGrid");
+      const capPre = document.getElementById("blastCaptionsPreview");
+      const plats = ["WhatsApp", "X", "Facebook", "Instagram", "Telegram"];
+      if (grid) {
+        grid.innerHTML = "";
+        for (const p of plats) {
+          const spec = getPlatformLaunchSpec(deal, p);
+          const wrap = document.createElement("div");
+          wrap.style.cssText = "display:inline-flex;gap:4px;align-items:center;";
+          const openA = document.createElement("a");
+          openA.href = spec.url;
+          openA.target = "_blank";
+          openA.rel = "noopener noreferrer";
+          openA.className = "nav-btn";
+          openA.style.padding = "6px 10px";
+          openA.style.fontSize = "0.78rem";
+          openA.textContent = `${p} ↗`;
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn-mini ghost";
+          copyBtn.textContent = "📋 Copy";
+          copyBtn.addEventListener("click", async () => {
+            const ok = await copyTextToClipboard(spec.text);
+            copyBtn.textContent = ok ? "✅" : "⚠️";
+            setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1800);
+          });
+          wrap.append(openA, copyBtn);
+          grid.append(wrap);
+        }
+      }
+      if (capPre) {
+        capPre.textContent = buildAllCaptionsBundle(deal, ["WhatsApp", "X", "Facebook", "Instagram"]);
+      }
+    }
+
+    document.getElementById("btnToggleBlastCaptions").addEventListener("click", () => {
+      const box = document.getElementById("blastFallbackBox");
+      const pre = document.getElementById("blastCaptionsPreview");
+      const deal = current();
+      if (!box || !pre || !deal) return;
+      updateBlastPanel(deal);
+      const isHidden = box.style.display === "none" || !box.style.display;
+      box.style.display = isHidden ? "block" : "none";
+      pre.style.display = isHidden ? "block" : "none";
+    });
+
+    document.getElementById("btnCopyAllCaptions").addEventListener("click", async () => {
+      const deal = current();
+      if (!deal) return;
+      const checked = [...document.querySelectorAll(".blast-plat:checked")].map((el) => el.value);
+      const plats = checked.length ? checked : ["WhatsApp", "X", "Facebook", "Instagram"];
+      const bundle = buildAllCaptionsBundle(deal, plats);
+      const ok = await copyTextToClipboard(bundle);
+      updateBlastPanel(deal);
+      document.getElementById("blastFallbackBox").style.display = "block";
+      document.getElementById("blastCaptionsPreview").style.display = "block";
+      const msg = document.getElementById("blastStatusMsg");
+      msg.textContent = ok
+        ? `✅ Copied captions for ${plats.join(", ")}! Use the 1-tap links below to post on each app.`
+        : "⬇️ Captions shown below — copy from the preview box.";
+      msg.style.color = "#4ade80";
+      msg.style.display = "block";
+    });
+
+    document.getElementById("btnBlastAllChannels").addEventListener("click", () => {
+      const deal = current();
+      if (!deal) return;
+      const checked = [...document.querySelectorAll(".blast-plat:checked")].map((el) => el.value);
+      if (!checked.length) return;
+
+      const specs = checked.map((p) => getPlatformLaunchSpec(deal, p));
+      // Copy combined or social caption synchronously via fallback before window.open calls
+      const primaryCopyText = specs.length === 1
+        ? specs[0].text
+        : (specs.find((s) => s.plat === "Instagram" || s.plat === "Facebook" || s.plat === "WhatsApp")?.text || specs[0].text);
+      copyTextToClipboard(primaryCopyText);
+
+      let blockedCount = 0;
+      for (const spec of specs) {
+        const win = window.open(spec.url, "_blank", "noopener,noreferrer");
+        if (!win) blockedCount++;
+        posted.add(deal.asin + ":" + spec.channelKey);
+        if (navigator.sendBeacon) {
+          try {
+            navigator.sendBeacon('/api/track-click', JSON.stringify({
+              asin: deal.asin,
+              subtag: spec.subtag,
+              channel: spec.plat.toLowerCase(),
+              action: 'promote_blast_all',
+              price: deal.effective_price || 0,
+              timestamp: new Date().toISOString()
+            }));
+          } catch (_) {}
+        }
+      }
+      savePosted();
+      updateBlastPanel(deal);
+      document.getElementById("blastFallbackBox").style.display = "block";
+      document.getElementById("blastCaptionsPreview").style.display = "block";
+      render(deal);
+
+      const msg = document.getElementById("blastStatusMsg");
+      if (blockedCount > 0) {
+        msg.textContent = `⚠️ Browser blocked ${blockedCount} popup tab(s). Allow popups for admin.bharatbazaro.com or click the individual links below (captions are ready to copy!).`;
+        msg.style.color = "#fde047";
+      } else {
+        msg.textContent = `🚀 Launched ${specs.map((s) => s.plat).join(", ")}! Social caption copied to clipboard for instant Ctrl+V paste.`;
+        msg.style.color = "#4ade80";
+      }
+      msg.style.display = "block";
     });
 
     document.getElementById("btnTogglePackPreview").addEventListener("click", () => {

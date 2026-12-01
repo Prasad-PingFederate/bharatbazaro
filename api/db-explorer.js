@@ -58,25 +58,29 @@ export default async function handler(req, res) {
 
   // 2. Summary Overview across SQLite DBs + JSON feeds + Click Telemetry
   if (action === 'summary') {
-    try {
-      const pySummary = `
+    const out = {
+      databases: {},
+      json_feeds: {},
+      clicks_summary: { total_clicks: 0, by_subtag: [], top_asins: [], recent_clicks: [] },
+      revenue_10l_plan: {
+        target_90d_inr: 1000000,
+        target_daily_inr: 11111,
+        high_payout_anchors: 0,
+        cookie_magnets: 0,
+        avg_anchor_payout_inr: 0,
+        daily_anchor_orders_needed: 25,
+        top_payout_deals: [],
+      },
+    };
+
+    // Optional SQLite inspection when local DB files and python3 are available
+    const hasAnyDb = Object.values(ALLOWED_DBS).some((p) => fs.existsSync(p));
+    if (hasAnyDb) {
+      try {
+        const pySummary = `
 import json, os, sqlite3, sys
 data_dir = sys.argv[1]
-out = {
-    "databases": {},
-    "json_feeds": {},
-    "clicks_summary": {"total_clicks": 0, "by_subtag": [], "top_asins": [], "recent_clicks": []},
-    "revenue_10l_plan": {
-        "target_90d_inr": 1000000,
-        "target_daily_inr": 11111,
-        "high_payout_anchors": 0,
-        "cookie_magnets": 0,
-        "avg_anchor_payout_inr": 0,
-        "daily_anchor_orders_needed": 25,
-        "top_payout_deals": []
-    }
-}
-
+out = {"databases": {}, "clicks_summary": None}
 for db_name in ["state.sqlite3", "deals.db"]:
     p = os.path.join(data_dir, db_name)
     if not os.path.exists(p):
@@ -91,7 +95,6 @@ for db_name in ["state.sqlite3", "deals.db"]:
         cols = [c[1] for c in cur.execute(f"PRAGMA table_info([{t}])").fetchall()]
         t_info.append({"name": t, "row_count": cnt, "columns": cols})
     out["databases"][db_name] = {"size_kb": size_kb, "tables": t_info}
-
     if db_name == "state.sqlite3" and "click_telemetry" in tables:
         total = cur.execute("SELECT COUNT(*) FROM click_telemetry").fetchone()[0]
         by_sub = cur.execute("SELECT subtag, COUNT(*) as c FROM click_telemetry GROUP BY subtag ORDER BY c DESC LIMIT 12").fetchall()
@@ -107,73 +110,109 @@ for db_name in ["state.sqlite3", "deals.db"]:
             ]
         }
     conn.close()
-
-for jf in ["live_deals.json", "image_cache.json", "deals.json", "stats.json", "health.json"]:
-    jp = os.path.join(data_dir, jf)
-    if os.path.exists(jp):
-        try:
-            with open(jp, "r", encoding="utf-8") as f:
-                d = json.load(f)
-            cnt = len(d) if isinstance(d, (list, dict)) else 1
-            out["json_feeds"][jf] = {"count": cnt, "size_kb": round(os.path.getsize(jp) / 1024.0, 1)}
-            if jf == "live_deals.json" and isinstance(d, list):
-                anchors = []
-                magnets = 0
-                for item in d:
-                    if not isinstance(item, dict) or item.get("expired") or item.get("price_spiked"):
-                        continue
-                    price = float(item.get("effective_price") or item.get("list_price") or 0)
-                    if price <= 0:
-                        continue
-                    cat = str(item.get("category") or "").lower()
-                    title = str(item.get("title") or "").lower()
-                    rate = 0.06
-                    cap = 1500.0
-                    if any(k in (cat + " " + title) for k in ["fashion", "shoe", "sneaker", "footwear", "bag", "beauty", "skincare", "perfume", "grooming", "personal care"]):
-                        rate = 0.08
-                        cap = 1000.0
-                    elif any(k in (cat + " " + title) for k in ["earbuds", "headphone", "speaker", "smartwatch", "mouse", "keyboard"]):
-                        rate = 0.015
-                        cap = 1500.0
-                    elif "grocery" in cat:
-                        rate = 0.05
-                        cap = 400.0
-                    payout = round(min(price * rate, cap))
-                    if payout >= 150:
-                        anchors.append({
-                            "asin": item.get("asin"),
-                            "title": item.get("title", "")[:68],
-                            "price": round(price),
-                            "rate_pct": round(rate * 100, 1),
-                            "payout_inr": payout
-                        })
-                    elif price <= 499:
-                        magnets += 1
-                anchors.sort(key=lambda x: x["payout_inr"], reverse=True)
-                avg_anchor = round(sum(x["payout_inr"] for x in anchors) / len(anchors)) if anchors else 380
-                out["revenue_10l_plan"] = {
-                    "target_90d_inr": 1000000,
-                    "target_daily_inr": 11111,
-                    "high_payout_anchors": len(anchors),
-                    "cookie_magnets": magnets,
-                    "avg_anchor_payout_inr": avg_anchor,
-                    "daily_anchor_orders_needed": max(1, round(11111 / max(avg_anchor, 150))),
-                    "top_payout_deals": anchors[:8]
-                }
-        except Exception:
-            pass
-
 print(json.dumps(out))
 `.trim();
-
-      const stdout = execFileSync('python3', ['-c', pySummary, DATA_DIR], {
-        encoding: 'utf-8',
-        timeout: 6000,
-      });
-      return res.status(200).json(JSON.parse(stdout));
-    } catch (err) {
-      return res.status(500).json({ error: 'Failed to inspect SQLite summary', detail: err?.message });
+        const stdout = execFileSync('python3', ['-c', pySummary, DATA_DIR], {
+          encoding: 'utf-8',
+          timeout: 6000,
+        });
+        const parsedPy = JSON.parse(stdout);
+        out.databases = parsedPy.databases || {};
+        if (parsedPy.clicks_summary) {
+          out.clicks_summary = parsedPy.clicks_summary;
+        }
+      } catch (_) {
+        // Gracefully skip SQLite when python3 or DB binary is unavailable in serverless
+      }
     }
+
+    // Pure Node.js JSON feed & 10-Lakh catalog payout audit
+    for (const jf of ['live_deals.json', 'image_cache.json', 'deals.json', 'stats.json', 'health.json']) {
+      const jp = path.join(DATA_DIR, jf);
+      if (!fs.existsSync(jp)) continue;
+      try {
+        const stat = fs.statSync(jp);
+        const d = JSON.parse(fs.readFileSync(jp, 'utf8'));
+        const cnt = Array.isArray(d) ? d.length : (d && typeof d === 'object' ? Object.keys(d).length : 1);
+        out.json_feeds[jf] = { count: cnt, size_kb: Math.round((stat.size / 1024) * 10) / 10 };
+
+        if (jf === 'live_deals.json' && Array.isArray(d)) {
+          const anchors = [];
+          let magnets = 0;
+          for (const item of d) {
+            if (!item || typeof item !== 'object' || item.expired || item.price_spiked) continue;
+            const price = Number(item.effective_price || item.list_price || 0);
+            if (!Number.isFinite(price) || price <= 0) continue;
+            const cat = String(item.category || '').toLowerCase();
+            const title = String(item.title || '').toLowerCase();
+            const combined = `${cat} ${title}`;
+            let rate = 0.06;
+            let cap = 1500;
+            if (/(fashion|shoe|sneaker|footwear|bag|beauty|skincare|perfume|grooming|personal care)/.test(combined)) {
+              rate = 0.08;
+              cap = 1000;
+            } else if (/(earbuds|headphone|speaker|smartwatch|mouse|keyboard)/.test(combined)) {
+              rate = 0.015;
+              cap = 1500;
+            } else if (cat.includes('grocery')) {
+              rate = 0.05;
+              cap = 400;
+            }
+            const payout = Math.round(Math.min(price * rate, cap));
+            if (payout >= 150) {
+              anchors.push({
+                asin: item.asin,
+                title: String(item.title || '').slice(0, 68),
+                price: Math.round(price),
+                rate_pct: Math.round(rate * 1000) / 10,
+                payout_inr: payout,
+              });
+            } else if (price <= 499) {
+              magnets++;
+            }
+          }
+          anchors.sort((a, b) => b.payout_inr - a.payout_inr);
+          const avgAnchor = anchors.length
+            ? Math.round(anchors.reduce((s, x) => s + x.payout_inr, 0) / anchors.length)
+            : 380;
+          out.revenue_10l_plan = {
+            target_90d_inr: 1000000,
+            target_daily_inr: 11111,
+            high_payout_anchors: anchors.length,
+            cookie_magnets: magnets,
+            avg_anchor_payout_inr: avgAnchor,
+            daily_anchor_orders_needed: Math.max(1, Math.round(11111 / Math.max(avgAnchor, 150))),
+            top_payout_deals: anchors.slice(0, 8),
+          };
+        }
+      } catch (_) {}
+    }
+
+    // Fallback to click_log.json when SQLite click_telemetry is unavailable
+    const clickLogPath = path.join(DATA_DIR, 'click_log.json');
+    if (out.clicks_summary.total_clicks === 0 && fs.existsSync(clickLogPath)) {
+      try {
+        const logs = JSON.parse(fs.readFileSync(clickLogPath, 'utf8'));
+        if (Array.isArray(logs) && logs.length > 0) {
+          const subMap = new Map();
+          const asinMap = new Map();
+          for (const row of logs) {
+            const sub = String(row.subtag || 'bb-general');
+            const asin = String(row.asin || '');
+            subMap.set(sub, (subMap.get(sub) || 0) + 1);
+            if (asin) asinMap.set(asin, (asinMap.get(asin) || 0) + 1);
+          }
+          out.clicks_summary = {
+            total_clicks: logs.length,
+            by_subtag: [...subMap.entries()].map(([subtag, count]) => ({ subtag, count })).sort((a, b) => b.count - a.count).slice(0, 12),
+            top_asins: [...asinMap.entries()].map(([asin, count]) => ({ asin, count })).sort((a, b) => b.count - a.count).slice(0, 12),
+            recent_clicks: logs.slice(-30).reverse(),
+          };
+        }
+      } catch (_) {}
+    }
+
+    return res.status(200).json(out);
   }
 
   // 3. Query Specific SQLite Table or Export CSV

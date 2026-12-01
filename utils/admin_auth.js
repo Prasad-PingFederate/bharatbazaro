@@ -17,12 +17,16 @@ const TOKEN_TTL_SECONDS = 12 * 60 * 60; // 12 hours
 const loginAttempts = new Map();
 
 function getSigningSecret() {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    process.env.ALERT_TOKEN_SECRET ||
-    process.env.INTERNAL_SYNC_SECRET ||
-    RUNTIME_SIGNING_SECRET
-  );
+  if (process.env.ADMIN_SESSION_SECRET) return process.env.ADMIN_SESSION_SECRET;
+  if (process.env.ALERT_TOKEN_SECRET) return process.env.ALERT_TOKEN_SECRET;
+  if (process.env.INTERNAL_SYNC_SECRET) return process.env.INTERNAL_SYNC_SECRET;
+  if (process.env.ADMIN_PASSCODE && process.env.ADMIN_PASSCODE.trim()) {
+    return crypto
+      .createHmac('sha256', 'bharatbazaro-admin-session-v1')
+      .update(process.env.ADMIN_PASSCODE.trim())
+      .digest('hex');
+  }
+  return RUNTIME_SIGNING_SECRET;
 }
 
 export function getIstDateString(dateObj = new Date()) {

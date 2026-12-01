@@ -852,7 +852,7 @@
       "Facebook": {
         net: "Facebook",
         href: (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + q(u) + "&quote=" + q(t),
-        note: "Opens Facebook share dialog with tracking link & copies full FB caption."
+        note: "Opens Facebook Share with rich Product Photo & Deal Preview (bharatbazaro.com/deal) and copies the full #Trending caption — press Ctrl+V in Facebook's box."
       },
       "Instagram": {
         net: "Instagram",
@@ -889,10 +889,51 @@
       if (net === "Reddit") {
         return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}?utm_source=reddit&utm_medium=${encodeURIComponent(sub)}`;
       }
+      if (net === "Facebook") {
+        return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}?utm_source=facebook&utm_medium=${encodeURIComponent(sub)}`;
+      }
       if (useDirect && net === "WhatsApp") {
         return `https://www.amazon.in/dp/${d.asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=${encodeURIComponent(sub)}`;
       }
       return shortLink(d, sub);
+    }
+
+    function buildTrendingHashtags(d, net) {
+      const rawBrand = String(d.brand || "").replace(/[^A-Za-z0-9]/g, "");
+      const brandTag = rawBrand.length >= 2 && rawBrand.length <= 18 ? "#" + rawBrand : "";
+      const cat = String(d.category || "").toLowerCase();
+      let catTags = ["#SmartShopping", "#PriceDrop"];
+      if (/appliance|kitchen|home/.test(cat)) catTags = ["#HomeAppliances", "#KitchenDeals"];
+      else if (/electron|audio|computer|laptop|camera|headphone/.test(cat)) catTags = ["#TechDeals", "#GadgetsIndia"];
+      else if (/fashion|apparel|shoe|watch|cloth/.test(cat)) catTags = ["#FashionDeals", "#StyleSteals"];
+      else if (/beauty|health|personal|baby|skin/.test(cat)) catTags = ["#BeautyDeals", "#DailyEssentials"];
+
+      const priceNum = Number(d.effective_price) || 0;
+      const specialTag = priceNum > 0 && priceNum <= 499
+        ? "#Under499"
+        : d.price_context === "all_time_low"
+          ? "#AllTimeLow"
+          : "#FlashSale";
+
+      let tags;
+      if (net === "X") {
+        tags = ["#Trending", "#TrendingNow", brandTag, "#AmazonIndia", "#LootDeal", "#DealsOfTheDay"];
+      } else if (net === "Facebook") {
+        tags = [
+          "#Trending", "#TrendingDeals", "#TrendingNow", "#ViralDeals",
+          brandTag, ...catTags, specialTag,
+          "#AmazonIndia", "#LootDeal", "#DealsOfTheDay", "#IndiaDeals", "#OnlineShopping", "#BharatBazaro"
+        ];
+      } else if (net === "Instagram") {
+        tags = [
+          "#Trending", "#TrendingNow", "#TrendingReels", "#ViralDeals",
+          brandTag, ...catTags, specialTag,
+          "#AmazonIndia", "#LootDeal", "#DealsOfTheDay", "#BudgetFinds", "#StealDeal", "#IndianShopping", "#OnlineShoppingIndia", "#BharatBazaro"
+        ];
+      } else {
+        tags = ["#Trending", "#TrendingDeals", brandTag, "#AmazonDeals", "#Loot", "#PriceDrop", "#AmazonIndia"];
+      }
+      return [...new Set(tags.filter(Boolean))].join(" ");
     }
 
     function cleanRedditTitle(d) {
@@ -957,37 +998,42 @@
         lines.push(`🛒 **Buy on Amazon ↗:**`);
         lines.push(tgLink);
         lines.push(``);
-        lines.push(`#AmazonDeals #Loot #PriceDrop #AmazonIndia`);
+        lines.push(buildTrendingHashtags(d, "Telegram"));
         return lines.join("\n");
       }
 
       if (net === "X") {
         const xLink = shortLink(d, "bb-x");
         const badgeLine = isATL ? "⚡ All-Time Low!" : isLoot ? "🚨 Loot Drop!" : "🔥 Price Drop!";
-        const couponTag = coupon ? ` | 🎟️ ${String(coupon).slice(0, 28)}` : "";
-        const maxTitleLen = 78;
+        const couponTag = coupon ? ` | 🎟️ ${String(coupon).slice(0, 24)}` : "";
+        const maxTitleLen = 72;
         const shortTitle = name.length > maxTitleLen ? name.slice(0, maxTitleLen - 1) + "…" : name;
-        return [
+        let xTags = buildTrendingHashtags(d, "X");
+        const base = [
           `${badgeLine} ${price} (${disc} off, MRP ${mrp})${couponTag}`,
           shortTitle,
-          `🛒 ${xLink}`,
-          `#AmazonIndia #LootDeal #DealsOfTheDay`
-        ].join("\n");
+          `🛒 ${xLink}`
+        ];
+        if ((base.join("\n") + "\n" + xTags).length > 275) {
+          xTags = "#Trending #AmazonIndia #LootDeal #DealsOfTheDay";
+        }
+        return [...base, xTags].join("\n");
       }
 
       if (net === "Facebook") {
-        const fbLink = shortLink(d, "bb-fb");
+        const fbLink = getPromoteLink(d, "bb-fb", "Facebook");
         const lines = [
-          `🔥 DEAL ALERT: ${disc} OFF — ${name}`,
+          `🔥 TRENDING DEAL: ${disc} OFF — ${name}`,
           ``,
           `💰 Offer Price: ${price} (MRP ${mrp})`,
           coupon ? `🎟️ Coupon: ${coupon} (Apply before checkout)` : ``,
           bank ? `💳 Bank Offer: ${bank}` : ``,
-          isATL ? `⚡ Lowest price recorded on Amazon India!` : ``,
+          isATL ? `⚡ All-Time Lowest Price recorded on Amazon India!` : ``,
           ``,
-          `🛒 Grab on Amazon India: ${fbLink}`,
+          `🛒 Check 90-Day Price History & Grab Deal:`,
+          fbLink,
           ``,
-          `#AmazonIndia #LootDeal #OnlineShopping #DealsOfTheDay #IndiaDeals`
+          buildTrendingHashtags(d, "Facebook")
         ].filter(Boolean);
         return lines.join("\n");
       }
@@ -995,17 +1041,18 @@
       if (net === "Instagram") {
         const igLink = shortLink(d, "bb-ig");
         const lines = [
-          `🚨 ${disc} OFF AMAZON STEAL! 🚨`,
+          `🚨 TRENDING ${disc} OFF AMAZON STEAL! 🚨`,
           `${name}`,
           ``,
           `💰 Now at ${price} (MRP ${mrp})`,
           coupon ? `🎟️ Extra Coupon: ${coupon}` : ``,
+          bank ? `💳 Bank Offer: ${bank}` : ``,
           isATL ? `⚡ ALL-TIME LOWEST PRICE!` : ``,
           ``,
           `🔗 Buy Link (Copy or add to Story Link Sticker):`,
           igLink,
           ``,
-          `#AmazonIndia #LootDeal #DealsOfTheDay #IndianShopping #BudgetFinds #OnlineShoppingIndia`
+          buildTrendingHashtags(d, "Instagram")
         ].filter(Boolean);
         return lines.join("\n");
       }
@@ -1406,7 +1453,14 @@
     async function post(name, spec, deal) {
       const net = spec.net;
       const text = blurb(deal, net);
-      const subtag = "bb-" + (net === "WhatsApp" ? "wa" : net === "Telegram" ? "tg" : net === "X" ? "x" : net === "Reddit" ? "reddit" : "promote").toLowerCase();
+      const subtag = "bb-" + (
+        net === "WhatsApp" ? "wa" :
+        net === "Telegram" ? "tg" :
+        net === "X" ? "x" :
+        net === "Facebook" ? "fb" :
+        net === "Instagram" ? "ig" :
+        net === "Reddit" ? "reddit" : "promote"
+      ).toLowerCase();
       const url = getPromoteLink(deal, subtag, net);
       const redditTitle = net === "Reddit" ? cleanRedditTitle(deal) : "";
 
@@ -1720,7 +1774,7 @@
       }
       if (plat === "Facebook") {
         const txt = blurb(deal, "Facebook");
-        const u = shortLink(deal, "bb-fb");
+        const u = getPromoteLink(deal, "bb-fb", "Facebook");
         return {
           plat: "Facebook",
           subtag: "bb-fb",
@@ -1789,6 +1843,9 @@
           openA.style.padding = "6px 10px";
           openA.style.fontSize = "0.78rem";
           openA.textContent = `${p} ↗`;
+          openA.addEventListener("click", () => {
+            copyTextToClipboard(spec.text);
+          });
           const copyBtn = document.createElement("button");
           copyBtn.type = "button";
           copyBtn.className = "btn-mini ghost";
@@ -1843,11 +1900,11 @@
       if (!checked.length) return;
 
       const specs = checked.map((p) => getPlatformLaunchSpec(deal, p));
-      // Copy combined or social caption synchronously via fallback before window.open calls
-      const primaryCopyText = specs.length === 1
-        ? specs[0].text
-        : (specs.find((s) => s.plat === "Instagram" || s.plat === "Facebook" || s.plat === "WhatsApp")?.text || specs[0].text);
-      copyTextToClipboard(primaryCopyText);
+      // Copy Facebook first if selected (since FB sharer.php doesn't auto-fill caption), then Instagram/WhatsApp
+      const primarySpec = specs.length === 1
+        ? specs[0]
+        : (specs.find((s) => s.plat === "Facebook") || specs.find((s) => s.plat === "Instagram") || specs.find((s) => s.plat === "WhatsApp") || specs[0]);
+      copyTextToClipboard(primarySpec.text);
 
       let blockedCount = 0;
       for (const spec of specs) {

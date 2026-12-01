@@ -1102,7 +1102,8 @@
           <div class="sort-wrapper">
             <span class="sort-icon">⇅</span>
             <select id="sortSelect" class="sort-select" aria-label="Sort Deals">
-              <option value="score">🎯 Best AI Value Score</option>
+              <option value="score">🎯 Best AI Value &amp; EPC Score</option>
+              <option value="payout">💰 Highest Payout / Value (₹)</option>
               <option value="newest">⏱️ Newest Deals First</option>
               <option value="discount">📉 Highest Discount %</option>
               <option value="price_asc">💰 Price: Low to High</option>
@@ -3686,6 +3687,7 @@
     </div>
   </footer>
 
+  <script src="/decision_models/decision.js"></script>
   <script type="module" src="/utils/deal_helpers.js"></script>
   <script src="app.js"></script>
   <script src="/conversion_engine.js"></script>

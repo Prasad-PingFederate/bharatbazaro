@@ -12,6 +12,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import { requireAdmin, setRestrictedAdminHeaders } from '../utils/admin_auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,14 +25,14 @@ const ALLOWED_DBS = {
 };
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  setRestrictedAdminHeaders(req, res);
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
+
+  const session = requireAdmin(req, res);
+  if (!session) return;
 
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method Not Allowed' });
@@ -61,7 +62,20 @@ export default async function handler(req, res) {
       const pySummary = `
 import json, os, sqlite3, sys
 data_dir = sys.argv[1]
-out = {"databases": {}, "json_feeds": {}, "clicks_summary": {"total_clicks": 0, "by_subtag": [], "top_asins": [], "recent_clicks": []}}
+out = {
+    "databases": {},
+    "json_feeds": {},
+    "clicks_summary": {"total_clicks": 0, "by_subtag": [], "top_asins": [], "recent_clicks": []},
+    "revenue_10l_plan": {
+        "target_90d_inr": 1000000,
+        "target_daily_inr": 11111,
+        "high_payout_anchors": 0,
+        "cookie_magnets": 0,
+        "avg_anchor_payout_inr": 0,
+        "daily_anchor_orders_needed": 25,
+        "top_payout_deals": []
+    }
+}
 
 for db_name in ["state.sqlite3", "deals.db"]:
     p = os.path.join(data_dir, db_name)
@@ -102,6 +116,50 @@ for jf in ["live_deals.json", "image_cache.json", "deals.json", "stats.json", "h
                 d = json.load(f)
             cnt = len(d) if isinstance(d, (list, dict)) else 1
             out["json_feeds"][jf] = {"count": cnt, "size_kb": round(os.path.getsize(jp) / 1024.0, 1)}
+            if jf == "live_deals.json" and isinstance(d, list):
+                anchors = []
+                magnets = 0
+                for item in d:
+                    if not isinstance(item, dict) or item.get("expired") or item.get("price_spiked"):
+                        continue
+                    price = float(item.get("effective_price") or item.get("list_price") or 0)
+                    if price <= 0:
+                        continue
+                    cat = str(item.get("category") or "").lower()
+                    title = str(item.get("title") or "").lower()
+                    rate = 0.06
+                    cap = 1500.0
+                    if any(k in (cat + " " + title) for k in ["fashion", "shoe", "sneaker", "footwear", "bag", "beauty", "skincare", "perfume", "grooming", "personal care"]):
+                        rate = 0.08
+                        cap = 1000.0
+                    elif any(k in (cat + " " + title) for k in ["earbuds", "headphone", "speaker", "smartwatch", "mouse", "keyboard"]):
+                        rate = 0.015
+                        cap = 1500.0
+                    elif "grocery" in cat:
+                        rate = 0.05
+                        cap = 400.0
+                    payout = round(min(price * rate, cap))
+                    if payout >= 150:
+                        anchors.append({
+                            "asin": item.get("asin"),
+                            "title": item.get("title", "")[:68],
+                            "price": round(price),
+                            "rate_pct": round(rate * 100, 1),
+                            "payout_inr": payout
+                        })
+                    elif price <= 499:
+                        magnets += 1
+                anchors.sort(key=lambda x: x["payout_inr"], reverse=True)
+                avg_anchor = round(sum(x["payout_inr"] for x in anchors) / len(anchors)) if anchors else 380
+                out["revenue_10l_plan"] = {
+                    "target_90d_inr": 1000000,
+                    "target_daily_inr": 11111,
+                    "high_payout_anchors": len(anchors),
+                    "cookie_magnets": magnets,
+                    "avg_anchor_payout_inr": avg_anchor,
+                    "daily_anchor_orders_needed": max(1, round(11111 / max(avg_anchor, 150))),
+                    "top_payout_deals": anchors[:8]
+                }
         except Exception:
             pass
 

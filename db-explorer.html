@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>SQLite Database &amp; Conversion Explorer | BharatBazaro</title>
+  <title>Admin SQLite &amp; Earnings Console | BharatBazaro</title>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="stylesheet" href="/style.css">
   <style>
@@ -23,6 +23,7 @@
       background: var(--db-bg);
       color: var(--db-text);
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
       margin: 0;
       padding: 0;
     }
@@ -34,7 +35,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -57,17 +58,17 @@
     .db-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
     .db-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid var(--db-border);
@@ -89,10 +90,90 @@
       border-color: #10b981;
       color: #fff;
     }
+
+    /* Visual Earnings Progress Widget inside Header */
+    .db-header-ep {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, #0f172a 100%);
+      border: 1px solid #10b981;
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 310px;
+      max-width: 420px;
+      flex: 1 1 330px;
+    }
+    .db-ep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+    .db-ep-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+    .db-ep-status-day_one { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .db-ep-status-ahead, .db-ep-status-completed { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+    .db-ep-status-on_track { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+    .db-ep-status-behind { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .db-ep-nums {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .db-ep-track {
+      position: relative;
+      height: 8px;
+      border-radius: 4px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      margin-bottom: 6px;
+    }
+    .db-ep-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #f97316 0%, #10b981 100%);
+      transition: width 0.3s ease;
+    }
+    .db-ep-pace {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: #fde047;
+    }
+    .db-ep-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--db-muted);
+      flex-wrap: wrap;
+    }
+
     .db-container {
       max-width: 1380px;
       margin: 0 auto;
       padding: 24px;
+    }
+    .db-auth-card {
+      max-width: 480px;
+      margin: 48px auto;
+      background: var(--db-surface);
+      border: 1px solid var(--db-border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .db-auth-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
     }
     .db-kpi-grid {
       display: grid;
@@ -167,7 +248,7 @@
       font-family: inherit;
     }
     .db-input {
-      min-width: 260px;
+      min-width: 240px;
       flex: 1;
     }
     .db-table-tabs {
@@ -248,111 +329,173 @@
       <a href="/" class="db-brand">
         <span class="db-brand-badge">⚡ BharatBazaro</span>
         <div>
-          <div style="font-weight:900;font-size:1.05rem;">SQLite Database &amp; Conversion Console</div>
-          <div style="font-size:0.76rem;color:var(--db-muted);">Inspect data/state.sqlite3, data/deals.db &amp; Live Affiliate Clicks (tag=dammaiprasad-21)</div>
+          <div style="font-weight:900;font-size:1.05rem;">Admin SQLite &amp; Conversion Console</div>
+          <div style="font-size:0.76rem;color:var(--db-muted);">Protected Operator Telemetry, Earnings Progress &amp; Database Inspector</div>
         </div>
       </a>
     </div>
+
+    <!-- Header Visual 'Earnings Progress' Widget (Shown only when Admin authenticated) -->
+    <div id="headerEarningsWidget" class="db-header-ep" style="display:none;">
+      <div class="db-ep-top">
+        <span style="font-weight:800;color:#cbd5e1;">📈 Earnings Progress (<span id="dbEpAdminEmail">Admin</span>)</span>
+        <span id="dbEpStatusBadge" class="db-ep-badge db-ep-status-day_one">Day 1</span>
+      </div>
+      <div class="db-ep-nums">
+        <span><strong id="dbEpEarned" style="font-size:1.15rem;color:#fff;">₹0</strong> <span id="dbEpTarget" style="font-size:0.8rem;color:var(--db-muted);">/ ₹10,00,000</span></span>
+        <strong id="dbEpPct" style="color:#34d399;font-size:0.88rem;">0.00%</strong>
+      </div>
+      <div class="db-ep-track">
+        <div id="dbEpFill" class="db-ep-fill" style="width:0%;"></div>
+        <div id="dbEpPace" class="db-ep-pace" style="left:1.11%;"></div>
+      </div>
+      <div class="db-ep-foot">
+        <span id="dbEpDaysLeft">90 days left</span>
+        <span id="dbEpPaceText">Need ₹11,111/day</span>
+      </div>
+    </div>
+
     <div class="db-actions">
-      <a href="/api/db-explorer?action=download&amp;db=state.sqlite3" class="db-btn db-btn-primary">⬇️ Download state.sqlite3</a>
-      <a href="/api/db-explorer?action=download&amp;db=deals.db" class="db-btn db-btn-green">⬇️ Download deals.db</a>
-      <a href="/data/live_deals.json" target="_blank" class="db-btn">📄 live_deals.json</a>
-      <a href="/data/image_cache.json" target="_blank" class="db-btn">🖼️ image_cache.json</a>
-      <a href="/" class="db-btn">← Back to Live Store</a>
+      <div id="adminDownloadActions" style="display:none;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="btnDlStateDb" class="db-btn db-btn-primary">⬇️ state.sqlite3</button>
+        <button type="button" id="btnDlDealsDb" class="db-btn db-btn-green">⬇️ deals.db</button>
+        <button type="button" id="btnLockDb" class="db-btn">🔒 Lock</button>
+      </div>
+      <a href="/promote" class="db-btn">📣 Broadcast Desk</a>
+      <a href="/" class="db-btn">← Live Store</a>
     </div>
   </header>
 
   <main class="db-container">
-    <!-- KPI Row -->
-    <div class="db-kpi-grid" id="kpiGrid">
-      <div class="db-kpi-card">
-        <div class="db-kpi-label">Verified Live Deals</div>
-        <div class="db-kpi-val" id="kpiLiveDeals">187</div>
-        <div class="db-kpi-sub">100% HTTP 200 OK on Amazon.in</div>
+    <!-- Admin Login / Claim Gate -->
+    <section id="dbAdminGate" class="db-auth-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <h2>🔒 Admin Access Required</h2>
+        <span id="dbAuthModeBadge" class="db-ep-badge db-ep-status-day_one">Checking…</span>
       </div>
-      <div class="db-kpi-card">
-        <div class="db-kpi-label">Verified ASIN Image Cache</div>
-        <div class="db-kpi-val" id="kpiImageCache">190</div>
-        <div class="db-kpi-sub">0 Fake / 0 /images/P/ Placeholders</div>
-      </div>
-      <div class="db-kpi-card">
-        <div class="db-kpi-label">state.sqlite3 Posted Deals</div>
-        <div class="db-kpi-val" id="kpiStateDeals">192</div>
-        <div class="db-kpi-sub" id="kpiStateSize">Cleaned &amp; Vacuumed</div>
-      </div>
-      <div class="db-kpi-card">
-        <div class="db-kpi-label">Tracked Affiliate Clicks</div>
-        <div class="db-kpi-val" id="kpiTotalClicks">0</div>
-        <div class="db-kpi-sub">Logged in SQLite click_telemetry</div>
-      </div>
-    </div>
-
-    <!-- Interactive SQLite Table Explorer -->
-    <section class="db-panel">
-      <div class="db-panel-header">
-        <h2 class="db-panel-title">🗄️ Interactive SQLite Table Browser</h2>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <span id="tableRowCounter" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">Loading...</span>
-          <a id="exportCsvBtn" href="/api/db-explorer?action=export_csv&amp;db=state.sqlite3&amp;table=posted_deals" class="db-btn">📊 Export Table CSV</a>
-        </div>
-      </div>
-
-      <div class="db-controls-bar">
-        <label style="font-size:0.84rem;font-weight:700;color:var(--db-muted);">Database:</label>
-        <select id="dbSelect" class="db-select">
-          <option value="state.sqlite3">data/state.sqlite3 (Primary DealDash &amp; Click Telemetry DB)</option>
-          <option value="deals.db">data/deals.db (Bot Posted Deals &amp; Price Sightings DB)</option>
-        </select>
-
-        <input type="search" id="tableSearchInput" class="db-input" placeholder="Filter rows by ASIN, title, category, subtag, or price...">
-
-        <select id="limitSelect" class="db-select">
-          <option value="50">Show 50 rows</option>
-          <option value="100" selected>Show 100 rows</option>
-          <option value="250">Show 250 rows</option>
-          <option value="500">Show 500 rows</option>
-        </select>
-
-        <button type="button" id="refreshTableBtn" class="db-btn db-btn-primary">🔄 Query SQLite</button>
-      </div>
-
-      <div class="db-table-tabs" id="tableTabs"></div>
-
-      <div class="db-table-wrap">
-        <table class="db-table" id="sqliteDataTable">
-          <thead id="sqliteTableHead"></thead>
-          <tbody id="sqliteTableBody"></tbody>
-        </table>
-      </div>
+      <p id="dbAuthPrompt" style="font-size:0.86rem;color:var(--db-muted);margin:0 0 16px;">
+        Sign in with your admin passcode to inspect SQLite tables, click telemetry, and your 90-day Earnings Progress.
+      </p>
+      <form id="dbAuthForm" style="display:grid;gap:10px;">
+        <input type="email" id="dbEmailInput" class="db-input" style="min-width:0;display:none;" value="prasadpc2512@gmail.com" placeholder="Admin email" autocomplete="email">
+        <input type="password" id="dbPasswordInput" class="db-input" style="min-width:0;" placeholder="Enter admin passcode" autocomplete="current-password" required>
+        <button type="submit" id="dbAuthSubmitBtn" class="db-btn db-btn-primary" style="justify-content:center;">Unlock Admin Console</button>
+        <div id="dbAuthError" style="color:#fca5a5;font-size:0.84rem;display:none;"></div>
+      </form>
     </section>
 
-    <!-- Conversion & Affiliate Link Guard Diagnostics -->
-    <div class="two-col-grid">
-      <section class="db-panel">
-        <div class="db-panel-header">
-          <h2 class="db-panel-title">📈 Affiliate Clicks by Placement (ascsubtag)</h2>
+    <!-- Protected Admin Content (Hidden & Empty Until Authenticated) -->
+    <div id="adminProtectedContent" style="display:none;">
+      <!-- KPI Row -->
+      <div class="db-kpi-grid" id="kpiGrid">
+        <div class="db-kpi-card">
+          <div class="db-kpi-label">Verified Live Deals</div>
+          <div class="db-kpi-val" id="kpiLiveDeals">--</div>
+          <div class="db-kpi-sub">100% HTTP 200 OK on Amazon.in</div>
         </div>
-        <div id="subtagStatsBox" style="font-size:0.86rem;color:var(--db-muted);">Loading click telemetry...</div>
+        <div class="db-kpi-card">
+          <div class="db-kpi-label">Verified ASIN Image Cache</div>
+          <div class="db-kpi-val" id="kpiImageCache">--</div>
+          <div class="db-kpi-sub">0 Fake / 0 /images/P/ Placeholders</div>
+        </div>
+        <div class="db-kpi-card">
+          <div class="db-kpi-label">state.sqlite3 Posted Deals</div>
+          <div class="db-kpi-val" id="kpiStateDeals">--</div>
+          <div class="db-kpi-sub" id="kpiStateSize">Loading…</div>
+        </div>
+        <div class="db-kpi-card">
+          <div class="db-kpi-label">Tracked Affiliate Clicks</div>
+          <div class="db-kpi-val" id="kpiTotalClicks">--</div>
+          <div class="db-kpi-sub">Logged in SQLite click_telemetry</div>
+        </div>
+        <div class="db-kpi-card" style="border-color:#10b981;">
+          <div class="db-kpi-label">Active Daily Target</div>
+          <div class="db-kpi-val" id="kpiDailyTarget" style="color:#10b981;">--</div>
+          <div class="db-kpi-sub" id="kpiAnchorSummary">Loading payout mix...</div>
+        </div>
+      </div>
+
+      <!-- Admin 90-Day Revenue Readiness Panel -->
+      <section class="db-panel" style="border-color:#10b981;">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">💰 Admin Goal Readiness &amp; Catalog Payout Audit</h2>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <a href="/promote" class="db-btn db-btn-green">🚀 Open Broadcast Desk (/promote)</a>
+          </div>
+        </div>
+        <div id="revenue10LBox" style="font-size:0.86rem;color:var(--db-muted);">Calculating live catalog commission potential...</div>
       </section>
 
+      <!-- Interactive SQLite Table Explorer -->
       <section class="db-panel">
         <div class="db-panel-header">
-          <h2 class="db-panel-title">🛡️ Zero-404 Affiliate Redirect Tester</h2>
+          <h2 class="db-panel-title">🗄️ Interactive SQLite Table Browser</h2>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span id="tableRowCounter" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">Loading...</span>
+            <button type="button" id="exportCsvBtn" class="db-btn">📊 Export Table CSV</button>
+          </div>
         </div>
-        <p style="font-size:0.84rem;color:var(--db-muted);margin-top:0;">
-          Test how <code>/go/:asin</code> and <code>/a/:asin</code> handle real vs. old purged ASINs. Real ASINs open the exact Amazon.in product page; unverified legacy ASINs (like <code>B0BN8H1L7K</code>) automatically recover to Amazon India Goldbox Today's Deals with <code>tag=dammaiprasad-21</code> instead of a 404 Dog page.
-        </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <a href="/go/B0F8QC2Z7C?subtag=bb-db-test" target="_blank" class="db-btn db-btn-green">✓ Test Verified ASIN (B0F8QC2Z7C) ↗</a>
-          <a href="/go/B09K7RLCPL?subtag=bb-db-test" target="_blank" class="db-btn db-btn-green">✓ Test Verified ASIN (B09K7RLCPL) ↗</a>
-          <a href="/go/B0BN8H1L7K?subtag=bb-db-test" target="_blank" class="db-btn">🛡️ Test Legacy 404 Recovery (B0BN8H1L7K) ↗</a>
+
+        <div class="db-controls-bar">
+          <label style="font-size:0.84rem;font-weight:700;color:var(--db-muted);">Database:</label>
+          <select id="dbSelect" class="db-select">
+            <option value="state.sqlite3">data/state.sqlite3 (Primary DealDash &amp; Click Telemetry DB)</option>
+            <option value="deals.db">data/deals.db (Bot Posted Deals &amp; Price Sightings DB)</option>
+          </select>
+
+          <input type="search" id="tableSearchInput" class="db-input" placeholder="Filter rows by ASIN, title, category, subtag, or price...">
+
+          <select id="limitSelect" class="db-select">
+            <option value="50">Show 50 rows</option>
+            <option value="100" selected>Show 100 rows</option>
+            <option value="250">Show 250 rows</option>
+            <option value="500">Show 500 rows</option>
+          </select>
+
+          <button type="button" id="refreshTableBtn" class="db-btn db-btn-primary">🔄 Query SQLite</button>
+        </div>
+
+        <div class="db-table-tabs" id="tableTabs"></div>
+
+        <div class="db-table-wrap">
+          <table class="db-table" id="sqliteDataTable">
+            <thead id="sqliteTableHead"></thead>
+            <tbody id="sqliteTableBody"></tbody>
+          </table>
         </div>
       </section>
+
+      <!-- Conversion & Affiliate Link Guard Diagnostics -->
+      <div class="two-col-grid">
+        <section class="db-panel">
+          <div class="db-panel-header">
+            <h2 class="db-panel-title">📈 Affiliate Clicks by Placement (ascsubtag)</h2>
+          </div>
+          <div id="subtagStatsBox" style="font-size:0.86rem;color:var(--db-muted);">Loading click telemetry...</div>
+        </section>
+
+        <section class="db-panel">
+          <div class="db-panel-header">
+            <h2 class="db-panel-title">🛡️ Zero-404 Affiliate Redirect Tester</h2>
+          </div>
+          <p style="font-size:0.84rem;color:var(--db-muted);margin-top:0;">
+            Test how <code>/go/:asin</code> and <code>/a/:asin</code> handle real vs. legacy ASINs. Real ASINs open the exact Amazon.in product page; legacy ASINs recover safely to Amazon India Deals with <code>tag=dammaiprasad-21</code>.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <a href="/go/B0F8QC2Z7C?subtag=bb-db-test" target="_blank" class="db-btn db-btn-green">✓ Test Verified ASIN (B0F8QC2Z7C) ↗</a>
+            <a href="/go/B09K7RLCPL?subtag=bb-db-test" target="_blank" class="db-btn db-btn-green">✓ Test Verified ASIN (B09K7RLCPL) ↗</a>
+            <a href="/go/B0BN8H1L7K?subtag=bb-db-test" target="_blank" class="db-btn">🛡️ Test Legacy Recovery (B0BN8H1L7K) ↗</a>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
   <script>
     (function () {
+      // Strictly in-memory token (never stored in localStorage or sessionStorage)
+      let adminToken = null;
+      let adminClaimMode = false;
       let summaryData = null;
       let currentDb = 'state.sqlite3';
       let currentTable = 'posted_deals';
@@ -367,12 +510,21 @@
       const tableRowCounter = document.getElementById('tableRowCounter');
       const exportCsvBtn = document.getElementById('exportCsvBtn');
 
+      function inr(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+
       function escapeHtml(val) {
         return String(val ?? '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function authHeaders() {
+        return adminToken ? { Authorization: 'Bearer ' + adminToken } : {};
       }
 
       function formatCell(col, val) {
@@ -390,40 +542,127 @@
         return `<span title="${escapeHtml(str)}">${escapeHtml(str.length > 110 ? str.slice(0, 110) + '…' : str)}</span>`;
       }
 
-      async function loadSummary() {
+      async function checkStatus() {
+        const badge = document.getElementById('dbAuthModeBadge');
+        const prompt = document.getElementById('dbAuthPrompt');
+        const emailIn = document.getElementById('dbEmailInput');
+        const passIn = document.getElementById('dbPasswordInput');
+        const btn = document.getElementById('dbAuthSubmitBtn');
         try {
-          const res = await fetch('/api/db-explorer?action=summary');
-          summaryData = await res.json();
-
-          if (summaryData.json_feeds?.['live_deals.json']) {
-            document.getElementById('kpiLiveDeals').textContent = summaryData.json_feeds['live_deals.json'].count;
+          const res = await fetch('/api/admin?action=status');
+          const data = await res.json();
+          if (!data.envPasscodeConfigured && !data.adminClaimed) {
+            adminClaimMode = true;
+            badge.textContent = 'First-Run Setup';
+            prompt.textContent = 'Claim admin access to unlock SQLite telemetry, click logs, and your 90-day Earnings Progress.';
+            emailIn.style.display = 'block';
+            passIn.placeholder = 'Choose admin password (min 8 chars)';
+            passIn.autocomplete = 'new-password';
+            btn.textContent = 'Claim & Unlock Console';
+          } else {
+            adminClaimMode = false;
+            badge.textContent = 'Admin Only';
+            prompt.textContent = 'Sign in with your admin passcode to inspect SQLite tables, click telemetry, and your 90-day Earnings Progress.';
+            emailIn.style.display = 'none';
+            passIn.placeholder = 'Enter admin passcode';
+            passIn.autocomplete = 'current-password';
+            btn.textContent = 'Unlock Admin Console';
           }
-          if (summaryData.json_feeds?.['image_cache.json']) {
-            document.getElementById('kpiImageCache').textContent = summaryData.json_feeds['image_cache.json'].count;
-          }
-          const stateDb = summaryData.databases?.['state.sqlite3'];
-          if (stateDb) {
-            const pd = stateDb.tables.find(t => t.name === 'posted_deals');
-            if (pd) document.getElementById('kpiStateDeals').textContent = pd.row_count;
-            document.getElementById('kpiStateSize').textContent = `${stateDb.size_kb} KB · ${stateDb.tables.length} tables`;
-          }
-          if (summaryData.clicks_summary) {
-            document.getElementById('kpiTotalClicks').textContent = summaryData.clicks_summary.total_clicks || 0;
-            const bySub = summaryData.clicks_summary.by_subtag || [];
-            const topAsins = summaryData.clicks_summary.top_asins || [];
-            const box = document.getElementById('subtagStatsBox');
-            if (bySub.length === 0) {
-              box.innerHTML = 'No clicks recorded yet. Click any deal or test button to see real-time telemetry.';
-            } else {
-              const subHtml = bySub.map(s => `<span style="display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:5px 10px;margin:4px;color:#f8fafc;"><b>${escapeHtml(s.subtag)}</b>: <span style="color:#10b981;font-weight:800;">${s.count}</span></span>`).join('');
-              const asinHtml = topAsins.slice(0, 6).map(a => `<a href="https://www.amazon.in/dp/${escapeHtml(a.asin)}?tag=dammaiprasad-21" target="_blank" style="display:inline-block;background:#0f172a;border:1px solid #f59e0b;border-radius:6px;padding:4px 9px;margin:4px;color:#fbbf24;text-decoration:none;font-family:monospace;">${escapeHtml(a.asin)} (${a.count}) ↗</a>`).join('');
-              box.innerHTML = `<div style="margin-bottom:10px;"><b style="color:#cbd5e1;">By Placement Subtag:</b><br>${subHtml}</div><div><b style="color:#cbd5e1;">Top Clicked ASINs:</b><br>${asinHtml}</div>`;
-            }
-          }
-          renderTableTabs();
-        } catch (err) {
-          console.error('Failed to load DB summary:', err);
+        } catch (_) {
+          badge.textContent = 'Admin Only';
         }
+      }
+
+      function lockConsole() {
+        adminToken = null;
+        summaryData = null;
+        document.getElementById('headerEarningsWidget').style.display = 'none';
+        document.getElementById('adminDownloadActions').style.display = 'none';
+        document.getElementById('adminProtectedContent').style.display = 'none';
+        document.getElementById('dbAdminGate').style.display = 'block';
+        document.getElementById('dbPasswordInput').value = '';
+        sqliteTableHead.innerHTML = '';
+        sqliteTableBody.innerHTML = '';
+        checkStatus();
+      }
+
+      async function loadHeaderGoal() {
+        if (!adminToken) return;
+        const res = await fetch('/api/admin?action=metrics', { headers: authHeaders() });
+        if (res.status === 401) return lockConsole();
+        const data = await res.json();
+        if (!data.ok || !data.goal) return;
+        const g = data.goal;
+
+        document.getElementById('dbEpAdminEmail').textContent = data.adminEmail || 'Admin';
+        const statusEl = document.getElementById('dbEpStatusBadge');
+        statusEl.textContent = g.status_label || 'Active';
+        statusEl.className = 'db-ep-badge db-ep-status-' + (g.status || 'day_one');
+
+        document.getElementById('dbEpEarned').textContent = inr(g.earned_inr);
+        document.getElementById('dbEpTarget').textContent = '/ ' + inr(g.target_inr);
+        document.getElementById('dbEpPct').textContent = Number(g.progress_pct || 0).toFixed(2) + '%';
+        document.getElementById('dbEpFill').style.width = Math.min(100, Math.max(0, Number(g.progress_pct) || 0)) + '%';
+        document.getElementById('dbEpPace').style.left = Math.min(99, Math.max(1, Number(g.expected_pct) || 1.11)) + '%';
+        document.getElementById('dbEpDaysLeft').textContent = `${g.days_remaining} days left (Day ${g.current_day}/${g.duration_days})`;
+        document.getElementById('dbEpPaceText').textContent = `Need ${inr(g.required_daily_inr)}/day`;
+        document.getElementById('kpiDailyTarget').textContent = `${inr(g.daily_target_inr)}/day`;
+      }
+
+      async function loadSummary() {
+        if (!adminToken) return;
+        const res = await fetch('/api/db-explorer?action=summary', { headers: authHeaders() });
+        if (res.status === 401) return lockConsole();
+        summaryData = await res.json();
+
+        if (summaryData.json_feeds?.['live_deals.json']) {
+          document.getElementById('kpiLiveDeals').textContent = summaryData.json_feeds['live_deals.json'].count;
+        }
+        if (summaryData.json_feeds?.['image_cache.json']) {
+          document.getElementById('kpiImageCache').textContent = summaryData.json_feeds['image_cache.json'].count;
+        }
+        const stateDb = summaryData.databases?.['state.sqlite3'];
+        if (stateDb) {
+          const pd = stateDb.tables.find(t => t.name === 'posted_deals');
+          if (pd) document.getElementById('kpiStateDeals').textContent = pd.row_count;
+          document.getElementById('kpiStateSize').textContent = `${stateDb.size_kb} KB · ${stateDb.tables.length} tables`;
+        }
+        if (summaryData.clicks_summary) {
+          document.getElementById('kpiTotalClicks').textContent = summaryData.clicks_summary.total_clicks || 0;
+          const bySub = summaryData.clicks_summary.by_subtag || [];
+          const topAsins = summaryData.clicks_summary.top_asins || [];
+          const box = document.getElementById('subtagStatsBox');
+          if (bySub.length === 0) {
+            box.textContent = 'No clicks recorded yet. Click any deal or test button to see real-time telemetry.';
+          } else {
+            const subHtml = bySub.map(s => `<span style="display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:5px 10px;margin:4px;color:#f8fafc;"><b>${escapeHtml(s.subtag)}</b>: <span style="color:#10b981;font-weight:800;">${Number(s.count) || 0}</span></span>`).join('');
+            const asinHtml = topAsins.slice(0, 6).map(a => `<a href="https://www.amazon.in/dp/${escapeHtml(a.asin)}?tag=dammaiprasad-21" target="_blank" style="display:inline-block;background:#0f172a;border:1px solid #f59e0b;border-radius:6px;padding:4px 9px;margin:4px;color:#fbbf24;text-decoration:none;font-family:monospace;">${escapeHtml(a.asin)} (${Number(a.count) || 0}) ↗</a>`).join('');
+            box.innerHTML = `<div style="margin-bottom:10px;"><b style="color:#cbd5e1;">By Placement Subtag:</b><br>${subHtml}</div><div><b style="color:#cbd5e1;">Top Clicked ASINs:</b><br>${asinHtml}</div>`;
+          }
+        }
+        if (summaryData.revenue_10l_plan) {
+          const p = summaryData.revenue_10l_plan;
+          const kpiSub = document.getElementById('kpiAnchorSummary');
+          if (kpiSub) {
+            kpiSub.textContent = `${p.high_payout_anchors} High-Payout Anchors · ~${p.daily_anchor_orders_needed} sales/day`;
+          }
+          const revBox = document.getElementById('revenue10LBox');
+          if (revBox) {
+            const topHtml = (p.top_payout_deals || []).map(d =>
+              `<a href="https://www.amazon.in/dp/${escapeHtml(d.asin)}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-db-10l" target="_blank" style="display:inline-block;background:#0f172a;border:1px solid #10b981;border-radius:8px;padding:6px 10px;margin:4px;color:#f8fafc;text-decoration:none;font-size:0.8rem;"><b>₹${Number(d.payout_inr) || 0}/sale</b> (${Number(d.rate_pct) || 0}%) · ₹${Number(d.price).toLocaleString('en-IN')} · ${escapeHtml(String(d.title || '').slice(0, 38))}… ↗</a>`
+            ).join('');
+            revBox.innerHTML = `
+              <div style="display:flex;flex-wrap:wrap;gap:18px;margin-bottom:10px;color:#e2e8f0;">
+                <div><b>90-Day Target:</b> ${inr(p.target_90d_inr)} (${inr(p.target_daily_inr)}/day)</div>
+                <div><b>High-Payout Anchors (≥₹150/sale):</b> <span style="color:#10b981;font-weight:800;">${Number(p.high_payout_anchors) || 0} live deals</span> (Avg ₹${Number(p.avg_anchor_payout_inr) || 0}/sale)</div>
+                <div><b>24h Cookie Magnets (≤₹499):</b> <span style="color:#38bdf8;font-weight:800;">${Number(p.cookie_magnets) || 0} live deals</span></div>
+                <div><b>Daily Orders Needed:</b> <span style="color:#fbbf24;font-weight:800;">~${Number(p.daily_anchor_orders_needed) || 0} anchor orders/day</span></div>
+              </div>
+              <div><b style="color:#cbd5e1;">Highest Commission Deals Live Right Now:</b><br>${topHtml}</div>
+            `;
+          }
+        }
+        renderTableTabs();
       }
 
       function renderTableTabs() {
@@ -434,7 +673,7 @@
         }
         tableTabs.innerHTML = dbInfo.tables.map(t => {
           const active = t.name === currentTable ? 'active' : '';
-          return `<button type="button" class="db-tab-btn ${active}" data-table="${escapeHtml(t.name)}">${escapeHtml(t.name)} <span style="opacity:0.75;">(${t.row_count})</span></button>`;
+          return `<button type="button" class="db-tab-btn ${active}" data-table="${escapeHtml(t.name)}">${escapeHtml(t.name)} <span style="opacity:0.75;">(${Number(t.row_count) || 0})</span></button>`;
         }).join('');
 
         tableTabs.querySelectorAll('.db-tab-btn').forEach(btn => {
@@ -447,13 +686,16 @@
       }
 
       async function loadTableData() {
+        if (!adminToken) return;
         const q = tableSearchInput.value.trim();
         const lim = limitSelect.value;
-        exportCsvBtn.href = `/api/db-explorer?action=export_csv&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=500`;
         tableRowCounter.textContent = 'Querying SQLite...';
 
         try {
-          const res = await fetch(`/api/db-explorer?action=table&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=${encodeURIComponent(lim)}`);
+          const res = await fetch(`/api/db-explorer?action=table&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=${encodeURIComponent(lim)}`, {
+            headers: authHeaders()
+          });
+          if (res.status === 401) return lockConsole();
           const data = await res.json();
           if (data.error) {
             sqliteTableHead.innerHTML = '';
@@ -475,6 +717,71 @@
         }
       }
 
+      async function authenticatedDownload(url, filename) {
+        if (!adminToken) return;
+        const res = await fetch(url, { headers: authHeaders() });
+        if (res.status === 401) return lockConsole();
+        if (!res.ok) return;
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      }
+
+      document.getElementById('dbAuthForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('dbAuthError');
+        errEl.style.display = 'none';
+        const password = document.getElementById('dbPasswordInput').value;
+        const email = document.getElementById('dbEmailInput').value.trim();
+        const action = adminClaimMode ? 'claim' : 'login';
+
+        try {
+          const res = await fetch(`/api/admin?action=${action}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(adminClaimMode ? { email, password } : { password })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok || !data.token) {
+            errEl.textContent = data.error || 'Authentication failed.';
+            errEl.style.display = 'block';
+            return;
+          }
+          adminToken = data.token;
+          document.getElementById('dbAdminGate').style.display = 'none';
+          document.getElementById('headerEarningsWidget').style.display = 'block';
+          document.getElementById('adminDownloadActions').style.display = 'flex';
+          document.getElementById('adminProtectedContent').style.display = 'block';
+
+          await Promise.all([loadHeaderGoal(), loadSummary()]);
+          await loadTableData();
+        } catch (_) {
+          errEl.textContent = 'Network error signing in.';
+          errEl.style.display = 'block';
+        }
+      });
+
+      document.getElementById('btnLockDb').addEventListener('click', lockConsole);
+      document.getElementById('btnDlStateDb').addEventListener('click', () => {
+        authenticatedDownload('/api/db-explorer?action=download&db=state.sqlite3', 'bharatbazaro-state.sqlite3');
+      });
+      document.getElementById('btnDlDealsDb').addEventListener('click', () => {
+        authenticatedDownload('/api/db-explorer?action=download&db=deals.db', 'bharatbazaro-deals.db');
+      });
+      exportCsvBtn.addEventListener('click', () => {
+        const q = tableSearchInput.value.trim();
+        authenticatedDownload(
+          `/api/db-explorer?action=export_csv&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=500`,
+          `${currentDb}-${currentTable}.csv`
+        );
+      });
+
       dbSelect.addEventListener('change', () => {
         currentDb = dbSelect.value;
         renderTableTabs();
@@ -482,6 +789,7 @@
       });
 
       refreshTableBtn.addEventListener('click', () => {
+        loadHeaderGoal();
         loadSummary();
         loadTableData();
       });
@@ -494,7 +802,7 @@
 
       limitSelect.addEventListener('change', loadTableData);
 
-      loadSummary().then(loadTableData);
+      checkStatus();
     })();
   </script>
 </body>

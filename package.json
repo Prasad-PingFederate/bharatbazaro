@@ -8,7 +8,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node --check server.js",
-    "lint": "node --check server.js && node --check api/a.js && node --check api/go.js && node --check api/chat.js && node --check api/resolve-url.js && node --check api/track-click.js && node --check api/sitemap.js && node --check api/price-alerts.js && node --check api/db-explorer.js && node --check api/internal/deals/upsert.js && node --check utils/click_logger.js"
+    "lint": "node --check server.js && node --check app.js && node --check decision_models/decision.js && node --check api/a.js && node --check api/go.js && node --check api/chat.js && node --check api/resolve-url.js && node --check api/track-click.js && node --check api/sitemap.js && node --check api/price-alerts.js && node --check api/db-explorer.js && node --check api/admin.js && node --check api/internal/deals/upsert.js && node --check utils/click_logger.js && node --check utils/admin_auth.js"
   },
   "dependencies": {
     "express": "^4.21.2"

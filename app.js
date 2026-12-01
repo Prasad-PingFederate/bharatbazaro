@@ -1095,6 +1095,13 @@
       case 'savings':
         result.sort((a, b) => (b.savings_inr || 0) - (a.savings_inr || 0));
         break;
+      case 'payout':
+        result.sort((a, b) => {
+          const decA = (window.BBDecision && typeof window.BBDecision.heuristic === 'function') ? window.BBDecision.heuristic(a) : { est_payout_inr: 0, epc_inr: 0 };
+          const decB = (window.BBDecision && typeof window.BBDecision.heuristic === 'function') ? window.BBDecision.heuristic(b) : { est_payout_inr: 0, epc_inr: 0 };
+          return (decB.est_payout_inr - decA.est_payout_inr) || (decB.epc_inr - decA.epc_inr);
+        });
+        break;
       case 'rating':
         result.sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.review_count || 0) - (a.review_count || 0));
         break;
@@ -1272,6 +1279,7 @@
           </div>
           <div style="display:flex; gap:8px;">
             <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
+            <button type="button" class="btn-card-share" data-asin="${escapeHtml(deal.asin)}" title="1-Tap Share to WhatsApp" style="border-radius:var(--radius-full); padding:7px 10px; background:rgba(34,197,94,0.16); color:#22c55e; border:1px solid rgba(34,197,94,0.4); font-weight:700; cursor:pointer;">📲</button>
             <button type="button" class="btn-price-alert" data-asin="${escapeHtml(deal.asin)}" title="Set Target-Price Drop Alert" style="border-radius:var(--radius-full); padding:7px 10px;">🔔</button>
             <button type="button" class="btn-chart-deal btn-open-modal" data-asin="${escapeHtml(deal.asin)}" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">📈</button>
           </div>
@@ -1787,6 +1795,9 @@
           <a href="${escapeHtml(affBtnUrl)}" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
             <span>View Deal on Amazon ↗</span>
           </a>
+          <button type="button" class="btn-card-share" data-asin="${escapeHtml(d.asin)}" title="1-Tap Share to WhatsApp with Direct Amazon Link" style="padding:8px 10px; border-radius:8px; background:rgba(34,197,94,0.14); color:#22c55e; border:1px solid rgba(34,197,94,0.38); font-size:0.8rem; font-weight:700; cursor:pointer;">
+            <span>📲 WA</span>
+          </button>
           <button type="button" class="${alertBtnClass}" data-asin="${escapeHtml(d.asin)}" title="Set Target-Price Drop Alert">
             <span>${escapeHtml(alertBtnLabel)}</span>
           </button>
@@ -2463,20 +2474,32 @@
   function shareDeal(deal) {
     if (!deal) return;
     const effPrice = deal.effective_price || deal.list_price || 0;
+    const mrp = (deal.mrp_verified !== false && deal.mrp > effPrice) ? deal.mrp : 0;
     const discPct = deal.effective_discount_pct || deal.discount_pct || 0;
-    const shareUrl = `https://bharatbazaro.com/?asin=${deal.asin}`;
-    const shareText = `🔥 LOOT ALERT: ${deal.title} dropped to ₹${formatNumber(effPrice)} (${discPct}% OFF, ${deal.buy_confidence || 85}% Buy Confidence)! Verified on BharatBazaro 24/7 AI Radar:\n${shareUrl}`;
+    const directAffUrl = toSafeAffiliateUrl(deal.asin, 'bb-wa-share');
+    const couponLine = (deal.coupon_text || deal.promo_code) ? `\n🎟️ Coupon: *${deal.coupon_text || deal.promo_code}*` : '';
+    const mrpPart = mrp > effPrice ? ` (MRP ~₹${formatNumber(mrp)}~)` : '';
+    const shareText = `🔥 *LOOT DEAL: ${discPct}% OFF on Amazon!*\n📦 *${deal.title}*\n\n💰 Deal Price: *₹${formatNumber(effPrice)}*${mrpPart}${couponLine}\n\n🛒 *1-Tap Buy on Amazon:*\n${directAffUrl}`;
 
-    if (navigator.share) {
-      navigator.share({ title: deal.title, text: shareText, url: shareUrl }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(shareText).then(() => {
-        showToast('📋 Deal details copied! Opening WhatsApp...');
-        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
-      }).catch(() => {
-        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
-      });
+    if (navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon('/api/track-click', JSON.stringify({
+          asin: deal.asin || '',
+          subtag: 'bb-wa-share',
+          channel: 'whatsapp',
+          action: 'share_whatsapp',
+          price: effPrice,
+          timestamp: new Date().toISOString()
+        }));
+      } catch (_) {}
     }
+
+    navigator.clipboard.writeText(shareText).then(() => {
+      showToast('📋 WhatsApp deal copied! Opening WhatsApp...');
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener');
+    }).catch(() => {
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener');
+    });
   }
 
   // ── 13. WATCHLIST & PROMO COPY ─────────────────────────────────────────────
@@ -2958,6 +2981,14 @@
     // Delegated clicks inside Top 3 Spotlight Strip
     if (el.top3SpotlightStrip) {
       el.top3SpotlightStrip.addEventListener('click', e => {
+        const shareBtn = e.target.closest('.btn-card-share');
+        if (shareBtn) {
+          e.preventDefault();
+          const asin = shareBtn.getAttribute('data-asin');
+          const deal = state.allDeals.find(d => d.asin === asin);
+          if (deal) shareDeal(deal);
+          return;
+        }
         const alertBtn = e.target.closest('.btn-price-alert');
         if (alertBtn) {
           e.preventDefault();

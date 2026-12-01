@@ -8,6 +8,8 @@
     { "source": "/mobiles", "destination": "/home.html", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/promote.html" },
+    { "source": "/db", "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/db-explorer.html" },
     { "source": "/privacy", "destination": "/privacy-policy.html" },
     { "source": "/terms", "destination": "/terms-of-service.html" },
     { "source": "/db-explorer", "destination": "/db-explorer.html" },
@@ -23,6 +25,16 @@
     { "source": "/a/(.*)", "destination": "/api/a.js?asin=$1" }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/data/(.*)",
       "headers": [

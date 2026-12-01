@@ -12,6 +12,7 @@ import sitemapHandler from './api/sitemap.js';
 import upsertDealHandler from './api/internal/deals/upsert.js';
 import priceAlertsHandler from './api/price-alerts.js';
 import dbExplorerHandler from './api/db-explorer.js';
+import adminHandler from './api/admin.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,6 +40,27 @@ function wrapHandler(handler) {
   };
 }
 
+// ── Admin Subdomain Routing (e.g. admin.bharatbazaro.com without extra domain) ──
+function isAdminHost(req) {
+  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase();
+  const hostOnly = rawHost.split(':')[0];
+  return hostOnly === 'admin.bharatbazaro.com' || hostOnly.startsWith('admin.');
+}
+
+app.use((req, res, next) => {
+  if (isAdminHost(req)) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+  next();
+});
+
+app.get(['/', '/index.html'], (req, res, next) => {
+  if (isAdminHost(req)) {
+    return res.sendFile(path.join(ROOT_DIR, 'promote.html'));
+  }
+  next();
+});
+
 // ── Redirects (from vercel.json) ─────────────────────────────────────────────
 app.get(['/mobiles.html', '/mobiles'], (_req, res) => {
   res.redirect(301, '/home.html');
@@ -52,11 +74,12 @@ app.all('/api/sitemap', wrapHandler(sitemapHandler));
 app.all('/api/internal/deals/upsert', wrapHandler(upsertDealHandler));
 app.all('/api/price-alerts', wrapHandler(priceAlertsHandler));
 app.all('/api/db-explorer', wrapHandler(dbExplorerHandler));
+app.all('/api/admin', wrapHandler(adminHandler));
 app.get(['/go/:asin', '/go'], wrapHandler(goHandler));
 app.get(['/a/:asin', '/a'], wrapHandler(aHandler));
 
 // ── Page Rewrites & Legacy Deal Recovery ─────────────────────────────────────
-app.get(['/db-explorer', '/db-explorer.html', '/admin/db'], (_req, res) => {
+app.get(['/db-explorer', '/db-explorer.html', '/admin/db', '/db'], (_req, res) => {
   res.sendFile(path.join(ROOT_DIR, 'db-explorer.html'));
 });
 
@@ -106,6 +129,9 @@ const BLOCKED_FILES = new Set([
   '/.gitattributes',
   '/.vercelignore',
   '/data/price_alerts.json',
+  '/data/admin_state.json',
+  '/utils/admin_auth.js',
+  '/utils/click_logger.js',
 ]);
 
 app.use((req, res, next) => {

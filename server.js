@@ -94,6 +94,7 @@ const BLOCKED_FILES = new Set([
   '/server.js',
   '/package.json',
   '/package-lock.json',
+  '/metadata.json',
   '/vercel.json',
   '/pyproject.toml',
   '/requirements.txt',

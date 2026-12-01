@@ -3,6 +3,8 @@
  * Vercel Serverless Function: HTTP 302 Shortlink Redirect (/a/[asin])
  */
 
+import { isVerifiedLiveAsin, recordAffiliateClick } from '../utils/click_logger.js';
+
 const AFFILIATE_TAG = 'dammaiprasad-21';
 const ASIN_REGEX = /^[A-Z0-9]{10}$/i;
 
@@ -16,25 +18,28 @@ export default async function handler(req, res) {
   }
 
   if (!asin || !ASIN_REGEX.test(asin)) {
-    return res.redirect(302, `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=bb-invalid`);
+    return res.redirect(302, `https://www.amazon.in/gp/goldbox?tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-invalid`);
   }
 
   const rawChannel = (url.searchParams.get('channel') || url.searchParams.get('utm_source') || 'web').toLowerCase();
   const rawSubtag = (url.searchParams.get('subtag') || url.searchParams.get('ascsubtag') || `bb-${rawChannel}`).replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50) || 'bb-short';
 
-  // Server-side click log
-  try {
-    const referer = req.headers['referer'] || '';
-    const userAgent = req.headers['user-agent'] || '';
-    console.log(JSON.stringify({
-      event: 'affiliate_shortlink_click',
-      asin,
-      subtag: rawSubtag,
-      referer,
-      userAgent,
-      timestamp: new Date().toISOString()
-    }));
-  } catch (_) {}
+  const referer = req.headers['referer'] || '';
+  const userAgent = req.headers['user-agent'] || '';
+
+  recordAffiliateClick({
+    asin,
+    subtag: rawSubtag,
+    channel: rawChannel,
+    action: 'redirect_shortlink',
+    referrer: referer,
+    userAgent,
+  });
+
+  if (!isVerifiedLiveAsin(asin)) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.redirect(302, `https://www.amazon.in/gp/goldbox?tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-recovered-${encodeURIComponent(rawSubtag)}`);
+  }
 
   const destUrl = `https://www.amazon.in/dp/${asin}?tag=${AFFILIATE_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(rawSubtag)}`;
 

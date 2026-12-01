@@ -3,6 +3,8 @@
  * Telemetry endpoint for affiliate click and conversion tracking via navigator.sendBeacon or fetch.
  */
 
+import { recordAffiliateClick } from '../utils/click_logger.js';
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -36,6 +38,16 @@ export default async function handler(req, res) {
     const timestamp = body?.timestamp || new Date().toISOString();
     const referrer = req.headers['referer'] || body?.ref || '';
     const userAgent = req.headers['user-agent'] || '';
+
+    recordAffiliateClick({
+      asin,
+      subtag,
+      channel,
+      action,
+      price,
+      referrer,
+      userAgent,
+    });
 
     console.log(`[AffiliateClick] asin=${asin} price=${price} subtag=${subtag} channel=${channel} action=${action} source=${source} code=${couponCode} ts=${timestamp}`);
 

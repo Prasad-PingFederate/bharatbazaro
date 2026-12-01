@@ -11,6 +11,7 @@ import trackClickHandler from './api/track-click.js';
 import sitemapHandler from './api/sitemap.js';
 import upsertDealHandler from './api/internal/deals/upsert.js';
 import priceAlertsHandler from './api/price-alerts.js';
+import dbExplorerHandler from './api/db-explorer.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -50,10 +51,25 @@ app.all('/api/track-click', wrapHandler(trackClickHandler));
 app.all('/api/sitemap', wrapHandler(sitemapHandler));
 app.all('/api/internal/deals/upsert', wrapHandler(upsertDealHandler));
 app.all('/api/price-alerts', wrapHandler(priceAlertsHandler));
+app.all('/api/db-explorer', wrapHandler(dbExplorerHandler));
 app.get(['/go/:asin', '/go'], wrapHandler(goHandler));
 app.get(['/a/:asin', '/a'], wrapHandler(aHandler));
 
-// ── Page Rewrites (from vercel.json) ─────────────────────────────────────────
+// ── Page Rewrites & Legacy Deal Recovery ─────────────────────────────────────
+app.get(['/db-explorer', '/db-explorer.html', '/admin/db'], (_req, res) => {
+  res.sendFile(path.join(ROOT_DIR, 'db-explorer.html'));
+});
+
+app.get(['/deal/:asin.html', '/deal/:asin'], (req, res, next) => {
+  const rawAsin = String(req.params.asin || '').replace(/\.html$/i, '').trim().toUpperCase();
+  const dealFile = path.join(ROOT_DIR, 'deal', `${rawAsin}.html`);
+  if (fs.existsSync(dealFile)) {
+    return res.sendFile(dealFile);
+  }
+  // Recover traffic from old purged/unverified ASIN links instead of 404
+  return res.redirect(302, '/#dealsSection');
+});
+
 app.get('/privacy', (_req, res) => {
   res.sendFile(path.join(ROOT_DIR, 'privacy-policy.html'));
 });

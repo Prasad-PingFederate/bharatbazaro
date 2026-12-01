@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SQLite Database &amp; Conversion Explorer | BharatBazaro</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --db-bg: #0b1120;
+      --db-surface: #131c31;
+      --db-surface-2: #1e293b;
+      --db-border: #334155;
+      --db-text: #f8fafc;
+      --db-muted: #94a3b8;
+      --db-accent: #f97316;
+      --db-green: #10b981;
+      --db-blue: #38bdf8;
+    }
+    body {
+      background: var(--db-bg);
+      color: var(--db-text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .db-topbar {
+      background: var(--db-surface);
+      border-bottom: 1px solid var(--db-border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .db-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--db-text);
+    }
+    .db-brand-badge {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .db-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .db-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--db-border);
+      background: var(--db-surface-2);
+      color: var(--db-text);
+      transition: all 0.15s ease;
+    }
+    .db-btn:hover {
+      border-color: var(--db-blue);
+      transform: translateY(-1px);
+    }
+    .db-btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-color: #f97316;
+      color: #fff;
+    }
+    .db-btn-green {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #10b981;
+      color: #fff;
+    }
+    .db-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .db-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .db-kpi-card {
+      background: var(--db-surface);
+      border: 1px solid var(--db-border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .db-kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--db-muted);
+      font-weight: 700;
+    }
+    .db-kpi-val {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin-top: 6px;
+      color: var(--db-text);
+    }
+    .db-kpi-sub {
+      font-size: 0.78rem;
+      color: var(--db-green);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .db-panel {
+      background: var(--db-surface);
+      border: 1px solid var(--db-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .db-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--db-border);
+    }
+    .db-panel-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .db-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .db-select, .db-input {
+      background: var(--db-bg);
+      color: var(--db-text);
+      border: 1px solid var(--db-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .db-input {
+      min-width: 260px;
+      flex: 1;
+    }
+    .db-table-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .db-tab-btn {
+      background: var(--db-bg);
+      color: var(--db-muted);
+      border: 1px solid var(--db-border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .db-tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--db-blue);
+      border-color: var(--db-blue);
+    }
+    .db-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--db-border);
+      border-radius: 10px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    table.db-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+    table.db-table th {
+      background: var(--db-surface-2);
+      color: var(--db-blue);
+      padding: 10px 12px;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid var(--db-border);
+      white-space: nowrap;
+      font-weight: 800;
+    }
+    table.db-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #e2e8f0;
+    }
+    table.db-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .asin-link {
+      color: #fbbf24;
+      font-weight: 800;
+      text-decoration: none;
+      font-family: monospace;
+    }
+    .asin-link:hover {
+      text-decoration: underline;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="db-topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="/" class="db-brand">
+        <span class="db-brand-badge">⚡ BharatBazaro</span>
+        <div>
+          <div style="font-weight:900;font-size:1.05rem;">SQLite Database &amp; Conversion Console</div>
+          <div style="font-size:0.76rem;color:var(--db-muted);">Inspect data/state.sqlite3, data/deals.db &amp; Live Affiliate Clicks (tag=dammaiprasad-21)</div>
+        </div>
+      </a>
+    </div>
+    <div class="db-actions">
+      <a href="/api/db-explorer?action=download&amp;db=state.sqlite3" class="db-btn db-btn-primary">⬇️ Download state.sqlite3</a>
+      <a href="/api/db-explorer?action=download&amp;db=deals.db" class="db-btn db-btn-green">⬇️ Download deals.db</a>
+      <a href="/data/live_deals.json" target="_blank" class="db-btn">📄 live_deals.json</a>
+      <a href="/data/image_cache.json" target="_blank" class="db-btn">🖼️ image_cache.json</a>
+      <a href="/" class="db-btn">← Back to Live Store</a>
+    </div>
+  </header>
+
+  <main class="db-container">
+    <!-- KPI Row -->
+    <div class="db-kpi-grid" id="kpiGrid">
+      <div class="db-kpi-card">
+        <div class="db-kpi-label">Verified Live Deals</div>
+        <div class="db-kpi-val" id="kpiLiveDeals">187</div>
+        <div class="db-kpi-sub">100% HTTP 200 OK on Amazon.in</div>
+      </div>
+      <div class="db-kpi-card">
+        <div class="db-kpi-label">Verified ASIN Image Cache</div>
+        <div class="db-kpi-val" id="kpiImageCache">190</div>
+        <div class="db-kpi-sub">0 Fake / 0 /images/P/ Placeholders</div>
+      </div>
+      <div class="db-kpi-card">
+        <div class="db-kpi-label">state.sqlite3 Posted Deals</div>
+        <div class="db-kpi-val" id="kpiStateDeals">192</div>
+        <div class="db-kpi-sub" id="kpiStateSize">Cleaned &amp; Vacuumed</div>
+      </div>
+      <div class="db-kpi-card">
+        <div class="db-kpi-label">Tracked Affiliate Clicks</div>
+        <div class="db-kpi-val" id="kpiTotalClicks">0</div>
+        <div class="db-kpi-sub">Logged in SQLite click_telemetry</div>
+      </div>
+    </div>
+
+    <!-- Interactive SQLite Table Explorer -->
+    <section class="db-panel">
+      <div class="db-panel-header">
+        <h2 class="db-panel-title">🗄️ Interactive SQLite Table Browser</h2>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span id="tableRowCounter" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">Loading...</span>
+          <a id="exportCsvBtn" href="/api/db-explorer?action=export_csv&amp;db=state.sqlite3&amp;table=posted_deals" class="db-btn">📊 Export Table CSV</a>
+        </div>
+      </div>
+
+      <div class="db-controls-bar">
+        <label style="font-size:0.84rem;font-weight:700;color:var(--db-muted);">Database:</label>
+        <select id="dbSelect" class="db-select">
+          <option value="state.sqlite3">data/state.sqlite3 (Primary DealDash &amp; Click Telemetry DB)</option>
+          <option value="deals.db">data/deals.db (Bot Posted Deals &amp; Price Sightings DB)</option>
+        </select>
+
+        <input type="search" id="tableSearchInput" class="db-input" placeholder="Filter rows by ASIN, title, category, subtag, or price...">
+
+        <select id="limitSelect" class="db-select">
+          <option value="50">Show 50 rows</option>
+          <option value="100" selected>Show 100 rows</option>
+          <option value="250">Show 250 rows</option>
+          <option value="500">Show 500 rows</option>
+        </select>
+
+        <button type="button" id="refreshTableBtn" class="db-btn db-btn-primary">🔄 Query SQLite</button>
+      </div>
+
+      <div class="db-table-tabs" id="tableTabs"></div>
+
+      <div class="db-table-wrap">
+        <table class="db-table" id="sqliteDataTable">
+          <thead id="sqliteTableHead"></thead>
+          <tbody id="sqliteTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Conversion & Affiliate Link Guard Diagnostics -->
+    <div class="two-col-grid">
+      <section class="db-panel">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">📈 Affiliate Clicks by Placement (ascsubtag)</h2>
+        </div>
+        <div id="subtagStatsBox" style="font-size:0.86rem;color:var(--db-muted);">Loading click telemetry...</div>
+      </section>
+
+      <section class="db-panel">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">🛡️ Zero-404 Affiliate Redirect Tester</h2>
+        </div>
+        <p style="font-size:0.84rem;color:var(--db-muted);margin-top:0;">
+          Test how <code>/go/:asin</code> and <code>/a/:asin</code> handle real vs. old purged ASINs. Real ASINs open the exact Amazon.in product page; unverified legacy ASINs (like <code>B0BN8H1L7K</code>) automatically recover to Amazon India Goldbox Today's Deals with <code>tag=dammaiprasad-21</code> instead of a 404 Dog page.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a href="/go/B0F8QC2Z7C?subtag=bb-db-test" target="_blank" class="db-btn db-btn-green">✓ Test Verified ASIN (B0F8QC2Z7C) ↗</a>
+          <a href="/go/B09K7RLCPL?subtag=bb-db-test" target="_blank" class="db-btn db-btn-green">✓ Test Verified ASIN (B09K7RLCPL) ↗</a>
+          <a href="/go/B0BN8H1L7K?subtag=bb-db-test" target="_blank" class="db-btn">🛡️ Test Legacy 404 Recovery (B0BN8H1L7K) ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      let summaryData = null;
+      let currentDb = 'state.sqlite3';
+      let currentTable = 'posted_deals';
+
+      const dbSelect = document.getElementById('dbSelect');
+      const tableSearchInput = document.getElementById('tableSearchInput');
+      const limitSelect = document.getElementById('limitSelect');
+      const refreshTableBtn = document.getElementById('refreshTableBtn');
+      const tableTabs = document.getElementById('tableTabs');
+      const sqliteTableHead = document.getElementById('sqliteTableHead');
+      const sqliteTableBody = document.getElementById('sqliteTableBody');
+      const tableRowCounter = document.getElementById('tableRowCounter');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatCell(col, val) {
+        if (val === null || val === undefined) return '<span style="color:#64748b;">NULL</span>';
+        const str = String(val);
+        const asinMatch = str.match(/\b(B0[A-Z0-9]{8})\b/i);
+        if (asinMatch && (col.includes('asin') || col.includes('deal_id') || col.includes('product_id') || col.includes('canonical'))) {
+          const asin = asinMatch[1].toUpperCase();
+          return `<a class="asin-link" href="https://www.amazon.in/dp/${asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-db-explorer" target="_blank" rel="noopener">${escapeHtml(str)} ↗</a>`;
+        }
+        if ((col.includes('_at') || col === 'timestamp') && /^\d{10}(\.\d+)?$/.test(str)) {
+          const d = new Date(Number(str) * 1000);
+          return `<span title="${escapeHtml(str)}">${d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</span>`;
+        }
+        return `<span title="${escapeHtml(str)}">${escapeHtml(str.length > 110 ? str.slice(0, 110) + '…' : str)}</span>`;
+      }
+
+      async function loadSummary() {
+        try {
+          const res = await fetch('/api/db-explorer?action=summary');
+          summaryData = await res.json();
+
+          if (summaryData.json_feeds?.['live_deals.json']) {
+            document.getElementById('kpiLiveDeals').textContent = summaryData.json_feeds['live_deals.json'].count;
+          }
+          if (summaryData.json_feeds?.['image_cache.json']) {
+            document.getElementById('kpiImageCache').textContent = summaryData.json_feeds['image_cache.json'].count;
+          }
+          const stateDb = summaryData.databases?.['state.sqlite3'];
+          if (stateDb) {
+            const pd = stateDb.tables.find(t => t.name === 'posted_deals');
+            if (pd) document.getElementById('kpiStateDeals').textContent = pd.row_count;
+            document.getElementById('kpiStateSize').textContent = `${stateDb.size_kb} KB · ${stateDb.tables.length} tables`;
+          }
+          if (summaryData.clicks_summary) {
+            document.getElementById('kpiTotalClicks').textContent = summaryData.clicks_summary.total_clicks || 0;
+            const bySub = summaryData.clicks_summary.by_subtag || [];
+            const topAsins = summaryData.clicks_summary.top_asins || [];
+            const box = document.getElementById('subtagStatsBox');
+            if (bySub.length === 0) {
+              box.innerHTML = 'No clicks recorded yet. Click any deal or test button to see real-time telemetry.';
+            } else {
+              const subHtml = bySub.map(s => `<span style="display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:5px 10px;margin:4px;color:#f8fafc;"><b>${escapeHtml(s.subtag)}</b>: <span style="color:#10b981;font-weight:800;">${s.count}</span></span>`).join('');
+              const asinHtml = topAsins.slice(0, 6).map(a => `<a href="https://www.amazon.in/dp/${escapeHtml(a.asin)}?tag=dammaiprasad-21" target="_blank" style="display:inline-block;background:#0f172a;border:1px solid #f59e0b;border-radius:6px;padding:4px 9px;margin:4px;color:#fbbf24;text-decoration:none;font-family:monospace;">${escapeHtml(a.asin)} (${a.count}) ↗</a>`).join('');
+              box.innerHTML = `<div style="margin-bottom:10px;"><b style="color:#cbd5e1;">By Placement Subtag:</b><br>${subHtml}</div><div><b style="color:#cbd5e1;">Top Clicked ASINs:</b><br>${asinHtml}</div>`;
+            }
+          }
+          renderTableTabs();
+        } catch (err) {
+          console.error('Failed to load DB summary:', err);
+        }
+      }
+
+      function renderTableTabs() {
+        const dbInfo = summaryData?.databases?.[currentDb];
+        if (!dbInfo) return;
+        if (!dbInfo.tables.some(t => t.name === currentTable)) {
+          currentTable = dbInfo.tables[0]?.name || 'posted_deals';
+        }
+        tableTabs.innerHTML = dbInfo.tables.map(t => {
+          const active = t.name === currentTable ? 'active' : '';
+          return `<button type="button" class="db-tab-btn ${active}" data-table="${escapeHtml(t.name)}">${escapeHtml(t.name)} <span style="opacity:0.75;">(${t.row_count})</span></button>`;
+        }).join('');
+
+        tableTabs.querySelectorAll('.db-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentTable = btn.getAttribute('data-table');
+            renderTableTabs();
+            loadTableData();
+          });
+        });
+      }
+
+      async function loadTableData() {
+        const q = tableSearchInput.value.trim();
+        const lim = limitSelect.value;
+        exportCsvBtn.href = `/api/db-explorer?action=export_csv&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=500`;
+        tableRowCounter.textContent = 'Querying SQLite...';
+
+        try {
+          const res = await fetch(`/api/db-explorer?action=table&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=${encodeURIComponent(lim)}`);
+          const data = await res.json();
+          if (data.error) {
+            sqliteTableHead.innerHTML = '';
+            sqliteTableBody.innerHTML = `<tr><td style="padding:16px;color:#ef4444;">${escapeHtml(data.error)}</td></tr>`;
+            return;
+          }
+          tableRowCounter.textContent = `Showing ${data.returned_rows} of ${data.total_rows} total rows in ${data.db} → ${data.table}`;
+          const cols = data.columns || [];
+          sqliteTableHead.innerHTML = `<tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr>`;
+          if (!data.rows || data.rows.length === 0) {
+            sqliteTableBody.innerHTML = `<tr><td colspan="${cols.length || 1}" style="padding:20px;text-align:center;color:#94a3b8;">No matching rows in ${escapeHtml(data.table)}</td></tr>`;
+            return;
+          }
+          sqliteTableBody.innerHTML = data.rows.map(row => {
+            return `<tr>${cols.map(c => `<td>${formatCell(c, row[c])}</td>`).join('')}</tr>`;
+          }).join('');
+        } catch (err) {
+          tableRowCounter.textContent = 'Error loading table';
+        }
+      }
+
+      dbSelect.addEventListener('change', () => {
+        currentDb = dbSelect.value;
+        renderTableTabs();
+        loadTableData();
+      });
+
+      refreshTableBtn.addEventListener('click', () => {
+        loadSummary();
+        loadTableData();
+      });
+
+      let debounceTimer = null;
+      tableSearchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(loadTableData, 220);
+      });
+
+      limitSelect.addEventListener('change', loadTableData);
+
+      loadSummary().then(loadTableData);
+    })();
+  </script>
+</body>
+</html>

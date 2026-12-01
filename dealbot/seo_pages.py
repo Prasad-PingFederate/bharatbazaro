@@ -18,6 +18,9 @@ BRAND_PAGES = (
     ("philips", "Philips", ("philips",), "Philips trimmers, air fryers and home appliances."),
     ("xiaomi", "Xiaomi", ("xiaomi", "redmi", "poco"), "Xiaomi, Redmi and Poco phones, power banks and TVs."),
     ("apple", "Apple", ("apple", "iphone", "ipad", "airpods", "macbook"), "Apple iPhone, iPad, MacBook and AirPods price checks."),
+    ("milton", "Milton", ("milton",), "Milton thermosteel flasks, bottles, tiffins and kitchenware deals on Amazon India."),
+    ("prestige", "Prestige", ("prestige",), "Prestige pressure cookers, induction cooktops and kitchen appliances on Amazon India."),
+    ("puma", "Puma", ("puma",), "Puma running shoes, sneakers, sportswear and accessories at verified discounts."),
 )
 
 SITE = "https://bharatbazaro.com"
@@ -176,12 +179,24 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     brand_dir.mkdir(parents=True, exist_ok=True)
     for slug, name, tokens, desc in BRAND_PAGES:
         matched = [d for d in ranked if _brand_hit(d, tokens)][:24]
+        amz_brand_url = f"https://www.amazon.in/s?k={slug}&rh=p_72%3A1318476031&s=review-rank&tag=dammaiprasad-21&linkCode=ll2&ascsubtag=bb-brand-{slug}"
+        amz_50_url = f"https://www.amazon.in/s?k={slug}&rh=p_72%3A1318476031%2Cp_8%3A50-95&tag=dammaiprasad-21&linkCode=ll2&ascsubtag=bb-brand-{slug}-50"
+        brand_cta_box = (
+            f'<div style="grid-column:1/-1;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #f59e0b;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">'
+            f'<div><div style="font-size:16px;font-weight:800;color:#fbbf24;">🛒 Looking for more {name} deals on Amazon India?</div>'
+            f'<div style="font-size:13px;color:#cbd5e1;margin-top:4px;">Unlock the full Amazon.in {name} catalog pre-filtered for 4★ &amp; Above customer ratings and verified price drops.</div></div>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:10px;">'
+            f'<a href="{amz_brand_url}" target="_blank" rel="nofollow sponsored noopener" style="background:#f97316;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;">Shop All 4★+ {name} on Amazon ↗</a>'
+            f'<a href="{amz_50_url}" target="_blank" rel="nofollow sponsored noopener" style="background:#059669;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;">🔥 50%+ OFF {name} Loots ↗</a>'
+            f'</div></div>'
+        )
         if matched:
-            cards = "\n".join(_seo_card(d, i) for i, d in enumerate(matched))
+            cards = "\n".join(_seo_card(d, i) for i, d in enumerate(matched)) + "\n" + brand_cta_box
         else:
             cards = (
-                f'<p style="grid-column:1/-1;color:#94a3b8;">No verified {name} deal is live this hour. '
-                '<a href="/" style="color:#38bdf8;">Browse the full radar</a>.</p>'
+                brand_cta_box +
+                f'<p style="grid-column:1/-1;color:#94a3b8;margin-top:8px;">No tracked {name} flash price drop in this hourly batch — use the buttons above to browse live 4★+ {name} discounts on Amazon.in, or '
+                '<a href="/" style="color:#38bdf8;">browse all 187 verified deals on our live radar</a>.</p>'
             )
         canonical = f"{SITE}/brand/{slug}.html"
         schema = json.dumps(
@@ -212,7 +227,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     daily_dir = root_dir / "deals"
     daily_dir.mkdir(parents=True, exist_ok=True)
     for old in daily_dir.glob("*.html"):
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", old.stem) and old.stem not in {today_slug, yesterday}:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", old.stem) and old.stem != today_slug:
             old.unlink()
     top = ranked[:24]
     cards = "\n".join(_seo_card(d, i) for i, d in enumerate(top)) or "<p>No live deals in this cycle.</p>"

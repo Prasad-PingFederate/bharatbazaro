@@ -1,0 +1,24 @@
+[
+  {
+    "asin": "B0BN8H1L7K",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-01T02:08:58.306Z",
+    "created_at": 1796090938
+  },
+  {
+    "asin": "B0F8QC2Z7C",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-01T02:08:58.264Z",
+    "created_at": 1796090938
+  }
+]

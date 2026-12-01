@@ -146,8 +146,24 @@ class handler(BaseHTTPRequestHandler):
         except Exception:
             pass
 
-        # 5. Build Canonical Amazon App & Web Affiliate URL
-        dest_url = f"https://www.amazon.in/dp/{asin}?tag={AFFILIATE_TAG}&linkCode=ll1&ascsubtag={subtag}"
+        # 5. Verify ASIN against data/image_cache.json to prevent Amazon 404 dog page on legacy links
+        is_verified = True
+        try:
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            cache_path = os.path.join(base_dir, "data", "image_cache.json")
+            if os.path.exists(cache_path):
+                import json as _json
+                with open(cache_path, "r", encoding="utf-8") as cf:
+                    verified_map = _json.load(cf)
+                if isinstance(verified_map, dict) and len(verified_map) > 0:
+                    is_verified = asin in verified_map
+        except Exception:
+            is_verified = True
+
+        if is_verified:
+            dest_url = f"https://www.amazon.in/dp/{asin}?tag={AFFILIATE_TAG}&linkCode=ll1&ascsubtag={subtag}"
+        else:
+            dest_url = f"https://www.amazon.in/gp/goldbox?tag={AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-recovered-{subtag}"
 
         self.send_response(302)
         self.send_header("Location", dest_url)

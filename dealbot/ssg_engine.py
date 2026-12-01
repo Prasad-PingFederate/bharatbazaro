@@ -1302,9 +1302,9 @@ def generate_page_html(
     """Generate complete standalone static HTML for a given page configuration."""
     html_out = base_html
 
-    # 1. Cleanly replace the entire <head>...<script src="/bb-fix.js"></script></head> section
+    # 1. Cleanly replace the entire <head>...</head> section
     new_head = build_head_html(page_cfg, page_deals)
-    html_out = re.sub(r'<head>.*?<script src="/bb-fix.js"></script></head>', new_head, html_out, count=1, flags=re.DOTALL)
+    html_out = re.sub(r'<head>.*?</head>', new_head, html_out, count=1, flags=re.DOTALL)
 
     # 2. Hero Title & Subtitle
     html_out = re.sub(

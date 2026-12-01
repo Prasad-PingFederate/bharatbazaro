@@ -155,16 +155,14 @@
 
   // ── 2. TOOLTIP & DRAWER CONTROLS ───────────────────────────────────────────
   function setupWelcomeTooltip() {
-    try {
-      const seen = localStorage.getItem('bb_bazar_ai_tooltip_seen');
-      if (!seen && el.tooltip) {
-        setTimeout(() => {
-          if (el.drawer && el.drawer.classList.contains('hidden')) {
-            el.tooltip.classList.remove('hidden');
-          }
-        }, 4000);
-      }
-    } catch (_) {}
+    if (el.tooltip) {
+      el.tooltip.classList.add('hidden');
+    }
+    const sInput = document.getElementById('searchInput');
+    if (sInput) {
+      sInput.addEventListener('focus', () => dismissTooltip());
+      sInput.addEventListener('input', () => dismissTooltip());
+    }
   }
 
   function dismissTooltip(e) {

@@ -1,0 +1,111 @@
+/**
+ * utils/click_logger.js
+ * Shared helper for:
+ * 1. Validating whether an ASIN is verified in data/image_cache.json (preventing Amazon 404 dog pages on legacy links)
+ * 2. Persisting affiliate click events to SQLite (data/state.sqlite3 -> click_telemetry) and data/click_log.json
+ */
+
+import fs from 'fs';
+import path from 'path';
+import { execFile } from 'child_process';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+const IMAGE_CACHE_PATH = path.join(ROOT_DIR, 'data', 'image_cache.json');
+const CLICK_LOG_PATH = path.join(ROOT_DIR, 'data', 'click_log.json');
+const STATE_DB_PATH = path.join(ROOT_DIR, 'data', 'state.sqlite3');
+
+let cachedVerifiedAsins = null;
+let cacheLoadedAt = 0;
+
+export function getVerifiedAsinSet() {
+  const now = Date.now();
+  if (cachedVerifiedAsins && now - cacheLoadedAt < 60000) {
+    return cachedVerifiedAsins;
+  }
+  try {
+    if (fs.existsSync(IMAGE_CACHE_PATH)) {
+      const raw = JSON.parse(fs.readFileSync(IMAGE_CACHE_PATH, 'utf-8'));
+      cachedVerifiedAsins = new Set(Object.keys(raw).map((k) => k.trim().toUpperCase()));
+      cacheLoadedAt = now;
+      return cachedVerifiedAsins;
+    }
+  } catch (_) {}
+  return cachedVerifiedAsins || new Set();
+}
+
+export function isVerifiedLiveAsin(asin) {
+  if (!asin) return false;
+  const clean = String(asin).trim().toUpperCase();
+  const set = getVerifiedAsinSet();
+  if (set.size === 0) return /^[A-Z0-9]{10}$/.test(clean);
+  return set.has(clean);
+}
+
+export function recordAffiliateClick({
+  asin = '',
+  subtag = 'bb-general',
+  channel = 'web',
+  action = 'click_deal',
+  price = 0,
+  referrer = '',
+  userAgent = '',
+}) {
+  const cleanAsin = String(asin || '').trim().toUpperCase().slice(0, 20);
+  const cleanSubtag = String(subtag || 'bb-general').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 60);
+  const cleanChannel = String(channel || 'web').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 32);
+  const cleanAction = String(action || 'click_deal').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
+  const numPrice = Number(price) || 0;
+  const device = /mobile|android|iphone|ipad/i.test(userAgent) ? 'mobile' : 'desktop';
+  const createdAt = Math.floor(Date.now() / 1000);
+  const isoTs = new Date().toISOString();
+
+  // 1. Append to data/click_log.json (keep latest 500 events)
+  try {
+    let entries = [];
+    if (fs.existsSync(CLICK_LOG_PATH)) {
+      try {
+        entries = JSON.parse(fs.readFileSync(CLICK_LOG_PATH, 'utf-8'));
+        if (!Array.isArray(entries)) entries = [];
+      } catch (_) {
+        entries = [];
+      }
+    }
+    entries.unshift({
+      asin: cleanAsin,
+      subtag: cleanSubtag,
+      channel: cleanChannel,
+      action: cleanAction,
+      price: numPrice,
+      device,
+      referrer: String(referrer || '').slice(0, 200),
+      timestamp: isoTs,
+      created_at: createdAt,
+    });
+    if (entries.length > 500) entries.length = 500;
+    fs.writeFileSync(CLICK_LOG_PATH, JSON.stringify(entries, null, 2), 'utf-8');
+  } catch (_) {}
+
+  // 2. Async insert into SQLite data/state.sqlite3 -> click_telemetry
+  if (fs.existsSync(STATE_DB_PATH)) {
+    const pyScript = `
+import sqlite3, sys
+db_path, asin, channel, subtag, device, referrer, ts = sys.argv[1:8]
+conn = sqlite3.connect(db_path, timeout=5)
+conn.execute(
+    "INSERT INTO click_telemetry (asin, channel, utm_source, utm_campaign, subtag, device, referrer, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    (asin, channel, channel, subtag, subtag, device, referrer, "", float(ts))
+)
+conn.commit()
+conn.close()
+`.trim();
+    execFile(
+      'python3',
+      ['-c', pyScript, STATE_DB_PATH, cleanAsin, cleanChannel, cleanSubtag, device, String(referrer || '').slice(0, 200), String(createdAt)],
+      { timeout: 3000 },
+      () => {}
+    );
+  }
+}

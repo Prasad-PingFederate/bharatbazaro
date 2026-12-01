@@ -154,6 +154,10 @@
     btnPriceModeCard: document.getElementById('btnPriceModeCard'),
     searchInput: document.getElementById('searchInput'),
     clearSearchBtn: document.getElementById('clearSearchBtn'),
+    searchSubmitBtn: document.getElementById('searchSubmitBtn'),
+    directAmazonSearchBtn: document.getElementById('directAmazonSearchBtn'),
+    quickSearchChips: document.getElementById('quickSearchChips'),
+    instantSearchPanel: document.getElementById('instantSearchPanel'),
     asinInspectorCard: document.getElementById('asinInspectorCard'),
     closeInspectorBtn: document.getElementById('closeInspectorBtn'),
     inspectorAsin: document.getElementById('inspectorAsin'),
@@ -667,13 +671,55 @@
   }
 
   // ── 8. SEARCH & ASIN INSPECTOR ─────────────────────────────────────────────
-  async function handleSearchInput(query) {
-    const q = (query || '').trim();
-    state.filters.search = q;
+  function updateDirectAmazonSearchBtn(query) {
+    const btn = el.directAmazonSearchBtn || document.getElementById('directAmazonSearchBtn');
+    if (!btn) return;
+    const raw = (query || '').trim();
+    const qEnc = encodeURIComponent(raw || 'todays deals');
+    const tag = 'dammaiprasad-21';
+    const url = raw
+      ? `https://www.amazon.in/s?k=${qEnc}&rh=p_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-search-bar`
+      : `https://www.amazon.in/s?k=todays+deals&rh=p_72%3A1318476031%2Cp_n_pct-off-with-tax%3A2665399031&tag=${tag}&linkCode=ll2&ascsubtag=bb-search-bar`;
+    btn.setAttribute('href', url);
+    const shortQ = raw.length > 18 ? `${raw.substring(0, 16)}…` : raw;
+    btn.innerHTML = raw
+      ? `<span>🛒 Search "${escapeHtml(shortQ)}" on Amazon ↗</span>`
+      : `<span>🛒 Search on Amazon ↗</span>`;
+  }
+
+  async function handleSearchInput(query, shouldScroll = false) {
+    const raw = (query || '').trim();
+    let cleanSearch = raw;
+
+    // Parse budget intent when user types e.g. "earbuds under 999"
+    if (raw && /\b(under|below|less\s+than|upto|up\s+to|within|से\s+कम|के\s+अंदर)\s*₹?\s*\d+/i.test(raw) && window.BBDealHelpers && typeof window.BBDealHelpers.parseVoiceBudgetIntent === 'function') {
+      const parsed = window.BBDealHelpers.parseVoiceBudgetIntent(raw);
+      if (parsed && parsed.maxPrice) {
+        cleanSearch = parsed.query || '';
+        state.filters.maxVoicePrice = parsed.maxPrice;
+      }
+    } else if (!raw) {
+      state.filters.maxVoicePrice = null;
+    }
+
+    state.filters.search = cleanSearch;
+
+    if (el.clearSearchBtn) {
+      el.clearSearchBtn.classList.toggle('visible', raw.length > 0);
+    }
+    updateDirectAmazonSearchBtn(cleanSearch || raw);
+
+    // Highlight active quick chip
+    if (el.quickSearchChips) {
+      el.quickSearchChips.querySelectorAll('.quick-search-chip[data-query]').forEach(chip => {
+        const cq = (chip.getAttribute('data-query') || '').toLowerCase();
+        chip.classList.toggle('active', cleanSearch.toLowerCase() === cq && cq.length > 0);
+      });
+    }
 
     // Reels / Short-form quick-number jump: e.g. #14 or #1
-    if (/^#(\d+)$/.test(q)) {
-      const reelsNum = parseInt(q.replace(/^#/, ''), 10);
+    if (/^#(\d+)$/.test(raw)) {
+      const reelsNum = parseInt(raw.replace(/^#/, ''), 10);
       const targetCard = document.getElementById(`deal-${reelsNum}`) || document.querySelector(`[data-reels-num="${reelsNum}"]`);
       if (targetCard) {
         targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -688,8 +734,8 @@
       }
     }
 
-    if (q) {
-      const resolved = await resolveUserPastedAmazonInput(q, 'bb-analyzer');
+    if (raw) {
+      const resolved = await resolveUserPastedAmazonInput(raw, 'bb-analyzer');
       if (resolved && resolved.asin) {
         showAsinInspector(resolved.asin, resolved.affiliate_url);
         renderDeals();
@@ -699,6 +745,15 @@
 
     hideAsinInspector();
     renderDeals();
+
+    if (shouldScroll) {
+      const panel = el.instantSearchPanel || document.getElementById('instantSearchPanel');
+      if (panel && !panel.classList.contains('hidden')) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else if (el.dealsGrid) {
+        el.dealsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   }
 
   function extractAsinFromQuery(text) {
@@ -1256,6 +1311,117 @@
     });
   }
 
+  function renderInstantSearchPanel(searchQuery, matchingDeals) {
+    const panel = el.instantSearchPanel || document.getElementById('instantSearchPanel');
+    if (!panel) return;
+
+    const q = (searchQuery || '').trim();
+    if (q.length < 2) {
+      panel.classList.add('hidden');
+      panel.innerHTML = '';
+      return;
+    }
+
+    const qEnc = encodeURIComponent(q);
+    const tag = 'dammaiprasad-21';
+    const maxP = state.filters.maxVoicePrice;
+    const allUrl = `https://www.amazon.in/s?k=${qEnc}&rh=p_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-instant-search`;
+    const u499Url = `https://www.amazon.in/s?k=${qEnc}&rh=p_36%3A-49900%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-instant-499`;
+    const u999Url = `https://www.amazon.in/s?k=${qEnc}&rh=p_36%3A-99900%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-instant-999`;
+    const halfOffUrl = `https://www.amazon.in/s?k=${qEnc}&rh=p_n_pct-off-with-tax%3A2665401031%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-instant-50off`;
+
+    const budgetNote = maxP ? ` (Under ₹${formatNumber(maxP)})` : '';
+    const previewDeals = (matchingDeals || []).slice(0, 4);
+
+    const previewCardsHtml = previewDeals.length > 0
+      ? `
+        <div class="instant-deals-grid">
+          ${previewDeals.map(d => {
+            const effPrice = d.effective_price || d.list_price || 0;
+            const mrp = (d.mrp_verified !== false && d.mrp > effPrice) ? d.mrp : 0;
+            const disc = mrp > effPrice ? (d.effective_discount_pct || d.discount_pct || 0) : 0;
+            const affUrl = getAffiliateUrlWithSubtag(d, 'bb-instant-card');
+            return `
+              <div class="instant-deal-card">
+                <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" class="instant-deal-img-wrap">
+                  <img src="${escapeHtml(d.image_url)}" alt="${escapeHtml(d.title)}" class="instant-deal-img" loading="lazy" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='${SVG_FALLBACK_DATA_URI}';}" onerror="this.onerror=null;this.src='${SVG_FALLBACK_DATA_URI}';">
+                </a>
+                <div class="instant-deal-body">
+                  <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" class="instant-deal-title">${escapeHtml(d.title)}</a>
+                  <div class="instant-deal-price-row">
+                    <span class="instant-deal-price">₹${formatNumber(effPrice)}</span>
+                    ${mrp > effPrice ? `<span class="instant-deal-mrp">₹${formatNumber(mrp)}</span>` : ''}
+                    ${disc > 0 ? `<span class="instant-deal-disc">${disc}% OFF</span>` : ''}
+                  </div>
+                  <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" class="instant-deal-cta">View Deal on Amazon ↗</a>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `
+      : `
+        <div class="instant-no-local-box">
+          <span>No exact match in our live radar for <b>"${escapeHtml(q)}${escapeHtml(budgetNote)}"</b> — unlock verified 4★+ deals directly on Amazon.in below:</span>
+        </div>
+      `;
+
+    panel.innerHTML = `
+      <div class="instant-search-header">
+        <div class="instant-search-title-wrap">
+          <span class="instant-search-badge">⚡ LIVE SEARCH</span>
+          <span class="instant-search-summary">
+            ${matchingDeals.length > 0
+              ? `Found <b>${matchingDeals.length}</b> verified deals for <b>"${escapeHtml(q)}${escapeHtml(budgetNote)}"</b>`
+              : `Direct Amazon.in 4★+ Search for <b>"${escapeHtml(q)}${escapeHtml(budgetNote)}"</b>`}
+          </span>
+        </div>
+        <div class="instant-search-header-actions">
+          ${matchingDeals.length > 4 ? `<button type="button" id="instantScrollToGridBtn" class="btn-instant-scroll">View All ${matchingDeals.length} Deals ↓</button>` : ''}
+          <button type="button" id="instantClearSearchBtn" class="btn-instant-clear" aria-label="Close search results">Clear ✕</button>
+        </div>
+      </div>
+
+      ${previewCardsHtml}
+
+      <div class="instant-amazon-bar">
+        <div class="instant-amazon-label">
+          <span>🎯 <b>Search Full Amazon.in 20-Crore Catalog</b> (4★+ Rated &amp; Verified Discounts):</span>
+        </div>
+        <div class="instant-amazon-btns">
+          <a href="${allUrl}" target="_blank" rel="sponsored noopener" class="instant-amz-btn instant-amz-primary">
+            🛒 All 4★+ "${escapeHtml(q)}" on Amazon.in ↗
+          </a>
+          <a href="${u499Url}" target="_blank" rel="sponsored noopener" class="instant-amz-btn">
+            🪙 "${escapeHtml(q)}" Under ₹499 ↗
+          </a>
+          <a href="${u999Url}" target="_blank" rel="sponsored noopener" class="instant-amz-btn">
+            💰 "${escapeHtml(q)}" Under ₹999 ↗
+          </a>
+          <a href="${halfOffUrl}" target="_blank" rel="sponsored noopener" class="instant-amz-btn instant-amz-hot">
+            🔥 50%+ OFF "${escapeHtml(q)}" Loots ↗
+          </a>
+        </div>
+      </div>
+    `;
+
+    panel.classList.remove('hidden');
+
+    const scrollBtn = panel.querySelector('#instantScrollToGridBtn');
+    if (scrollBtn) {
+      scrollBtn.onclick = () => {
+        if (el.dealsGrid) el.dealsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    }
+    const clearBtn = panel.querySelector('#instantClearSearchBtn');
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        if (el.searchInput) el.searchInput.value = '';
+        handleSearchInput('');
+      };
+    }
+  }
+
   function renderDeals() {
     updateCategoryPillsVisibility();
     if (!el.dealsGrid) return;
@@ -1263,6 +1429,7 @@
     const searchQuery = (state.filters.search || '').trim();
     const hasSearch = searchQuery.length >= 2;
 
+    renderInstantSearchPanel(searchQuery, allFiltered);
     renderTop3Spotlight(state.allDeals);
 
     // Deduplicate ASINs shown in Top 3 Must-Buy Picks so they never repeat in the main grid
@@ -1296,17 +1463,13 @@
 
     if (freshDeals.length > 0) {
       if (el.visibleCount) el.visibleCount.textContent = freshDeals.length;
-      let html = freshDeals.map((deal, idx) => createDealCardHtml(deal, idx, false)).join('');
-      if (hasSearch) {
-        html += createAmazonUnlockerCard(searchQuery);
-      }
+      let html = hasSearch ? createAmazonUnlockerCard(searchQuery) : '';
+      html += freshDeals.map((deal, idx) => createDealCardHtml(deal, idx, false)).join('');
       el.dealsGrid.innerHTML = html;
     } else {
       if (el.visibleCount) el.visibleCount.textContent = olderDeals.length;
-      let html = olderDeals.map((deal, idx) => createDealCardHtml(deal, idx, true)).join('');
-      if (hasSearch) {
-        html += createAmazonUnlockerCard(searchQuery);
-      }
+      let html = hasSearch ? createAmazonUnlockerCard(searchQuery) : '';
+      html += olderDeals.map((deal, idx) => createDealCardHtml(deal, idx, true)).join('');
       el.dealsGrid.innerHTML = html;
     }
 
@@ -2561,15 +2724,44 @@
       el.statCardSavings.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') handleSortBySavings(); });
     }
 
-    // Search input
+    // Search input, Search button, and Quick Search Chips
     if (el.searchInput) {
-      el.searchInput.addEventListener('input', e => handleSearchInput(e.target.value));
+      el.searchInput.addEventListener('input', e => handleSearchInput(e.target.value, false));
+      el.searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleSearchInput(el.searchInput.value, true);
+        }
+      });
+    }
+    if (el.searchSubmitBtn) {
+      el.searchSubmitBtn.addEventListener('click', () => {
+        const val = el.searchInput ? el.searchInput.value : '';
+        if (!val.trim() && el.searchInput) {
+          el.searchInput.focus();
+          return;
+        }
+        handleSearchInput(val, true);
+      });
     }
     if (el.clearSearchBtn) {
       el.clearSearchBtn.addEventListener('click', () => {
         if (el.searchInput) el.searchInput.value = '';
-        handleSearchInput('');
+        state.filters.maxVoicePrice = null;
+        handleSearchInput('', false);
         if (el.searchInput) el.searchInput.focus();
+      });
+    }
+    if (el.quickSearchChips) {
+      el.quickSearchChips.addEventListener('click', e => {
+        const chip = e.target.closest('.quick-search-chip[data-query]');
+        if (!chip) return;
+        e.preventDefault();
+        const q = chip.getAttribute('data-query') || '';
+        const maxP = chip.getAttribute('data-max-price');
+        const fullQuery = maxP ? `${q} under ${maxP}` : q;
+        if (el.searchInput) el.searchInput.value = fullQuery;
+        handleSearchInput(fullQuery, false);
       });
     }
 

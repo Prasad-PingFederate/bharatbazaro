@@ -1,7 +1,11 @@
 /**
  * api/go.js
  * Node.js Serverless Fallback Click Redirector (/go/[asin])
+ * Verifies ASIN against verified catalog to prevent Amazon 404 dog pages on legacy links,
+ * and logs click telemetry to SQLite (data/state.sqlite3).
  */
+
+import { isVerifiedLiveAsin, recordAffiliateClick } from '../utils/click_logger.js';
 
 const AFFILIATE_TAG = 'dammaiprasad-21';
 const ASIN_REGEX = /^[A-Z0-9]{10}$/i;
@@ -15,12 +19,27 @@ export default async function handler(req, res) {
     if (m) asin = m[1].toUpperCase();
   }
 
-  if (!asin || !ASIN_REGEX.test(asin)) {
-    return res.redirect(302, `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=bb-invalid`);
-  }
-
   const rawChannel = (url.searchParams.get('channel') || url.searchParams.get('utm_source') || 'web').toLowerCase();
   const rawSubtag = (url.searchParams.get('subtag') || `bb-${rawChannel}`).replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50) || 'bb-go';
+
+  if (!asin || !ASIN_REGEX.test(asin)) {
+    return res.redirect(302, `https://www.amazon.in/gp/goldbox?tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-invalid`);
+  }
+
+  recordAffiliateClick({
+    asin,
+    subtag: rawSubtag,
+    channel: rawChannel,
+    action: 'redirect_go',
+    referrer: req.headers['referer'] || '',
+    userAgent: req.headers['user-agent'] || '',
+  });
+
+  // Prevent Amazon 404 dog page if an old external link references an unverified/purged ASIN
+  if (!isVerifiedLiveAsin(asin)) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.redirect(302, `https://www.amazon.in/gp/goldbox?tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-recovered-${encodeURIComponent(rawSubtag)}`);
+  }
 
   const destUrl = `https://www.amazon.in/dp/${asin}?tag=${AFFILIATE_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(rawSubtag)}`;
 

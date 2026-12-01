@@ -199,6 +199,14 @@ def sync_telegram_deals_from_dealdash(root_dir: Optional[Path] = None, timeout: 
             )
         """
 
+        verified_cache = {}
+        cache_p = root_dir / "data" / "image_cache.json"
+        if cache_p.exists():
+            try:
+                verified_cache = json.loads(cache_p.read_text(encoding="utf-8"))
+            except Exception:
+                verified_cache = {}
+
         for db_file in dest_dbs:
             try:
                 with sqlite3.connect(db_file, timeout=10.0) as dst_conn:
@@ -207,6 +215,9 @@ def sync_telegram_deals_from_dealdash(root_dir: Optional[Path] = None, timeout: 
                     dst_cur.execute(ddl_sightings)
 
                     for r in deals_rows:
+                        raw_did = str(r["deal_id"] if isinstance(r, sqlite3.Row) else r[0]).replace("amz-", "").strip().upper()
+                        if verified_cache and raw_did.startswith("B0") and raw_did not in verified_cache:
+                            continue
                         dst_cur.execute(
                             """
                             INSERT INTO posted_deals (
@@ -281,11 +292,18 @@ def sync_live_deals_json_from_dealdash(output_dir: Path, timeout: float = 6.0) -
                                 existing_deals = json.load(f)
                         except Exception:
                             pass
-                    by_asin = {d["asin"]: d for d in existing_deals if isinstance(d, dict) and "asin" in d}
+                    verified_cache = {}
+                    cache_p = output_dir / "image_cache.json"
+                    if cache_p.exists():
+                        try:
+                            verified_cache = json.loads(cache_p.read_text(encoding="utf-8"))
+                        except Exception:
+                            verified_cache = {}
+                    by_asin = {d["asin"]: d for d in existing_deals if isinstance(d, dict) and "asin" in d and (not verified_cache or d["asin"] in verified_cache)}
                     merged_count = 0
                     for rd in remote_deals:
-                        asin = rd.get("asin")
-                        if not asin:
+                        asin = str(rd.get("asin") or "").strip().upper()
+                        if not asin or (verified_cache and asin not in verified_cache):
                             continue
                         if asin not in by_asin or (rd.get("updated_at") or 0) >= (by_asin[asin].get("updated_at") or 0):
                             by_asin[asin] = rd
@@ -519,20 +537,20 @@ def process_remote_deals_feed(
         if not asin or len(asin) != 10 or asin in seen_asins:
             continue
 
+        if verified_meta and asin not in verified_meta:
+            continue
+
         meta = verified_meta.get(asin, {})
 
-        raw_title = str(item.get("title") or "").strip()
-        if is_placeholder_deal_title(raw_title):
-            raw_title = str(meta.get("title") or "").strip()
-
+        raw_title = str(meta.get("title") or item.get("title") or "").strip()
         # Strictly block unscraped placeholder titles ("Amazon Deal B0XXXXXXXX")
         if is_placeholder_deal_title(raw_title):
             continue
 
         title = html.unescape(raw_title).strip()
 
-        # Resolve verified high-res /images/I/ image URL
-        raw_img = str(item.get("image_url") or "").strip()
+        # Resolve verified high-res /images/I/ image URL from verified_meta first
+        raw_img = str(meta.get("image_url") or item.get("image_url") or "").strip()
         if not raw_img or "/images/P/" in raw_img:
             raw_img = str(meta.get("image_url") or "").strip()
 
@@ -691,17 +709,18 @@ def process_remote_deals_feed(
                     s_img = str(sd.get("image_url") or "").strip()
                     if not s_img or "/images/P/" in s_img or is_placeholder_deal_title(s_title):
                         continue
-                    s_price = int(round(float(sd.get("price") or 0)))
+                    s_price = parse_rupees(sd.get("current_price") or sd.get("price") or 0) or 0
                     if s_price <= 0:
                         continue
-                    s_mrp_raw = int(round(float(sd.get("original_price") or 0)))
+                    s_mrp_raw = parse_rupees(sd.get("original_price") or 0) or 0
                     s_mrp_ver = bool(s_mrp_raw > s_price and not is_synthetic_mrp(s_price, s_mrp_raw))
                     s_mrp = s_mrp_raw if s_mrp_ver else 0
                     s_disc = int(round(((s_mrp - s_price) / s_mrp) * 100)) if (s_mrp_ver and s_mrp > s_price) else 0
                     s_sav = max(0, s_mrp - s_price) if (s_mrp_ver and s_mrp > s_price) else 0
                     s_brand = detect_brand(s_title) or "Amazon"
-                    s_btier = get_brand_tier(s_brand, s_title)
-                    s_cat = classify_category(s_title, sd.get("category"))
+                    s_btier_int = get_brand_tier(s_title)
+                    s_btier = {1: "tier1", 2: "tier2", 0: "unbranded"}.get(s_btier_int, "unbranded")
+                    s_cat = map_ui_category(str(sd.get("category") or "General"), s_title)
                     s_rat = float(sd.get("rating") or 0)
                     s_rev = int(sd.get("review_count") or 0)
                     s_rat_ver = not is_synthetic_rating(s_rat, s_rev)

@@ -18,3 +18,4 @@ data/*.db*
 data/*.flag
 reports/
 api/go.js
+public/

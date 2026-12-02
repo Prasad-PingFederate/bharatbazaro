@@ -13,6 +13,8 @@ import upsertDealHandler from './api/internal/deals/upsert.js';
 import priceAlertsHandler from './api/price-alerts.js';
 import dbExplorerHandler from './api/db-explorer.js';
 import adminHandler from './api/admin.js';
+import dbDealsHandler from './api/db/deals.js';
+import promoteDispatchHandler from './api/promote/dispatch.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -74,6 +76,8 @@ app.all('/api/sitemap', wrapHandler(sitemapHandler));
 app.all('/api/internal/deals/upsert', wrapHandler(upsertDealHandler));
 app.all('/api/price-alerts', wrapHandler(priceAlertsHandler));
 app.all('/api/db-explorer', wrapHandler(dbExplorerHandler));
+app.all('/api/db/deals', wrapHandler(dbDealsHandler));
+app.all('/api/promote/dispatch', wrapHandler(promoteDispatchHandler));
 app.all('/api/admin', wrapHandler(adminHandler));
 app.get(['/go/:asin', '/go'], wrapHandler(goHandler));
 app.get(['/a/:asin', '/a'], wrapHandler(aHandler));
@@ -113,6 +117,7 @@ const BLOCKED_PREFIXES = [
   '/scripts/',
   '/tests/',
   '/reports/',
+  '/prisma/',
   '/.github/',
   '/node_modules/',
 ];
@@ -134,8 +139,12 @@ const BLOCKED_FILES = new Set([
   '/.vercelignore',
   '/data/price_alerts.json',
   '/data/admin_state.json',
+  '/data/sales_stack_db.json',
   '/utils/admin_auth.js',
   '/utils/click_logger.js',
+  '/utils/sales_stack.js',
+  '/utils/sales_db.js',
+  '/utils/affiliate_tags.js',
 ]);
 
 app.use((req, res, next) => {

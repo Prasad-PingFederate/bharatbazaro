@@ -683,6 +683,42 @@
           <div id="adminEarningsEntries" style="font-size:0.84rem;color:#a39888;">No earnings logged yet.</div>
         </div>
       </div>
+
+      <!-- Automated Sales Stack Dispatcher (Dub + Twenty CRM + Postiz + Telegram) -->
+      <div class="admin-panel" style="margin-bottom:22px;border-color:#ef6a1a;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <h3 style="margin:0;">⚡ Automated Sales Stack Dispatcher (/api/promote/dispatch)</h3>
+          <div id="dispatchStackBadges" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <p class="note" style="font-size:0.82rem;margin:0 0 12px;">
+          Generates a tracked Dub attribution link (or <code>/go/:asin</code> fallback), syncs an Opportunity to Twenty CRM, schedules via Postiz Public API v1, broadcasts to Telegram, and logs to <code>/db</code>.
+        </p>
+        <form id="stackDispatchForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;">
+          <label>Amazon ASIN
+            <input type="text" id="dispatchAsinInput" placeholder="e.g. B09K7RLCPL" maxlength="10" required>
+          </label>
+          <label>Tracking ID Override
+            <select id="dispatchTagSelect">
+              <option value="">Auto (Use Deal Cohort)</option>
+              <option value="amazonoffers0ca-21">amazonoffers0ca-21 (Amazon Offers)</option>
+              <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
+            </select>
+          </label>
+          <label>Schedule Time (Optional)
+            <input type="datetime-local" id="dispatchScheduleInput">
+          </label>
+          <button type="submit" id="btnRunStackDispatch" class="post" style="min-height:42px;">
+            🚀 Dub + Twenty + Postiz
+          </button>
+        </form>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+          <label class="blast-check-pill"><input type="checkbox" class="dispatch-ch" value="postiz" checked> Postiz API</label>
+          <label class="blast-check-pill"><input type="checkbox" class="dispatch-ch" value="telegram" checked> Telegram Bot</label>
+          <label class="blast-check-pill"><input type="checkbox" class="dispatch-ch" value="twenty" checked> Twenty CRM Sync</label>
+          <button type="button" class="btn-mini ghost" id="btnCopyDispatchedCopy" style="display:none;">📋 Copy #ad Promo Text</button>
+        </div>
+        <pre id="stackDispatchOutput" class="pack-preview" style="display:none;margin-top:12px;"></pre>
+      </div>
     </section>
 
     <!-- 1-Click Broadcast Pack Card -->
@@ -877,15 +913,33 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
+    const AMAZON_OFFERS_TAG = "amazonoffers0ca-21";
+    const PRIMARY_TAG = "dammaiprasad-21";
+    const AMAZON_OFFERS_ASINS = new Set([
+      "B0FBLWG64W", "B0FJYJ8LVY", "B0CL7CMTXS", "B0FN4K4MPY",
+      "B0BRNCBF1Y", "B0FCLPQG26", "B0GPQKGRYC", "B0FS17S4WK",
+      "B0CJM2NST8", "B0G12SRPB9", "B0F93Z2PRJ", "B09K7RLCPL"
+    ]);
+
+    function getActiveAffiliateTag(d) {
+      if (d && (d.affiliate_tag === AMAZON_OFFERS_TAG || d.affiliate_tag === PRIMARY_TAG)) {
+        return d.affiliate_tag;
+      }
+      const asin = String(d?.asin || "").trim().toUpperCase();
+      return asin && AMAZON_OFFERS_ASINS.has(asin) ? AMAZON_OFFERS_TAG : PRIMARY_TAG;
+    }
+
     function shortLink(d, ch) {
       const sub = ch || "bb-promote";
-      return "https://bharatbazaro.com/a/" + d.asin + "?subtag=" + encodeURIComponent(sub);
+      const tag = getActiveAffiliateTag(d);
+      return "https://bharatbazaro.com/a/" + d.asin + "?subtag=" + encodeURIComponent(sub) + "&tag=" + encodeURIComponent(tag);
     }
 
     function getPromoteLink(d, ch, net) {
       const directToggle = document.getElementById("directAmazonLinkToggle");
       const useDirect = directToggle ? directToggle.checked : true;
       const sub = ch || "bb-promote";
+      const tag = getActiveAffiliateTag(d);
       if (net === "Reddit") {
         return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}?utm_source=reddit&utm_medium=${encodeURIComponent(sub)}`;
       }
@@ -893,7 +947,7 @@
         return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}?utm_source=facebook&utm_medium=${encodeURIComponent(sub)}`;
       }
       if (useDirect && net === "WhatsApp") {
-        return `https://www.amazon.in/dp/${d.asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=${encodeURIComponent(sub)}`;
+        return `https://www.amazon.in/dp/${d.asin}?tag=${encodeURIComponent(tag)}&linkCode=ll1&ascsubtag=${encodeURIComponent(sub)}`;
       }
       return shortLink(d, sub);
     }
@@ -1290,10 +1344,85 @@
       document.getElementById("adminMetricsSection").style.display = "block";
 
       renderAdminMetricsSection(data);
+      loadDispatchStackStatus();
       if (allDeals.length) {
         populateDealSelectAndTable();
       }
     }
+
+    let lastDispatchedCopyText = "";
+
+    async function loadDispatchStackStatus() {
+      if (!adminToken) return;
+      try {
+        const res = await fetch("/api/promote/dispatch", {
+          headers: { Authorization: "Bearer " + adminToken }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const st = data.stackStatus || {};
+        const box = document.getElementById("dispatchStackBadges");
+        if (box) {
+          const pill = (name, ok, offLabel) =>
+            `<span class="ep-status-badge ${ok ? "ep-status-ahead" : "ep-status-day_one"}">${esc(name)}: ${ok ? "Live" : esc(offLabel)}</span>`;
+          box.innerHTML = [
+            pill("Dub", Boolean(st.dub?.configured), "/go Fallback"),
+            pill("Twenty", Boolean(st.twenty?.configured), "Env Pending"),
+            pill("Postiz", Boolean(st.postiz?.configured), "Env Pending"),
+            pill("Telegram", Boolean(st.telegram?.configured), "Env Pending"),
+          ].join("");
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("stackDispatchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!adminToken) return;
+      const asin = document.getElementById("dispatchAsinInput").value.trim().toUpperCase();
+      const overrideTag = document.getElementById("dispatchTagSelect").value || undefined;
+      const rawSched = document.getElementById("dispatchScheduleInput").value;
+      const scheduleDateIso = rawSched ? new Date(rawSched).toISOString() : undefined;
+      const channels = [...document.querySelectorAll(".dispatch-ch:checked")].map((el) => el.value);
+
+      const outEl = document.getElementById("stackDispatchOutput");
+      const btn = document.getElementById("btnRunStackDispatch");
+      const copyBtn = document.getElementById("btnCopyDispatchedCopy");
+      btn.disabled = true;
+      btn.textContent = "Dispatching…";
+      outEl.style.display = "block";
+      outEl.textContent = `Dispatching ${asin} through Dub → Twenty CRM → Postiz → Telegram…`;
+
+      try {
+        const res = await fetch("/api/promote/dispatch", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + adminToken
+          },
+          body: JSON.stringify({ asin, overrideTag, scheduleDateIso, channels })
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await res.json();
+        outEl.textContent = JSON.stringify(data, null, 2);
+        if (data.ok && data.copy) {
+          lastDispatchedCopyText = data.copy;
+          copyBtn.style.display = "inline-flex";
+        }
+      } catch (err) {
+        outEl.textContent = "Dispatch failed: " + (err?.message || "network error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Dub + Twenty + Postiz";
+      }
+    });
+
+    document.getElementById("btnCopyDispatchedCopy").addEventListener("click", async () => {
+      if (!lastDispatchedCopyText) return;
+      const btn = document.getElementById("btnCopyDispatchedCopy");
+      const ok = await copyTextToClipboard(lastDispatchedCopyText);
+      btn.textContent = ok ? "✅ Copied #ad Promo Text" : "Copy failed";
+      setTimeout(() => { btn.textContent = "📋 Copy #ad Promo Text"; }, 2200);
+    });
 
     function lockAdminSession() {
       adminToken = null;
@@ -1561,9 +1690,20 @@
         payoutSub.style.display = "none";
       }
 
+      const dispatchAsinIn = document.getElementById("dispatchAsinInput");
+      if (dispatchAsinIn && deal.asin) {
+        dispatchAsinIn.value = deal.asin;
+      }
+
       const badgesEl = document.getElementById("badges");
       if (badgesEl) {
         badgesEl.innerHTML = "";
+        const activeTag = getActiveAffiliateTag(deal);
+        if (activeTag === AMAZON_OFFERS_TAG) {
+          badgesEl.innerHTML += '<span class="badge badge-test">🧪 Tag: amazonoffers0ca-21</span>';
+        } else {
+          badgesEl.innerHTML += '<span class="badge badge-wa">🏷️ Tag: dammaiprasad-21</span>';
+        }
         if (dec.strategy_role === "high_payout_anchor") {
           badgesEl.innerHTML += '<span class="badge badge-anchor">🏆 Featured Drop</span>';
         } else if (dec.strategy_role === "cookie_magnet") {

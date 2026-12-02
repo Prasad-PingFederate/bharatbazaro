@@ -1,0 +1,44 @@
+// Prisma PostgreSQL schema blueprint for BharatBazaro Sales & Attribution DB
+// Used when connecting an external PostgreSQL instance via DATABASE_URL.
+// Local/Vercel serverless runtime automatically mirrors this data model via utils/sales_db.js.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Deal {
+  id             String         @id @default(cuid())
+  asin           String         @unique
+  title          String
+  category       String
+  originalPrice  Int
+  dealPrice      Int
+  discountPct    Int
+  affiliateUrl   String
+  affiliateTag   String         @default("dammaiprasad-21")
+  shortUrl       String?
+  dubLinkId      String?
+  twentyRecordId String?
+  clicks         Int            @default(0)
+  conversions    Int            @default(0)
+  status         String         @default("ACTIVE") // ACTIVE | EXPIRED | PAUSED
+  promotions     PromotionLog[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model PromotionLog {
+  id           String   @id @default(cuid())
+  dealId       String
+  deal         Deal     @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  channel      String   // postiz | telegram | whatsapp | twenty | dub
+  externalId   String?  // Postiz post ID, Telegram message ID, or Twenty record ID
+  scheduledFor DateTime
+  status       String   // SCHEDULED | PUBLISHED | SKIPPED | FAILED
+  createdAt    DateTime @default(now())
+}

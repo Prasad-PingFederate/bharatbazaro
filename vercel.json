@@ -12,7 +12,7 @@
   ],
   "rewrites": [
     { "source": "/admin", "destination": "/promote" },
-    { "source": "/db", "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/db-explorer" },
+    { "source": "/db", "destination": "/db-explorer" },
     { "source": "/admin/db", "destination": "/db-explorer" },
     { "source": "/privacy", "destination": "/privacy-policy" },
     { "source": "/terms", "destination": "/terms-of-service" },

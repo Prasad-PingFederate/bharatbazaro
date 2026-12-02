@@ -122,3 +122,50 @@ jobs:
             fi
           '
 
+      - name: Upsert & Promote Top Deal (Dub + Twenty CRM + Postiz)
+        if: always()
+        env:
+          ADMIN_API_SECRET: ${{ secrets.ADMIN_API_SECRET }}
+          BHARATBAZARO_BASE_URL: ${{ vars.BHARATBAZARO_BASE_URL || 'https://bharatbazaro.com' }}
+        run: |
+          if [ -z "$ADMIN_API_SECRET" ]; then
+            echo "ADMIN_API_SECRET not set; skipping automated /api/promote/dispatch."
+            exit 0
+          fi
+          TOP_PAYLOAD=$(python -c '
+          import json
+          with open("data/live_deals.json", "r", encoding="utf-8") as f:
+              deals = json.load(f)
+          active = [d for d in deals if d and not d.get("expired") and not d.get("price_spiked") and d.get("asin") and (d.get("effective_price") or 0) > 0]
+          if not active:
+              print("")
+          else:
+              top = active[0]
+              print(json.dumps({
+                  "asin": top["asin"],
+                  "title": top.get("title", ""),
+                  "category": top.get("category", "General"),
+                  "originalPrice": int(top.get("mrp") or top.get("effective_price") or 1),
+                  "dealPrice": int(top.get("effective_price") or 1),
+                  "discountPct": int(top.get("effective_discount_pct") or top.get("discount_pct") or 0),
+                  "affiliateTag": top.get("affiliate_tag") or "dammaiprasad-21"
+              }))
+          ')
+          if [ -z "$TOP_PAYLOAD" ]; then
+            echo "No active deal found for dispatch."
+            exit 0
+          fi
+          TOP_DEAL_ASIN=$(echo "$TOP_PAYLOAD" | python -c 'import json,sys; print(json.load(sys.stdin)["asin"])')
+          echo "Upserting top deal $TOP_DEAL_ASIN to $BHARATBAZARO_BASE_URL/api/db/deals..."
+          curl -sS -X POST "${BHARATBAZARO_BASE_URL%/}/api/db/deals" \
+            -H "Authorization: Bearer $ADMIN_API_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "$TOP_PAYLOAD" || true
+          echo ""
+          echo "Dispatching top deal $TOP_DEAL_ASIN to $BHARATBAZARO_BASE_URL/api/promote/dispatch..."
+          curl -sS -X POST "${BHARATBAZARO_BASE_URL%/}/api/promote/dispatch" \
+            -H "Authorization: Bearer $ADMIN_API_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "{\"asin\": \"$TOP_DEAL_ASIN\"}" || true
+
+

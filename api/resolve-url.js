@@ -5,7 +5,8 @@
  * Returns canonical affiliate URL with tag=dammaiprasad-21&linkCode=ll1&ascsubtag={subtag}
  */
 
-const AFFILIATE_TAG = 'dammaiprasad-21';
+import { getAffiliateTagForAsin } from '../utils/affiliate_tags.js';
+
 const ASIN_REGEX = /(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/|\/asin\/|\/d\/)([A-Z0-9]{10})/i;
 const URL_EXTRACT_REGEX = /(https?:\/\/[^\s]+)/i;
 
@@ -102,8 +103,9 @@ export default async function handler(req, res) {
 }
 
 function payload(asin, subtag, resolvedUrl = '') {
-  const cleanUrl = `https://www.amazon.in/dp/${asin}?tag=${AFFILIATE_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
-  const res = { asin, affiliate_url: cleanUrl };
+  const tag = getAffiliateTagForAsin(asin);
+  const cleanUrl = `https://www.amazon.in/dp/${asin}?tag=${encodeURIComponent(tag)}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+  const res = { asin, affiliate_tag: tag, affiliate_url: cleanUrl };
   if (resolvedUrl) res.resolved_url = resolvedUrl;
   return res;
 }

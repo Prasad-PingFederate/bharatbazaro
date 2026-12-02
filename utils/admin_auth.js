@@ -232,9 +232,17 @@ export function setRestrictedAdminHeaders(req, res) {
     } catch (_) {}
   }
   res.setHeader('Vary', 'Origin, Authorization');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
+}
+
+export function verifyAdminApiSecret(candidate) {
+  const configured = (process.env.ADMIN_API_SECRET || '').trim();
+  if (!configured || !candidate) return false;
+  const a = crypto.createHash('sha256').update(String(candidate).trim()).digest();
+  const b = crypto.createHash('sha256').update(configured).digest();
+  return crypto.timingSafeEqual(a, b);
 }
 
 export function requireAdmin(req, res) {
@@ -245,6 +253,19 @@ export function requireAdmin(req, res) {
     return null;
   }
   return session;
+}
+
+export function requireAdminOrApiSecret(req, res) {
+  const token = extractBearerToken(req);
+  if (verifyAdminApiSecret(token)) {
+    return { role: 'api_secret', email: 'automation@bharatbazaro.com' };
+  }
+  const session = verifySessionToken(token);
+  if (session) {
+    return session;
+  }
+  res.status(401).json({ ok: false, error: 'Unauthorized: valid admin session or ADMIN_API_SECRET required.' });
+  return null;
 }
 
 export function computeGoalProgress(goal) {

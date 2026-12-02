@@ -48,10 +48,33 @@
 
   const AMAZON_TAG = 'dammaiprasad-21';
   const BB_TAG = 'dammaiprasad-21';
+  const AMAZON_OFFERS_TAG = 'amazonoffers0ca-21';
+  const AMAZON_OFFERS_ASINS = new Set([
+    'B0FBLWG64W',
+    'B0FJYJ8LVY',
+    'B0CL7CMTXS',
+    'B0FN4K4MPY',
+    'B0BRNCBF1Y',
+    'B0FCLPQG26',
+    'B0GPQKGRYC',
+    'B0FS17S4WK',
+    'B0CJM2NST8',
+    'B0G12SRPB9',
+    'B0F93Z2PRJ',
+    'B09K7RLCPL',
+  ]);
   const DEFAULT_TELEGRAM_URL = 'https://t.me/Flash_Deals_Flipkart_Amazon';
 
+  function getTagForAsin(asin, explicitTag = null) {
+    if (explicitTag === AMAZON_OFFERS_TAG || explicitTag === BB_TAG) {
+      return explicitTag;
+    }
+    const clean = String(asin || '').trim().toUpperCase();
+    return clean && AMAZON_OFFERS_ASINS.has(clean) ? AMAZON_OFFERS_TAG : BB_TAG;
+  }
+
   // 1. Canonicalize ANY Amazon URL so cookies/tags are never dropped
-  function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-grid') {
+  function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-grid', explicitTag = null) {
     if (!urlOrAsin) return `https://www.amazon.in/?tag=${BB_TAG}&ascsubtag=${subtag}`;
 
     const raw = String(urlOrAsin).trim();
@@ -61,14 +84,15 @@
 
     // Cleanest URL format for Android/iOS Amazon Shopping App Universal Links:
     if (asin) {
-      return `https://www.amazon.in/dp/${asin}?tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+      const activeTag = getTagForAsin(asin, explicitTag);
+      return `https://www.amazon.in/dp/${asin}?tag=${activeTag}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     }
 
     // Fallback for search/category URLs: strip any competing tag/ref params properly
     try {
       const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
       ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach(p => u.searchParams.delete(p));
-      u.searchParams.set('tag', BB_TAG);
+      u.searchParams.set('tag', explicitTag === AMAZON_OFFERS_TAG ? AMAZON_OFFERS_TAG : BB_TAG);
       u.searchParams.set('ascsubtag', subtag);
       return u.toString();
     } catch {
@@ -121,7 +145,8 @@
 
   function getAffiliateUrlWithSubtag(deal, subtag = 'bb-grid') {
     const asin = typeof deal === 'string' ? deal : (deal.asin || (deal.affiliate_url ? deal.affiliate_url : ''));
-    return toSafeAffiliateUrl(asin, subtag);
+    const explicitTag = (deal && typeof deal === 'object') ? (deal.affiliate_tag || null) : null;
+    return toSafeAffiliateUrl(asin, subtag, explicitTag);
   }
 
   // ── 2. DOM ELEMENT REFERENCES ──────────────────────────────────────────────

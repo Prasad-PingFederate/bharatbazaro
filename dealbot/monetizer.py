@@ -538,12 +538,16 @@ def monetize_url(
             logger.warning("[Compliance Guard] %s", cloak_reason)
 
         subid = custom_subid or build_subid(channel=channel, category=category, deal_id=deal_id or asin, network="amazon")
-        amazon_tag = (
-            os.getenv("AMAZON_TAG")
-            or os.getenv("AMAZON_AFFILIATE_TAG")
-            or os.getenv("AMAZON_PARTNER_TAG")
-            or "dammaiprasad-21"
-        ).strip()
+        try:
+            from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+            amazon_tag = get_affiliate_tag_for_asin(asin)
+        except Exception:
+            amazon_tag = (
+                os.getenv("AMAZON_TAG")
+                or os.getenv("AMAZON_AFFILIATE_TAG")
+                or os.getenv("AMAZON_PARTNER_TAG")
+                or "dammaiprasad-21"
+            ).strip()
 
         # Preserve product variant parameters: th, psc, smid
         extra_parts = []

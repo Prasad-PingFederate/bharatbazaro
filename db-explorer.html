@@ -415,6 +415,67 @@
         </div>
       </div>
 
+      <!-- Sales & Attribution DB (Dub + Twenty CRM + Postiz + Dual Tracking ID Monitor) -->
+      <section class="db-panel" style="border-color:#38bdf8;">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">🚀 BharatBazaro Sales &amp; Attribution DB (Dub · Twenty CRM · Postiz)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span id="stackStatusBadges" style="display:inline-flex;gap:6px;flex-wrap:wrap;font-size:0.75rem;"></span>
+            <button type="button" id="btnToggleUpsertDeal" class="db-btn db-btn-primary">+ Upsert Deal</button>
+            <button type="button" id="btnRefreshSalesDb" class="db-btn">🔄 Refresh</button>
+          </div>
+        </div>
+
+        <!-- Dual Amazon Tracking ID A/B Verification Strip -->
+        <div id="trackingIdSummaryStrip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:16px;"></div>
+
+        <!-- Quick Upsert Deal Form -->
+        <form id="upsertDealForm" style="display:none;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:14px;background:var(--db-bg);border:1px solid var(--db-border);border-radius:10px;margin-bottom:16px;">
+          <input type="text" id="upsertAsin" class="db-input" style="min-width:0;" placeholder="ASIN (e.g. B09K7RLCPL)" maxlength="10" required>
+          <input type="text" id="upsertTitle" class="db-input" style="min-width:0;" placeholder="Deal title" required>
+          <input type="text" id="upsertCategory" class="db-input" style="min-width:0;" placeholder="Category (e.g. Home & Kitchen)" value="Electronics & Audio" required>
+          <input type="number" id="upsertOrigPrice" class="db-input" style="min-width:0;" placeholder="MRP ₹" min="1" required>
+          <input type="number" id="upsertDealPrice" class="db-input" style="min-width:0;" placeholder="Deal Price ₹" min="1" required>
+          <select id="upsertTag" class="db-select">
+            <option value="amazonoffers0ca-21">amazonoffers0ca-21 (Amazon Offers)</option>
+            <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
+          </select>
+          <button type="submit" class="db-btn db-btn-green" style="justify-content:center;">Save to /db</button>
+        </form>
+        <div id="salesDbFeedback" style="display:none;font-size:0.82rem;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:var(--db-bg);border:1px solid var(--db-border);"></div>
+
+        <div class="db-controls-bar">
+          <input type="search" id="salesSearchInput" class="db-input" placeholder="Search Sales DB by ASIN, title, category, or tracking ID...">
+          <select id="salesTagFilter" class="db-select">
+            <option value="">All Tracking IDs</option>
+            <option value="amazonoffers0ca-21">amazonoffers0ca-21 (Amazon Offers Test Cohort)</option>
+            <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
+          </select>
+          <span id="salesDbCountLabel" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">Loading…</span>
+        </div>
+
+        <div class="db-table-wrap">
+          <table class="db-table" id="salesAttributionTable">
+            <thead>
+              <tr>
+                <th>ASIN</th>
+                <th>Deal</th>
+                <th>Price / Disc.</th>
+                <th>Amazon Tracking ID</th>
+                <th>Tracked Link (Dub / Go)</th>
+                <th>Twenty CRM</th>
+                <th>Clicks / Conv.</th>
+                <th>Promos</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="salesAttributionBody">
+              <tr><td colspan="9" style="padding:18px;color:#94a3b8;">Unlock admin console to load Sales &amp; Attribution DB…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- Admin 90-Day Revenue Readiness Panel -->
       <section class="db-panel" style="border-color:#10b981;">
         <div class="db-panel-header">
@@ -476,14 +537,15 @@
 
         <section class="db-panel">
           <div class="db-panel-header">
-            <h2 class="db-panel-title">🛡️ Zero-404 Affiliate Redirect Tester</h2>
+            <h2 class="db-panel-title">🛡️ Zero-404 &amp; Dual Tracking ID Redirect Tester</h2>
           </div>
           <p style="font-size:0.84rem;color:var(--db-muted);margin-top:0;">
-            Test how <code>/go/:asin</code> and <code>/a/:asin</code> handle real vs. legacy ASINs. Real ASINs open the exact Amazon.in product page; legacy ASINs recover safely to Amazon India Deals with <code>tag=dammaiprasad-21</code>.
+            Test live redirects across both Amazon Associates tracking IDs: <code>amazonoffers0ca-21</code> (12-product test cohort) and <code>dammaiprasad-21</code> (primary).
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <a href="/go/B0F8QC2Z7C?subtag=bb-db-test" target="_blank" class="db-btn db-btn-green">✓ Test Verified ASIN (B0F8QC2Z7C) ↗</a>
-            <a href="/go/B09K7RLCPL?subtag=bb-db-test" target="_blank" class="db-btn db-btn-green">✓ Test Verified ASIN (B09K7RLCPL) ↗</a>
+            <a href="/go/B09K7RLCPL?subtag=bb-db-offers-test" target="_blank" class="db-btn db-btn-primary">🧪 Test amazonoffers0ca-21 (Philips Air Fryer) ↗</a>
+            <a href="/go/B0G12SRPB9?subtag=bb-db-offers-test" target="_blank" class="db-btn db-btn-primary">🧪 Test amazonoffers0ca-21 (Yoga Mat ₹299) ↗</a>
+            <a href="/go/B0F8QC2Z7C?subtag=bb-db-primary-test" target="_blank" class="db-btn db-btn-green">✓ Test dammaiprasad-21 (Havells Purifier) ↗</a>
             <a href="/go/B0BN8H1L7K?subtag=bb-db-test" target="_blank" class="db-btn">🛡️ Test Legacy Recovery (B0BN8H1L7K) ↗</a>
           </div>
         </section>
@@ -744,6 +806,205 @@
         URL.revokeObjectURL(blobUrl);
       }
 
+      function safeExternalHref(url) {
+        const s = String(url || '').trim();
+        return /^https?:\/\//i.test(s) ? s : '#';
+      }
+
+      function showSalesFeedback(msg, isError = false) {
+        const box = document.getElementById('salesDbFeedback');
+        if (!box) return;
+        box.textContent = msg;
+        box.style.color = isError ? '#fca5a5' : '#34d399';
+        box.style.borderColor = isError ? '#ef4444' : '#10b981';
+        box.style.display = 'block';
+      }
+
+      async function loadSalesDb() {
+        if (!adminToken) return;
+        const q = (document.getElementById('salesSearchInput')?.value || '').trim();
+        const tagFilter = document.getElementById('salesTagFilter')?.value || '';
+        const tbody = document.getElementById('salesAttributionBody');
+        const countEl = document.getElementById('salesDbCountLabel');
+
+        try {
+          const res = await fetch(
+            `/api/db/deals?search=${encodeURIComponent(q)}&tag=${encodeURIComponent(tagFilter)}&limit=60`,
+            { headers: authHeaders() }
+          );
+          if (res.status === 401) return lockConsole();
+          const data = await res.json();
+          if (!data.ok) {
+            if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="color:#fca5a5;">${escapeHtml(data.error || 'Failed to load Sales DB')}</td></tr>`;
+            return;
+          }
+
+          // Render Stack Status Badges
+          const st = data.stackStatus || {};
+          const badgesEl = document.getElementById('stackStatusBadges');
+          if (badgesEl) {
+            const mkBadge = (label, ok, fallbackLabel) =>
+              `<span class="db-ep-badge ${ok ? 'db-ep-status-ahead' : 'db-ep-status-day_one'}">${escapeHtml(label)}: ${ok ? 'Live' : escapeHtml(fallbackLabel)}</span>`;
+            badgesEl.innerHTML = [
+              mkBadge('Dub', Boolean(st.dub?.configured), '/go Fallback'),
+              mkBadge('Twenty CRM', Boolean(st.twenty?.configured), 'Env Pending'),
+              mkBadge('Postiz', Boolean(st.postiz?.configured), 'Env Pending'),
+              mkBadge('Telegram', Boolean(st.telegram?.configured), 'Env Pending'),
+            ].join('');
+          }
+
+          // Render Dual Amazon Tracking ID Summary Strip
+          const stripEl = document.getElementById('trackingIdSummaryStrip');
+          if (stripEl && Array.isArray(data.trackingIdSummary)) {
+            stripEl.innerHTML = data.trackingIdSummary.map((row) => {
+              const isOffers = row.tag === 'amazonoffers0ca-21';
+              const border = isOffers ? '#f97316' : '#10b981';
+              const label = isOffers ? '🧪 Amazon Offers Cohort' : '🏷️ Primary Tracking ID';
+              return `
+                <div style="background:var(--db-bg);border:1px solid ${border};border-radius:10px;padding:12px 14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <strong style="color:#fff;font-family:monospace;font-size:0.9rem;">${escapeHtml(row.tag)}</strong>
+                    <span class="db-ep-badge ${isOffers ? 'db-ep-status-on_track' : 'db-ep-status-ahead'}">${label}</span>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.8rem;color:#cbd5e1;">
+                    <span>Deals: <strong style="color:#fff;">${Number(row.deals) || 0}</strong></span>
+                    <span>Tracked Clicks: <strong style="color:#38bdf8;">${Number(row.clicks) || 0}</strong></span>
+                    <span>Conversions: <strong style="color:#34d399;">${Number(row.conversions) || 0}</strong></span>
+                    <span>Dispatched: <strong style="color:#fbbf24;">${Number(row.promoted) || 0}</strong></span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+
+          const deals = data.deals || [];
+          if (countEl) countEl.textContent = `Showing ${deals.length} of ${data.totalCount || deals.length} tracked deals`;
+
+          if (!tbody) return;
+          if (!deals.length) {
+            tbody.innerHTML = '<tr><td colspan="9" style="padding:18px;text-align:center;color:#94a3b8;">No matching deals in /db.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = deals.map((d) => {
+            const isOffers = d.affiliateTag === 'amazonoffers0ca-21';
+            const altTag = isOffers ? 'dammaiprasad-21' : 'amazonoffers0ca-21';
+            const linkHtml = d.shortUrl
+              ? `<a href="${escapeHtml(safeExternalHref(d.shortUrl))}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">${escapeHtml(d.shortUrl.replace(/^https?:\/\//, '').slice(0, 34))} ↗</a>`
+              : `<span style="color:#94a3b8;">Pending</span>`;
+            const twentyHtml = d.twentyRecordId
+              ? `<span style="color:#34d399;font-family:monospace;">${escapeHtml(d.twentyRecordId.slice(0, 14))}</span>`
+              : `<span style="color:#64748b;">—</span>`;
+            return `
+              <tr>
+                <td><a class="asin-link" href="/go/${escapeHtml(d.asin)}?subtag=bb-sales-db" target="_blank" rel="noopener">${escapeHtml(d.asin)} ↗</a></td>
+                <td title="${escapeHtml(d.title)}">${escapeHtml(String(d.title || '').slice(0, 52))}</td>
+                <td><strong style="color:#34d399;">${inr(d.dealPrice)}</strong> <span style="color:#94a3b8;">(${Number(d.discountPct) || 0}% OFF)</span></td>
+                <td>
+                  <span class="db-ep-badge ${isOffers ? 'db-ep-status-on_track' : 'db-ep-status-ahead'}" style="font-family:monospace;text-transform:none;">${escapeHtml(d.affiliateTag)}</span>
+                  <button type="button" class="db-tab-btn" style="padding:2px 7px;margin-left:6px;font-size:0.72rem;" data-switch-asin="${escapeHtml(d.asin)}" data-next-tag="${escapeHtml(altTag)}" title="Switch to ${escapeHtml(altTag)}">⇄</button>
+                </td>
+                <td>${linkHtml}</td>
+                <td>${twentyHtml}</td>
+                <td><strong>${Number(d.clicks) || 0}</strong> / <span style="color:#34d399;">${Number(d.conversions) || 0}</span></td>
+                <td>${Array.isArray(d.promotions) ? d.promotions.length : 0}</td>
+                <td>
+                  <button type="button" class="db-btn db-btn-primary" style="padding:4px 9px;font-size:0.74rem;" data-dispatch-asin="${escapeHtml(d.asin)}">🚀 Dispatch</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          tbody.querySelectorAll('[data-switch-asin]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const asin = btn.getAttribute('data-switch-asin');
+              const nextTag = btn.getAttribute('data-next-tag');
+              btn.disabled = true;
+              const resp = await fetch('/api/db/deals', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                body: JSON.stringify({ asin, affiliateTag: nextTag }),
+              });
+              if (resp.status === 401) return lockConsole();
+              const out = await resp.json();
+              if (out.ok) {
+                showSalesFeedback(`Switched ${asin} tracking ID to ${nextTag}. Redirects on /go/${asin} and /a/${asin} now use ${nextTag}.`);
+                await loadSalesDb();
+              } else {
+                showSalesFeedback(out.error || 'Failed to update tracking ID', true);
+                btn.disabled = false;
+              }
+            });
+          });
+
+          tbody.querySelectorAll('[data-dispatch-asin]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const asin = btn.getAttribute('data-dispatch-asin');
+              btn.disabled = true;
+              btn.textContent = '…';
+              const resp = await fetch('/api/promote/dispatch', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                body: JSON.stringify({ asin }),
+              });
+              if (resp.status === 401) return lockConsole();
+              const out = await resp.json();
+              if (out.ok) {
+                showSalesFeedback(`Dispatched ${asin} (${out.affiliateTag}) → ${out.shortUrl}`);
+                await loadSalesDb();
+              } else {
+                showSalesFeedback(out.error || 'Dispatch failed', true);
+                btn.disabled = false;
+                btn.textContent = '🚀 Dispatch';
+              }
+            });
+          });
+        } catch (err) {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="9" style="color:#fca5a5;">Failed to query /api/db/deals</td></tr>';
+        }
+      }
+
+      document.getElementById('btnToggleUpsertDeal').addEventListener('click', () => {
+        const f = document.getElementById('upsertDealForm');
+        f.style.display = f.style.display === 'none' ? 'grid' : 'none';
+      });
+
+      document.getElementById('btnRefreshSalesDb').addEventListener('click', loadSalesDb);
+      document.getElementById('salesTagFilter').addEventListener('change', loadSalesDb);
+      let salesSearchTimer = null;
+      document.getElementById('salesSearchInput').addEventListener('input', () => {
+        clearTimeout(salesSearchTimer);
+        salesSearchTimer = setTimeout(loadSalesDb, 220);
+      });
+
+      document.getElementById('upsertDealForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!adminToken) return;
+        const payload = {
+          asin: document.getElementById('upsertAsin').value.trim().toUpperCase(),
+          title: document.getElementById('upsertTitle').value.trim(),
+          category: document.getElementById('upsertCategory').value.trim(),
+          originalPrice: Number(document.getElementById('upsertOrigPrice').value),
+          dealPrice: Number(document.getElementById('upsertDealPrice').value),
+          affiliateTag: document.getElementById('upsertTag').value,
+        };
+        const resp = await fetch('/api/db/deals', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload),
+        });
+        if (resp.status === 401) return lockConsole();
+        const out = await resp.json();
+        if (out.ok) {
+          showSalesFeedback(`Saved ${out.deal.asin} to /db with tracking ID ${out.deal.affiliateTag}.`);
+          document.getElementById('upsertDealForm').reset();
+          document.getElementById('upsertDealForm').style.display = 'none';
+          await loadSalesDb();
+        } else {
+          showSalesFeedback(out.error || 'Upsert failed', true);
+        }
+      });
+
       document.getElementById('dbAuthForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const errEl = document.getElementById('dbAuthError');
@@ -770,7 +1031,7 @@
           document.getElementById('adminDownloadActions').style.display = 'flex';
           document.getElementById('adminProtectedContent').style.display = 'block';
 
-          await Promise.all([loadHeaderGoal(), loadSummary()]);
+          await Promise.all([loadHeaderGoal(), loadSummary(), loadSalesDb()]);
           await loadTableData();
         } catch (_) {
           errEl.textContent = 'Network error signing in.';
@@ -802,6 +1063,7 @@
       refreshTableBtn.addEventListener('click', () => {
         loadHeaderGoal();
         loadSummary();
+        loadSalesDb();
         loadTableData();
       });
 

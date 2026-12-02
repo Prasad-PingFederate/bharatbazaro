@@ -52,11 +52,13 @@ export function recordAffiliateClick({
   price = 0,
   referrer = '',
   userAgent = '',
+  affiliateTag = '',
 }) {
   const cleanAsin = String(asin || '').trim().toUpperCase().slice(0, 20);
   const cleanSubtag = String(subtag || 'bb-general').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 60);
   const cleanChannel = String(channel || 'web').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 32);
   const cleanAction = String(action || 'click_deal').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
+  const cleanTag = String(affiliateTag || '').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
   const numPrice = Number(price) || 0;
   const device = /mobile|android|iphone|ipad/i.test(userAgent) ? 'mobile' : 'desktop';
   const createdAt = Math.floor(Date.now() / 1000);
@@ -78,6 +80,7 @@ export function recordAffiliateClick({
       subtag: cleanSubtag,
       channel: cleanChannel,
       action: cleanAction,
+      affiliate_tag: cleanTag || undefined,
       price: numPrice,
       device,
       referrer: String(referrer || '').slice(0, 200),
@@ -92,18 +95,31 @@ export function recordAffiliateClick({
   if (fs.existsSync(STATE_DB_PATH)) {
     const pyScript = `
 import sqlite3, sys
-db_path, asin, channel, subtag, device, referrer, ts = sys.argv[1:8]
+db_path, asin, channel, subtag, device, referrer, ts, tag = sys.argv[1:9]
 conn = sqlite3.connect(db_path, timeout=5)
-conn.execute(
-    "INSERT INTO click_telemetry (asin, channel, utm_source, utm_campaign, subtag, device, referrer, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-    (asin, channel, channel, subtag, subtag, device, referrer, "", float(ts))
-)
+cols = {r[1] for r in conn.execute("PRAGMA table_info(click_telemetry)").fetchall()}
+if "affiliate_tag" not in cols:
+    try:
+        conn.execute("ALTER TABLE click_telemetry ADD COLUMN affiliate_tag TEXT DEFAULT ''")
+    except Exception:
+        pass
+    cols.add("affiliate_tag")
+if "affiliate_tag" in cols:
+    conn.execute(
+        "INSERT INTO click_telemetry (asin, channel, utm_source, utm_campaign, subtag, device, referrer, ip_hash, created_at, affiliate_tag) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (asin, channel, channel, subtag, subtag, device, referrer, "", float(ts), tag)
+    )
+else:
+    conn.execute(
+        "INSERT INTO click_telemetry (asin, channel, utm_source, utm_campaign, subtag, device, referrer, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (asin, channel, channel, subtag, subtag, device, referrer, "", float(ts))
+    )
 conn.commit()
 conn.close()
 `.trim();
     execFile(
       'python3',
-      ['-c', pyScript, STATE_DB_PATH, cleanAsin, cleanChannel, cleanSubtag, device, String(referrer || '').slice(0, 200), String(createdAt)],
+      ['-c', pyScript, STATE_DB_PATH, cleanAsin, cleanChannel, cleanSubtag, device, String(referrer || '').slice(0, 200), String(createdAt), cleanTag],
       { timeout: 3000 },
       () => {}
     );

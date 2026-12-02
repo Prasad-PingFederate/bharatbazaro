@@ -1,5 +1,41 @@
 [
   {
+    "asin": "B0F8QC2Z7C",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-02T05:18:06.948Z",
+    "created_at": 1796188686
+  },
+  {
+    "asin": "B0F8QC2Z7C",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-02T05:18:06.937Z",
+    "created_at": 1796188686
+  },
+  {
+    "asin": "B09K7RLCPL",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "amazonoffers0ca-21",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-02T05:18:06.921Z",
+    "created_at": 1796188686
+  },
+  {
     "asin": "B0BN8H1L7K",
     "subtag": "bb-web",
     "channel": "web",

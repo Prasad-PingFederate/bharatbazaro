@@ -4,6 +4,8 @@
  */
 
 import { recordAffiliateClick } from '../utils/click_logger.js';
+import { getAffiliateTagForAsin } from '../utils/affiliate_tags.js';
+import { getStoredTagOverride, incrementDealMetric } from '../utils/sales_db.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -28,7 +30,7 @@ export default async function handler(req, res) {
         // raw body fallback
       }
     }
-    const asin = String(body?.asin || body?.canonical_id || 'unknown').trim();
+    const asin = String(body?.asin || body?.canonical_id || 'unknown').trim().toUpperCase();
     const price = Number(body?.price) || 0;
     const subtag = String(body?.subtag || 'bb-general').trim();
     const channel = String(body?.channel || 'web').trim();
@@ -38,6 +40,10 @@ export default async function handler(req, res) {
     const timestamp = body?.timestamp || new Date().toISOString();
     const referrer = req.headers['referer'] || body?.ref || '';
     const userAgent = req.headers['user-agent'] || '';
+    const activeTag = getAffiliateTagForAsin(
+      asin,
+      body?.affiliate_tag || body?.tag || getStoredTagOverride(asin)
+    );
 
     recordAffiliateClick({
       asin,
@@ -45,16 +51,24 @@ export default async function handler(req, res) {
       channel,
       action,
       price,
+      affiliateTag: activeTag,
       referrer,
       userAgent,
     });
 
-    console.log(`[AffiliateClick] asin=${asin} price=${price} subtag=${subtag} channel=${channel} action=${action} source=${source} code=${couponCode} ts=${timestamp}`);
+    if (/^[A-Z0-9]{10}$/.test(asin)) {
+      try {
+        incrementDealMetric(asin, 'clicks', 1);
+      } catch (_) {}
+    }
+
+    console.log(`[AffiliateClick] asin=${asin} tag=${activeTag} price=${price} subtag=${subtag} channel=${channel} action=${action} source=${source} code=${couponCode} ts=${timestamp}`);
 
     return res.status(200).json({
       status: 'ok',
       tracked: true,
       asin,
+      affiliate_tag: activeTag,
       subtag,
       channel,
       price,

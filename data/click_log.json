@@ -1,5 +1,17 @@
 [
   {
+    "asin": "B09K7RLCPL",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "amazonoffers0ca-21",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-02T09:12:19.413Z",
+    "created_at": 1796202739
+  },
+  {
     "asin": "B0F8QC2Z7C",
     "subtag": "bb-web",
     "channel": "web",

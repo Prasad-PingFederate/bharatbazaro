@@ -1119,7 +1119,12 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
         has_verified_disc = not _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, d.get("mrp_verified"))
         disc_cell = f"{raw_disc}% OFF" if (has_verified_disc and raw_disc > 0) else "Verified Price"
         conf = d.get("buy_confidence") or 80
-        aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top5"
+        try:
+            from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+            _t5_tag = get_affiliate_tag_for_asin(asin)
+        except Exception:
+            _t5_tag = "dammaiprasad-21"
+        aff_url = f"https://www.amazon.in/dp/{asin}?tag={_t5_tag}&linkCode=ll1&ascsubtag=bb-top5"
         deal_url = f"/deal/{asin}.html"
 
         rows.append(f"""          <tr style="border-bottom: 1px solid var(--border-card);">
@@ -1247,7 +1252,12 @@ def render_top3_spotlight_strip(deals: List[Dict[str, Any]], active_category: Op
 
         raw_img = str(d.get("image_url") or "")
         img = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img)
-        aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3"
+        try:
+            from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+            _t3_tag = get_affiliate_tag_for_asin(asin)
+        except Exception:
+            _t3_tag = "dammaiprasad-21"
+        aff_url = f"https://www.amazon.in/dp/{asin}?tag={_t3_tag}&linkCode=ll1&ascsubtag=bb-top3"
         deal_url = f"/deal/{asin}.html"
 
         mrp_str = f'<span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹{mrp:,}</span>' if (mrp > eff_price) else ""
@@ -2155,7 +2165,12 @@ def generate_rss_feed(deals: List[Dict[str, Any]], root_dir: Path) -> Path:
         eff_price = d.get("effective_price") or d.get("list_price") or 0
         mrp = d.get("mrp") or 0
         disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
-        aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-rss"
+        try:
+            from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+            _rss_tag = get_affiliate_tag_for_asin(asin)
+        except Exception:
+            _rss_tag = "dammaiprasad-21"
+        aff_url = f"https://www.amazon.in/dp/{asin}?tag={_rss_tag}&linkCode=ll1&ascsubtag=bb-rss"
         img_url = d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"
         deal_url = f"https://bharatbazaro.com/deal/{asin}.html"
 

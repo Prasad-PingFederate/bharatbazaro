@@ -319,16 +319,19 @@ def sync_live_deals_json_from_dealdash(output_dir: Path, timeout: float = 6.0) -
 
 
 def append_ascsubtag(base_url: Optional[str], asin: str, subtag: str = "bb-grid") -> str:
-    """Cleanly append or replace ascsubtag on base affiliate URL."""
-    tag = (os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21").strip()
+    """Cleanly append or replace ascsubtag on base affiliate URL while preserving cohort tracking ID."""
+    try:
+        from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+        tag = get_affiliate_tag_for_asin(asin)
+    except Exception:
+        tag = (os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21").strip()
     if base_url and ("amazon." in base_url or "amzn." in base_url):
         try:
             parsed = urllib.parse.urlsplit(str(base_url))
             query_dict = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
             flat_qs = {k: v[0] if isinstance(v, list) and len(v) == 1 else v for k, v in query_dict.items()}
             flat_qs["ascsubtag"] = subtag
-            if "tag" not in flat_qs or not flat_qs["tag"]:
-                flat_qs["tag"] = tag
+            flat_qs["tag"] = tag
             new_query = urllib.parse.urlencode(flat_qs, doseq=True)
             return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, parsed.fragment))
         except Exception:
@@ -615,7 +618,12 @@ def process_remote_deals_feed(
 
         epc = float(item.get("epc_score") or item.get("score") or 75.0)
 
-        base_url = str(item.get("base_affiliate_url") or f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21").strip()
+        try:
+            from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+            active_tag = get_affiliate_tag_for_asin(asin)
+        except Exception:
+            active_tag = "dammaiprasad-21"
+        base_url = f"https://www.amazon.in/dp/{asin}?tag={active_tag}"
         aff_url_grid = append_ascsubtag(base_url, asin, "bb-grid")
         aff_url_seo = append_ascsubtag(base_url, asin, "bb-seo")
         aff_url_bazarai = append_ascsubtag(base_url, asin, "bb-bazarai")
@@ -640,6 +648,7 @@ def process_remote_deals_feed(
             "brand_tier": brand_tier,
             "category": category,
             "image_url": raw_img,
+            "affiliate_tag": active_tag,
             "base_affiliate_url": base_url,
             "affiliate_url": aff_url_grid,
             "affiliate_url_grid": aff_url_grid,
@@ -727,7 +736,12 @@ def process_remote_deals_feed(
                     if not s_rat_ver:
                         s_rat = None
                         s_rev = None
-                    s_base = f"https://www.amazon.in/dp/{s_asin}?tag=dammaiprasad-21"
+                    try:
+                        from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+                        s_tag = get_affiliate_tag_for_asin(s_asin)
+                    except Exception:
+                        s_tag = "dammaiprasad-21"
+                    s_base = f"https://www.amazon.in/dp/{s_asin}?tag={s_tag}"
                     s_score = float(sd.get("agent_score") or 82.0)
                     seed_obj = {
                         "id": f"amazon:{s_asin}",
@@ -737,6 +751,7 @@ def process_remote_deals_feed(
                         "brand_tier": s_btier,
                         "category": s_cat,
                         "image_url": s_img,
+                        "affiliate_tag": s_tag,
                         "base_affiliate_url": s_base,
                         "affiliate_url": append_ascsubtag(s_base, s_asin, "bb-grid"),
                         "affiliate_url_grid": append_ascsubtag(s_base, s_asin, "bb-grid"),

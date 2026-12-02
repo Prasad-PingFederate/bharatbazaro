@@ -220,14 +220,20 @@ export function extractBearerToken(req) {
   return '';
 }
 
+const TRUSTED_ADMIN_ORIGINS = new Set([
+  'https://bharatbazaro.com',
+  'https://www.bharatbazaro.com',
+  'https://admin.bharatbazaro.com',
+]);
+
 export function setRestrictedAdminHeaders(req, res) {
   const origin = req.headers?.origin;
   const host = req.headers?.['x-forwarded-host'] || req.headers?.host;
-  if (origin && host) {
+  if (origin) {
     try {
       const originUrl = new URL(origin);
-      if (originUrl.host === host) {
-        res.setHeader('Access-Control-Allow-Origin', origin);
+      if ((host && originUrl.host === host) || TRUSTED_ADMIN_ORIGINS.has(originUrl.origin)) {
+        res.setHeader('Access-Control-Allow-Origin', originUrl.origin);
       }
     } catch (_) {}
   }

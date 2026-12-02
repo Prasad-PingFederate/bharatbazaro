@@ -571,6 +571,19 @@
             </div>
             <p id="adminAuthError" class="err" style="display:none;"></p>
           </form>
+          <div id="apiBackendBox" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #2b2620;">
+            <div style="font-size:0.76rem;color:#fbbf24;margin-bottom:6px;" id="apiBackendHint">
+              Static hosting detected (GitHub Pages does not run <code>/api/*</code>). Paste your live Vercel or Cloud Run backend URL to sign in:
+            </div>
+            <div class="auth-row">
+              <input type="url" id="apiBackendInput" placeholder="https://your-app.vercel.app" autocomplete="url" style="font-size:0.8rem;">
+              <button type="button" class="btn-mini ghost" id="btnSaveApiBackend" style="white-space:nowrap;">Connect</button>
+            </div>
+          </div>
+          <div id="apiConnectedRow" style="display:none;margin-top:6px;font-size:0.74rem;color:#a39888;">
+            API: <span id="apiConnectedLabel" style="color:#4ade80;"></span>
+            · <button type="button" id="btnEditApiBackend" style="background:none;border:none;color:#ef6a1a;cursor:pointer;padding:0;font-size:0.74rem;text-decoration:underline;">Change</button>
+          </div>
         </section>
 
         <!-- Unlocked State: Visual 'Earnings Progress' Header Widget -->
@@ -1177,6 +1190,65 @@
     let adminClaimMode = false;
     let adminMetricsData = null;
 
+    // Public API origin override (non-sensitive URL only, used when frontend is on static GitHub Pages)
+    function sanitizeApiBase(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+        return u.origin;
+      } catch (_) {
+        return "";
+      }
+    }
+
+    let apiBase = "";
+    (function initApiBase() {
+      const paramApi = sanitizeApiBase(new URLSearchParams(location.search).get("api"));
+      if (paramApi) {
+        apiBase = paramApi;
+        try { localStorage.setItem("bb_api_base", paramApi); } catch (_) {}
+      } else {
+        try { apiBase = sanitizeApiBase(localStorage.getItem("bb_api_base")); } catch (_) {}
+      }
+    })();
+
+    function apiUrl(path) {
+      return apiBase ? `${apiBase}${path}` : path;
+    }
+
+    async function parseJsonSafe(res) {
+      const ct = (res.headers.get("content-type") || "").toLowerCase();
+      if (!ct.includes("application/json")) {
+        return { __nonJson: true, status: res.status };
+      }
+      try {
+        return await res.json();
+      } catch (_) {
+        return { __nonJson: true, status: res.status };
+      }
+    }
+
+    function updateApiUi(showBox, hintText) {
+      const box = document.getElementById("apiBackendBox");
+      const input = document.getElementById("apiBackendInput");
+      const hint = document.getElementById("apiBackendHint");
+      const connRow = document.getElementById("apiConnectedRow");
+      const connLabel = document.getElementById("apiConnectedLabel");
+      if (input && apiBase) input.value = apiBase;
+      if (hint && hintText) hint.textContent = hintText;
+      if (box) box.style.display = showBox ? "block" : "none";
+      if (connRow && connLabel) {
+        if (apiBase && !showBox) {
+          connLabel.textContent = apiBase.replace(/^https?:\/\//, "");
+          connRow.style.display = "block";
+        } else {
+          connRow.style.display = "none";
+        }
+      }
+    }
+
     const postedKey = "bb-promote-posted";
     const groupsKey = "bb-promote-groups";
     const posted = new Set(JSON.parse(localStorage.getItem(postedKey) || "[]"));
@@ -1196,8 +1268,15 @@
       const submitBtn = document.getElementById("adminAuthSubmitBtn");
 
       try {
-        const res = await fetch("/api/admin?action=status");
-        const data = await res.json();
+        const res = await fetch(apiUrl("/api/admin?action=status"));
+        const data = await parseJsonSafe(res);
+        if (!res.ok || data.__nonJson || typeof data.ok !== "boolean") {
+          modeBadge.textContent = "Static Host";
+          promptText.textContent = "This domain is currently hosted on static GitHub Pages and cannot run /api/admin. Connect your live Vercel or Cloud Run backend URL below to unlock.";
+          updateApiUi(true, "Static hosting detected (HTTP " + res.status + "). Paste your Vercel or Cloud Run URL below (or open /promote there directly):");
+          return;
+        }
+        updateApiUi(false);
         if (!data.envPasscodeConfigured && !data.adminClaimed) {
           adminClaimMode = true;
           modeBadge.textContent = "First-Run Setup";
@@ -1216,9 +1295,37 @@
           submitBtn.textContent = "Unlock";
         }
       } catch (_) {
-        modeBadge.textContent = "Admin Only";
+        modeBadge.textContent = "API Offline";
+        promptText.textContent = "Could not reach /api/admin" + (apiBase ? " at " + apiBase : "") + ". Connect a live backend URL below to unlock.";
+        updateApiUi(true, "Backend unreachable. Paste your live Vercel or Cloud Run URL below:");
       }
     }
+
+    document.getElementById("btnSaveApiBackend").addEventListener("click", () => {
+      const errEl = document.getElementById("adminAuthError");
+      const raw = document.getElementById("apiBackendInput").value.trim();
+      if (!raw) {
+        apiBase = "";
+        try { localStorage.removeItem("bb_api_base"); } catch (_) {}
+        errEl.style.display = "none";
+        checkAdminStatus();
+        return;
+      }
+      const clean = sanitizeApiBase(raw);
+      if (!clean) {
+        errEl.textContent = "Enter a valid https:// or http:// backend URL.";
+        errEl.style.display = "block";
+        return;
+      }
+      apiBase = clean;
+      try { localStorage.setItem("bb_api_base", clean); } catch (_) {}
+      errEl.style.display = "none";
+      checkAdminStatus();
+    });
+
+    document.getElementById("btnEditApiBackend").addEventListener("click", () => {
+      updateApiUi(true, "Update or clear your live Vercel / Cloud Run backend URL:");
+    });
 
     function renderAdminGoalWidget(goal, adminEmail) {
       if (!goal) return;
@@ -1312,7 +1419,7 @@
           btn.addEventListener("click", async () => {
             const id = btn.getAttribute("data-del-entry");
             if (!id || !adminToken) return;
-            const resp = await fetch(`/api/admin?action=delete_entry&id=${encodeURIComponent(id)}`, {
+            const resp = await fetch(apiUrl(`/api/admin?action=delete_entry&id=${encodeURIComponent(id)}`), {
               method: "DELETE",
               headers: { Authorization: "Bearer " + adminToken }
             });
@@ -1327,14 +1434,14 @@
 
     async function loadAdminMetrics() {
       if (!adminToken) return;
-      const res = await fetch("/api/admin?action=metrics", {
+      const res = await fetch(apiUrl("/api/admin?action=metrics"), {
         headers: { Authorization: "Bearer " + adminToken }
       });
       if (res.status === 401) {
         lockAdminSession();
         return;
       }
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
       if (!data.ok) return;
 
       document.body.classList.add("admin-unlocked");
@@ -1355,11 +1462,11 @@
     async function loadDispatchStackStatus() {
       if (!adminToken) return;
       try {
-        const res = await fetch("/api/promote/dispatch", {
+        const res = await fetch(apiUrl("/api/promote/dispatch"), {
           headers: { Authorization: "Bearer " + adminToken }
         });
         if (!res.ok) return;
-        const data = await res.json();
+        const data = await parseJsonSafe(res);
         const st = data.stackStatus || {};
         const box = document.getElementById("dispatchStackBadges");
         if (box) {
@@ -1393,7 +1500,7 @@
       outEl.textContent = `Dispatching ${asin} through Dub → Twenty CRM → Postiz → Telegram…`;
 
       try {
-        const res = await fetch("/api/promote/dispatch", {
+        const res = await fetch(apiUrl("/api/promote/dispatch"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1402,8 +1509,10 @@
           body: JSON.stringify({ asin, overrideTag, scheduleDateIso, channels })
         });
         if (res.status === 401) return lockAdminSession();
-        const data = await res.json();
-        outEl.textContent = JSON.stringify(data, null, 2);
+        const data = await parseJsonSafe(res);
+        outEl.textContent = data.__nonJson
+          ? `Backend returned HTTP ${res.status} (non-JSON). Ensure your Vercel or Cloud Run API backend is connected.`
+          : JSON.stringify(data, null, 2);
         if (data.ok && data.copy) {
           lastDispatchedCopyText = data.copy;
           copyBtn.style.display = "inline-flex";
@@ -1454,21 +1563,28 @@
       const action = adminClaimMode ? "claim" : "login";
 
       try {
-        const res = await fetch(`/api/admin?action=${action}`, {
+        const res = await fetch(apiUrl(`/api/admin?action=${action}`), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(adminClaimMode ? { email, password } : { password })
         });
-        const data = await res.json();
+        const data = await parseJsonSafe(res);
+        if (data.__nonJson || res.status === 404 || res.status === 405) {
+          updateApiUi(true, "This host returned HTTP " + res.status + " (static GitHub Pages cannot run /api/admin). Connect your Vercel or Cloud Run URL below:");
+          errEl.textContent = "Backend API unavailable on this domain (HTTP " + res.status + "). Enter your Vercel or Cloud Run backend URL below to sign in.";
+          errEl.style.display = "block";
+          return;
+        }
         if (!res.ok || !data.ok || !data.token) {
-          errEl.textContent = data.error || "Authentication failed.";
+          errEl.textContent = data.error || ("Authentication failed (HTTP " + res.status + ").");
           errEl.style.display = "block";
           return;
         }
         adminToken = data.token;
         await loadAdminMetrics();
       } catch (err) {
-        errEl.textContent = "Network error signing in.";
+        updateApiUi(true, "Could not reach backend API. Verify your Vercel or Cloud Run URL below:");
+        errEl.textContent = "Could not reach /api/admin" + (apiBase ? " (" + apiBase + ")" : "") + ". Check that your backend server is live.";
         errEl.style.display = "block";
       }
     });
@@ -1497,7 +1613,7 @@
       const date = document.getElementById("earnDateInput").value;
       const note = document.getElementById("earnNoteInput").value.trim();
 
-      const res = await fetch("/api/admin?action=log_earnings", {
+      const res = await fetch(apiUrl("/api/admin?action=log_earnings"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1521,7 +1637,7 @@
       const duration_days = Number(document.getElementById("goalDaysInput").value);
       const start_date = document.getElementById("goalStartInput").value;
 
-      const res = await fetch("/api/admin?action=update_goal", {
+      const res = await fetch(apiUrl("/api/admin?action=update_goal"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -1597,7 +1713,7 @@
 
       if (navigator.sendBeacon) {
         try {
-          navigator.sendBeacon('/api/track-click', JSON.stringify({
+          navigator.sendBeacon(apiUrl('/api/track-click'), JSON.stringify({
             asin: deal.asin,
             subtag: subtag,
             channel: net.toLowerCase(),

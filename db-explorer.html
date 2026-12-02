@@ -382,6 +382,19 @@
         <button type="submit" id="dbAuthSubmitBtn" class="db-btn db-btn-primary" style="justify-content:center;">Unlock Admin Console</button>
         <div id="dbAuthError" style="color:#fca5a5;font-size:0.84rem;display:none;"></div>
       </form>
+      <div id="dbApiBackendBox" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--db-border);">
+        <div id="dbApiBackendHint" style="font-size:0.78rem;color:#fbbf24;margin-bottom:8px;">
+          Static hosting detected (GitHub Pages cannot run /api/*). Paste your live Vercel or Cloud Run backend URL to sign in:
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="url" id="dbApiBackendInput" class="db-input" style="min-width:0;flex:1;" placeholder="https://your-app.vercel.app" autocomplete="url">
+          <button type="button" id="btnDbSaveApi" class="db-btn">Connect</button>
+        </div>
+      </div>
+      <div id="dbApiConnectedRow" style="display:none;margin-top:10px;font-size:0.76rem;color:var(--db-muted);">
+        API: <span id="dbApiConnectedLabel" style="color:#34d399;"></span>
+        · <button type="button" id="btnDbEditApi" style="background:none;border:none;color:#f97316;cursor:pointer;padding:0;font-size:0.76rem;text-decoration:underline;">Change</button>
+      </div>
     </section>
 
     <!-- Protected Admin Content (Hidden & Empty Until Authenticated) -->
@@ -585,6 +598,64 @@
           .replace(/'/g, '&#39;');
       }
 
+      function sanitizeApiBase(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        try {
+          const u = new URL(s);
+          if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+          return u.origin;
+        } catch (_) {
+          return '';
+        }
+      }
+
+      let apiBase = '';
+      (function initApiBase() {
+        const paramApi = sanitizeApiBase(new URLSearchParams(location.search).get('api'));
+        if (paramApi) {
+          apiBase = paramApi;
+          try { localStorage.setItem('bb_api_base', paramApi); } catch (_) {}
+        } else {
+          try { apiBase = sanitizeApiBase(localStorage.getItem('bb_api_base')); } catch (_) {}
+        }
+      })();
+
+      function apiUrl(path) {
+        return apiBase ? `${apiBase}${path}` : path;
+      }
+
+      async function parseJsonSafe(res) {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!ct.includes('application/json')) {
+          return { __nonJson: true, status: res.status };
+        }
+        try {
+          return await res.json();
+        } catch (_) {
+          return { __nonJson: true, status: res.status };
+        }
+      }
+
+      function updateDbApiUi(showBox, hintText) {
+        const box = document.getElementById('dbApiBackendBox');
+        const input = document.getElementById('dbApiBackendInput');
+        const hint = document.getElementById('dbApiBackendHint');
+        const connRow = document.getElementById('dbApiConnectedRow');
+        const connLabel = document.getElementById('dbApiConnectedLabel');
+        if (input && apiBase) input.value = apiBase;
+        if (hint && hintText) hint.textContent = hintText;
+        if (box) box.style.display = showBox ? 'block' : 'none';
+        if (connRow && connLabel) {
+          if (apiBase && !showBox) {
+            connLabel.textContent = apiBase.replace(/^https?:\/\//, '');
+            connRow.style.display = 'block';
+          } else {
+            connRow.style.display = 'none';
+          }
+        }
+      }
+
       function authHeaders() {
         return adminToken ? { Authorization: 'Bearer ' + adminToken } : {};
       }
@@ -611,8 +682,15 @@
         const passIn = document.getElementById('dbPasswordInput');
         const btn = document.getElementById('dbAuthSubmitBtn');
         try {
-          const res = await fetch('/api/admin?action=status');
-          const data = await res.json();
+          const res = await fetch(apiUrl('/api/admin?action=status'));
+          const data = await parseJsonSafe(res);
+          if (!res.ok || data.__nonJson || typeof data.ok !== 'boolean') {
+            badge.textContent = 'Static Host';
+            prompt.textContent = 'This domain is currently hosted on static GitHub Pages and cannot run /api/admin. Connect your live Vercel or Cloud Run backend URL below to unlock.';
+            updateDbApiUi(true, 'Static hosting detected (HTTP ' + res.status + '). Paste your live Vercel or Cloud Run URL below:');
+            return;
+          }
+          updateDbApiUi(false);
           if (!data.envPasscodeConfigured && !data.adminClaimed) {
             adminClaimMode = true;
             badge.textContent = 'First-Run Setup';
@@ -631,9 +709,37 @@
             btn.textContent = 'Unlock Admin Console';
           }
         } catch (_) {
-          badge.textContent = 'Admin Only';
+          badge.textContent = 'API Offline';
+          prompt.textContent = 'Could not reach /api/admin' + (apiBase ? ' at ' + apiBase : '') + '. Connect a live backend URL below to unlock.';
+          updateDbApiUi(true, 'Backend unreachable. Paste your live Vercel or Cloud Run URL below:');
         }
       }
+
+      document.getElementById('btnDbSaveApi').addEventListener('click', () => {
+        const errEl = document.getElementById('dbAuthError');
+        const raw = document.getElementById('dbApiBackendInput').value.trim();
+        if (!raw) {
+          apiBase = '';
+          try { localStorage.removeItem('bb_api_base'); } catch (_) {}
+          errEl.style.display = 'none';
+          checkStatus();
+          return;
+        }
+        const clean = sanitizeApiBase(raw);
+        if (!clean) {
+          errEl.textContent = 'Enter a valid https:// or http:// backend URL.';
+          errEl.style.display = 'block';
+          return;
+        }
+        apiBase = clean;
+        try { localStorage.setItem('bb_api_base', clean); } catch (_) {}
+        errEl.style.display = 'none';
+        checkStatus();
+      });
+
+      document.getElementById('btnDbEditApi').addEventListener('click', () => {
+        updateDbApiUi(true, 'Update or clear your live Vercel / Cloud Run backend URL:');
+      });
 
       function lockConsole() {
         adminToken = null;
@@ -650,9 +756,9 @@
 
       async function loadHeaderGoal() {
         if (!adminToken) return;
-        const res = await fetch('/api/admin?action=metrics', { headers: authHeaders() });
+        const res = await fetch(apiUrl('/api/admin?action=metrics'), { headers: authHeaders() });
         if (res.status === 401) return lockConsole();
-        const data = await res.json();
+        const data = await parseJsonSafe(res);
         if (!data.ok || !data.goal) return;
         const g = data.goal;
 
@@ -673,9 +779,9 @@
 
       async function loadSummary() {
         if (!adminToken) return;
-        const res = await fetch('/api/db-explorer?action=summary', { headers: authHeaders() });
+        const res = await fetch(apiUrl('/api/db-explorer?action=summary'), { headers: authHeaders() });
         if (res.status === 401) return lockConsole();
-        summaryData = await res.json();
+        summaryData = await parseJsonSafe(res);
 
         if (summaryData.json_feeds?.['live_deals.json']) {
           document.getElementById('kpiLiveDeals').textContent = summaryData.json_feeds['live_deals.json'].count;
@@ -765,11 +871,11 @@
         tableRowCounter.textContent = 'Querying SQLite...';
 
         try {
-          const res = await fetch(`/api/db-explorer?action=table&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=${encodeURIComponent(lim)}`, {
+          const res = await fetch(apiUrl(`/api/db-explorer?action=table&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=${encodeURIComponent(lim)}`), {
             headers: authHeaders()
           });
           if (res.status === 401) return lockConsole();
-          const data = await res.json();
+          const data = await parseJsonSafe(res);
           if (data.error) {
             sqliteTableHead.innerHTML = '';
             sqliteTableBody.innerHTML = `<tr><td style="padding:16px;color:#ef4444;">${escapeHtml(data.error)}</td></tr>`;
@@ -792,7 +898,7 @@
 
       async function authenticatedDownload(url, filename) {
         if (!adminToken) return;
-        const res = await fetch(url, { headers: authHeaders() });
+        const res = await fetch(apiUrl(url), { headers: authHeaders() });
         if (res.status === 401) return lockConsole();
         if (!res.ok) return;
         const blob = await res.blob();
@@ -829,11 +935,11 @@
 
         try {
           const res = await fetch(
-            `/api/db/deals?search=${encodeURIComponent(q)}&tag=${encodeURIComponent(tagFilter)}&limit=60`,
+            apiUrl(`/api/db/deals?search=${encodeURIComponent(q)}&tag=${encodeURIComponent(tagFilter)}&limit=60`),
             { headers: authHeaders() }
           );
           if (res.status === 401) return lockConsole();
-          const data = await res.json();
+          const data = await parseJsonSafe(res);
           if (!data.ok) {
             if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="color:#fca5a5;">${escapeHtml(data.error || 'Failed to load Sales DB')}</td></tr>`;
             return;
@@ -920,13 +1026,13 @@
               const asin = btn.getAttribute('data-switch-asin');
               const nextTag = btn.getAttribute('data-next-tag');
               btn.disabled = true;
-              const resp = await fetch('/api/db/deals', {
+              const resp = await fetch(apiUrl('/api/db/deals'), {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json', ...authHeaders() },
                 body: JSON.stringify({ asin, affiliateTag: nextTag }),
               });
               if (resp.status === 401) return lockConsole();
-              const out = await resp.json();
+              const out = await parseJsonSafe(resp);
               if (out.ok) {
                 showSalesFeedback(`Switched ${asin} tracking ID to ${nextTag}. Redirects on /go/${asin} and /a/${asin} now use ${nextTag}.`);
                 await loadSalesDb();
@@ -942,13 +1048,13 @@
               const asin = btn.getAttribute('data-dispatch-asin');
               btn.disabled = true;
               btn.textContent = '…';
-              const resp = await fetch('/api/promote/dispatch', {
+              const resp = await fetch(apiUrl('/api/promote/dispatch'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', ...authHeaders() },
                 body: JSON.stringify({ asin }),
               });
               if (resp.status === 401) return lockConsole();
-              const out = await resp.json();
+              const out = await parseJsonSafe(resp);
               if (out.ok) {
                 showSalesFeedback(`Dispatched ${asin} (${out.affiliateTag}) → ${out.shortUrl}`);
                 await loadSalesDb();
@@ -988,13 +1094,13 @@
           dealPrice: Number(document.getElementById('upsertDealPrice').value),
           affiliateTag: document.getElementById('upsertTag').value,
         };
-        const resp = await fetch('/api/db/deals', {
+        const resp = await fetch(apiUrl('/api/db/deals'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...authHeaders() },
           body: JSON.stringify(payload),
         });
         if (resp.status === 401) return lockConsole();
-        const out = await resp.json();
+        const out = await parseJsonSafe(resp);
         if (out.ok) {
           showSalesFeedback(`Saved ${out.deal.asin} to /db with tracking ID ${out.deal.affiliateTag}.`);
           document.getElementById('upsertDealForm').reset();
@@ -1014,14 +1120,20 @@
         const action = adminClaimMode ? 'claim' : 'login';
 
         try {
-          const res = await fetch(`/api/admin?action=${action}`, {
+          const res = await fetch(apiUrl(`/api/admin?action=${action}`), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(adminClaimMode ? { email, password } : { password })
           });
-          const data = await res.json();
+          const data = await parseJsonSafe(res);
+          if (data.__nonJson || res.status === 404 || res.status === 405) {
+            updateDbApiUi(true, 'This host returned HTTP ' + res.status + ' (static GitHub Pages cannot run /api/admin). Connect your Vercel or Cloud Run URL below:');
+            errEl.textContent = 'Backend API unavailable on this domain (HTTP ' + res.status + '). Enter your Vercel or Cloud Run backend URL below to sign in.';
+            errEl.style.display = 'block';
+            return;
+          }
           if (!res.ok || !data.ok || !data.token) {
-            errEl.textContent = data.error || 'Authentication failed.';
+            errEl.textContent = data.error || ('Authentication failed (HTTP ' + res.status + ').');
             errEl.style.display = 'block';
             return;
           }
@@ -1034,7 +1146,8 @@
           await Promise.all([loadHeaderGoal(), loadSummary(), loadSalesDb()]);
           await loadTableData();
         } catch (_) {
-          errEl.textContent = 'Network error signing in.';
+          updateDbApiUi(true, 'Could not reach backend API. Verify your Vercel or Cloud Run URL below:');
+          errEl.textContent = 'Could not reach /api/admin' + (apiBase ? ' (' + apiBase + ')' : '') + '. Check that your backend server is live.';
           errEl.style.display = 'block';
         }
       });

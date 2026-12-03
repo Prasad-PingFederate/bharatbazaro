@@ -15,6 +15,7 @@ import dbExplorerHandler from './api/db-explorer.js';
 import adminHandler from './api/admin.js';
 import dbDealsHandler from './api/db/deals.js';
 import promoteDispatchHandler from './api/promote/dispatch.js';
+import seoGrowthHandler from './api/seo/growth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -78,6 +79,7 @@ app.all('/api/price-alerts', wrapHandler(priceAlertsHandler));
 app.all('/api/db-explorer', wrapHandler(dbExplorerHandler));
 app.all('/api/db/deals', wrapHandler(dbDealsHandler));
 app.all('/api/promote/dispatch', wrapHandler(promoteDispatchHandler));
+app.all('/api/seo/growth', wrapHandler(seoGrowthHandler));
 app.all('/api/admin', wrapHandler(adminHandler));
 app.get(['/go/:asin', '/go'], wrapHandler(goHandler));
 app.get(['/a/:asin', '/a'], wrapHandler(aHandler));
@@ -140,10 +142,12 @@ const BLOCKED_FILES = new Set([
   '/data/price_alerts.json',
   '/data/admin_state.json',
   '/data/sales_stack_db.json',
+  '/data/seo_growth_db.json',
   '/utils/admin_auth.js',
   '/utils/click_logger.js',
   '/utils/sales_stack.js',
   '/utils/sales_db.js',
+  '/utils/seo_growth.js',
   '/utils/affiliate_tags.js',
 ]);
 

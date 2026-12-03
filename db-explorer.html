@@ -321,6 +321,85 @@
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 20px;
     }
+    .seo-inline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--db-muted);
+      margin-bottom: 14px;
+    }
+    .seo-ok { color: #34d399; font-weight: 700; }
+    .seo-warn { color: #fbbf24; font-weight: 700; }
+    .seo-err { color: #fca5a5; font-weight: 700; }
+    .seo-segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--db-bg);
+      border: 1px solid var(--db-border);
+      border-radius: 9px;
+      margin-bottom: 16px;
+    }
+    .seo-seg-btn {
+      background: transparent;
+      color: var(--db-muted);
+      border: 0;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seo-seg-btn.active {
+      background: var(--db-surface-2);
+      color: var(--db-text);
+    }
+    .seo-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--db-bg);
+      border: 1px solid var(--db-border);
+      border-radius: 10px;
+    }
+    .seo-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--db-bg);
+      border: 1px solid var(--db-border);
+      border-radius: 10px;
+    }
+    .seo-summary-cell span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--db-muted);
+    }
+    .seo-summary-cell strong {
+      font-size: 1.15rem;
+      color: var(--db-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .seo-code-box {
+      background: var(--db-bg);
+      border: 1px solid var(--db-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 8px 0 0;
+    }
   </style>
 </head>
 <body>
@@ -486,6 +565,223 @@
               <tr><td colspan="9" style="padding:18px;color:#94a3b8;">Unlock admin console to load Sales &amp; Attribution DB…</td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- OpenSEO & EveryApp Organic Growth DB -->
+      <section class="db-panel" id="openseo-section">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">OpenSEO &amp; EveryApp Organic Growth DB</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="btnDbRunSeoAudit" class="db-btn db-btn-primary">Run Site Audit</button>
+            <button type="button" id="btnDbPingIndexNow" class="db-btn db-btn-green">Ping IndexNow</button>
+            <button type="button" id="btnDbEnrichDataForSeo" class="db-btn">Enrich via DataForSEO</button>
+            <button type="button" id="btnDbDownloadSeoMd" class="db-btn">Export Report (.md)</button>
+          </div>
+        </div>
+
+        <div id="dbSeoStatusStrip" class="seo-inline-meta">Loading OpenSEO engine status…</div>
+        <div id="dbSeoFeedback" style="display:none;font-size:0.82rem;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:var(--db-bg);border:1px solid var(--db-border);"></div>
+
+        <div class="seo-summary-strip">
+          <div class="seo-summary-cell">
+            <span>Pages Passing Audit</span>
+            <strong id="dbSeoPagesPassing">--</strong>
+          </div>
+          <div class="seo-summary-cell">
+            <span>On-Page SEO Issues</span>
+            <strong id="dbSeoTotalIssues">--</strong>
+          </div>
+          <div class="seo-summary-cell">
+            <span>Sitemap URLs</span>
+            <strong id="dbSeoSitemapCount">--</strong>
+          </div>
+          <div class="seo-summary-cell">
+            <span>Tracked Keywords</span>
+            <strong id="dbSeoKeywordCount">--</strong>
+          </div>
+          <div class="seo-summary-cell">
+            <span>AI Search Crawlers</span>
+            <strong id="dbSeoAiBots">--</strong>
+          </div>
+        </div>
+
+        <div class="seo-segmented" role="tablist" aria-label="OpenSEO sections">
+          <button type="button" class="seo-seg-btn active" data-seo-tab="keywords">Keywords &amp; Ranks</button>
+          <button type="button" class="seo-seg-btn" data-seo-tab="audit">Technical Site Audit &amp; PageSpeed</button>
+          <button type="button" class="seo-seg-btn" data-seo-tab="ai">AI Visibility &amp; Prompts</button>
+          <button type="button" class="seo-seg-btn" data-seo-tab="indexnow">IndexNow &amp; EveryApp Setup</button>
+        </div>
+
+        <!-- Tab 1: Keywords & Ranks -->
+        <div id="seoTabKeywords">
+          <form id="dbSeoKeywordForm" class="seo-form-grid">
+            <input type="text" id="seoKwInput" class="db-input" style="min-width:0;" placeholder="Keyword (e.g. amazon deals under 499)" required>
+            <input type="text" id="seoKwPathInput" class="db-input" style="min-width:0;" placeholder="Target path (e.g. /under-499.html)" value="/">
+            <select id="seoKwIntentInput" class="db-select">
+              <option value="Transactional">Transactional</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Informational">Informational</option>
+              <option value="Navigational">Navigational</option>
+            </select>
+            <input type="number" id="seoKwRankInput" class="db-input" style="min-width:0;" placeholder="Google Rank (1-100)" min="1" max="100">
+            <input type="text" id="seoKwNotesInput" class="db-input" style="min-width:0;" placeholder="Notes (optional)">
+            <button type="submit" class="db-btn db-btn-green" style="justify-content:center;">Save Keyword</button>
+          </form>
+
+          <div class="db-controls-bar">
+            <input type="search" id="seoKwSearchInput" class="db-input" placeholder="Filter tracked keywords, target pages, or intent…">
+            <span id="seoKwTableCount" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">--</span>
+          </div>
+
+          <div class="db-table-wrap">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Target Page</th>
+                  <th>Intent</th>
+                  <th>India Vol.</th>
+                  <th>Difficulty</th>
+                  <th>Rank</th>
+                  <th>Source</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dbSeoKeywordsBody">
+                <tr><td colspan="8" style="padding:16px;color:#94a3b8;">Loading tracked keywords…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Technical Site Audit & PageSpeed -->
+        <div id="seoTabAudit" style="display:none;">
+          <div class="db-controls-bar">
+            <select id="seoAuditFilter" class="db-select">
+              <option value="issues">Pages With Issues Only</option>
+              <option value="all">All Audited Pages</option>
+            </select>
+            <select id="seoPsiPathSelect" class="db-select">
+              <option value="/">/ (Homepage)</option>
+              <option value="/deals.html">/deals.html</option>
+              <option value="/under-499.html">/under-499.html</option>
+              <option value="/coupons.html">/coupons.html</option>
+              <option value="/home.html">/home.html</option>
+              <option value="/electronics.html">/electronics.html</option>
+            </select>
+            <button type="button" id="btnDbRunPageSpeed" class="db-btn">Run Mobile PageSpeed Insights</button>
+          </div>
+
+          <div id="dbSeoPsiBox" style="display:none;margin-bottom:14px;padding:12px 14px;background:var(--db-bg);border:1px solid var(--db-border);border-radius:10px;font-size:0.82rem;"></div>
+
+          <div class="db-table-wrap" style="margin-bottom:16px;">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Page Path</th>
+                  <th>Section</th>
+                  <th>Title Chars</th>
+                  <th>Desc Chars</th>
+                  <th>Schema.org</th>
+                  <th>Words</th>
+                  <th>Sitemap</th>
+                  <th>Issues</th>
+                </tr>
+              </thead>
+              <tbody id="dbSeoAuditBody">
+                <tr><td colspan="8" style="padding:16px;color:#94a3b8;">Run site audit to inspect HTML pages…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">Catalog Content Gaps (Missing Brand Hubs &amp; Buying Guides)</div>
+          <div id="dbSeoGapsContainer" style="font-size:0.82rem;color:var(--db-muted);">Scanning catalog gaps…</div>
+        </div>
+
+        <!-- Tab 3: AI Visibility & Prompt Explorer -->
+        <div id="seoTabAi" style="display:none;">
+          <div id="dbSeoAiCrawlersBox" class="seo-inline-meta" style="padding:10px 12px;background:var(--db-bg);border:1px solid var(--db-border);border-radius:8px;">
+            Checking robots.txt and llms.txt crawler readiness…
+          </div>
+
+          <form id="dbSeoPromptForm" class="seo-form-grid">
+            <input type="text" id="seoPromptText" class="db-input" style="min-width:0;grid-column:span 2;" placeholder="Buyer prompt (e.g. Best Amazon India deals under 499 today)" required>
+            <select id="seoPromptEngine" class="db-select">
+              <option value="ChatGPT">ChatGPT</option>
+              <option value="Perplexity">Perplexity</option>
+              <option value="Gemini">Gemini</option>
+              <option value="Claude">Claude</option>
+            </select>
+            <input type="text" id="seoPromptPath" class="db-input" style="min-width:0;" placeholder="Target page (e.g. /under-499.html)" value="/">
+            <select id="seoPromptStatus" class="db-select">
+              <option value="Not Checked">Not Checked</option>
+              <option value="Cited">Cited</option>
+              <option value="Mentioned">Mentioned</option>
+              <option value="Not Cited">Not Cited</option>
+            </select>
+            <button type="submit" class="db-btn db-btn-green" style="justify-content:center;">Track Prompt</button>
+          </form>
+
+          <div class="db-table-wrap">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Engine</th>
+                  <th>Prompt</th>
+                  <th>Target Page</th>
+                  <th>Citation Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dbSeoPromptsBody">
+                <tr><td colspan="5" style="padding:16px;color:#94a3b8;">Loading AI visibility prompts…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: IndexNow Logs & EveryApp / OpenSEO Setup -->
+        <div id="seoTabIndexNow" style="display:none;">
+          <div class="two-col-grid">
+            <div>
+              <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">Recent IndexNow Submissions</div>
+              <div class="db-table-wrap">
+                <table class="db-table">
+                  <thead>
+                    <tr>
+                      <th>Time (IST)</th>
+                      <th>URLs</th>
+                      <th>Engines OK</th>
+                      <th>Detail</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dbSeoIndexLogsBody">
+                    <tr><td colspan="4" style="padding:14px;color:#94a3b8;">No IndexNow pings logged yet. Click Ping IndexNow above.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">Self-Hosted EveryApp &amp; OpenSEO Bridge</div>
+              <p style="font-size:0.8rem;color:var(--db-muted);margin:0 0 8px;">
+                Connect pay-as-you-go DataForSEO credentials or a self-hosted <code>every-app/open-seo</code> MCP gateway via server environment variables:
+              </p>
+              <pre class="seo-code-box" id="everyAppSetupSnippet"># 1. Optional: Self-host OpenSEO via EveryApp Gateway (Cloudflare)
+npm install -g everyapp
+everyapp setup
+everyapp install https://github.com/every-app/open-seo
+
+# 2. Set server-side environment variables in Vercel / Cloud Run
+DATAFORSEO_LOGIN=&lt;your-dataforseo-email&gt;
+DATAFORSEO_PASSWORD=&lt;your-dataforseo-api-password&gt;
+OPENSEO_API_URL=&lt;https://your-openseo-host&gt;
+OPENSEO_API_KEY=&lt;your-openseo-key&gt;
+EVERYAPP_GATEWAY_URL=&lt;https://apps.bharatbazaro.com&gt;
+EVERYAPP_API_KEY=&lt;your-gateway-key&gt;
+PAGESPEED_API_KEY=&lt;optional-google-psi-key&gt;</pre>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -744,6 +1040,7 @@
       function lockConsole() {
         adminToken = null;
         summaryData = null;
+        seoOverviewData = null;
         document.getElementById('headerEarningsWidget').style.display = 'none';
         document.getElementById('adminDownloadActions').style.display = 'none';
         document.getElementById('adminProtectedContent').style.display = 'none';
@@ -751,6 +1048,10 @@
         document.getElementById('dbPasswordInput').value = '';
         sqliteTableHead.innerHTML = '';
         sqliteTableBody.innerHTML = '';
+        ['dbSeoKeywordsBody', 'dbSeoAuditBody', 'dbSeoPromptsBody', 'dbSeoIndexLogsBody'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = '';
+        });
         checkStatus();
       }
 
@@ -1111,6 +1412,470 @@
         }
       });
 
+      // ── OpenSEO & EveryApp Growth Console (/api/seo/growth) ──────────────────
+      let seoOverviewData = null;
+
+      function showDbSeoFeedback(msg, isErr = false) {
+        const box = document.getElementById('dbSeoFeedback');
+        if (!box) return;
+        box.textContent = msg;
+        box.style.color = isErr ? '#fca5a5' : '#34d399';
+        box.style.borderColor = isErr ? '#ef4444' : '#10b981';
+        box.style.display = 'block';
+      }
+
+      function renderDbSeoKeywords() {
+        const tbody = document.getElementById('dbSeoKeywordsBody');
+        const countEl = document.getElementById('seoKwTableCount');
+        if (!tbody) return;
+        const q = (document.getElementById('seoKwSearchInput')?.value || '').trim().toLowerCase();
+        const all = seoOverviewData?.keywords || [];
+        const filtered = q
+          ? all.filter((k) =>
+              String(k.keyword || '').toLowerCase().includes(q) ||
+              String(k.targetPath || '').toLowerCase().includes(q) ||
+              String(k.intent || '').toLowerCase().includes(q)
+            )
+          : all;
+        if (countEl) countEl.textContent = `${filtered.length} of ${all.length} tracked keywords`;
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="padding:16px;text-align:center;color:#94a3b8;">No tracked keywords match your filter. Add one above.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map((k) => {
+          const rankVal = k.currentRank != null ? `#${Number(k.currentRank)}` : '—';
+          let deltaHtml = '';
+          if (k.currentRank != null && k.previousRank != null && k.currentRank !== k.previousRank) {
+            const diff = k.previousRank - k.currentRank;
+            deltaHtml = diff > 0
+              ? ` <span class="seo-ok">(+${diff})</span>`
+              : ` <span class="seo-err">(${diff})</span>`;
+          }
+          const vol = k.searchVolume != null ? Number(k.searchVolume).toLocaleString('en-IN') : '—';
+          const kd = k.difficulty != null ? `${Number(k.difficulty)}/100` : '—';
+          return `
+            <tr>
+              <td title="${escapeHtml(k.notes || k.keyword)}"><strong style="color:#f8fafc;">${escapeHtml(k.keyword)}</strong></td>
+              <td><a href="${escapeHtml(k.targetPath)}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;font-family:monospace;">${escapeHtml(k.targetPath)} ↗</a></td>
+              <td>${escapeHtml(k.intent || 'Transactional')}</td>
+              <td>${vol}</td>
+              <td>${kd}</td>
+              <td>${rankVal}${deltaHtml}</td>
+              <td style="color:#94a3b8;">${escapeHtml(k.source || 'manual')}</td>
+              <td>
+                <button type="button" class="db-tab-btn" style="padding:3px 8px;font-size:0.74rem;color:#fca5a5;" data-del-kw="${escapeHtml(k.id)}">Remove</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-del-kw]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!adminToken) return;
+            const id = btn.getAttribute('data-del-kw');
+            const resp = await fetch(apiUrl(`/api/seo/growth?action=keyword&id=${encodeURIComponent(id)}`), {
+              method: 'DELETE',
+              headers: authHeaders(),
+            });
+            if (resp.status === 401) return lockConsole();
+            if (resp.ok) {
+              showDbSeoFeedback('Removed tracked keyword.');
+              await loadSeoGrowthDb();
+            }
+          });
+        });
+      }
+
+      function renderDbSeoAudit() {
+        const tbody = document.getElementById('dbSeoAuditBody');
+        const gapsEl = document.getElementById('dbSeoGapsContainer');
+        const audit = seoOverviewData?.latestAudit;
+        if (!tbody || !audit) return;
+
+        const filterMode = document.getElementById('seoAuditFilter')?.value || 'issues';
+        const pages = (audit.pages || []).filter((p) => (filterMode === 'issues' ? p.issueCount > 0 : true));
+        if (!pages.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="padding:16px;text-align:center;color:#34d399;">All audited pages passed technical on-page SEO checks.</td></tr>';
+        } else {
+          tbody.innerHTML = pages.map((p) => {
+            const issueText = p.issues?.length ? p.issues.join(' · ') : 'Pass';
+            return `
+              <tr>
+                <td><a href="${escapeHtml(p.path)}" target="_blank" rel="noopener" style="color:#38bdf8;font-family:monospace;text-decoration:none;">${escapeHtml(p.path)} ↗</a></td>
+                <td>${escapeHtml(p.section)}</td>
+                <td>${Number(p.titleLength) || 0}</td>
+                <td>${Number(p.metaDescLength) || 0}</td>
+                <td>${escapeHtml((p.schemaTypes || []).join(', ') || 'None')}</td>
+                <td>${Number(p.wordCount) || 0}</td>
+                <td class="${p.inSitemap ? 'seo-ok' : 'seo-warn'}">${p.inSitemap ? 'Yes' : 'Missing'}</td>
+                <td title="${escapeHtml(issueText)}" class="${p.issueCount > 0 ? 'seo-warn' : 'seo-ok'}">${escapeHtml(issueText)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        if (gapsEl) {
+          const gaps = audit.contentGaps || {};
+          const brandRows = (gaps.missingBrandPages || []).map((g) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(51,65,85,0.5);">
+              <div>
+                <strong style="color:#f8fafc;">${escapeHtml(g.brand)}</strong> · Create <code>${escapeHtml(g.suggestedPath)}</code>
+                <span style="color:#94a3b8;"> (${Number(g.activeDeals) || 0} live deals · up to ${Number(g.maxDiscountPct) || 0}% off)</span>
+              </div>
+              <button type="button" class="db-tab-btn" style="padding:3px 9px;font-size:0.74rem;" data-db-gap-kw="${escapeHtml(g.suggestedKeyword)}" data-db-gap-path="${escapeHtml(g.suggestedPath)}">Track Target</button>
+            </div>
+          `);
+          const guideRows = (gaps.guideOpportunities || []).map((g) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(51,65,85,0.5);">
+              <div>
+                <strong style="color:#f8fafc;">${escapeHtml(g.category)} Guide</strong> · Create <code>${escapeHtml(g.suggestedPath)}</code>
+                <span style="color:#94a3b8;"> (${Number(g.activeDeals) || 0} live deals)</span>
+              </div>
+              <button type="button" class="db-tab-btn" style="padding:3px 9px;font-size:0.74rem;" data-db-gap-kw="${escapeHtml(g.suggestedKeyword)}" data-db-gap-path="${escapeHtml(g.suggestedPath)}">Track Target</button>
+            </div>
+          `);
+          const combined = [...brandRows, ...guideRows];
+          gapsEl.innerHTML = combined.length
+            ? combined.join('')
+            : '<span class="seo-ok">All active brands and categories have dedicated landing pages.</span>';
+
+          gapsEl.querySelectorAll('[data-db-gap-kw]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              if (!adminToken) return;
+              btn.disabled = true;
+              const resp = await fetch(apiUrl('/api/seo/growth?action=keyword'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                body: JSON.stringify({
+                  keyword: btn.getAttribute('data-db-gap-kw'),
+                  targetPath: btn.getAttribute('data-db-gap-path'),
+                  intent: 'Commercial',
+                  notes: 'Content gap landing page target',
+                }),
+              });
+              if (resp.status === 401) return lockConsole();
+              if (resp.ok) {
+                showDbSeoFeedback(`Added content-gap keyword "${btn.getAttribute('data-db-gap-kw')}" to tracker.`);
+                await loadSeoGrowthDb();
+              } else {
+                btn.disabled = false;
+              }
+            });
+          });
+        }
+      }
+
+      function renderDbSeoAiPrompts() {
+        const crawlersBox = document.getElementById('dbSeoAiCrawlersBox');
+        const tbody = document.getElementById('dbSeoPromptsBody');
+        const ai = seoOverviewData?.latestAudit?.aiReadiness || {};
+
+        if (crawlersBox) {
+          const botText = (ai.aiBots || [])
+            .map((b) => `${escapeHtml(b.agent)}: <span class="${b.allowed ? 'seo-ok' : 'seo-err'}">${b.allowed ? 'Allowed' : 'Blocked'}</span>`)
+            .join(' · ');
+          crawlersBox.innerHTML = `llms.txt: <span class="${ai.llmsTxtPresent ? 'seo-ok' : 'seo-err'}">${ai.llmsTxtPresent ? `${Number(ai.llmsTxtLinks) || 0} links (${escapeHtml(ai.llmsTxtDate || 'active')})` : 'Missing'}</span> · ${botText}`;
+        }
+
+        if (!tbody) return;
+        const prompts = seoOverviewData?.aiPrompts || [];
+        if (!prompts.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="padding:16px;text-align:center;color:#94a3b8;">No AI visibility prompts tracked yet.</td></tr>';
+          return;
+        }
+        const statusOrder = ['Not Checked', 'Cited', 'Mentioned', 'Not Cited'];
+        tbody.innerHTML = prompts.map((p) => {
+          const nextIdx = (statusOrder.indexOf(p.status) + 1) % statusOrder.length;
+          const nextStatus = statusOrder[nextIdx];
+          const cls = p.status === 'Cited' ? 'seo-ok' : p.status === 'Mentioned' ? 'seo-warn' : p.status === 'Not Cited' ? 'seo-err' : '';
+          return `
+            <tr>
+              <td><strong style="color:#f8fafc;">${escapeHtml(p.engine)}</strong></td>
+              <td title="${escapeHtml(p.prompt)}">${escapeHtml(p.prompt)}</td>
+              <td style="font-family:monospace;color:#38bdf8;">${escapeHtml(p.targetPath)}</td>
+              <td class="${cls}">${escapeHtml(p.status)}</td>
+              <td>
+                <button type="button" class="db-tab-btn" style="padding:3px 8px;font-size:0.74rem;" data-cycle-prompt="${escapeHtml(p.id)}" data-next-status="${escapeHtml(nextStatus)}">Mark ${escapeHtml(nextStatus)}</button>
+                <button type="button" class="db-tab-btn" style="padding:3px 8px;font-size:0.74rem;color:#fca5a5;margin-left:4px;" data-del-prompt="${escapeHtml(p.id)}">Remove</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-cycle-prompt]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!adminToken) return;
+            const id = btn.getAttribute('data-cycle-prompt');
+            const nextStatus = btn.getAttribute('data-next-status');
+            const rec = (seoOverviewData?.aiPrompts || []).find((x) => x.id === id);
+            if (!rec) return;
+            const resp = await fetch(apiUrl('/api/seo/growth?action=ai_prompt'), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', ...authHeaders() },
+              body: JSON.stringify({ ...rec, status: nextStatus }),
+            });
+            if (resp.status === 401) return lockConsole();
+            if (resp.ok) await loadSeoGrowthDb();
+          });
+        });
+
+        tbody.querySelectorAll('[data-del-prompt]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!adminToken) return;
+            const id = btn.getAttribute('data-del-prompt');
+            const resp = await fetch(apiUrl(`/api/seo/growth?action=ai_prompt&id=${encodeURIComponent(id)}`), {
+              method: 'DELETE',
+              headers: authHeaders(),
+            });
+            if (resp.status === 401) return lockConsole();
+            if (resp.ok) await loadSeoGrowthDb();
+          });
+        });
+      }
+
+      function renderDbSeoIndexLogs() {
+        const tbody = document.getElementById('dbSeoIndexLogsBody');
+        if (!tbody) return;
+        const logs = seoOverviewData?.indexLogs || [];
+        if (!logs.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="padding:14px;color:#94a3b8;">No IndexNow submissions recorded yet. Click Ping IndexNow above.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = logs.map((l) => {
+          const ts = l.createdAt ? new Date(l.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—';
+          return `
+            <tr>
+              <td>${escapeHtml(ts)}</td>
+              <td><strong>${Number(l.submittedCount) || 0}</strong></td>
+              <td class="${(Number(l.endpointsOk) || 0) > 0 ? 'seo-ok' : 'seo-warn'}">${Number(l.endpointsOk) || 0} / 3</td>
+              <td title="${escapeHtml(l.detail || '')}">${escapeHtml(l.detail || '')}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function loadSeoGrowthDb() {
+        if (!adminToken) return;
+        try {
+          const res = await fetch(apiUrl('/api/seo/growth?action=overview'), { headers: authHeaders() });
+          if (res.status === 401) return lockConsole();
+          const data = await parseJsonSafe(res);
+          if (!data.ok) return;
+          seoOverviewData = data;
+
+          const st = data.stackStatus || {};
+          const audit = data.latestAudit || {};
+          const ai = audit.aiReadiness || {};
+
+          const strip = document.getElementById('dbSeoStatusStrip');
+          if (strip) {
+            strip.innerHTML = [
+              `IndexNow: <span class="${st.indexNow?.configured ? 'seo-ok' : 'seo-warn'}">${st.indexNow?.configured ? 'Key Active' : 'Missing Key'}</span>`,
+              `DataForSEO India: <span class="${st.dataForSeo?.configured ? 'seo-ok' : 'seo-warn'}">${st.dataForSeo?.configured ? 'Live API' : 'Catalog Mode (Env Pending)'}</span>`,
+              `OpenSEO: <span class="${st.openSeo?.configured ? 'seo-ok' : 'seo-warn'}">${st.openSeo?.configured ? escapeHtml(st.openSeo.endpointHost || 'Live') : 'Local Engine'}</span>`,
+              `EveryApp Gateway: <span class="${st.everyApp?.configured ? 'seo-ok' : 'seo-warn'}">${st.everyApp?.configured ? escapeHtml(st.everyApp.gatewayHost || 'Connected') : 'Optional'}</span>`,
+            ].join(' <span aria-hidden="true">·</span> ');
+          }
+
+          document.getElementById('dbSeoPagesPassing').textContent = `${Number(audit.pagesPassing) || 0} / ${Number(audit.pagesAudited) || 0}`;
+          document.getElementById('dbSeoTotalIssues').textContent = String(Number(audit.totalIssues) || 0);
+          document.getElementById('dbSeoSitemapCount').textContent = String(Number(audit.sitemapUrlCount) || 0);
+          document.getElementById('dbSeoKeywordCount').textContent = String((data.keywords || []).length);
+          document.getElementById('dbSeoAiBots').textContent = `${Number(ai.aiBotsAllowedCount) || 0} / ${(ai.aiBots || []).length || 7}`;
+
+          renderDbSeoKeywords();
+          renderDbSeoAudit();
+          renderDbSeoAiPrompts();
+          renderDbSeoIndexLogs();
+        } catch (_) {}
+      }
+
+      document.querySelectorAll('[data-seo-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-seo-tab]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.getAttribute('data-seo-tab');
+          document.getElementById('seoTabKeywords').style.display = tab === 'keywords' ? 'block' : 'none';
+          document.getElementById('seoTabAudit').style.display = tab === 'audit' ? 'block' : 'none';
+          document.getElementById('seoTabAi').style.display = tab === 'ai' ? 'block' : 'none';
+          document.getElementById('seoTabIndexNow').style.display = tab === 'indexnow' ? 'block' : 'none';
+        });
+      });
+
+      document.getElementById('seoKwSearchInput').addEventListener('input', renderDbSeoKeywords);
+      document.getElementById('seoAuditFilter').addEventListener('change', renderDbSeoAudit);
+
+      document.getElementById('dbSeoKeywordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!adminToken) return;
+        const rankRaw = document.getElementById('seoKwRankInput').value.trim();
+        const payload = {
+          keyword: document.getElementById('seoKwInput').value.trim(),
+          targetPath: document.getElementById('seoKwPathInput').value.trim() || '/',
+          intent: document.getElementById('seoKwIntentInput').value,
+          currentRank: rankRaw ? Number(rankRaw) : null,
+          notes: document.getElementById('seoKwNotesInput').value.trim(),
+        };
+        const resp = await fetch(apiUrl('/api/seo/growth?action=keyword'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload),
+        });
+        if (resp.status === 401) return lockConsole();
+        const out = await parseJsonSafe(resp);
+        if (out.ok) {
+          showDbSeoFeedback(`Saved keyword "${out.keyword.keyword}" to OpenSEO DB & SQLite mirror.`);
+          document.getElementById('dbSeoKeywordForm').reset();
+          document.getElementById('seoKwPathInput').value = '/';
+          await loadSeoGrowthDb();
+        } else {
+          showDbSeoFeedback(out.error || 'Could not save keyword.', true);
+        }
+      });
+
+      document.getElementById('dbSeoPromptForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!adminToken) return;
+        const payload = {
+          prompt: document.getElementById('seoPromptText').value.trim(),
+          engine: document.getElementById('seoPromptEngine').value,
+          targetPath: document.getElementById('seoPromptPath').value.trim() || '/',
+          status: document.getElementById('seoPromptStatus').value,
+        };
+        const resp = await fetch(apiUrl('/api/seo/growth?action=ai_prompt'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload),
+        });
+        if (resp.status === 401) return lockConsole();
+        const out = await parseJsonSafe(resp);
+        if (out.ok) {
+          showDbSeoFeedback(`Tracked AI visibility prompt for ${out.prompt.engine}.`);
+          document.getElementById('dbSeoPromptForm').reset();
+          document.getElementById('seoPromptPath').value = '/';
+          await loadSeoGrowthDb();
+        } else {
+          showDbSeoFeedback(out.error || 'Could not save AI prompt.', true);
+        }
+      });
+
+      document.getElementById('btnDbRunSeoAudit').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const btn = document.getElementById('btnDbRunSeoAudit');
+        btn.disabled = true;
+        btn.textContent = 'Auditing…';
+        try {
+          const resp = await fetch(apiUrl('/api/seo/growth?action=audit'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({}),
+          });
+          if (resp.status === 401) return lockConsole();
+          const out = await parseJsonSafe(resp);
+          if (out.ok && out.audit) {
+            showDbSeoFeedback(`Technical audit finished: ${out.audit.pagesPassing}/${out.audit.pagesAudited} pages passing (${out.audit.totalIssues} issues).`);
+            await loadSeoGrowthDb();
+          } else {
+            showDbSeoFeedback(out.error || 'Audit failed.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Run Site Audit';
+        }
+      });
+
+      document.getElementById('btnDbPingIndexNow').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const btn = document.getElementById('btnDbPingIndexNow');
+        btn.disabled = true;
+        btn.textContent = 'Pinging…';
+        try {
+          const resp = await fetch(apiUrl('/api/seo/growth?action=indexnow'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({ paths: [] }),
+          });
+          if (resp.status === 401) return lockConsole();
+          const out = await parseJsonSafe(resp);
+          if (out.ok && out.log) {
+            showDbSeoFeedback(`Submitted ${out.log.submittedCount} URLs to IndexNow (${out.log.endpointsOk}/3 engines OK): ${out.log.detail}`);
+            await loadSeoGrowthDb();
+          } else {
+            showDbSeoFeedback(out.error || 'IndexNow ping failed.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Ping IndexNow';
+        }
+      });
+
+      document.getElementById('btnDbEnrichDataForSeo').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const kws = (seoOverviewData?.keywords || []).slice(0, 15).map((k) => k.keyword);
+        if (!kws.length) return showDbSeoFeedback('Add at least one keyword first.', true);
+        const btn = document.getElementById('btnDbEnrichDataForSeo');
+        btn.disabled = true;
+        btn.textContent = 'Querying DataForSEO…';
+        try {
+          const resp = await fetch(apiUrl('/api/seo/growth?action=dataforseo'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({ keywords: kws }),
+          });
+          if (resp.status === 401) return lockConsole();
+          const out = await parseJsonSafe(resp);
+          if (out.ok) {
+            showDbSeoFeedback(`Enriched ${out.enrichedCount} keyword(s) with live DataForSEO India volume & competition.`);
+            await loadSeoGrowthDb();
+          } else {
+            showDbSeoFeedback(out.error || 'DataForSEO lookup unavailable.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Enrich via DataForSEO';
+        }
+      });
+
+      document.getElementById('btnDbRunPageSpeed').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const targetPath = document.getElementById('seoPsiPathSelect').value || '/';
+        const btn = document.getElementById('btnDbRunPageSpeed');
+        const psiBox = document.getElementById('dbSeoPsiBox');
+        btn.disabled = true;
+        btn.textContent = 'Testing Mobile CWV…';
+        try {
+          const resp = await fetch(apiUrl('/api/seo/growth?action=pagespeed'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({ path: targetPath }),
+          });
+          if (resp.status === 401) return lockConsole();
+          const out = await parseJsonSafe(resp);
+          if (out.ok && out.run) {
+            psiBox.style.display = 'block';
+            psiBox.innerHTML = `
+              <strong style="color:#f8fafc;">PageSpeed Mobile (${escapeHtml(out.run.path)})</strong> ·
+              Performance: <strong class="seo-ok">${out.run.performanceScore ?? '--'}/100</strong> ·
+              SEO: <strong class="seo-ok">${out.run.seoScore ?? '--'}/100</strong> ·
+              Best Practices: <strong>${out.run.bestPracticesScore ?? '--'}/100</strong> ·
+              LCP: <strong>${escapeHtml(out.run.lcp)}</strong> ·
+              CLS: <strong>${escapeHtml(out.run.cls)}</strong> ·
+              TBT: <strong>${escapeHtml(out.run.tbt)}</strong>
+            `;
+            showDbSeoFeedback(`Mobile PageSpeed audit completed for ${out.run.url}.`);
+          } else {
+            showDbSeoFeedback(out.error || 'PageSpeed Insights request failed.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Run Mobile PageSpeed Insights';
+        }
+      });
+
+      document.getElementById('btnDbDownloadSeoMd').addEventListener('click', () => {
+        authenticatedDownload('/api/seo/growth?action=report', 'bharatbazaro-openseo-report.md');
+      });
+
       document.getElementById('dbAuthForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const errEl = document.getElementById('dbAuthError');
@@ -1143,7 +1908,7 @@
           document.getElementById('adminDownloadActions').style.display = 'flex';
           document.getElementById('adminProtectedContent').style.display = 'block';
 
-          await Promise.all([loadHeaderGoal(), loadSummary(), loadSalesDb()]);
+          await Promise.all([loadHeaderGoal(), loadSummary(), loadSalesDb(), loadSeoGrowthDb()]);
           await loadTableData();
         } catch (_) {
           updateDbApiUi(true, 'Could not reach backend API. Verify your Vercel or Cloud Run URL below:');
@@ -1177,6 +1942,7 @@
         loadHeaderGoal();
         loadSummary();
         loadSalesDb();
+        loadSeoGrowthDb();
         loadTableData();
       });
 

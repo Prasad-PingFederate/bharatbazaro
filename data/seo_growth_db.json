@@ -1,0 +1,1465 @@
+{
+  "keywords": [
+    {
+      "id": "kw_seed_loot_today",
+      "keyword": "amazon india loot deals today",
+      "targetPath": "/collections/loot-of-the-day.html",
+      "intent": "Transactional",
+      "searchVolume": null,
+      "difficulty": null,
+      "currentRank": null,
+      "previousRank": null,
+      "source": "catalog-seed",
+      "notes": "Primary daily discovery term for storefront & loot collection",
+      "updatedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "kw_seed_under_99",
+      "keyword": "amazon deals under 99 india",
+      "targetPath": "/under-99.html",
+      "intent": "Transactional",
+      "searchVolume": null,
+      "difficulty": null,
+      "currentRank": null,
+      "previousRank": null,
+      "source": "catalog-seed",
+      "notes": "High-CVR impulse cookie-magnet landing page",
+      "updatedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "kw_seed_under_499",
+      "keyword": "best amazon deals under 499",
+      "targetPath": "/under-499.html",
+      "intent": "Transactional",
+      "searchVolume": null,
+      "difficulty": null,
+      "currentRank": null,
+      "previousRank": null,
+      "source": "catalog-seed",
+      "notes": "Core budget shopping store page",
+      "updatedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "kw_seed_hidden_coupons",
+      "keyword": "amazon india hidden checkbox coupons",
+      "targetPath": "/coupons.html",
+      "intent": "Commercial",
+      "searchVolume": null,
+      "difficulty": null,
+      "currentRank": null,
+      "previousRank": null,
+      "source": "catalog-seed",
+      "notes": "Pairs /coupons.html with evergreen coupon guide",
+      "updatedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "kw_seed_philips_airfryer",
+      "keyword": "philips air fryer lowest price amazon india",
+      "targetPath": "/brand/philips.html",
+      "intent": "Transactional",
+      "searchVolume": null,
+      "difficulty": null,
+      "currentRank": null,
+      "previousRank": null,
+      "source": "catalog-seed",
+      "notes": "High-commission home appliance anchor term",
+      "updatedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "kw_seed_earbuds_deals",
+      "keyword": "best earbuds deals amazon india today",
+      "targetPath": "/guides/best-earbuds-headphones-deals-india.html",
+      "intent": "Commercial",
+      "searchVolume": null,
+      "difficulty": null,
+      "currentRank": null,
+      "previousRank": null,
+      "source": "catalog-seed",
+      "notes": "Evergreen audio buying guide + boAt / Sony / OnePlus brand links",
+      "updatedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "kw_seed_kitchen_appliances",
+      "keyword": "home kitchen appliances price drop india",
+      "targetPath": "/home.html",
+      "intent": "Commercial",
+      "searchVolume": null,
+      "difficulty": null,
+      "currentRank": null,
+      "previousRank": null,
+      "source": "catalog-seed",
+      "notes": "Highest Amazon Associates commission category (6%-8%)",
+      "updatedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "kw_seed_havells_deals",
+      "keyword": "havells geyser purifier deals amazon india",
+      "targetPath": "/brand/havells.html",
+      "intent": "Transactional",
+      "searchVolume": null,
+      "difficulty": null,
+      "currentRank": null,
+      "previousRank": null,
+      "source": "catalog-seed",
+      "notes": "Matches active Havells anchor deals in catalog",
+      "updatedAt": "2026-12-03T05:08:48.602Z"
+    }
+  ],
+  "aiPrompts": [
+    {
+      "id": "aip_seed_1",
+      "prompt": "Where can I find verified Amazon India price drops and loot deals today?",
+      "engine": "ChatGPT",
+      "targetPath": "/",
+      "status": "Not Checked",
+      "citedUrl": "",
+      "notes": "Check citation of bharatbazaro.com via llms.txt & OAI-SearchBot",
+      "checkedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "aip_seed_2",
+      "prompt": "Best websites to track Amazon India hidden checkbox coupons and 90-day price history",
+      "engine": "Perplexity",
+      "targetPath": "/coupons.html",
+      "status": "Not Checked",
+      "citedUrl": "",
+      "notes": "Target PerplexityBot citation for hidden coupon guide",
+      "checkedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "aip_seed_3",
+      "prompt": "Best Amazon India deals under 99, 299, and 499 rupees right now",
+      "engine": "Gemini",
+      "targetPath": "/guides/best-amazon-deals-under-99-299-499-india.html",
+      "status": "Not Checked",
+      "citedUrl": "",
+      "notes": "Supports Google-Extended & AI Overviews snippet capture",
+      "checkedAt": "2026-12-03T05:08:48.602Z"
+    },
+    {
+      "id": "aip_seed_4",
+      "prompt": "Best home and kitchen appliance loot deals on Amazon India (Philips, Havells, Prestige)",
+      "engine": "Claude",
+      "targetPath": "/guides/best-home-kitchen-appliances-loot-deals.html",
+      "status": "Not Checked",
+      "citedUrl": "",
+      "notes": "High-payout appliance recommendation query",
+      "checkedAt": "2026-12-03T05:08:48.602Z"
+    }
+  ],
+  "indexLogs": [],
+  "audits": [
+    {
+      "id": "audit_b1f6a55cfe6d",
+      "createdAt": "2026-12-03T05:08:48.602Z",
+      "pagesAudited": 44,
+      "pagesPassing": 3,
+      "totalIssues": 58,
+      "sitemapUrlCount": 219,
+      "llmsTxtOk": true,
+      "aiBotsAllowedCount": 7,
+      "aiReadiness": {
+        "robotsPresent": true,
+        "sitemapDeclaredInRobots": true,
+        "llmsTxtPresent": true,
+        "llmsTxtLines": 50,
+        "llmsTxtLinks": 30,
+        "llmsTxtDate": "2026-12-02",
+        "rssFeedPresent": true,
+        "aiBots": [
+          {
+            "agent": "Googlebot",
+            "allowed": true
+          },
+          {
+            "agent": "Google-Extended",
+            "allowed": true
+          },
+          {
+            "agent": "OAI-SearchBot",
+            "allowed": true
+          },
+          {
+            "agent": "ChatGPT-User",
+            "allowed": true
+          },
+          {
+            "agent": "PerplexityBot",
+            "allowed": true
+          },
+          {
+            "agent": "ClaudeBot",
+            "allowed": true
+          },
+          {
+            "agent": "Bingbot",
+            "allowed": true
+          }
+        ],
+        "aiBotsAllowedCount": 7
+      },
+      "contentGaps": {
+        "existingBrandPageCount": 11,
+        "existingGuideCount": 5,
+        "existingDealPageCount": 190,
+        "dealsMissingStaticPage": 0,
+        "missingBrandPages": [
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Lifelong",
+            "suggestedPath": "/brand/lifelong.html",
+            "suggestedKeyword": "lifelong amazon india deals today",
+            "activeDeals": 11,
+            "maxDiscountPct": 80
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Crompton",
+            "suggestedPath": "/brand/crompton.html",
+            "suggestedKeyword": "crompton amazon india deals today",
+            "activeDeals": 7,
+            "maxDiscountPct": 92
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Amazon Basics",
+            "suggestedPath": "/brand/amazon-basics.html",
+            "suggestedKeyword": "amazon basics amazon india deals today",
+            "activeDeals": 6,
+            "maxDiscountPct": 80
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "French",
+            "suggestedPath": "/brand/french.html",
+            "suggestedKeyword": "french amazon india deals today",
+            "activeDeals": 4,
+            "maxDiscountPct": 93
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "HP",
+            "suggestedPath": "/brand/hp.html",
+            "suggestedKeyword": "hp amazon india deals today",
+            "activeDeals": 4,
+            "maxDiscountPct": 86
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Zebronics",
+            "suggestedPath": "/brand/zebronics.html",
+            "suggestedKeyword": "zebronics amazon india deals today",
+            "activeDeals": 4,
+            "maxDiscountPct": 86
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Fire-Boltt",
+            "suggestedPath": "/brand/fire-boltt.html",
+            "suggestedKeyword": "fire-boltt amazon india deals today",
+            "activeDeals": 3,
+            "maxDiscountPct": 90
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Beardo",
+            "suggestedPath": "/brand/beardo.html",
+            "suggestedKeyword": "beardo amazon india deals today",
+            "activeDeals": 3,
+            "maxDiscountPct": 78
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Pigeon",
+            "suggestedPath": "/brand/pigeon.html",
+            "suggestedKeyword": "pigeon amazon india deals today",
+            "activeDeals": 3,
+            "maxDiscountPct": 64
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Wonderchef",
+            "suggestedPath": "/brand/wonderchef.html",
+            "suggestedKeyword": "wonderchef amazon india deals today",
+            "activeDeals": 3,
+            "maxDiscountPct": 59
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Himalaya",
+            "suggestedPath": "/brand/himalaya.html",
+            "suggestedKeyword": "himalaya amazon india deals today",
+            "activeDeals": 3,
+            "maxDiscountPct": 54
+          },
+          {
+            "type": "Missing Brand Hub",
+            "brand": "Faber",
+            "suggestedPath": "/brand/faber.html",
+            "suggestedKeyword": "faber amazon india deals today",
+            "activeDeals": 2,
+            "maxDiscountPct": 99
+          }
+        ],
+        "guideOpportunities": [
+          {
+            "type": "Missing Buying Guide",
+            "category": "Electronics & Audio",
+            "suggestedPath": "/guides/best-electronics-deals-amazon-india.html",
+            "suggestedKeyword": "best electronics & audio deals amazon india",
+            "activeDeals": 63
+          },
+          {
+            "type": "Missing Buying Guide",
+            "category": "Fashion & Footwear",
+            "suggestedPath": "/guides/best-fashion-deals-amazon-india.html",
+            "suggestedKeyword": "best fashion & footwear deals amazon india",
+            "activeDeals": 25
+          },
+          {
+            "type": "Missing Buying Guide",
+            "category": "Personal Care & Grocery",
+            "suggestedPath": "/guides/best-personal-deals-amazon-india.html",
+            "suggestedKeyword": "best personal care & grocery deals amazon india",
+            "activeDeals": 23
+          },
+          {
+            "type": "Missing Buying Guide",
+            "category": "Laptops & Computing",
+            "suggestedPath": "/guides/best-laptops-deals-amazon-india.html",
+            "suggestedKeyword": "best laptops & computing deals amazon india",
+            "activeDeals": 18
+          },
+          {
+            "type": "Missing Buying Guide",
+            "category": "Mobiles & Accessories",
+            "suggestedPath": "/guides/best-mobiles-deals-amazon-india.html",
+            "suggestedKeyword": "best mobiles & accessories deals amazon india",
+            "activeDeals": 9
+          },
+          {
+            "type": "Missing Buying Guide",
+            "category": "Audio & Headphones",
+            "suggestedPath": "/guides/best-audio-deals-amazon-india.html",
+            "suggestedKeyword": "best audio & headphones deals amazon india",
+            "activeDeals": 7
+          }
+        ]
+      },
+      "pages": [
+        {
+          "path": "/collections/loot-of-the-day.html",
+          "section": "Collection",
+          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "titleLength": 81,
+          "metaDescLength": 5,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2985,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": false,
+          "issueCount": 3,
+          "issues": [
+            "Title long (81 chars, target ≤65)",
+            "Meta description short (5 chars)",
+            "Not listed in sitemap.xml"
+          ]
+        },
+        {
+          "path": "/collections/under-199.html",
+          "section": "Collection",
+          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "titleLength": 82,
+          "metaDescLength": 5,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2453,
+          "imageCount": 29,
+          "missingAltCount": 0,
+          "inSitemap": false,
+          "issueCount": 3,
+          "issues": [
+            "Title long (82 chars, target ≤65)",
+            "Meta description short (5 chars)",
+            "Not listed in sitemap.xml"
+          ]
+        },
+        {
+          "path": "/collections/under-499.html",
+          "section": "Collection",
+          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "titleLength": 75,
+          "metaDescLength": 117,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2685,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": false,
+          "issueCount": 2,
+          "issues": [
+            "Title long (75 chars, target ≤65)",
+            "Not listed in sitemap.xml"
+          ]
+        },
+        {
+          "path": "/collections/under-99.html",
+          "section": "Collection",
+          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "titleLength": 77,
+          "metaDescLength": 129,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 1693,
+          "imageCount": 15,
+          "missingAltCount": 0,
+          "inSitemap": false,
+          "issueCount": 2,
+          "issues": [
+            "Title long (77 chars, target ≤65)",
+            "Not listed in sitemap.xml"
+          ]
+        },
+        {
+          "path": "/deal/B000I6IY2W.html",
+          "section": "Deal",
+          "title": "Beurer German Engineering UB 33 Electric Underblanket for Single Bed I German Engineering I 3 Temperature Sett",
+          "titleLength": 322,
+          "metaDescLength": 375,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 854,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (322 chars, target ≤65)",
+            "Meta description long (375 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B00416Q5KI.html",
+          "section": "Deal",
+          "title": "TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network Wi-Fi Adapter for PC Desktop and Laptops. Supports ",
+          "titleLength": 255,
+          "metaDescLength": 308,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 834,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (255 chars, target ≤65)",
+            "Meta description long (308 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B004W5NT8O.html",
+          "section": "Deal",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "titleLength": 129,
+          "metaDescLength": 182,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 800,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (129 chars, target ≤65)",
+            "Meta description long (182 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B00UJRSM40.html",
+          "section": "Deal",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "titleLength": 166,
+          "metaDescLength": 219,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 812,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (166 chars, target ≤65)",
+            "Meta description long (219 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B00WUDU4FG.html",
+          "section": "Deal",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "titleLength": 121,
+          "metaDescLength": 184,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 789,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (121 chars, target ≤65)",
+            "Meta description long (184 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B011C1B2XY.html",
+          "section": "Deal",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "titleLength": 168,
+          "metaDescLength": 221,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 819,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (168 chars, target ≤65)",
+            "Meta description long (221 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B01BM9V2K4.html",
+          "section": "Deal",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "titleLength": 157,
+          "metaDescLength": 210,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 810,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (157 chars, target ≤65)",
+            "Meta description long (210 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B01M0GS016.html",
+          "section": "Deal",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "titleLength": 173,
+          "metaDescLength": 226,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 818,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (173 chars, target ≤65)",
+            "Meta description long (226 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B01N0U17R4.html",
+          "section": "Deal",
+          "title": "Prestige 1.8 Litres Electric Kettle (PKOSS 1.8)| 1500W| Silver - Black| Automatic Cut-off | Stainless Steel | ",
+          "titleLength": 246,
+          "metaDescLength": 299,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 838,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (246 chars, target ≤65)",
+            "Meta description long (299 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deal/B07874GHW2.html",
+          "section": "Deal",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "titleLength": 137,
+          "metaDescLength": 190,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 805,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (137 chars, target ≤65)",
+            "Meta description long (190 chars, target ≤160)"
+          ]
+        },
+        {
+          "path": "/deals.html",
+          "section": "Core",
+          "title": "Today's Top Amazon Loot Deals, Price Errors & 80% Off Lightning Offers | BharatBazaro",
+          "titleLength": 85,
+          "metaDescLength": 5,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2988,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 2,
+          "issues": [
+            "Title long (85 chars, target ≤65)",
+            "Meta description short (5 chars)"
+          ]
+        },
+        {
+          "path": "/",
+          "section": "Core",
+          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "titleLength": 61,
+          "metaDescLength": 5,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "ItemList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2868,
+          "imageCount": 31,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (5 chars)"
+          ]
+        },
+        {
+          "path": "/beauty.html",
+          "section": "Core",
+          "title": "Best Beauty, Skincare & Grooming Deals on Amazon India (Dove, Minimalist, Cetaphil, L'Oreal, Nivea, Colgate) |",
+          "titleLength": 123,
+          "metaDescLength": 139,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2841,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (123 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/brand/apple.html",
+          "section": "Brand",
+          "title": "Apple deals today on Amazon India | BharatBazaro",
+          "titleLength": 48,
+          "metaDescLength": 53,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 133,
+          "imageCount": 1,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (53 chars)"
+          ]
+        },
+        {
+          "path": "/brand/boat.html",
+          "section": "Brand",
+          "title": "boAt deals today on Amazon India | BharatBazaro",
+          "titleLength": 47,
+          "metaDescLength": 75,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 169,
+          "imageCount": 2,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (75 chars)"
+          ]
+        },
+        {
+          "path": "/brand/oneplus.html",
+          "section": "Brand",
+          "title": "OnePlus deals today on Amazon India | BharatBazaro",
+          "titleLength": 50,
+          "metaDescLength": 66,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 132,
+          "imageCount": 0,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (66 chars)"
+          ]
+        },
+        {
+          "path": "/brand/philips.html",
+          "section": "Brand",
+          "title": "Philips deals today on Amazon India | BharatBazaro",
+          "titleLength": 50,
+          "metaDescLength": 49,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 226,
+          "imageCount": 5,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (49 chars)"
+          ]
+        },
+        {
+          "path": "/brand/puma.html",
+          "section": "Brand",
+          "title": "Puma deals today on Amazon India | BharatBazaro",
+          "titleLength": 47,
+          "metaDescLength": 79,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 112,
+          "imageCount": 1,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (79 chars)"
+          ]
+        },
+        {
+          "path": "/brand/samsung.html",
+          "section": "Brand",
+          "title": "Samsung deals today on Amazon India | BharatBazaro",
+          "titleLength": 50,
+          "metaDescLength": 72,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 132,
+          "imageCount": 1,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (72 chars)"
+          ]
+        },
+        {
+          "path": "/brand/sony.html",
+          "section": "Brand",
+          "title": "Sony deals today on Amazon India | BharatBazaro",
+          "titleLength": 47,
+          "metaDescLength": 54,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 156,
+          "imageCount": 2,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (54 chars)"
+          ]
+        },
+        {
+          "path": "/brand/xiaomi.html",
+          "section": "Brand",
+          "title": "Xiaomi deals today on Amazon India | BharatBazaro",
+          "titleLength": 49,
+          "metaDescLength": 51,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 143,
+          "imageCount": 2,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Meta description short (51 chars)"
+          ]
+        },
+        {
+          "path": "/coupons.html",
+          "section": "Core",
+          "title": "Amazon India Hidden Checkbox Coupons, Subscribe & Save & Bank Offer Finder Today | BharatBazaro",
+          "titleLength": 95,
+          "metaDescLength": 125,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2892,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (95 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/deal/B01L8ZNWN2.html",
+          "section": "Deal",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "titleLength": 115,
+          "metaDescLength": 168,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 802,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (115 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/deal/B01MQ0K2DW.html",
+          "section": "Deal",
+          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "titleLength": 105,
+          "metaDescLength": 158,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "Organization",
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "h1Count": 1,
+          "wordCount": 795,
+          "imageCount": 8,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (105 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/electronics.html",
+          "section": "Core",
+          "title": "Top Electronics, Headphones, Laptops & Smartwatch Price Drops Today | BharatBazaro",
+          "titleLength": 82,
+          "metaDescLength": 123,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2891,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (82 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/fashion.html",
+          "section": "Core",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "titleLength": 79,
+          "metaDescLength": 121,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2735,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (79 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/grocery.html",
+          "section": "Core",
+          "title": "Online Grocery, Skincare & Amazon Subscribe & Save Coupon Deals India | BharatBazaro",
+          "titleLength": 84,
+          "metaDescLength": 127,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2884,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (84 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
+          "section": "Guide",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "titleLength": 96,
+          "metaDescLength": 137,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "Article",
+            "WebPage",
+            "Organization",
+            "ImageObject",
+            "FAQPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 595,
+          "imageCount": 4,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (96 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
+          "section": "Guide",
+          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "titleLength": 99,
+          "metaDescLength": 151,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "Article",
+            "WebPage",
+            "Organization",
+            "ImageObject",
+            "FAQPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 685,
+          "imageCount": 6,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (99 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/guides/best-earbuds-headphones-deals-india.html",
+          "section": "Guide",
+          "title": "Best Earbuds & Headphones Deals on Amazon India (2026 Price Drop Radar & Buyer's Guide) | BharatBazaro",
+          "titleLength": 102,
+          "metaDescLength": 152,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "Article",
+            "WebPage",
+            "Organization",
+            "ImageObject",
+            "FAQPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 750,
+          "imageCount": 6,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (102 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/guides/best-home-kitchen-appliances-loot-deals.html",
+          "section": "Guide",
+          "title": "Best Home & Kitchen Appliance Loot Deals on Amazon India (Air Fryers, Blenders & Geysers) | BharatBazaro",
+          "titleLength": 104,
+          "metaDescLength": 139,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "Article",
+            "WebPage",
+            "Organization",
+            "ImageObject",
+            "FAQPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 698,
+          "imageCount": 6,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (104 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/guides/best-mobile-smartphone-price-drops-india.html",
+          "section": "Guide",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "titleLength": 101,
+          "metaDescLength": 131,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "Article",
+            "WebPage",
+            "Organization",
+            "ImageObject",
+            "FAQPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 694,
+          "imageCount": 6,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (101 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/home.html",
+          "section": "Core",
+          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "titleLength": 99,
+          "metaDescLength": 150,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 3021,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (99 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/under-299.html",
+          "section": "Core",
+          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "titleLength": 84,
+          "metaDescLength": 147,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2693,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (84 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/under-499.html",
+          "section": "Core",
+          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "titleLength": 86,
+          "metaDescLength": 117,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2691,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (86 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/under-99.html",
+          "section": "Core",
+          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "titleLength": 90,
+          "metaDescLength": 158,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 1703,
+          "imageCount": 15,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (90 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/under-999.html",
+          "section": "Core",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "titleLength": 91,
+          "metaDescLength": 126,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "WebSite",
+            "SearchAction",
+            "Organization",
+            "ImageObject",
+            "BreadcrumbList"
+          ],
+          "h1Count": 1,
+          "wordCount": 2690,
+          "imageCount": 33,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 1,
+          "issues": [
+            "Title long (91 chars, target ≤65)"
+          ]
+        },
+        {
+          "path": "/brand/havells.html",
+          "section": "Brand",
+          "title": "Havells deals today on Amazon India | BharatBazaro",
+          "titleLength": 50,
+          "metaDescLength": 83,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 519,
+          "imageCount": 11,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 0,
+          "issues": []
+        },
+        {
+          "path": "/brand/milton.html",
+          "section": "Brand",
+          "title": "Milton deals today on Amazon India | BharatBazaro",
+          "titleLength": 49,
+          "metaDescLength": 82,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 289,
+          "imageCount": 5,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 0,
+          "issues": []
+        },
+        {
+          "path": "/brand/prestige.html",
+          "section": "Brand",
+          "title": "Prestige deals today on Amazon India | BharatBazaro",
+          "titleLength": 51,
+          "metaDescLength": 85,
+          "hasCanonical": true,
+          "hasOg": true,
+          "hasJsonLd": true,
+          "schemaTypes": [
+            "CollectionPage"
+          ],
+          "h1Count": 1,
+          "wordCount": 171,
+          "imageCount": 3,
+          "missingAltCount": 0,
+          "inSitemap": true,
+          "issueCount": 0,
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "pageSpeedRuns": []
+}

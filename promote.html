@@ -534,6 +534,75 @@
       gap: 8px;
       margin-top: 8px;
     }
+
+    /* OpenSEO & EveryApp Organic Growth Panel */
+    .seo-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #a39888;
+      margin: 4px 0 12px;
+    }
+    .seo-meta-strip strong { color: #f4efe6; font-weight: 600; }
+    .seo-meta-ok { color: #4ade80; font-weight: 600; }
+    .seo-meta-warn { color: #fbbf24; font-weight: 600; }
+    .seo-stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 0 0 14px;
+      padding: 12px 0;
+      border-top: 1px solid #26221d;
+      border-bottom: 1px solid #26221d;
+    }
+    .seo-stat-cell span {
+      display: block;
+      font-size: 0.73rem;
+      color: #a39888;
+    }
+    .seo-stat-cell strong {
+      font-size: 1.12rem;
+      color: #f4efe6;
+      font-variant-numeric: tabular-nums;
+    }
+    .seo-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .seo-split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (min-width: 780px) {
+      .seo-split-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .seo-sub-block {
+      border-top: 1px solid #26221d;
+      padding-top: 10px;
+    }
+    .seo-sub-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d6cfc2;
+      margin: 0 0 8px;
+    }
+    .seo-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #26221d;
+      font-size: 0.81rem;
+    }
+    .seo-row-item:last-child { border-bottom: 0; }
   </style>
 </head>
 <body>
@@ -731,6 +800,58 @@
           <button type="button" class="btn-mini ghost" id="btnCopyDispatchedCopy" style="display:none;">📋 Copy #ad Promo Text</button>
         </div>
         <pre id="stackDispatchOutput" class="pack-preview" style="display:none;margin-top:12px;"></pre>
+      </div>
+
+      <!-- OpenSEO & EveryApp Organic Growth Engine (/api/seo/growth) -->
+      <div class="admin-panel" id="openSeoGrowthPanel" style="margin-bottom:22px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h3 style="margin:0;text-transform:none;letter-spacing:0;font-size:1.02rem;">OpenSEO &amp; EveryApp Organic Traffic Engine</h3>
+            <div class="seo-meta-strip" id="promoteSeoStatusLine">Loading OpenSEO status…</div>
+          </div>
+          <a href="/db#openseo-section" class="nav-btn" style="padding:6px 12px;font-size:0.8rem;white-space:nowrap;">Open Full SEO DB →</a>
+        </div>
+
+        <div class="seo-stat-row">
+          <div class="seo-stat-cell">
+            <span>Pages Audited / Passing</span>
+            <strong id="pSeoPagesVal">--</strong>
+          </div>
+          <div class="seo-stat-cell">
+            <span>Sitemap URLs</span>
+            <strong id="pSeoSitemapVal">--</strong>
+          </div>
+          <div class="seo-stat-cell">
+            <span>AI Search Crawlers</span>
+            <strong id="pSeoAiBotsVal">--</strong>
+          </div>
+          <div class="seo-stat-cell">
+            <span>Tracked Keywords &amp; Gaps</span>
+            <strong id="pSeoKwGapVal">--</strong>
+          </div>
+        </div>
+
+        <div class="seo-action-row">
+          <button type="button" class="post-green" id="btnPingSelectedDealIndexNow" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Ping Selected Deal to IndexNow</button>
+          <button type="button" class="post" id="btnPingSitemapIndexNow" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Index Top 50 Sitemap URLs</button>
+          <button type="button" class="ghost" id="btnPromoteRunAudit" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Run Site Audit</button>
+          <button type="button" class="ghost" id="btnCopyDealSeoSnippet" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Copy Deal SEO Snippet</button>
+          <button type="button" class="ghost" id="btnDownloadPromoteSeoMd" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Download OpenSEO Report (.md)</button>
+        </div>
+
+        <p id="promoteSeoFeedback" class="note" style="font-size:0.81rem;margin:0 0 8px;display:none;"></p>
+        <pre id="promoteSeoSnippetBox" class="pack-preview" style="display:none;margin:0 0 12px;"></pre>
+
+        <div class="seo-split-grid">
+          <div class="seo-sub-block">
+            <p class="seo-sub-title">High-Intent Catalog Keywords (1-Click Track)</p>
+            <div id="promoteSeoKeywordsList" style="font-size:0.81rem;color:#a39888;">Loading catalog keyword opportunities…</div>
+          </div>
+          <div class="seo-sub-block">
+            <p class="seo-sub-title">Content Gaps &amp; Quick-Win Organic Pages</p>
+            <div id="promoteSeoGapsList" style="font-size:0.81rem;color:#a39888;">Scanning catalog brands &amp; guides…</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1452,6 +1573,7 @@
 
       renderAdminMetricsSection(data);
       loadDispatchStackStatus();
+      loadPromoteSeoGrowth();
       if (allDeals.length) {
         populateDealSelectAndTable();
       }
@@ -1531,6 +1653,305 @@
       const ok = await copyTextToClipboard(lastDispatchedCopyText);
       btn.textContent = ok ? "✅ Copied #ad Promo Text" : "Copy failed";
       setTimeout(() => { btn.textContent = "📋 Copy #ad Promo Text"; }, 2200);
+    });
+
+    // ── OpenSEO & EveryApp Organic Growth Integration (/api/seo/growth) ──────
+    function showPromoteSeoFeedback(msg, isErr = false) {
+      const el = document.getElementById("promoteSeoFeedback");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = isErr ? "#fca5a5" : "#4ade80";
+      el.style.display = "block";
+    }
+
+    function renderPromoteSeoOverview(data) {
+      if (!data) return;
+      const st = data.stackStatus || {};
+      const audit = data.latestAudit || {};
+      const ai = audit.aiReadiness || {};
+      const gaps = audit.contentGaps || {};
+      const keywords = Array.isArray(data.keywords) ? data.keywords : [];
+      const catKws = Array.isArray(data.catalogKeywords) ? data.catalogKeywords : [];
+
+      const statusEl = document.getElementById("promoteSeoStatusLine");
+      if (statusEl) {
+        const parts = [
+          `IndexNow: <span class="${st.indexNow?.configured ? "seo-meta-ok" : "seo-meta-warn"}">${st.indexNow?.configured ? "Ready" : "Key Missing"}</span>`,
+          `DataForSEO India: <span class="${st.dataForSeo?.configured ? "seo-meta-ok" : "seo-meta-warn"}">${st.dataForSeo?.configured ? "Connected" : "Catalog Mode"}</span>`,
+          `OpenSEO / EveryApp: <span class="${(st.openSeo?.configured || st.everyApp?.configured) ? "seo-meta-ok" : "seo-meta-warn"}">${st.openSeo?.configured ? esc(st.openSeo.endpointHost || "Connected") : st.everyApp?.configured ? esc(st.everyApp.gatewayHost || "Gateway Live") : "Local Engine"}</span>`,
+          `llms.txt: <span class="${ai.llmsTxtPresent ? "seo-meta-ok" : "seo-meta-warn"}">${ai.llmsTxtPresent ? `${Number(ai.llmsTxtLinks) || 0} links` : "Missing"}</span>`
+        ];
+        statusEl.innerHTML = parts.join(' <span aria-hidden="true">·</span> ');
+      }
+
+      document.getElementById("pSeoPagesVal").textContent = `${Number(audit.pagesPassing) || 0} / ${Number(audit.pagesAudited) || 0}`;
+      document.getElementById("pSeoSitemapVal").textContent = String(Number(audit.sitemapUrlCount) || 0);
+      document.getElementById("pSeoAiBotsVal").textContent = `${Number(ai.aiBotsAllowedCount) || 0} / ${(ai.aiBots || []).length || 7}`;
+      const gapCount = (gaps.missingBrandPages || []).length + (gaps.guideOpportunities || []).length;
+      document.getElementById("pSeoKwGapVal").textContent = `${keywords.length} kw · ${gapCount} gaps`;
+
+      const trackedSet = new Set(keywords.map((k) => String(k.keyword || "").toLowerCase()));
+      const kwListEl = document.getElementById("promoteSeoKeywordsList");
+      if (kwListEl) {
+        if (!catKws.length) {
+          kwListEl.textContent = "No catalog keywords mined yet.";
+        } else {
+          kwListEl.innerHTML = catKws.slice(0, 6).map((item) => {
+            const tracked = trackedSet.has(item.keyword.toLowerCase());
+            return `
+              <div class="seo-row-item">
+                <div style="min-width:0;">
+                  <div style="color:#f4efe6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.keyword)}</div>
+                  <div style="font-size:0.74rem;color:#a39888;">${esc(item.targetPath)} · ${inr(item.price)} (${Number(item.discountPct) || 0}% off) · ${esc(item.intent)}</div>
+                </div>
+                <button type="button" class="btn-mini ${tracked ? "ghost" : "btn-mini-wa"}" data-track-kw="${esc(item.keyword)}" data-track-path="${esc(item.targetPath)}" data-track-intent="${esc(item.intent)}" ${tracked ? "disabled" : ""} style="white-space:nowrap;flex-shrink:0;">
+                  ${tracked ? "Tracked" : "Track"}
+                </button>
+              </div>
+            `;
+          }).join("");
+
+          kwListEl.querySelectorAll("[data-track-kw]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!adminToken) return;
+              btn.disabled = true;
+              btn.textContent = "Saving…";
+              const resp = await fetch(apiUrl("/api/seo/growth?action=keyword"), {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+                body: JSON.stringify({
+                  keyword: btn.getAttribute("data-track-kw"),
+                  targetPath: btn.getAttribute("data-track-path"),
+                  intent: btn.getAttribute("data-track-intent") || "Transactional"
+                })
+              });
+              if (resp.status === 401) return lockAdminSession();
+              const out = await parseJsonSafe(resp);
+              if (out.ok) {
+                btn.textContent = "Tracked";
+                showPromoteSeoFeedback(`Added "${out.keyword.keyword}" to OpenSEO keyword tracker in /db.`);
+                loadPromoteSeoGrowth();
+              } else {
+                btn.disabled = false;
+                btn.textContent = "Track";
+                showPromoteSeoFeedback(out.error || "Could not save keyword.", true);
+              }
+            });
+          });
+        }
+      }
+
+      const gapsListEl = document.getElementById("promoteSeoGapsList");
+      if (gapsListEl) {
+        const mergedGaps = [
+          ...(gaps.missingBrandPages || []).slice(0, 4).map((g) => ({
+            title: `${g.brand} Brand Hub`,
+            path: g.suggestedPath,
+            keyword: g.suggestedKeyword,
+            meta: `${g.activeDeals} live deals · up to ${g.maxDiscountPct}% off`
+          })),
+          ...(gaps.guideOpportunities || []).slice(0, 2).map((g) => ({
+            title: `${g.category} Guide`,
+            path: g.suggestedPath,
+            keyword: g.suggestedKeyword,
+            meta: `${g.activeDeals} live deals · evergreen buying guide`
+          }))
+        ];
+        if (!mergedGaps.length) {
+          gapsListEl.textContent = "All active brands and categories are covered by dedicated SEO pages.";
+        } else {
+          gapsListEl.innerHTML = mergedGaps.map((g) => {
+            const tracked = trackedSet.has(g.keyword.toLowerCase());
+            return `
+              <div class="seo-row-item">
+                <div style="min-width:0;">
+                  <div style="color:#f4efe6;font-weight:600;">${esc(g.title)} <span style="color:#a39888;font-weight:400;">(${esc(g.path)})</span></div>
+                  <div style="font-size:0.74rem;color:#a39888;">${esc(g.meta)} · Target: ${esc(g.keyword)}</div>
+                </div>
+                <button type="button" class="btn-mini ghost" data-gap-kw="${esc(g.keyword)}" data-gap-path="${esc(g.path)}" ${tracked ? "disabled" : ""} style="white-space:nowrap;flex-shrink:0;">
+                  ${tracked ? "Tracked" : "+ Queue"}
+                </button>
+              </div>
+            `;
+          }).join("");
+
+          gapsListEl.querySelectorAll("[data-gap-kw]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!adminToken) return;
+              btn.disabled = true;
+              const resp = await fetch(apiUrl("/api/seo/growth?action=keyword"), {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+                body: JSON.stringify({
+                  keyword: btn.getAttribute("data-gap-kw"),
+                  targetPath: btn.getAttribute("data-gap-path"),
+                  intent: "Commercial",
+                  notes: "Queued from OpenSEO Content Gap detector"
+                })
+              });
+              if (resp.status === 401) return lockAdminSession();
+              const out = await parseJsonSafe(resp);
+              if (out.ok) {
+                btn.textContent = "Tracked";
+                showPromoteSeoFeedback(`Queued content-gap target "${out.keyword.keyword}" in /db.`);
+                loadPromoteSeoGrowth();
+              } else {
+                btn.disabled = false;
+                showPromoteSeoFeedback(out.error || "Failed to queue target.", true);
+              }
+            });
+          });
+        }
+      }
+    }
+
+    async function loadPromoteSeoGrowth() {
+      if (!adminToken) return;
+      try {
+        const res = await fetch(apiUrl("/api/seo/growth?action=overview"), {
+          headers: { Authorization: "Bearer " + adminToken }
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        if (data.ok) renderPromoteSeoOverview(data);
+      } catch (_) {}
+    }
+
+    function buildDealSeoSnippet(deal) {
+      if (!deal) return "";
+      const price = inr(deal.effective_price);
+      const mrp = inr(deal.mrp || deal.effective_price);
+      const disc = Number(deal.effective_discount_pct || deal.discount_pct || 0);
+      const cleanTitle = String(deal.title || "Amazon India Deal").split("|")[0].trim();
+      const shortTitle = cleanTitle.length > 52 ? cleanTitle.slice(0, 51) + "…" : cleanTitle;
+      const brand = deal.brand || "Amazon India";
+      const pageUrl = `https://bharatbazaro.com/deal/${deal.asin}.html`;
+      const primaryKw = `${brand.toLowerCase()} ${shortTitle.split(" ").slice(0, 3).join(" ").toLowerCase()} amazon deal india`;
+      return [
+        `Target Keyword: ${primaryKw}`,
+        `SEO Page URL: ${pageUrl}`,
+        `Meta Title (${shortTitle.length + 18} chars): ${shortTitle} at ${price} (${disc}% Off)`,
+        `Meta Description: Verified Amazon India price drop on ${cleanTitle}. Now ${price} (MRP ${mrp}, ${disc}% off) with 90-day price history on BharatBazaro.`,
+        ``,
+        `Search-Friendly Answer / Community Post:`,
+        `Looking for the lowest verified price on ${cleanTitle} in India? It is currently listed at ${price} on Amazon India (${disc}% off MRP ${mrp}). Full 90-day price history and coupon check: ${pageUrl}`
+      ].join("\n");
+    }
+
+    document.getElementById("btnPingSelectedDealIndexNow").addEventListener("click", async () => {
+      if (!adminToken) return;
+      const deal = current();
+      if (!deal) return showPromoteSeoFeedback("Select a deal below first.", true);
+      const btn = document.getElementById("btnPingSelectedDealIndexNow");
+      btn.disabled = true;
+      btn.textContent = "Pinging IndexNow…";
+      try {
+        const paths = [`/deal/${deal.asin}.html`, `/deals.html`, `/`];
+        if (deal.brand) {
+          const slug = String(deal.brand).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          if (slug) paths.push(`/brand/${slug}.html`);
+        }
+        const res = await fetch(apiUrl("/api/seo/growth?action=indexnow"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+          body: JSON.stringify({ paths })
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        if (data.ok && data.log) {
+          showPromoteSeoFeedback(`IndexNow submitted ${data.log.submittedCount} URL(s) for ${deal.asin}: ${data.log.detail}`);
+        } else {
+          showPromoteSeoFeedback(data.error || "IndexNow ping failed.", true);
+        }
+      } catch (err) {
+        showPromoteSeoFeedback("IndexNow ping failed: " + (err?.message || "network error"), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ping Selected Deal to IndexNow";
+      }
+    });
+
+    document.getElementById("btnPingSitemapIndexNow").addEventListener("click", async () => {
+      if (!adminToken) return;
+      const btn = document.getElementById("btnPingSitemapIndexNow");
+      btn.disabled = true;
+      btn.textContent = "Submitting Sitemap…";
+      try {
+        const res = await fetch(apiUrl("/api/seo/growth?action=indexnow"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+          body: JSON.stringify({ paths: [] })
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        if (data.ok && data.log) {
+          showPromoteSeoFeedback(`Submitted ${data.log.submittedCount} sitemap URLs to IndexNow (${data.log.endpointsOk}/3 engines OK): ${data.log.detail}`);
+        } else {
+          showPromoteSeoFeedback(data.error || "Sitemap ping failed.", true);
+        }
+      } catch (err) {
+        showPromoteSeoFeedback("Sitemap ping error: " + (err?.message || "network error"), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Index Top 50 Sitemap URLs";
+      }
+    });
+
+    document.getElementById("btnPromoteRunAudit").addEventListener("click", async () => {
+      if (!adminToken) return;
+      const btn = document.getElementById("btnPromoteRunAudit");
+      btn.disabled = true;
+      btn.textContent = "Auditing…";
+      try {
+        const res = await fetch(apiUrl("/api/seo/growth?action=audit"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+          body: JSON.stringify({})
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        if (data.ok && data.audit) {
+          showPromoteSeoFeedback(`Audited ${data.audit.pagesAudited} pages: ${data.audit.pagesPassing} passing, ${data.audit.totalIssues} issue(s) logged to /db.`);
+          await loadPromoteSeoGrowth();
+        } else {
+          showPromoteSeoFeedback(data.error || "Site audit failed.", true);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Site Audit";
+      }
+    });
+
+    document.getElementById("btnCopyDealSeoSnippet").addEventListener("click", async () => {
+      const deal = current();
+      if (!deal) return showPromoteSeoFeedback("Select a deal below first.", true);
+      const snippet = buildDealSeoSnippet(deal);
+      const box = document.getElementById("promoteSeoSnippetBox");
+      if (box) {
+        box.textContent = snippet;
+        box.style.display = "block";
+      }
+      const ok = await copyTextToClipboard(snippet);
+      showPromoteSeoFeedback(ok ? `Copied SEO metadata & answer snippet for ${deal.asin}.` : "SEO snippet generated below.");
+    });
+
+    document.getElementById("btnDownloadPromoteSeoMd").addEventListener("click", async () => {
+      if (!adminToken) return;
+      const res = await fetch(apiUrl("/api/seo/growth?action=report"), {
+        headers: { Authorization: "Bearer " + adminToken }
+      });
+      if (res.status === 401) return lockAdminSession();
+      if (!res.ok) return showPromoteSeoFeedback("Failed to export OpenSEO report.", true);
+      const blob = await res.blob();
+      const urlObj = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = urlObj;
+      a.download = "bharatbazaro-openseo-report.md";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(urlObj);
+      showPromoteSeoFeedback("Downloaded OpenSEO Markdown report (bharatbazaro-openseo-report.md).");
     });
 
     function lockAdminSession() {

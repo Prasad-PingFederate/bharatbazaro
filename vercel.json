@@ -22,12 +22,11 @@
     { "source": "/admin/db", "destination": "/db-explorer" },
     { "source": "/privacy", "destination": "/privacy-policy" },
     { "source": "/terms", "destination": "/terms-of-service" },
-    { "source": "/api/(.*)", "destination": "/api/index.js?__path=/api/$1" },
-    { "source": "/api", "destination": "/api/index.js?__path=/api" },
-    { "source": "/go/(.*)", "destination": "/api/index.js?__path=/go/$1&asin=$1" },
-    { "source": "/go", "destination": "/api/index.js?__path=/go" },
-    { "source": "/a/(.*)", "destination": "/api/index.js?__path=/a/$1&asin=$1" },
-    { "source": "/a", "destination": "/api/index.js?__path=/a" }
+    { "source": "/api/(.*)", "destination": "/api?__path=/api/$1" },
+    { "source": "/go/(.*)", "destination": "/api?__path=/go/$1&asin=$1" },
+    { "source": "/go", "destination": "/api?__path=/go" },
+    { "source": "/a/(.*)", "destination": "/api?__path=/a/$1&asin=$1" },
+    { "source": "/a", "destination": "/api?__path=/a" }
   ],
   "headers": [
     {

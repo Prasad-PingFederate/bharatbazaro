@@ -1,5 +1,29 @@
 [
   {
+    "asin": "B09K7RLCPL",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_shortlink",
+    "affiliate_tag": "amazonoffers0ca-21",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-03T17:35:01.753Z",
+    "created_at": 1796319301
+  },
+  {
+    "asin": "B09K7RLCPL",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "amazonoffers0ca-21",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-03T17:35:01.725Z",
+    "created_at": 1796319301
+  },
+  {
     "asin": "B0D41L64NR",
     "subtag": "bb-web",
     "channel": "web",

@@ -142,7 +142,7 @@ test('isUnverifiedLegacyAmazonImageUrl identifies broken /images/P/ URLs', () =>
 });
 
 test('validatePriceAlertInput & generateUnsubscribeToken validate target price, channel, and HMAC token', async () => {
-    const { validatePriceAlertInput, generateUnsubscribeToken } = await import('../api/price-alerts.js');
+    const { validatePriceAlertInput, generateUnsubscribeToken } = await import('../api_handlers/price-alerts.js');
 
     const validEmail = validatePriceAlertInput({
         asin: 'B0CYQ4M4N5',

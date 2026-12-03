@@ -5,6 +5,12 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "{data/*.json,sitemap.xml,robots.txt,llms.txt,feed.xml,*.html,brand/*.html,collections/*.html,guides/*.html,e4f6208bb56b46bda5a782a20f92dcb1.txt}"
+    }
+  },
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/promote", "permanent": false },
     { "source": "/mobiles.html", "destination": "/home", "permanent": true },
@@ -16,10 +22,12 @@
     { "source": "/admin/db", "destination": "/db-explorer" },
     { "source": "/privacy", "destination": "/privacy-policy" },
     { "source": "/terms", "destination": "/terms-of-service" },
-    { "source": "/api/resolve-url", "destination": "/api/resolve.py" },
-    { "source": "/api/resolve", "destination": "/api/resolve.py" },
-    { "source": "/go/(.*)", "destination": "/api/go.py?asin=$1" },
-    { "source": "/a/(.*)", "destination": "/api/a.js?asin=$1" }
+    { "source": "/api/(.*)", "destination": "/api/index.js?__path=/api/$1" },
+    { "source": "/api", "destination": "/api/index.js?__path=/api" },
+    { "source": "/go/(.*)", "destination": "/api/index.js?__path=/go/$1&asin=$1" },
+    { "source": "/go", "destination": "/api/index.js?__path=/go" },
+    { "source": "/a/(.*)", "destination": "/api/index.js?__path=/a/$1&asin=$1" },
+    { "source": "/a", "destination": "/api/index.js?__path=/a" }
   ],
   "headers": [
     {

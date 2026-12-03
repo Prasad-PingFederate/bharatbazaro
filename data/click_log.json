@@ -1,5 +1,65 @@
 [
   {
+    "asin": "B0D41L64NR",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_shortlink",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "mobile",
+    "referrer": "",
+    "timestamp": "2026-12-03T10:54:54.733Z",
+    "created_at": 1796295294
+  },
+  {
+    "asin": "B0D41L64NR",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "mobile",
+    "referrer": "",
+    "timestamp": "2026-12-03T10:54:54.724Z",
+    "created_at": 1796295294
+  },
+  {
+    "asin": "B0D41L64NR",
+    "subtag": "tg",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "mobile",
+    "referrer": "",
+    "timestamp": "2026-12-03T10:54:54.713Z",
+    "created_at": 1796295294
+  },
+  {
+    "asin": "B0D41L64NR",
+    "subtag": "tg",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "mobile",
+    "referrer": "",
+    "timestamp": "2026-12-03T10:54:54.704Z",
+    "created_at": 1796295294
+  },
+  {
+    "asin": "B0D41L64NR",
+    "subtag": "tg",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-03T10:54:54.690Z",
+    "created_at": 1796295294
+  },
+  {
     "asin": "B09K7RLCPL",
     "subtag": "bb-web",
     "channel": "web",

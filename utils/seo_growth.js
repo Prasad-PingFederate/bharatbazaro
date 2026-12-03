@@ -518,20 +518,35 @@ function extractSitemapSet() {
   return { urls, pathSet };
 }
 
+function decodeBasicEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#x27;|&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function auditHtmlString(relPath, html, sitemapPaths) {
   const urlPath = relPath === 'index.html' ? '/' : `/${relPath.replace(/\\/g, '/')}`;
   const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  const title = titleMatch ? titleMatch[1].replace(/\s+/g, ' ').trim() : '';
+  const title = titleMatch ? decodeBasicEntities(titleMatch[1]) : '';
 
   const descMatch =
-    html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) ||
-    html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
-  const metaDescription = descMatch ? descMatch[1].replace(/\s+/g, ' ').trim() : '';
+    html.match(/<meta[^>]+name=(["'])description\1[^>]+content=(["'])([\s\S]*?)\2/i) ||
+    html.match(/<meta[^>]+content=(["'])([\s\S]*?)\1[^>]+name=(["'])description\3/i);
+  const metaDescription = descMatch
+    ? decodeBasicEntities(descMatch[3] !== undefined && descMatch[1] !== descMatch[3] ? descMatch[3] : descMatch[2] || descMatch[3] || '')
+    : '';
 
   const canonicalMatch =
-    html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)["']/i) ||
-    html.match(/<link[^>]+href=["']([^"']*)["'][^>]+rel=["']canonical["']/i);
-  const canonical = canonicalMatch ? canonicalMatch[1].trim() : '';
+    html.match(/<link[^>]+rel=(["'])canonical\1[^>]+href=(["'])([\s\S]*?)\2/i) ||
+    html.match(/<link[^>]+href=(["'])([\s\S]*?)\1[^>]+rel=(["'])canonical\3/i);
+  const canonical = canonicalMatch
+    ? (canonicalMatch[3] !== undefined && canonicalMatch[1] !== canonicalMatch[3] ? canonicalMatch[3] : canonicalMatch[2] || canonicalMatch[3] || '').trim()
+    : '';
 
   const hasOgTitle = /property=["']og:title["']/i.test(html);
   const hasOgImage = /property=["']og:image["']/i.test(html);
@@ -552,7 +567,7 @@ function auditHtmlString(relPath, html, sitemapPaths) {
   const imgTags = html.match(/<img\b[^>]*>/gi) || [];
   let missingAltCount = 0;
   for (const img of imgTags) {
-    if (!/\balt\s*=\s*["'][^"']+["']/i.test(img)) {
+    if (!/\balt\s*=\s*(?:"[^"]*\S[^"]*"|'[^']*\S[^']*')/i.test(img)) {
       missingAltCount++;
     }
   }

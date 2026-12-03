@@ -7,6 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const ALERTS_FILE = path.join(ROOT_DIR, 'data', 'price_alerts.json');
+const TMP_ALERTS_FILE = '/tmp/bharatbazaro_price_alerts.json';
 
 const ASIN_RE = /^B0[A-Z0-9]{8}$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -66,28 +67,38 @@ export function validatePriceAlertInput(payload = {}) {
 }
 
 function readAlertsStore(filePath = ALERTS_FILE) {
-  try {
-    if (!fs.existsSync(filePath)) {
-      return { updated_at: new Date().toISOString(), alerts: [] };
+  const candidates = filePath === ALERTS_FILE ? [TMP_ALERTS_FILE, ALERTS_FILE] : [filePath];
+  for (const candidate of candidates) {
+    try {
+      if (!fs.existsSync(candidate)) continue;
+      const raw = fs.readFileSync(candidate, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.alerts)) {
+        return parsed;
+      }
+    } catch (_err) {
+      // try next candidate
     }
-    const raw = fs.readFileSync(filePath, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (parsed && Array.isArray(parsed.alerts)) {
-      return parsed;
-    }
-  } catch (_err) {
-    // fallback to empty store
   }
   return { updated_at: new Date().toISOString(), alerts: [] };
 }
 
 function writeAlertsStore(store, filePath = ALERTS_FILE) {
   store.updated_at = new Date().toISOString();
-  const dir = path.dirname(filePath);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  const payload = JSON.stringify(store, null, 2);
+  try {
+    const dir = path.dirname(filePath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(filePath, payload, 'utf8');
+  } catch (err) {
+    if (filePath === ALERTS_FILE && (err?.code === 'EROFS' || err?.code === 'EACCES' || err?.code === 'EPERM')) {
+      fs.writeFileSync(TMP_ALERTS_FILE, payload, 'utf8');
+      return;
+    }
+    throw err;
   }
-  fs.writeFileSync(filePath, JSON.stringify(store, null, 2), 'utf8');
 }
 
 export default async function handler(req, res) {

@@ -6,6 +6,7 @@
 import { isVerifiedLiveAsin, recordAffiliateClick } from '../utils/click_logger.js';
 import { getAffiliateTagForAsin, PRIMARY_AFFILIATE_TAG } from '../utils/affiliate_tags.js';
 import { getStoredTagOverride } from '../utils/sales_db.js';
+import { sendSmartAmazonRedirect } from '../utils/amazon_deeplink.js';
 
 const ASIN_REGEX = /^[A-Z0-9]{10}$/i;
 
@@ -45,8 +46,5 @@ export default async function handler(req, res) {
     return res.redirect(302, `https://www.amazon.in/gp/goldbox?tag=${encodeURIComponent(activeTag)}&linkCode=ll2&ascsubtag=bb-recovered-${encodeURIComponent(rawSubtag)}`);
   }
 
-  const destUrl = `https://www.amazon.in/dp/${asin}?tag=${encodeURIComponent(activeTag)}&linkCode=ll1&ascsubtag=${encodeURIComponent(rawSubtag)}`;
-
-  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  return res.redirect(302, destUrl);
+  return sendSmartAmazonRedirect({ req, res, asin, activeTag, subtag: rawSubtag, url });
 }

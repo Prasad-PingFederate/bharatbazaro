@@ -130,7 +130,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "deals.html",
-        "title": "Today's Top Amazon Loot Deals, Price Errors & 80% Off Lightning Offers | BharatBazaro",
+        "title": "Today's Amazon Loot Deals & 80% Off Offers | BharatBazaro",
         "canonical": "https://bharatbazaro.com/deals.html",
         "meta_description": "Today's verified Amazon India loot deals, 80% off lightning price errors, and screaming discounts verified live 24/7 by BharatBazaro AI Deal Radar.",
         "hero_title": 'Today\'s Top Amazon <span class="gradient-text">Loot Deals & 80% Off Offers</span>',
@@ -142,7 +142,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "electronics.html",
-        "title": "Top Electronics, Headphones, Laptops & Smartwatch Price Drops Today | BharatBazaro",
+        "title": "Electronics, Headphones & Laptop Deals India | BharatBazaro",
         "canonical": "https://bharatbazaro.com/electronics.html",
         "meta_description": "Top electronics, noise-cancelling headphones, gaming laptops, smartwatches, and computing gear price drops on Amazon India.",
         "hero_title": 'Top Electronics, Audio & <span class="gradient-text">Laptop Price Drops Today</span>',
@@ -154,7 +154,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "home.html",
-        "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+        "title": "Home & Kitchen Appliance Deals on Amazon India | BharatBazaro",
         "canonical": "https://bharatbazaro.com/home.html",
         "meta_description": "Home and kitchen appliances loot deals in India. Air fryers, mixer grinders, cookware, water purifiers, and home essentials with verified price drops.",
         "hero_title": 'Home & Kitchen Appliances <span class="gradient-text">Loot Deals & Offers</span>',
@@ -166,7 +166,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "fashion.html",
-        "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+        "title": "Branded Fashion, Shoes & Watch Deals (85% Off) | BharatBazaro",
         "canonical": "https://bharatbazaro.com/fashion.html",
         "meta_description": "Branded fashion, footwear, sneakers, and luxury watch deals today (50%–85% off) on Amazon India verified by BharatBazaro.",
         "hero_title": 'Branded Fashion, Footwear & <span class="gradient-text">Watch Loot Deals (50%–85% Off)</span>',
@@ -178,7 +178,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "grocery.html",
-        "title": "Online Grocery, Skincare & Amazon Subscribe & Save Coupon Deals India | BharatBazaro",
+        "title": "Amazon India Grocery & Subscribe & Save Deals | BharatBazaro",
         "canonical": "https://bharatbazaro.com/grocery.html",
         "meta_description": "Online grocery, skincare, and daily essentials with extra stackable on-page coupons and Amazon Subscribe & Save deals in India.",
         "hero_title": 'Online Grocery, Skincare & <span class="gradient-text">Subscribe & Save Coupon Deals</span>',
@@ -190,7 +190,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "beauty.html",
-        "title": "Best Beauty, Skincare & Grooming Deals on Amazon India (Dove, Minimalist, Cetaphil, L'Oreal, Nivea, Colgate) | BharatBazaro",
+        "title": "Best Beauty, Skincare & Grooming Deals India | BharatBazaro",
         "canonical": "https://bharatbazaro.com/beauty.html",
         "meta_description": "Best beauty, skincare, and grooming deals on Amazon India. Live verified price drops and value pack steals on Dove, Minimalist, Cetaphil, L'Oreal, Nivea, and Colgate.",
         "hero_title": 'Best Beauty, Skincare & <span class="gradient-text">Grooming Deals on Amazon India</span>',
@@ -204,7 +204,7 @@ PAGE_CONFIGS = [
     # ── High-Intent Price Stores & Coupon Landing Pages ──
     {
         "filename": "under-99.html",
-        "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+        "title": "Amazon ₹99 Store India — Loot Deals Under ₹99 | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-99.html",
         "meta_description": "Amazon India ₹99 store loot deals today. Discover verified daily essentials, mobile cables, kitchen accessories, and budget loots under ₹99 with BharatBazaro.",
         "hero_title": 'Amazon ₹99 Store India — <span class="gradient-text">Loot Deals Under ₹99</span>',
@@ -216,7 +216,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "under-299.html",
-        "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+        "title": "Daily Essentials & Value Deals Under ₹299 | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-299.html",
         "meta_description": "Viral daily essentials, FMCG value packs, skincare loots, and steals under ₹299 on Amazon India verified live 24/7 with BharatBazaro AI Deal Radar.",
         "hero_title": 'Viral Daily Essentials & <span class="gradient-text">Steals Under ₹299</span>',
@@ -229,7 +229,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "under-499.html",
-        "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+        "title": "Top Amazon India Deals Under ₹499 (85% Off) | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-499.html",
         "meta_description": "Top Amazon deals under ₹499 in India. 50%–85% off earbuds, t-shirts, power banks, and daily essentials verified live.",
         "hero_title": 'Top Amazon Deals <span class="gradient-text">Under ₹499 (50%–85% Off)</span>',
@@ -241,7 +241,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "under-999.html",
-        "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+        "title": "Best Earbuds, Watches & Gadgets Under ₹999 | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-999.html",
         "meta_description": "Best earbuds, smartwatches, running shoes, and tech gadgets under ₹999 on Amazon India today with verified price error alerts.",
         "hero_title": 'Best Gadgets & Shoes <span class="gradient-text">Under ₹999 Today</span>',
@@ -253,7 +253,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "coupons.html",
-        "title": "Amazon India Hidden Checkbox Coupons, Subscribe & Save & Bank Offer Finder Today | BharatBazaro",
+        "title": "Amazon India Hidden Coupons & Bank Offers | BharatBazaro",
         "canonical": "https://bharatbazaro.com/coupons.html",
         "meta_description": "Amazon India hidden checkbox coupons, Subscribe & Save discounts, and instant bank card offers verified live by BharatBazaro.",
         "hero_title": 'Hidden Checkbox Coupons & <span class="gradient-text">Bank Offer Finder</span>',
@@ -266,7 +266,7 @@ PAGE_CONFIGS = [
     # ── Curated Budget Collections (/collections/*) ──
     {
         "filename": "collections/under-99.html",
-        "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+        "title": "Curated Amazon Deals Under ₹99 & Cart Fillers | BharatBazaro",
         "canonical": "https://bharatbazaro.com/collections/under-99",
         "meta_description": "Curated Amazon India deals under ₹99. Mobile cables, kitchen gadgets, stationery, and daily essentials to activate free delivery.",
         "hero_title": 'Curated Deals <span class="gradient-text">Under ₹99</span>',
@@ -279,7 +279,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "collections/under-199.html",
-        "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+        "title": "Best Amazon India Deals Under ₹199 Today | BharatBazaro",
         "canonical": "https://bharatbazaro.com/collections/under-199",
         "meta_description": "Today's top Amazon India deals under ₹199. Hand-picked groceries, cables, grooming tools, and daily essentials with verified price drops.",
         "hero_title": 'Top Curated Deals <span class="gradient-text">Under ₹199</span>',
@@ -292,7 +292,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "collections/under-499.html",
-        "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+        "title": "Top Amazon Deals Under ₹499 — Tech & Fashion | BharatBazaro",
         "canonical": "https://bharatbazaro.com/collections/under-499",
         "meta_description": "Top Amazon India loot deals under ₹499. 50%–85% off Bluetooth earbuds, watches, power banks, and branded accessories.",
         "hero_title": 'Best Steals <span class="gradient-text">Under ₹499</span>',
@@ -305,7 +305,7 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "collections/loot-of-the-day.html",
-        "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+        "title": "Loot of the Day — 70%–90% Off Flash Deals | BharatBazaro",
         "canonical": "https://bharatbazaro.com/collections/loot-of-the-day",
         "meta_description": "Today's top viral loot deals and screaming price drops on Amazon India. 70% to 90% off deals updated live every 30 minutes.",
         "hero_title": 'Loot of the Day <span class="gradient-text">(70%–90% Off)</span>',
@@ -1581,9 +1581,26 @@ def render_product_page_html(
     image_url = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img)
     canonical = f"https://bharatbazaro.com/deal/{asin}.html"
 
-    disc_title_part = f" ({disc_pct}% OFF)" if disc_pct > 0 else ""
-    page_title = f"{raw_title} — ₹{eff_price:,}{disc_title_part} Lowest Price & Keepa Price History India | BharatBazaro"
-    meta_desc = f"Buy {raw_title} at ₹{eff_price:,} on Amazon India. Check 90-day Keepa price history chart, BuyHatke confidence score ({buy_conf}%), and hidden on-page coupons."
+    def _compact_seo(text: str, limit: int) -> str:
+        clean = re.sub(r"\s+", " ", str(text or "")).strip()
+        if len(clean) <= limit:
+            return clean
+        cut = clean[:limit].rsplit(" ", 1)[0].rstrip(" ,-|/([:")
+        return cut if len(cut) >= 16 else clean[:limit].rstrip(" ,-|/([:")
+
+    title_suffix = f" — ₹{eff_price:,} | BharatBazaro"
+    if disc_pct > 0 and len(title_suffix) <= 28:
+        cand_suffix = f" ({disc_pct}% Off) ₹{eff_price:,} | BharatBazaro"
+        if len(cand_suffix) <= 36:
+            title_suffix = cand_suffix
+    max_title_prefix = max(18, 64 - len(title_suffix))
+    short_title = _compact_seo(raw_title, max_title_prefix)
+    page_title = f"{short_title}{title_suffix}"
+
+    desc_tail = f" at ₹{eff_price:,} on Amazon India. Verified Keepa price history, {buy_conf}% confidence score & coupons."
+    max_desc_prefix = max(24, 158 - len("Buy ") - len(desc_tail))
+    short_desc_name = _compact_seo(raw_title, max_desc_prefix)
+    meta_desc = f"Buy {short_desc_name}{desc_tail}"
 
     keepa_chart_url = f"https://graph.keepa.com/pricehistory.png?asin={asin}&domain=in&salesrank=1&range=90"
 
@@ -2255,6 +2272,11 @@ def update_sitemap_xml(root_dir: Path, deal_asins: Optional[List[str]] = None, e
         ("https://bharatbazaro.com/under-499.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/under-999.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/coupons.html", today, "hourly", "0.9"),
+        # Curated Budget Collections
+        ("https://bharatbazaro.com/collections/under-99", today, "daily", "0.9"),
+        ("https://bharatbazaro.com/collections/under-199", today, "daily", "0.9"),
+        ("https://bharatbazaro.com/collections/under-499", today, "daily", "0.9"),
+        ("https://bharatbazaro.com/collections/loot-of-the-day", today, "hourly", "0.9"),
         # Evergreen SEO Buying Guides
         ("https://bharatbazaro.com/guides/best-earbuds-headphones-deals-india.html", today, "weekly", "0.8"),
         ("https://bharatbazaro.com/guides/best-mobile-smartphone-price-drops-india.html", today, "weekly", "0.8"),

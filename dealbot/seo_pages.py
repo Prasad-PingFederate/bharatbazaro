@@ -10,17 +10,17 @@ from typing import Any, Dict, List, Optional
 logger = logging.getLogger(__name__)
 
 BRAND_PAGES = (
-    ("boat", "boAt", ("boat",), "boAt earbuds, headphones, smartwatches and soundbars on Amazon India today."),
-    ("samsung", "Samsung", ("samsung",), "Samsung Galaxy phones, tablets, SSDs and TVs with a verified price drop."),
-    ("havells", "Havells", ("havells",), "Havells fans, geysers, induction and home appliances at today's tracked price."),
-    ("oneplus", "OnePlus", ("oneplus", "one plus"), "OnePlus and Nord phones plus buds, only when the discount is real."),
-    ("sony", "Sony", ("sony",), "Sony headphones, speakers and cameras on Amazon India."),
-    ("philips", "Philips", ("philips",), "Philips trimmers, air fryers and home appliances."),
-    ("xiaomi", "Xiaomi", ("xiaomi", "redmi", "poco"), "Xiaomi, Redmi and Poco phones, power banks and TVs."),
-    ("apple", "Apple", ("apple", "iphone", "ipad", "airpods", "macbook"), "Apple iPhone, iPad, MacBook and AirPods price checks."),
-    ("milton", "Milton", ("milton",), "Milton thermosteel flasks, bottles, tiffins and kitchenware deals on Amazon India."),
-    ("prestige", "Prestige", ("prestige",), "Prestige pressure cookers, induction cooktops and kitchen appliances on Amazon India."),
-    ("puma", "Puma", ("puma",), "Puma running shoes, sneakers, sportswear and accessories at verified discounts."),
+    ("boat", "boAt", ("boat",), "Live boAt earbuds, headphones, smartwatches & soundbar deals on Amazon India today with verified price drops and coupons."),
+    ("samsung", "Samsung", ("samsung",), "Today's verified Samsung Galaxy phones, tablets, SSDs, monitors & smart TVs on Amazon India with tracked price drop history."),
+    ("havells", "Havells", ("havells",), "Verified Havells fans, geysers, irons, induction cooktops & home appliances on Amazon India at today's lowest tracked prices."),
+    ("oneplus", "OnePlus", ("oneplus", "one plus"), "Real OnePlus & Nord smartphones, earbuds, tablets & accessories on Amazon India — only verified discounts and price drops."),
+    ("sony", "Sony", ("sony",), "Track verified Amazon India price drops on Sony WH/WF headphones, Bravia TVs, speakers & cameras updated live every hour."),
+    ("philips", "Philips", ("philips",), "Best Philips trimmers, grooming kits, air fryers, irons & home appliances on Amazon India with verified live price drops."),
+    ("xiaomi", "Xiaomi", ("xiaomi", "redmi", "poco"), "Verified Amazon India deals on Xiaomi, Redmi & Poco smartphones, power banks, earbuds & smart TVs updated throughout the day."),
+    ("apple", "Apple", ("apple", "iphone", "ipad", "airpods", "macbook"), "Live Amazon India price drop tracker for Apple iPhone, iPad, MacBook, AirPods & accessories with verified bank and MRP checks."),
+    ("milton", "Milton", ("milton",), "Verified Milton thermosteel flasks, insulated bottles, tiffins & kitchenware deals on Amazon India updated live every day."),
+    ("prestige", "Prestige", ("prestige",), "Best Prestige pressure cookers, induction cooktops, mixer grinders & cookware deals on Amazon India with verified price drops."),
+    ("puma", "Puma", ("puma",), "Verified Amazon India discounts on Puma running shoes, sneakers, sportswear, backpacks & apparel updated live every hour."),
 )
 
 SITE = "https://bharatbazaro.com"

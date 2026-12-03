@@ -17,5 +17,6 @@ data/*.sqlite3*
 data/*.db*
 data/*.flag
 reports/
-api/go.js
+api/go.py
+api/resolve.py
 public/

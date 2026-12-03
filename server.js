@@ -3,19 +3,19 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import aHandler from './api/a.js';
-import goHandler from './api/go.js';
-import chatHandler from './api/chat.js';
-import resolveUrlHandler from './api/resolve-url.js';
-import trackClickHandler from './api/track-click.js';
-import sitemapHandler from './api/sitemap.js';
-import upsertDealHandler from './api/internal/deals/upsert.js';
-import priceAlertsHandler from './api/price-alerts.js';
-import dbExplorerHandler from './api/db-explorer.js';
-import adminHandler from './api/admin.js';
-import dbDealsHandler from './api/db/deals.js';
-import promoteDispatchHandler from './api/promote/dispatch.js';
-import seoGrowthHandler from './api/seo/growth.js';
+import aHandler from './api_handlers/a.js';
+import goHandler from './api_handlers/go.js';
+import chatHandler from './api_handlers/chat.js';
+import resolveUrlHandler from './api_handlers/resolve-url.js';
+import trackClickHandler from './api_handlers/track-click.js';
+import sitemapHandler from './api_handlers/sitemap.js';
+import upsertDealHandler from './api_handlers/internal/deals/upsert.js';
+import priceAlertsHandler from './api_handlers/price-alerts.js';
+import dbExplorerHandler from './api_handlers/db-explorer.js';
+import adminHandler from './api_handlers/admin.js';
+import dbDealsHandler from './api_handlers/db/deals.js';
+import promoteDispatchHandler from './api_handlers/promote/dispatch.js';
+import seoGrowthHandler from './api_handlers/seo/growth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -70,6 +70,16 @@ app.get(['/mobiles.html', '/mobiles'], (_req, res) => {
 });
 
 // ── API & Shortlink Routes (from vercel.json) ────────────────────────────────
+app.get(['/api', '/api/health'], (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(200).json({
+    ok: true,
+    service: 'bharatbazaro-api',
+    runtime: 'express',
+    serverless_functions: 1,
+    timestamp: new Date().toISOString(),
+  });
+});
 app.all(['/api/resolve-url', '/api/resolve'], wrapHandler(resolveUrlHandler));
 app.all('/api/chat', wrapHandler(chatHandler));
 app.all('/api/track-click', wrapHandler(trackClickHandler));
@@ -114,6 +124,7 @@ app.get('/terms', (_req, res) => {
 // ── Block Internal / Non-Public Paths ────────────────────────────────────────
 const BLOCKED_PREFIXES = [
   '/api/',
+  '/api_handlers/',
   '/dealbot/',
   '/sales-desk/',
   '/scripts/',
@@ -149,6 +160,7 @@ const BLOCKED_FILES = new Set([
   '/utils/sales_db.js',
   '/utils/seo_growth.js',
   '/utils/affiliate_tags.js',
+  '/utils/amazon_deeplink.js',
 ]);
 
 app.use((req, res, next) => {

@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 GUIDES_SPEC = [
     {
         "slug": "best-earbuds-headphones-deals-india",
-        "title": "Best Earbuds & Headphones Deals on Amazon India (2026 Price Drop Radar & Buyer's Guide) | BharatBazaro",
+        "title": "Best Earbuds & Headphones Deals on Amazon India | BharatBazaro",
         "h1": "Best Earbuds & Headphones Deals on Amazon India (2026 Price Drop Radar)",
         "meta_desc": "Find verified discounts on boAt, Sony, JBL & Noise TWS earbuds, neckbands and ANC headphones on Amazon India. Live price comparison and historical lows.",
         "keywords": "best earbuds under 1000, boat airdopes deals, amazon headphones sale, sony anc discounts",
@@ -51,7 +51,7 @@ GUIDES_SPEC = [
     },
     {
         "slug": "best-mobile-smartphone-price-drops-india",
-        "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+        "title": "Best 5G Mobile & Smartphone Price Drops India | BharatBazaro",
         "h1": "Amazon India Mobile & Smartphone Price Drops Today",
         "meta_desc": "Track real-time smartphone price drops, exchange bonuses, and SBI/HDFC bank discounts on OnePlus, Samsung, iQOO, Realme, and Redmi.",
         "keywords": "amazon smartphone deals, 5g phone under 15000, oneplus discount amazon, samsung galaxy price drop",
@@ -82,7 +82,7 @@ GUIDES_SPEC = [
     },
     {
         "slug": "best-home-kitchen-appliances-loot-deals",
-        "title": "Best Home & Kitchen Appliance Loot Deals on Amazon India (Air Fryers, Blenders & Geysers) | BharatBazaro",
+        "title": "Best Home & Kitchen Appliance Deals India | BharatBazaro",
         "h1": "Best Home & Kitchen Appliance Loot Deals on Amazon India",
         "meta_desc": "Top discounts on Philips, Prestige, Wonderchef, and Havells home appliances. Verified 50% to 75% price drops with Keepa chart confirmation.",
         "keywords": "amazon kitchen loots, air fryer deal amazon, wonderchef nutri-blend discount, prestige cooker sale",
@@ -113,7 +113,7 @@ GUIDES_SPEC = [
     },
     {
         "slug": "amazon-india-hidden-coupon-price-error-tricks",
-        "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+        "title": "Amazon India Hidden Coupons & Price Error Tricks | BharatBazaro",
         "h1": "Amazon India Hidden Coupons & Price Error Tricks (70%–90% Off Guide)",
         "meta_desc": "Comprehensive guide to claiming Amazon India hidden checkbox coupons, Subscribe & Save stacking, Lightning Deals alerts, and price drops.",
         "keywords": "amazon coupons tricks, amazon price error deals, amazon coupon finder india, how to get 90% off amazon",
@@ -145,7 +145,7 @@ GUIDES_SPEC = [
     },
     {
         "slug": "best-amazon-deals-under-99-299-499-india",
-        "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+        "title": "Best Amazon India Deals Under ₹99, ₹299 & ₹499 | BharatBazaro",
         "h1": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today in India",
         "meta_desc": "Curated Amazon India pocket stores: discover high-rating cables, daily personal care, stationery, and kitchen gadgets priced under ₹99, ₹299, and ₹499.",
         "keywords": "amazon 99 store, deals under 299 amazon, budget gadgets under 500, amazon loot under 99",

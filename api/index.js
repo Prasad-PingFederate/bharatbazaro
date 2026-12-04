@@ -11,6 +11,8 @@ import resolveUrlHandler from '../api_handlers/resolve-url.js';
 import seoGrowthHandler from '../api_handlers/seo/growth.js';
 import sitemapHandler from '../api_handlers/sitemap.js';
 import trackClickHandler from '../api_handlers/track-click.js';
+import linkKitHandler from '../api_handlers/link-kit.js';
+import outHandler from '../api_handlers/out.js';
 
 const EXACT_ROUTES = new Map([
   ['/api/admin', adminHandler],
@@ -25,6 +27,9 @@ const EXACT_ROUTES = new Map([
   ['/api/sitemap', sitemapHandler],
   ['/api/price-alerts', priceAlertsHandler],
   ['/api/internal/deals/upsert', upsertDealHandler],
+  ['/api/link-kit', linkKitHandler],
+  ['/api/out', outHandler],
+  ['/out', outHandler],
 ]);
 
 const AVAILABLE_ROUTES = [
@@ -41,6 +46,8 @@ const AVAILABLE_ROUTES = [
   '/api/sitemap',
   '/api/price-alerts',
   '/api/internal/deals/upsert',
+  '/api/link-kit',
+  '/out',
   '/go/:asin',
   '/a/:asin',
 ];

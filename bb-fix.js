@@ -1,1 +1,168 @@
-/* BB-LIGHT-CONTRAST-V2 */(function(){if(window.__bbV4)return;window.__bbV4=1;var st=document.createElement(`style`);st.textContent=`#bb-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:8px 20px;background:#ffffff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:9999}#bb-bar a{padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}#bb-bar a.bb-p{background:#059669!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border-color:#059669!important}#bb-disc{width:100%;text-align:center;padding:6px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0;color:#475569!important;-webkit-text-fill-color:#475569!important;font-size:12px;font-weight:500;font-family:sans-serif}body:not(.dark):not(.dark-mode) :is(button,a,span)[class*=active]{background:#059669!important;border-color:#059669!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}`;document.head.appendChild(st);function effBg(el){var r=250,g=248,b=245,ch=[];for(var x=el;x&&x!==document.documentElement;x=x.parentElement)ch.push(x);for(var i=ch.length-1;i>=0;i--){var cs=getComputedStyle(ch[i]);if(cs.webkitBackgroundClip===`text`||cs.backgroundClip===`text`)continue;var s=cs.backgroundColor;var m=s?s.match(/[0-9.]+/g):null;var a=m&&m.length>3?+m[3]:1;if((!m||a===0)&&cs.backgroundImage&&cs.backgroundImage.indexOf(`gradient`)!==-1){m=cs.backgroundImage.match(/[0-9.]+/g);if(m&&m.length>=4){m=[m[1],m[2],m[3],1];a=1;}}if(m&&m.length>=3&&a>0){r=+m[0]*a+r*(1-a);g=+m[1]*a+g*(1-a);b=+m[2]*a+b*(1-a);}}return (r*3+g*6+b)/10;}function fgI(el){var cs=getComputedStyle(el);var wf=cs.webkitTextFillColor;if(cs.webkitBackgroundClip===`text`||wf===`rgba(0, 0, 0, 0)`)return {lum:255,a:0};var s=wf||cs.color;var m=s?s.match(/[0-9.]+/g):null;if(!m||m.length<3)return {lum:0,a:1};var a=m.length>3?+m[3]:1;return {lum:(+m[0]*3+ +m[1]*6+ +m[2])/10,a:a};}function fix(){if(!document.querySelector(`a[href="/promote"]`)){var host=document.querySelector(`.header-actions`)||document.querySelector(`.header-right`);if(host){var pa=document.createElement(`a`);pa.href=`/promote`;pa.className=`btn btn-promote`;pa.title=`Post a live deal`;pa.innerHTML=`<span>Promote</span>`;var tg=host.querySelector(`a.btn-telegram`);if(tg)host.insertBefore(pa,tg);else host.appendChild(pa);}var mob=document.getElementById(`mobileBottomNav`);if(mob){var ml=document.createElement(`a`);ml.href=`/promote`;ml.className=`mobile-nav-btn`;ml.innerHTML=`<span class=nav-icon>📣</span><span class=nav-label>Promote</span>`;var mt=document.getElementById(`mNavTelegram`);if(mt)mob.insertBefore(ml,mt);else mob.appendChild(ml);}}if(!document.getElementById(`bb-disc`)){var dc=document.createElement(`div`);dc.id=`bb-disc`;dc.textContent=`Disclosure: As an Amazon Associate I earn from qualifying purchases. BharatBazaro is reader-supported and may earn an affiliate commission at no extra cost to you.`;document.body.prepend(dc);}var p=location.pathname||``;if(p!==`/`&&!p.endsWith(`/index.html`)&&!document.getElementById(`bb-bar`)){var b=document.createElement(`div`);b.id=`bb-bar`;b.innerHTML=`<a href=javascript:history.back() class=bb-p>&#8592; Back</a><a href=/index.html>&#127968; Home</a><a href=/promote class=bb-p>Promote</a><a href=/beauty.html>&#10024; Beauty Deals</a><a href=/fashion.html>&#8986; Fashion & Watches</a><a href=/home.html>&#127969; Home & Kitchen</a>`;document.body.prepend(b);}if(effBg(document.body)<150)return;document.querySelectorAll(`div,section,aside`).forEach(function(d){if(d.textContent&&d.textContent.indexOf(`Official Brand Loot Stores`)!==-1&&d.children.length<=6){d.style.setProperty(`background`,`#ffffff`,`important`);d.style.setProperty(`border`,`1px solid #e2e8f0`,`important`);}});document.querySelectorAll(`h1,h2,h3,h4,p,a,button,span,label,div`).forEach(function(e){if(e.id===`bb-bar`||e.id===`bb-disc`||(e.closest&&e.closest(`#bb-bar`)))return;if(e.tagName===`DIV`&&e.children.length>5)return;var bg=effBg(e),fg=fgI(e);if(bg<=145){e.style.setProperty(`color`,`#ffffff`,`important`);e.style.setProperty(`-webkit-text-fill-color`,`#ffffff`,`important`);e.style.setProperty(`opacity`,`1`,`important`);}else if(bg>155&&(fg.lum>135||fg.a<0.65)){e.style.setProperty(`color`,`#0f172a`,`important`);e.style.setProperty(`-webkit-text-fill-color`,`#0f172a`,`important`);e.style.setProperty(`opacity`,`1`,`important`);if(e.tagName===`BUTTON`||e.tagName===`A`){e.style.setProperty(`border-color`,`#cbd5e1`,`important`);}}});}if(document.readyState===`loading`)document.addEventListener(`DOMContentLoaded`,fix);else fix();window.addEventListener(`load`,fix);setInterval(fix,900);document.addEventListener(`click`,function(){setTimeout(fix,30);setTimeout(fix,180);});})();
+/* BB-THEME-AND-NAV-HELPER (Theme-Aware Night Owl + Daylight) */
+(function () {
+  if (window.__bbThemeHelperLoaded) return;
+  window.__bbThemeHelperLoaded = true;
+
+  // 1. Apply saved theme immediately in <head> before paint to prevent theme flash
+  var savedTheme = 'dark';
+  try {
+    var stored = localStorage.getItem('bb_theme');
+    if (stored === 'light' || stored === 'dark') {
+      savedTheme = stored;
+    }
+  } catch (_) {}
+
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.documentElement.style.colorScheme = savedTheme;
+
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', savedTheme === 'light' ? '#f8fafc' : '#0b1120');
+  }
+
+  // 2. Inject theme-aware CSS for the affiliate disclosure strip & subpage quick nav bar
+  var st = document.createElement('style');
+  st.id = 'bb-helper-styles';
+  st.textContent = [
+    '#bb-disc {',
+    '  width: 100%;',
+    '  text-align: center;',
+    '  padding: 6px 14px;',
+    '  font-size: 12px;',
+    '  font-weight: 500;',
+    '  line-height: 1.4;',
+    '  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);',
+    '  background: #0b1120;',
+    '  border-bottom: 1px solid rgba(148, 163, 184, 0.16);',
+    '  color: #94a3b8;',
+    '}',
+    '[data-theme="light"] #bb-disc {',
+    '  background: #f8fafc;',
+    '  border-bottom: 1px solid #e2e8f0;',
+    '  color: #475569;',
+    '}',
+    '#bb-bar {',
+    '  display: flex;',
+    '  align-items: center;',
+    '  flex-wrap: wrap;',
+    '  gap: 8px;',
+    '  padding: 8px 20px;',
+    '  position: sticky;',
+    '  top: 0;',
+    '  z-index: 9999;',
+    '  background: rgba(17, 24, 39, 0.94);',
+    '  backdrop-filter: blur(12px);',
+    '  border-bottom: 1px solid rgba(148, 163, 184, 0.18);',
+    '}',
+    '#bb-bar a {',
+    '  padding: 6px 13px;',
+    '  border-radius: 999px;',
+    '  font-weight: 600;',
+    '  font-size: 13px;',
+    '  text-decoration: none;',
+    '  border: 1px solid rgba(148, 163, 184, 0.24);',
+    '  background: #151f32;',
+    '  color: #f1f5f9;',
+    '  transition: border-color 150ms ease, background-color 150ms ease;',
+    '}',
+    '#bb-bar a:hover {',
+    '  border-color: #34d399;',
+    '  background: #1b2840;',
+    '}',
+    '#bb-bar a.bb-p {',
+    '  background: #059669;',
+    '  color: #ffffff;',
+    '  border-color: #10b981;',
+    '}',
+    '#bb-bar a.bb-p:hover {',
+    '  background: #047857;',
+    '}',
+    '[data-theme="light"] #bb-bar {',
+    '  background: rgba(255, 255, 255, 0.95);',
+    '  border-bottom: 1px solid #e2e8f0;',
+    '}',
+    '[data-theme="light"] #bb-bar a {',
+    '  border-color: #cbd5e1;',
+    '  background: #f8fafc;',
+    '  color: #0f172a;',
+    '}',
+    '[data-theme="light"] #bb-bar a:hover {',
+    '  background: #e2e8f0;',
+    '  border-color: #94a3b8;',
+    '}',
+    '[data-theme="light"] #bb-bar a.bb-p {',
+    '  background: #059669;',
+    '  color: #ffffff;',
+    '  border-color: #059669;',
+    '}'
+  ].join('\n');
+  (document.head || document.documentElement).appendChild(st);
+
+  function ensureHelperChrome() {
+    if (!document.body) return;
+
+    // Ensure Promote CTA exists in header/mobile nav on subpages
+    if (!document.querySelector('a[href="/promote"]')) {
+      var host = document.querySelector('.header-actions') || document.querySelector('.header-right');
+      if (host) {
+        var pa = document.createElement('a');
+        pa.href = '/promote';
+        pa.className = 'btn btn-promote';
+        pa.title = 'Post a live deal';
+        pa.innerHTML = '<span>Promote</span>';
+        var tg = host.querySelector('a.btn-telegram');
+        if (tg) host.insertBefore(pa, tg);
+        else host.appendChild(pa);
+      }
+      var mob = document.getElementById('mobileBottomNav');
+      if (mob) {
+        var ml = document.createElement('a');
+        ml.href = '/promote';
+        ml.className = 'mobile-nav-btn';
+        ml.innerHTML = '<span class="nav-icon">📣</span><span class="nav-label">Promote</span>';
+        var mt = document.getElementById('mNavTelegram');
+        if (mt) mob.insertBefore(ml, mt);
+        else mob.appendChild(ml);
+      }
+    }
+
+    // Subpage quick bar (only on non-home pages)
+    var p = location.pathname || '';
+    if (p !== '/' && !p.endsWith('/index.html') && !document.getElementById('bb-bar')) {
+      var b = document.createElement('div');
+      b.id = 'bb-bar';
+      b.innerHTML =
+        '<a href="javascript:history.back()" class="bb-p">&#8592; Back</a>' +
+        '<a href="/index.html">&#127968; Home</a>' +
+        '<a href="/promote" class="bb-p">Promote</a>' +
+        '<a href="/beauty.html">&#10024; Beauty Deals</a>' +
+        '<a href="/fashion.html">&#8986; Fashion &amp; Watches</a>' +
+        '<a href="/home.html">&#127969; Home &amp; Kitchen</a>';
+      document.body.prepend(b);
+    }
+
+    // Affiliate disclosure strip at the very top
+    if (!document.getElementById('bb-disc')) {
+      var dc = document.createElement('div');
+      dc.id = 'bb-disc';
+      dc.textContent =
+        'Disclosure: As an Amazon Associate and multi-store affiliate partner, BharatBazaro may earn a commission from qualifying purchases at no extra cost to you.';
+      document.body.prepend(dc);
+    }
+
+    // Load Multi-Affiliate Autopilot (Auto-Affiliation + Partner Store Strip + Cross-Store Compare + CueWords)
+    if (!window.__bbAffiliateAutopilotLoaded && !document.getElementById('bb-affiliate-autopilot-script')) {
+      var ap = document.createElement('script');
+      ap.id = 'bb-affiliate-autopilot-script';
+      ap.src = '/affiliate_autopilot.js';
+      ap.defer = true;
+      document.body.appendChild(ap);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensureHelperChrome);
+  } else {
+    ensureHelperChrome();
+  }
+})();

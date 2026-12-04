@@ -23,6 +23,7 @@
     { "source": "/privacy", "destination": "/privacy-policy" },
     { "source": "/terms", "destination": "/terms-of-service" },
     { "source": "/api/(.*)", "destination": "/api?__path=/api/$1" },
+    { "source": "/out", "destination": "/api?__path=/out" },
     { "source": "/go/(.*)", "destination": "/api?__path=/go/$1&asin=$1" },
     { "source": "/go", "destination": "/api?__path=/go" },
     { "source": "/a/(.*)", "destination": "/api?__path=/a/$1&asin=$1" },

@@ -21,3 +21,4 @@ credentials.json
 mailmap.txt
 scratch_*.py
 data/admin_state.json
+data/affiliate_networks.json

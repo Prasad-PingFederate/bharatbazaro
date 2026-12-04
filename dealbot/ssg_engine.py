@@ -1084,7 +1084,7 @@ def build_head_html(page_cfg: dict, page_deals: list) -> str:
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Amazon India Loot Deals RSS" href="https://bharatbazaro.com/feed.xml">
-  <meta name="theme-color" content="#0e0d0b">
+  <meta name="theme-color" content="#0b1120">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -1843,7 +1843,7 @@ def render_product_page_html(
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Amazon India Loot Deals RSS" href="https://bharatbazaro.com/feed.xml">
-  <meta name="theme-color" content="#0e0d0b">
+  <meta name="theme-color" content="#0b1120">
 
   <!-- Schema.org Product Structured Data -->
   <script type="application/ld+json">

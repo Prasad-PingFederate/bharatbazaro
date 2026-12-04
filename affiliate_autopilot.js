@@ -1,0 +1,383 @@
+/**
+ * BharatBazaro Multi-Affiliate Autopilot (Cuelinks-Class Client Engine)
+ *
+ * Implements 4 high-converting affiliate features cleanly on every page:
+ * 1. Auto-Affiliation JS: Automatically monetizes outbound links for Flipkart, Myntra,
+ *    AJIO, Nykaa, Croma, Tata CLiQ, Reliance Digital, Meesho, boAt, Mamaearth & MakeMyTrip
+ *    through `/out` while keeping Amazon India 100% direct (`dammaiprasad-21`).
+ * 2. Multi-Store Partner Strip: One-tap access to India's highest-converting affiliate stores
+ *    so visitors can shop beyond Amazon and plant affiliate cookies across 8+ networks.
+ * 3. Cross-Store Price Compare Row (CueWidgets): Adds category-smart "Compare on Flipkart /
+ *    Myntra / Nykaa / Croma" chips on deal cards and product detail pages.
+ * 4. CueWords Contextual Auto-Linker: Turns first-mention store/brand keywords inside
+ *    editorial guide paragraphs into subtle monetized affiliate links (capped per page).
+ */
+(function () {
+  'use strict';
+  if (window.__bbAffiliateAutopilotLoaded) return;
+  window.__bbAffiliateAutopilotLoaded = true;
+
+  var AMAZON_TAG = 'dammaiprasad-21';
+
+  var PARTNER_DOMAINS = [
+    { id: 'flipkart', name: 'Flipkart', domains: ['flipkart.com', 'fkrt.it', 'dl.flipkart.com'] },
+    { id: 'myntra', name: 'Myntra', domains: ['myntra.com', 'myntr.it'] },
+    { id: 'ajio', name: 'AJIO', domains: ['ajio.com', 'ajiio.in'] },
+    { id: 'nykaa', name: 'Nykaa', domains: ['nykaa.com', 'nykaafashion.com', 'nykaaman.com'] },
+    { id: 'croma', name: 'Croma', domains: ['croma.com'] },
+    { id: 'tatacliq', name: 'Tata CLiQ', domains: ['tatacliq.com'] },
+    { id: 'reliancedigital', name: 'Reliance', domains: ['reliancedigital.in'] },
+    { id: 'meesho', name: 'Meesho', domains: ['meesho.com'] },
+    { id: 'boat', name: 'boAt', domains: ['boat-lifestyle.com'] },
+    { id: 'mamaearth', name: 'Mamaearth', domains: ['mamaearth.in'] },
+    { id: 'makemytrip', name: 'MakeMyTrip', domains: ['makemytrip.com'] },
+  ];
+
+  var PARTNER_STORES_BAR = [
+    { id: 'flipkart', label: 'Flipkart Offers', icon: '⚡', rate: 'Up to 12%', url: 'https://www.flipkart.com/offers-store' },
+    { id: 'myntra', label: 'Myntra Fashion', icon: '👗', rate: '6%–10%', url: 'https://www.myntra.com/shop/offers' },
+    { id: 'ajio', label: 'AJIO Sale', icon: '👟', rate: '6%–9%', url: 'https://www.ajio.com/shop/sale' },
+    { id: 'nykaa', label: 'Nykaa Beauty', icon: '💄', rate: '5%–10%', url: 'https://www.nykaa.com/offers.html' },
+    { id: 'croma', label: 'Croma Tech', icon: '💻', rate: 'Electronics', url: 'https://www.croma.com/lp-deals' },
+    { id: 'tatacliq', label: 'Tata CLiQ', icon: '🏷️', rate: '4%–8%', url: 'https://www.tatacliq.com/offers' },
+    { id: 'meesho', label: 'Meesho Steals', icon: '🛍️', rate: 'Under ₹299', url: 'https://www.meesho.com/' },
+    { id: 'mamaearth', label: 'Mamaearth', icon: '🌿', rate: 'D2C Offers', url: 'https://mamaearth.in/offers' },
+  ];
+
+  var CUEWORDS = [
+    { term: 'Flipkart', url: 'https://www.flipkart.com/offers-store', store: 'flipkart' },
+    { term: 'Myntra', url: 'https://www.myntra.com/shop/offers', store: 'myntra' },
+    { term: 'AJIO', url: 'https://www.ajio.com/shop/sale', store: 'ajio' },
+    { term: 'Nykaa', url: 'https://www.nykaa.com/offers.html', store: 'nykaa' },
+    { term: 'Croma', url: 'https://www.croma.com/lp-deals', store: 'croma' },
+    { term: 'Tata CLiQ', url: 'https://www.tatacliq.com/offers', store: 'tatacliq' },
+    { term: 'Mamaearth', url: 'https://mamaearth.in/offers', store: 'mamaearth' },
+    { term: 'boAt', url: 'https://www.boat-lifestyle.com/collections/daily-deals', store: 'boat' },
+    { term: 'Philips', url: 'https://www.amazon.in/s?k=Philips+appliances&tag=' + AMAZON_TAG + '&ascsubtag=bb-cueword-philips', store: 'amazon' },
+    { term: 'Prestige', url: 'https://www.amazon.in/s?k=Prestige+kitchen&tag=' + AMAZON_TAG + '&ascsubtag=bb-cueword-prestige', store: 'amazon' },
+    { term: 'Havells', url: 'https://www.amazon.in/s?k=Havells+appliances&tag=' + AMAZON_TAG + '&ascsubtag=bb-cueword-havells', store: 'amazon' },
+    { term: 'Samsung', url: 'https://www.croma.com/searchB?q=Samsung%3Arelevance', store: 'croma' },
+  ];
+
+  function getPageSlug() {
+    var p = (location.pathname || '/').replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '');
+    return (p || 'home').replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 32);
+  }
+
+  function matchHost(host, domain) {
+    var h = String(host || '').toLowerCase().replace(/^www\./, '');
+    var d = String(domain || '').toLowerCase().replace(/^www\./, '');
+    return h === d || h.endsWith('.' + d);
+  }
+
+  function detectPartner(href) {
+    try {
+      var u = new URL(href, location.origin);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+      if (u.origin === location.origin) return null;
+      var h = u.hostname.toLowerCase();
+      for (var i = 0; i < PARTNER_DOMAINS.length; i++) {
+        var m = PARTNER_DOMAINS[i];
+        for (var j = 0; j < m.domains.length; j++) {
+          if (matchHost(h, m.domains[j])) return m;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function buildOutUrl(targetUrl, channel, subid) {
+    return (
+      '/out?u=' +
+      encodeURIComponent(targetUrl) +
+      '&ch=' +
+      encodeURIComponent(channel || 'autopilot') +
+      '&subid=' +
+      encodeURIComponent(subid || ('bb-' + getPageSlug()))
+    );
+  }
+
+  function buildSearchTarget(storeId, query) {
+    var q = encodeURIComponent(query);
+    if (storeId === 'flipkart') return 'https://www.flipkart.com/search?q=' + q;
+    if (storeId === 'myntra') return 'https://www.myntra.com/' + encodeURIComponent(query.replace(/\s+/g, '-'));
+    if (storeId === 'ajio') return 'https://www.ajio.com/search/?text=' + q;
+    if (storeId === 'nykaa') return 'https://www.nykaa.com/search/result/?q=' + q;
+    if (storeId === 'croma') return 'https://www.croma.com/searchB?q=' + q + '%3Arelevance';
+    if (storeId === 'tatacliq') return 'https://www.tatacliq.com/search/?searchCategory=all&text=' + q;
+    return 'https://www.flipkart.com/search?q=' + q;
+  }
+
+  function extractShortQuery(title) {
+    return String(title || '')
+      .replace(/LOOT ALERT:|PRICE DROP:|DEAL:|@ Amazon|Rs\.?\s*\d+/gi, ' ')
+      .replace(/[|•\[\](),:+/]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .split(' ')
+      .filter(function (w) { return w.length > 1; })
+      .slice(0, 5)
+      .join(' ');
+  }
+
+  function pickCompareStores(title) {
+    var t = (String(title || '') + ' ' + location.pathname).toLowerCase();
+    if (/shoe|sneaker|shirt|jeans|kurta|dress|watch|bag|sling|fashion|puma|nike|adidas|caprese/.test(t)) {
+      return [
+        { id: 'myntra', label: 'Myntra' },
+        { id: 'ajio', label: 'AJIO' },
+        { id: 'flipkart', label: 'Flipkart' },
+      ];
+    }
+    if (/serum|cream|shampoo|perfume|beauty|skin|hair|face|groom|makeup|lotion|soap/.test(t)) {
+      return [
+        { id: 'nykaa', label: 'Nykaa' },
+        { id: 'flipkart', label: 'Flipkart' },
+        { id: 'myntra', label: 'Myntra' },
+      ];
+    }
+    if (/laptop|tv|earbud|headphone|speaker|soundbar|ssd|phone|smartwatch|mixer|geyser|iron|fan|fryer|microwave|washing|fridge|croma|sony|samsung|boat|havells|philips|lenovo|hp|dell/.test(t)) {
+      return [
+        { id: 'flipkart', label: 'Flipkart' },
+        { id: 'croma', label: 'Croma' },
+        { id: 'tatacliq', label: 'Tata CLiQ' },
+      ];
+    }
+    return [
+      { id: 'flipkart', label: 'Flipkart' },
+      { id: 'myntra', label: 'Myntra' },
+      { id: 'tatacliq', label: 'Tata CLiQ' },
+    ];
+  }
+
+  // 1. Auto-Affiliation Scanner (rewrites non-Amazon partner links to /out; keeps Amazon 100% direct)
+  function scanOutboundLinks(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var anchors = scope.querySelectorAll('a[href]');
+    var pageSlug = getPageSlug();
+
+    for (var i = 0; i < anchors.length; i++) {
+      var a = anchors[i];
+      if (a.dataset.bbMonetized === '1') continue;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('/') || href.startsWith('mailto:') || href.startsWith('javascript:')) {
+        continue;
+      }
+
+      // Ensure Amazon direct links always carry our direct tag
+      if (/amazon\.in/i.test(href) && !/[?&]tag=/.test(href)) {
+        try {
+          var amzU = new URL(href);
+          amzU.searchParams.set('tag', AMAZON_TAG);
+          if (!amzU.searchParams.get('ascsubtag')) {
+            amzU.searchParams.set('ascsubtag', 'bb-auto-' + pageSlug);
+          }
+          a.setAttribute('href', amzU.toString());
+          a.setAttribute('rel', 'sponsored noopener');
+          a.dataset.bbMonetized = '1';
+        } catch (_) {}
+        continue;
+      }
+
+      var partner = detectPartner(href);
+      if (partner) {
+        a.dataset.bbOriginalHref = href;
+        a.setAttribute('href', buildOutUrl(href, 'autopilot', 'auto-' + pageSlug + '-' + partner.id));
+        a.setAttribute('rel', 'sponsored noopener');
+        a.setAttribute('target', '_blank');
+        a.dataset.bbMonetized = '1';
+      }
+    }
+  }
+
+  // 2. Multi-Store Partner Bar (below Brand Loot Bar on Storefront / Category pages)
+  function injectPartnerStoreBar() {
+    if (document.getElementById('bbPartnerStoresStrip')) return;
+    if (/^\/(promote|admin|db-explorer|db|privacy|terms)/i.test(location.pathname)) return;
+
+    var anchorEl = document.querySelector('.bb-brand-loot-section');
+    if (!anchorEl || !anchorEl.parentNode) return;
+
+    var sec = document.createElement('section');
+    sec.id = 'bbPartnerStoresStrip';
+    sec.className = 'bb-partner-strip-section';
+    sec.setAttribute('aria-label', 'Compare & Shop Across Indian Partner Stores');
+
+    var linksHtml = PARTNER_STORES_BAR.map(function (s) {
+      var outHref = buildOutUrl(s.url, 'partner_bar', 'store-' + s.id);
+      return (
+        '<a href="' + outHref + '" target="_blank" rel="sponsored noopener" class="bb-partner-chip" data-bb-monetized="1" title="Shop live offers on ' + s.label + '">' +
+        '<span>' + s.icon + ' ' + s.label + '</span>' +
+        '</a>'
+      );
+    }).join('');
+
+    sec.innerHTML =
+      '<div class="bb-partner-strip-card">' +
+      '  <span class="bb-partner-strip-title">🌐 Multi-Store Deals:</span>' +
+      '  <div class="bb-partner-strip-links">' + linksHtml + '</div>' +
+      '</div>';
+
+    anchorEl.parentNode.insertBefore(sec, anchorEl.nextSibling);
+  }
+
+  // 3. Cross-Store Compare Chips on Deal Cards & /deal/*.html Detail Pages
+  function injectCompareRows(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var pageSlug = getPageSlug();
+
+    // 3a. Storefront Deal Cards
+    var cards = scope.querySelectorAll('.deal-card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.querySelector('.bb-compare-row')) continue;
+      var footer = card.querySelector('.card-footer');
+      var titleEl = card.querySelector('.card-title');
+      if (!footer || !titleEl) continue;
+
+      var query = extractShortQuery(titleEl.textContent || titleEl.getAttribute('title') || '');
+      if (!query) continue;
+
+      var asin = card.getAttribute('data-asin') || 'deal';
+      var stores = pickCompareStores(query);
+      var row = document.createElement('div');
+      row.className = 'bb-compare-row';
+      row.setAttribute('aria-label', 'Compare prices on other Indian stores');
+
+      var html = '<span class="bb-compare-label">Compare:</span>';
+      for (var s = 0; s < stores.length; s++) {
+        var st = stores[s];
+        var target = buildSearchTarget(st.id, query);
+        var href = buildOutUrl(target, 'compare_card', 'cmp-' + st.id + '-' + asin);
+        html +=
+          '<a href="' + href + '" target="_blank" rel="sponsored noopener" class="bb-compare-chip" data-bb-monetized="1" title="Check ' + st.label + ' price for ' + query.replace(/"/g, '') + '">' +
+          st.label + ' ↗</a>';
+      }
+      row.innerHTML = html;
+      footer.parentNode.insertBefore(row, footer.nextSibling);
+    }
+
+    // 3b. Dedicated /deal/*.html Product Detail Page
+    if (/^\/deal\//i.test(location.pathname) && !document.getElementById('bbDetailCompareBox')) {
+      var infoCol = document.querySelector('.product-info-col');
+      var h1 = infoCol ? infoCol.querySelector('h1') : null;
+      if (infoCol && h1) {
+        var detailQuery = extractShortQuery(h1.textContent || '');
+        if (detailQuery) {
+          var detailStores = pickCompareStores(detailQuery);
+          var box = document.createElement('div');
+          box.id = 'bbDetailCompareBox';
+          box.className = 'bb-detail-compare-box';
+          var chips = detailStores.map(function (st) {
+            var target = buildSearchTarget(st.id, detailQuery);
+            var href = buildOutUrl(target, 'compare_detail', 'cmp-' + st.id + '-' + pageSlug);
+            return '<a href="' + href + '" target="_blank" rel="sponsored noopener" class="bb-compare-chip" data-bb-monetized="1">Check on ' + st.label + ' ↗</a>';
+          }).join('');
+          box.innerHTML =
+            '<span class="bb-compare-label">Compare Price Across Stores:</span>' +
+            '<div class="bb-detail-compare-links">' + chips + '</div>';
+          infoCol.appendChild(box);
+        }
+      }
+    }
+  }
+
+  // 4. CueWords Contextual Auto-Linker (editorial paragraphs only, max 5 links per page)
+  function applyCueWords() {
+    if (/^\/(promote|admin|db-explorer|db)/i.test(location.pathname)) return;
+    if (document.body.dataset.bbCuewordsApplied === '1') return;
+    document.body.dataset.bbCuewordsApplied = '1';
+
+    var containers = document.querySelectorAll('.seo-content p, article.guide-content p, .guide-article p, .seo-text-block p');
+    if (!containers.length) return;
+
+    var usedTerms = {};
+    var linksInserted = 0;
+    var MAX_LINKS = 5;
+    var pageSlug = getPageSlug();
+
+    for (var i = 0; i < containers.length && linksInserted < MAX_LINKS; i++) {
+      var p = containers[i];
+      if (p.closest('a, button, header, nav, footer, .deal-card')) continue;
+
+      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+      var textNodes = [];
+      var node;
+      while ((node = walker.nextNode())) {
+        if (node.parentNode && !node.parentNode.closest('a, script, style, code')) {
+          textNodes.push(node);
+        }
+      }
+
+      for (var t = 0; t < textNodes.length && linksInserted < MAX_LINKS; t++) {
+        var tn = textNodes[t];
+        var val = tn.nodeValue;
+        if (!val || val.trim().length < 4) continue;
+
+        for (var c = 0; c < CUEWORDS.length && linksInserted < MAX_LINKS; c++) {
+          var cw = CUEWORDS[c];
+          if (usedTerms[cw.term]) continue;
+          var rx = new RegExp('\\b(' + cw.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'i');
+          var m = val.match(rx);
+          if (!m) continue;
+
+          var idx = m.index;
+          var matchedText = m[1];
+          var before = document.createTextNode(val.slice(0, idx));
+          var after = document.createTextNode(val.slice(idx + matchedText.length));
+          var link = document.createElement('a');
+          link.className = 'bb-cueword-link';
+          link.textContent = matchedText;
+          link.target = '_blank';
+          link.rel = 'sponsored noopener';
+          link.dataset.bbMonetized = '1';
+          link.title = 'Shop verified ' + cw.term + ' deals';
+          link.href =
+            cw.store === 'amazon'
+              ? cw.url
+              : buildOutUrl(cw.url, 'cuewords', 'cw-' + pageSlug + '-' + cw.store);
+
+          var frag = document.createDocumentFragment();
+          frag.appendChild(before);
+          frag.appendChild(link);
+          frag.appendChild(after);
+          tn.parentNode.replaceChild(frag, tn);
+
+          usedTerms[cw.term] = true;
+          linksInserted++;
+          break;
+        }
+      }
+    }
+  }
+
+  function runAll() {
+    if (!document.body) return;
+    injectPartnerStoreBar();
+    scanOutboundLinks(document);
+    injectCompareRows(document);
+    applyCueWords();
+
+    // Watch dynamic deal re-renders (#dealsGrid, #instantSearchPanel, #bazaroAiMessages)
+    var watchIds = ['dealsGrid', 'olderDealsGrid', 'instantSearchPanel', 'bazaroAiMessages'];
+    var observer = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var target = mutations[i].target;
+        if (target && target.nodeType === 1) {
+          scanOutboundLinks(target);
+          injectCompareRows(target);
+        }
+      }
+    });
+    for (var j = 0; j < watchIds.length; j++) {
+      var el = document.getElementById(watchIds[j]);
+      if (el) observer.observe(el, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runAll);
+  } else {
+    runAll();
+  }
+})();

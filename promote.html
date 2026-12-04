@@ -706,7 +706,10 @@
             <input type="number" id="earnAmountInput" placeholder="₹ Amount" min="1" step="1" required>
             <select id="earnSourceInput">
               <option value="Amazon Associates">Amazon Associates</option>
+              <option value="Cuelinks (Multi-Store)">Cuelinks (Multi-Store)</option>
               <option value="Flipkart / Direct">Flipkart / Direct</option>
+              <option value="Myntra / AJIO / Nykaa">Myntra / AJIO / Nykaa</option>
+              <option value="EarnKaro">EarnKaro</option>
               <option value="Sponsored / Bonus">Sponsored / Bonus</option>
             </select>
             <input type="date" id="earnDateInput">
@@ -802,6 +805,35 @@
         <pre id="stackDispatchOutput" class="pack-preview" style="display:none;margin-top:12px;"></pre>
       </div>
 
+      <!-- Multi-Affiliate Network Connectors (Cuelinks / EarnKaro / Flipkart Direct / Admitad) -->
+      <div class="admin-panel" id="multiAffiliateNetworksPanel" style="margin-bottom:22px;border-color:#22c55e;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <h3 style="margin:0;">🌐 Multi-Affiliate Networks (Amazon Direct 100% + Cuelinks / EarnKaro / Flipkart / Admitad)</h3>
+          <div id="multiAffiliateStatusBadges" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <p class="note" style="font-size:0.82rem;margin:0 0 12px;">
+          Amazon India always stays <strong>100% direct</strong> (zero revenue split). Add your <strong>Cuelinks Publisher ID</strong> (<code>CUELINKS_PUB_ID</code>) to instantly monetize Flipkart, Myntra, AJIO, Nykaa, Croma, Tata CLiQ, Meesho, Mamaearth &amp; 1,000+ Indian stores across the entire site.
+        </p>
+        <form id="multiAffiliateConfigForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;">
+          <label>Cuelinks Publisher ID (CID)
+            <input type="text" id="cfgCuelinksId" placeholder="e.g. 123456" autocomplete="off">
+          </label>
+          <label>Flipkart Direct Affiliate ID
+            <input type="text" id="cfgFlipkartId" placeholder="Optional direct affid" autocomplete="off">
+          </label>
+          <label>EarnKaro Partner ID
+            <input type="text" id="cfgEarnkaroId" placeholder="Optional fallback PID" autocomplete="off">
+          </label>
+          <label>Admitad Campaign ID
+            <input type="text" id="cfgAdmitadId" placeholder="Optional fallback ID" autocomplete="off">
+          </label>
+          <button type="submit" id="btnSaveAffiliateNetworks" class="post-green" style="min-height:42px;">
+            💾 Save Network IDs
+          </button>
+        </form>
+        <p id="multiAffiliateSaveFeedback" class="note" style="font-size:0.81rem;margin:8px 0 0;display:none;"></p>
+      </div>
+
       <!-- OpenSEO & EveryApp Organic Growth Engine (/api/seo/growth) -->
       <div class="admin-panel" id="openSeoGrowthPanel" style="margin-bottom:22px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
@@ -852,6 +884,78 @@
             <div id="promoteSeoGapsList" style="font-size:0.81rem;color:#a39888;">Scanning catalog brands &amp; guides…</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Universal Multi-Store Link Kit (Cuelinks-Class Deep-Link & Sub-ID Generator) -->
+    <section class="pack-box" id="universalLinkKitSection" style="border-color:rgba(56,189,248,0.45);margin-bottom:20px;" aria-label="Universal Multi-Store Link Kit">
+      <div class="pack-header" style="margin-bottom:12px;">
+        <div>
+          <span class="kicker" style="color:#38bdf8;">🔗 UNIVERSAL MULTI-STORE LINK KIT</span>
+          <h2 style="margin-top:2px;">Convert Any Indian Store URL into a Monetized Affiliate Link</h2>
+          <p class="note" style="font-size:0.84rem;">
+            Paste any product link from <strong>Amazon, Flipkart, Myntra, AJIO, Nykaa, Croma, Tata CLiQ, Meesho, boAt, Mamaearth</strong>. Amazon stays 100% direct; all other stores auto-route via Cuelinks / EarnKaro / Direct with Sub-ID tracking.
+          </p>
+        </div>
+        <div id="linkKitNetworkSummary" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+
+      <form id="linkKitForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;">
+        <label style="grid-column:1 / -1;">Product or Offer URL (Amazon / Flipkart / Myntra / AJIO / Nykaa / Croma / Tata CLiQ)
+          <input type="url" id="lkUrlInput" placeholder="https://www.myntra.com/... or https://www.flipkart.com/... or https://www.amazon.in/dp/..." required>
+        </label>
+        <label>Channel (SubID 1)
+          <select id="lkChannelInput">
+            <option value="whatsapp">WhatsApp</option>
+            <option value="telegram">Telegram</option>
+            <option value="instagram">Instagram / Reels</option>
+            <option value="youtube">YouTube</option>
+            <option value="x">X / Twitter</option>
+            <option value="web">Website / Guide</option>
+          </select>
+        </label>
+        <label>Campaign SubID (Optional)
+          <input type="text" id="lkSubidInput" placeholder="e.g. festive-shoes" maxlength="40">
+        </label>
+        <label>Deal Title (Optional)
+          <input type="text" id="lkTitleInput" placeholder="e.g. Puma Running Shoes" maxlength="120">
+        </label>
+        <label>Deal Price ₹ (Optional)
+          <input type="number" id="lkPriceInput" placeholder="1499" min="1">
+        </label>
+        <label>MRP ₹ (Optional)
+          <input type="number" id="lkMrpInput" placeholder="4999" min="1">
+        </label>
+        <button type="submit" id="btnGenerateLinkKit" class="post" style="min-height:42px;">
+          ⚡ Generate Affiliate Link
+        </button>
+      </form>
+
+      <p id="lkFeedback" class="note" style="font-size:0.82rem;margin:10px 0 0;display:none;"></p>
+
+      <div id="lkResultBox" style="display:none;margin-top:14px;padding:14px;border-radius:10px;background:#0e0d0b;border:1px solid #3a342c;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <div id="lkDetectedStore" style="font-weight:700;color:#f4efe6;"></div>
+          <div id="lkNetworkBadge"></div>
+        </div>
+        <div style="display:grid;gap:8px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <strong style="font-size:0.78rem;color:#a39888;min-width:130px;">Tracked Short Link:</strong>
+            <code id="lkShortUrlOut" style="flex:1;word-break:break-all;font-size:0.8rem;color:#38bdf8;"></code>
+            <button type="button" class="btn-mini btn-mini-wa" id="btnCopyLkShort">📋 Copy Tracked</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <strong style="font-size:0.78rem;color:#a39888;min-width:130px;">Direct Affiliate URL:</strong>
+            <code id="lkDirectUrlOut" style="flex:1;word-break:break-all;font-size:0.76rem;color:#4ade80;"></code>
+            <button type="button" class="btn-mini ghost" id="btnCopyLkDirect">📋 Copy Direct</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <button type="button" class="post-green" id="btnCopyLkWa" style="min-height:36px;font-size:0.82rem;">📋 Copy WhatsApp Post</button>
+          <a id="btnOpenLkWa" href="#" target="_blank" rel="noopener noreferrer" class="nav-btn" style="padding:7px 12px;font-size:0.82rem;">💬 Open WhatsApp ↗</a>
+          <button type="button" class="post" id="btnCopyLkTg" style="min-height:36px;font-size:0.82rem;">📋 Copy Telegram Post</button>
+        </div>
+        <pre id="lkSnippetPreview" class="pack-preview" style="margin:0;"></pre>
       </div>
     </section>
 
@@ -1574,6 +1678,7 @@
       renderAdminMetricsSection(data);
       loadDispatchStackStatus();
       loadPromoteSeoGrowth();
+      loadAdminAffiliateNetworks();
       if (allDeals.length) {
         populateDealSelectAndTable();
       }
@@ -2638,7 +2743,182 @@
 
     const verdictWeight = { frontpage: 4, test: 3, hold: 2, kill: 1 };
 
+    // ── Universal Multi-Store Link Kit & Multi-Affiliate Network Manager ──
+    let lastLinkKitResult = null;
+
+    function renderNetworkStatusPills(containerId, networks) {
+      const box = document.getElementById(containerId);
+      if (!box || !networks) return;
+      const pill = (label, active, clsActive, clsOff) =>
+        `<span class="ep-status-badge ${active ? clsActive : clsOff}">${esc(label)}</span>`;
+      box.innerHTML = [
+        pill("Amazon Direct · 100%", true, "ep-status-ahead", "ep-status-day_one"),
+        pill(networks.cuelinks?.active ? "Cuelinks · Live" : "Cuelinks · Add ID", Boolean(networks.cuelinks?.active), "ep-status-ahead", "ep-status-on_track"),
+        pill(networks.flipkart_direct?.active ? "Flipkart Direct" : "Flipkart · Aggregator", Boolean(networks.flipkart_direct?.active), "ep-status-ahead", "ep-status-day_one"),
+        pill(networks.earnkaro?.active ? "EarnKaro · Live" : "EarnKaro · Optional", Boolean(networks.earnkaro?.active), "ep-status-ahead", "ep-status-day_one"),
+      ].join("");
+    }
+
+    async function loadPublicLinkKitStatus() {
+      try {
+        const res = await fetch(apiUrl("/api/link-kit"));
+        if (!res.ok) return;
+        const data = await parseJsonSafe(res);
+        if (data.ok && data.networks) {
+          renderNetworkStatusPills("linkKitNetworkSummary", data.networks);
+        }
+      } catch (_) {}
+    }
+
+    async function loadAdminAffiliateNetworks() {
+      if (!adminToken) return;
+      try {
+        const res = await fetch(apiUrl("/api/link-kit?action=admin_networks"), {
+          headers: { Authorization: "Bearer " + adminToken }
+        });
+        if (!res.ok) return;
+        const data = await parseJsonSafe(res);
+        if (!data.ok) return;
+        renderNetworkStatusPills("multiAffiliateStatusBadges", data.networks);
+        renderNetworkStatusPills("linkKitNetworkSummary", data.networks);
+        const cfg = data.configured || {};
+        const setInput = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val && !String(val).startsWith("(from ")) el.value = val;
+          else if (el && val && String(val).startsWith("(from ")) el.placeholder = val;
+        };
+        setInput("cfgCuelinksId", cfg.cuelinksPubId);
+        setInput("cfgFlipkartId", cfg.flipkartAffId);
+        setInput("cfgEarnkaroId", cfg.earnkaroId);
+        setInput("cfgAdmitadId", cfg.admitadId);
+      } catch (_) {}
+    }
+
+    const multiAffForm = document.getElementById("multiAffiliateConfigForm");
+    if (multiAffForm) {
+      multiAffForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!adminToken) return;
+        const fb = document.getElementById("multiAffiliateSaveFeedback");
+        const btn = document.getElementById("btnSaveAffiliateNetworks");
+        btn.disabled = true;
+        btn.textContent = "Saving…";
+        try {
+          const res = await fetch(apiUrl("/api/link-kit"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+            body: JSON.stringify({
+              action: "save_networks",
+              cuelinksPubId: document.getElementById("cfgCuelinksId").value.trim(),
+              flipkartAffId: document.getElementById("cfgFlipkartId").value.trim(),
+              earnkaroId: document.getElementById("cfgEarnkaroId").value.trim(),
+              admitadId: document.getElementById("cfgAdmitadId").value.trim(),
+            }),
+          });
+          if (res.status === 401) return lockAdminSession();
+          const data = await parseJsonSafe(res);
+          if (data.ok) {
+            renderNetworkStatusPills("multiAffiliateStatusBadges", data.networks);
+            renderNetworkStatusPills("linkKitNetworkSummary", data.networks);
+            fb.textContent = "✅ " + (data.message || "Saved!");
+            fb.style.color = "#4ade80";
+            fb.style.display = "block";
+          } else {
+            fb.textContent = "⚠️ " + (data.error || "Could not save network IDs.");
+            fb.style.color = "#fca5a5";
+            fb.style.display = "block";
+          }
+        } catch (err) {
+          fb.textContent = "⚠️ Network error saving IDs: " + err.message;
+          fb.style.color = "#fca5a5";
+          fb.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "💾 Save Network IDs";
+        }
+      });
+    }
+
+    const linkKitForm = document.getElementById("linkKitForm");
+    if (linkKitForm) {
+      linkKitForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const urlVal = document.getElementById("lkUrlInput").value.trim();
+        const fb = document.getElementById("lkFeedback");
+        const box = document.getElementById("lkResultBox");
+        const btn = document.getElementById("btnGenerateLinkKit");
+        if (!urlVal) return;
+
+        btn.disabled = true;
+        btn.textContent = "Generating…";
+        fb.style.display = "none";
+        try {
+          const res = await fetch(apiUrl("/api/link-kit"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "generate",
+              url: urlVal,
+              channel: document.getElementById("lkChannelInput").value,
+              subid: document.getElementById("lkSubidInput").value.trim(),
+              title: document.getElementById("lkTitleInput").value.trim(),
+              price: document.getElementById("lkPriceInput").value.trim(),
+              mrp: document.getElementById("lkMrpInput").value.trim(),
+            }),
+          });
+          const data = await parseJsonSafe(res);
+          if (!res.ok || !data.ok) {
+            box.style.display = "none";
+            fb.textContent = "⚠️ " + (data.error || "Could not generate link for this URL.");
+            fb.style.color = "#fca5a5";
+            fb.style.display = "block";
+            return;
+          }
+          lastLinkKitResult = data;
+          const m = data.merchant || {};
+          document.getElementById("lkDetectedStore").textContent =
+            `${m.icon || "🛒"} ${m.name || "Store"} · Est. Commission: ${m.commissionRange || "Standard"}`;
+          document.getElementById("lkNetworkBadge").innerHTML =
+            `<span class="ep-status-badge ${data.monetized ? "ep-status-ahead" : "ep-status-on_track"}">${esc(data.networkLabel || data.network)}</span>`;
+          document.getElementById("lkShortUrlOut").textContent = data.shortTrackUrl;
+          document.getElementById("lkDirectUrlOut").textContent = data.monetizedUrl;
+          document.getElementById("lkSnippetPreview").textContent = data.snippets?.whatsapp || "";
+          document.getElementById("btnOpenLkWa").href =
+            "https://api.whatsapp.com/send?text=" + encodeURIComponent(data.snippets?.whatsapp || data.shortTrackUrl);
+          box.style.display = "block";
+          if (!data.monetized) {
+            fb.textContent = "ℹ️ Store detected & tracked! Sign in as Admin above and add your CUELINKS_PUB_ID (or EARNKARO_ID) so this store earns commission automatically.";
+            fb.style.color = "#fde047";
+            fb.style.display = "block";
+          }
+        } catch (err) {
+          fb.textContent = "⚠️ Error reaching /api/link-kit: " + err.message;
+          fb.style.color = "#fca5a5";
+          fb.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "⚡ Generate Affiliate Link";
+        }
+      });
+
+      const wireCopy = (btnId, getter, label) => {
+        const el = document.getElementById(btnId);
+        if (!el) return;
+        el.addEventListener("click", async () => {
+          if (!lastLinkKitResult) return;
+          const ok = await copyTextToClipboard(getter(lastLinkKitResult));
+          el.textContent = ok ? "✅ Copied!" : "⚠️ Copy failed";
+          setTimeout(() => { el.textContent = label; }, 1800);
+        });
+      };
+      wireCopy("btnCopyLkShort", (r) => r.shortTrackUrl, "📋 Copy Tracked");
+      wireCopy("btnCopyLkDirect", (r) => r.monetizedUrl, "📋 Copy Direct");
+      wireCopy("btnCopyLkWa", (r) => r.snippets?.whatsapp || r.shortTrackUrl, "📋 Copy WhatsApp Post");
+      wireCopy("btnCopyLkTg", (r) => r.snippets?.telegram || r.shortTrackUrl, "📋 Copy Telegram Post");
+    }
+
     checkAdminStatus();
+    loadPublicLinkKitStatus();
 
     fetch("/data/live_deals.json")
       .then((r) => { if (!r.ok) throw new Error("deals file missing"); return r.json(); })

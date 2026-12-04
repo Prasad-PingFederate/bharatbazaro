@@ -1,5 +1,17 @@
 [
   {
+    "asin": "STORE_FLIPKART",
+    "subtag": "t1",
+    "channel": "verify",
+    "action": "out_flipkart_unconfigured",
+    "affiliate_tag": "unconfigured",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "",
+    "timestamp": "2026-12-03T20:22:59.981Z",
+    "created_at": 1796329379
+  },
+  {
     "asin": "B09K7RLCPL",
     "subtag": "bb-web",
     "channel": "web",

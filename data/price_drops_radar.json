@@ -1,9 +1,25 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-05T07:31:09.732858+00:00",
+  "updated_at": "2026-12-05T13:27:06.730217+00:00",
   "tracked_asins": 190,
-  "drops_detected": 18,
+  "drops_detected": 19,
   "drops": [
+    {
+      "asin": "B0FTZ1LRDV",
+      "title": "Parachute Advansed 30 days Pro hair Growth Serum | Starts Working From Roots in 14 Days| W",
+      "category": "Personal Care & Grocery",
+      "current_price": 149,
+      "previous_price": 354,
+      "tracked_median": 374,
+      "tracked_min": 149,
+      "mrp": 525,
+      "drop_vs_tracked_pct": 60,
+      "discount_pct": 72,
+      "is_all_time_low": true,
+      "tracked_days": 4,
+      "affiliate_url": "https://www.amazon.in/dp/B0FTZ1LRDV?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-05T13:27:06.730175+00:00"
+    },
     {
       "asin": "B08QN8JKPL",
       "title": "Crackles Stylish Embossed Space Themed Water Jelly Large Capacity Hardtop Pencil Case Orga",
@@ -18,7 +34,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B08QN8JKPL?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732833+00:00"
+      "detected_at": "2026-12-05T13:27:06.730192+00:00"
     },
     {
       "asin": "B0HCTZN41N",
@@ -34,7 +50,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0HCTZN41N?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732825+00:00"
+      "detected_at": "2026-12-05T13:27:06.730185+00:00"
     },
     {
       "asin": "B0H99FDYF1",
@@ -50,7 +66,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732804+00:00"
+      "detected_at": "2026-12-05T13:27:06.730162+00:00"
     },
     {
       "asin": "B0HFN5PGJZ",
@@ -66,7 +82,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0HFN5PGJZ?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732778+00:00"
+      "detected_at": "2026-12-05T13:27:06.730114+00:00"
     },
     {
       "asin": "B0C9M9K6LD",
@@ -82,7 +98,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732820+00:00"
+      "detected_at": "2026-12-05T13:27:06.730181+00:00"
     },
     {
       "asin": "B0FDKJB556",
@@ -98,7 +114,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0FDKJB556?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732763+00:00"
+      "detected_at": "2026-12-05T13:27:06.730101+00:00"
     },
     {
       "asin": "B0BGT9TWL6",
@@ -114,7 +130,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0BGT9TWL6?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732840+00:00"
+      "detected_at": "2026-12-05T13:27:06.730200+00:00"
     },
     {
       "asin": "B0D3596YR4",
@@ -130,7 +146,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0D3596YR4?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732844+00:00"
+      "detected_at": "2026-12-05T13:27:06.730203+00:00"
     },
     {
       "asin": "B0D4QWY4S4",
@@ -146,7 +162,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732798+00:00"
+      "detected_at": "2026-12-05T13:27:06.730135+00:00"
     },
     {
       "asin": "B0GWMLDVJF",
@@ -162,7 +178,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0GWMLDVJF?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732789+00:00"
+      "detected_at": "2026-12-05T13:27:06.730126+00:00"
     },
     {
       "asin": "B0G82MJ5J8",
@@ -178,7 +194,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0G82MJ5J8?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732793+00:00"
+      "detected_at": "2026-12-05T13:27:06.730130+00:00"
     },
     {
       "asin": "B0G25VSS17",
@@ -194,7 +210,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0G25VSS17?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732811+00:00"
+      "detected_at": "2026-12-05T13:27:06.730168+00:00"
     },
     {
       "asin": "B0FCLPQG26",
@@ -210,7 +226,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0FCLPQG26?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732847+00:00"
+      "detected_at": "2026-12-05T13:27:06.730206+00:00"
     },
     {
       "asin": "B0B2K2CZC7",
@@ -226,7 +242,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0B2K2CZC7?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732785+00:00"
+      "detected_at": "2026-12-05T13:27:06.730119+00:00"
     },
     {
       "asin": "B0DTJ1W6PN",
@@ -242,7 +258,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0DTJ1W6PN?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732829+00:00"
+      "detected_at": "2026-12-05T13:27:06.730189+00:00"
     },
     {
       "asin": "B0FN4K4MPY",
@@ -258,7 +274,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0FN4K4MPY?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732836+00:00"
+      "detected_at": "2026-12-05T13:27:06.730195+00:00"
     },
     {
       "asin": "B097MSYT4J",
@@ -274,7 +290,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B097MSYT4J?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732814+00:00"
+      "detected_at": "2026-12-05T13:27:06.730172+00:00"
     },
     {
       "asin": "B0HBCC9PB1",
@@ -290,7 +306,7 @@
       "is_all_time_low": true,
       "tracked_days": 4,
       "affiliate_url": "https://www.amazon.in/dp/B0HBCC9PB1?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-05T07:31:09.732808+00:00"
+      "detected_at": "2026-12-05T13:27:06.730165+00:00"
     }
   ]
 }

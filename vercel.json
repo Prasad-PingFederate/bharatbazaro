@@ -13,6 +13,7 @@
   },
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/promote", "permanent": false },
+    { "source": "/deals/today", "destination": "/deals", "permanent": false },
     { "source": "/mobiles.html", "destination": "/home", "permanent": true },
     { "source": "/mobiles", "destination": "/home", "permanent": true }
   ],

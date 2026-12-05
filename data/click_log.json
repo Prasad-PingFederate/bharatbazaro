@@ -1,5 +1,53 @@
 [
   {
+    "asin": "B08THV7ZKD",
+    "subtag": "bb-web",
+    "channel": "web",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "mobile",
+    "referrer": "",
+    "timestamp": "2026-12-05T01:16:26.832Z",
+    "created_at": 1796433386
+  },
+  {
+    "asin": "B09K7RLCPL",
+    "subtag": "bb-telegram",
+    "channel": "telegram",
+    "action": "redirect_shortlink",
+    "affiliate_tag": "amazonoffers0ca-21",
+    "price": 0,
+    "device": "mobile",
+    "referrer": "",
+    "timestamp": "2026-12-05T01:16:26.828Z",
+    "created_at": 1796433386
+  },
+  {
+    "asin": "B0NEWASIN9",
+    "subtag": "wa-test",
+    "channel": "whatsapp",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "mobile",
+    "referrer": "",
+    "timestamp": "2026-12-05T01:16:26.822Z",
+    "created_at": 1796433386
+  },
+  {
+    "asin": "B0NEWASIN9",
+    "subtag": "wa-test",
+    "channel": "whatsapp",
+    "action": "redirect_go",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "mobile",
+    "referrer": "",
+    "timestamp": "2026-12-05T01:16:13.896Z",
+    "created_at": 1796433373
+  },
+  {
     "asin": "STORE_FLIPKART",
     "subtag": "t1",
     "channel": "verify",

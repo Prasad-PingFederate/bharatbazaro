@@ -8,29 +8,41 @@
   'use strict';
 
   const BB_TAG = 'dammaiprasad-21';
+  const ALLOWED_TAGS = new Set(['dammaiprasad-21', 'amazonoffers0ca-21']);
+
+  function extractAllowedTag(rawUrl) {
+    try {
+      const u = new URL(String(rawUrl || ''));
+      const t = u.searchParams.get('tag');
+      if (t && ALLOWED_TAGS.has(t)) return t;
+    } catch (_) {}
+    return BB_TAG;
+  }
 
   function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-coupon') {
-    if (!urlOrAsin) return `https://www.amazon.in/?tag=${BB_TAG}&ascsubtag=${subtag}`;
+    if (!urlOrAsin) return `https://www.amazon.in/?tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     const raw = String(urlOrAsin).trim();
+    const activeTag = extractAllowedTag(raw);
     const exactAsin = raw.match(/^[A-Z0-9]{10}$/i);
     const pathAsin = raw.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/)([A-Z0-9]{10})/i);
     const asin = exactAsin ? exactAsin[0].toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
     if (asin) {
-      return `https://www.amazon.in/dp/${asin}?tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+      return `https://www.amazon.in/dp/${asin}?tag=${activeTag}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     }
     try {
       const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
       ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach(p => u.searchParams.delete(p));
-      u.searchParams.set('tag', BB_TAG);
+      u.searchParams.set('tag', activeTag);
+      u.searchParams.set('linkCode', 'll1');
       u.searchParams.set('ascsubtag', subtag);
       return u.toString();
     } catch {
-      return `https://www.amazon.in/?tag=${BB_TAG}&ascsubtag=${subtag}`;
+      return `https://www.amazon.in/?tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     }
   }
 
-  // 1. Toast Notification Manager
-  function showToast(message, type = 'success') {
+  // 1. Toast Notification Manager (safe DOM text construction)
+  function showToast(message, codeHighlight = '', type = 'success') {
     let container = document.getElementById('bbToastContainer');
     if (!container) {
       container = document.createElement('div');
@@ -42,7 +54,20 @@
     const toast = document.createElement('div');
     toast.className = `bb-toast bb-toast-${type}`;
     toast.style.cssText = 'background:linear-gradient(135deg,#064e3b,#065f46);color:#f0fdf4;border:1px solid #10b981;border-radius:10px;padding:12px 18px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.5);display:flex;align-items:center;gap:8px;pointer-events:auto;animation:bbToastSlideIn 0.25s ease-out;';
-    toast.innerHTML = `<span>✂️</span> <span>${message}</span>`;
+    const iconSpan = document.createElement('span');
+    iconSpan.textContent = '✂️';
+    const textSpan = document.createElement('span');
+    if (codeHighlight) {
+      textSpan.appendChild(document.createTextNode('Code '));
+      const b = document.createElement('b');
+      b.textContent = codeHighlight;
+      textSpan.appendChild(b);
+      textSpan.appendChild(document.createTextNode(' copied! Opening store...'));
+    } else {
+      textSpan.textContent = String(message || '');
+    }
+    toast.appendChild(iconSpan);
+    toast.appendChild(textSpan);
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -64,9 +89,9 @@
     const cleanCode = String(code).trim();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(cleanCode).then(() => {
-        showToast(`Code <b>${cleanCode}</b> copied! Opening store...`);
+        showToast('', cleanCode);
       }).catch(() => {
-        showToast(`Opening store with coupon...`);
+        showToast('Opening store with coupon...');
       });
     } else {
       // Fallback execCommand
@@ -79,9 +104,9 @@
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        showToast(`Code <b>${cleanCode}</b> copied! Opening store...`);
+        showToast('', cleanCode);
       } catch (e) {
-        showToast(`Opening store...`);
+        showToast('Opening store...');
       }
     }
 

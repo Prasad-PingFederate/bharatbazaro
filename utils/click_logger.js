@@ -44,6 +44,22 @@ export function isVerifiedLiveAsin(asin) {
   return set.has(clean);
 }
 
+const TMP_CLICK_LOG_PATH = '/tmp/bharatbazaro_click_log.json';
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+function isWritablePath(filePath) {
+  try {
+    if (fs.existsSync(filePath)) {
+      fs.accessSync(filePath, fs.constants.W_OK);
+      return true;
+    }
+    fs.accessSync(path.dirname(filePath), fs.constants.W_OK);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 export function recordAffiliateClick({
   asin = '',
   subtag = 'bb-general',
@@ -64,12 +80,13 @@ export function recordAffiliateClick({
   const createdAt = Math.floor(Date.now() / 1000);
   const isoTs = new Date().toISOString();
 
-  // 1. Append to data/click_log.json (keep latest 500 events)
+  // 1. Append to data/click_log.json (or /tmp fallback on read-only serverless fs)
+  const targetLogPath = !IS_SERVERLESS && isWritablePath(CLICK_LOG_PATH) ? CLICK_LOG_PATH : TMP_CLICK_LOG_PATH;
   try {
     let entries = [];
-    if (fs.existsSync(CLICK_LOG_PATH)) {
+    if (fs.existsSync(targetLogPath)) {
       try {
-        entries = JSON.parse(fs.readFileSync(CLICK_LOG_PATH, 'utf-8'));
+        entries = JSON.parse(fs.readFileSync(targetLogPath, 'utf-8'));
         if (!Array.isArray(entries)) entries = [];
       } catch (_) {
         entries = [];
@@ -88,11 +105,11 @@ export function recordAffiliateClick({
       created_at: createdAt,
     });
     if (entries.length > 500) entries.length = 500;
-    fs.writeFileSync(CLICK_LOG_PATH, JSON.stringify(entries, null, 2), 'utf-8');
+    fs.writeFileSync(targetLogPath, JSON.stringify(entries, null, 2), 'utf-8');
   } catch (_) {}
 
-  // 2. Async insert into SQLite data/state.sqlite3 -> click_telemetry
-  if (fs.existsSync(STATE_DB_PATH)) {
+  // 2. Async insert into SQLite data/state.sqlite3 -> click_telemetry (local/serverful only)
+  if (!IS_SERVERLESS && fs.existsSync(STATE_DB_PATH) && isWritablePath(STATE_DB_PATH)) {
     const pyScript = `
 import sqlite3, sys
 db_path, asin, channel, subtag, device, referrer, ts, tag = sys.argv[1:9]

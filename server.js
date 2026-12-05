@@ -107,10 +107,31 @@ app.get(['/db-explorer', '/db-explorer.html', '/admin/db', '/db'], (_req, res) =
   res.sendFile(path.join(ROOT_DIR, 'db-explorer.html'));
 });
 
-app.get(['/deal/:asin.html', '/deal/:asin'], (req, res, next) => {
+app.get('/deals/today', (_req, res) => {
+  try {
+    const dealsDir = path.join(ROOT_DIR, 'deals');
+    if (fs.existsSync(dealsDir)) {
+      const files = fs
+        .readdirSync(dealsDir)
+        .filter((f) => /^\d{4}-\d{2}-\d{2}\.html$/.test(f))
+        .sort()
+        .reverse();
+      if (files.length > 0) {
+        return res.redirect(302, `/deals/${files[0]}`);
+      }
+    }
+  } catch (_) {}
+  return res.redirect(302, '/deals.html');
+});
+
+app.get(['/deal/:asin.html', '/deal/:asin'], (req, res) => {
   const rawAsin = String(req.params.asin || '').replace(/\.html$/i, '').trim().toUpperCase();
-  const dealFile = path.join(ROOT_DIR, 'deal', `${rawAsin}.html`);
-  if (fs.existsSync(dealFile)) {
+  if (!/^[A-Z0-9]{10}$/.test(rawAsin)) {
+    return res.redirect(302, '/#dealsSection');
+  }
+  const dealDir = path.resolve(ROOT_DIR, 'deal');
+  const dealFile = path.resolve(dealDir, `${rawAsin}.html`);
+  if (dealFile.startsWith(dealDir + path.sep) && fs.existsSync(dealFile)) {
     return res.sendFile(dealFile);
   }
   // Recover traffic from old purged/unverified ASIN links instead of 404

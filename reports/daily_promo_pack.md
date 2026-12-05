@@ -1,34 +1,34 @@
-# Daily Viral Social Media Promo Pack — 03 Dec 2026
+# Daily Viral Social Media Promo Pack — 05 Dec 2026
 
 ## 1. 📲 WhatsApp & Telegram Channel Broadcast
 ```text
-🚨 *TOP AMAZON INDIA LOOT DEALS (03 Dec 2026)* 🚨
+🚨 *TOP AMAZON INDIA LOOT DEALS (05 Dec 2026)* 🚨
 ⚡ *Verified Price Drops & Hidden Coupons by BharatBazaro Radar*
 
-1️⃣ *Faber 3in1 Chimney with Air purifier & Fan,60 cm,1095 m³/hr *
-💰 Deal Price: *₹999* (99% OFF | MRP: ~₹80,500~)
-👉 Full price history: https://bharatbazaro.com/deal/B08THV7ZKD.html
-🛒 Buy on Amazon: https://www.amazon.in/dp/B08THV7ZKD?tag=dammaiprasad-21&linkCode=ll1
+1️⃣ *Hikvision Car Dash Camera K5|2K Dual Channel|3 Inch Touch Sc*
+💰 Deal Price: *₹2,930* (91% OFF | MRP: ~₹32,172~)
+👉 Full price history: https://bharatbazaro.com/deal/B0BGT9TWL6.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0BGT9TWL6?tag=dammaiprasad-21&linkCode=ll1
 
-2️⃣ *Xiaomi (108 cm) 43 inch FX 4K QD-Mini LED Smart | Full Array*
-💰 Deal Price: *₹999* (98% OFF | MRP: ~₹49,998~)
-👉 Full price history: https://bharatbazaro.com/deal/B0H2BYVZWM.html
-🛒 Buy on Amazon: https://www.amazon.in/dp/B0H2BYVZWM?tag=dammaiprasad-21&linkCode=ll1
+2️⃣ *SLEEP REVOLUTION: CareFoam Orthopedic Pillow!*
+💰 Deal Price: *₹499* (91% OFF | MRP: ~₹5,367~)
+👉 Full price history: https://bharatbazaro.com/deal/B0D4QWY4S4.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1
 
-3️⃣ *Acer Chromebook, Intel Celeron- N4500 Processor, 4GB LPDDR4 *
-💰 Deal Price: *₹999* (97% OFF | MRP: ~₹35,167~)
-👉 Full price history: https://bharatbazaro.com/deal/B0H6MJBCHN.html
-🛒 Buy on Amazon: https://www.amazon.in/dp/B0H6MJBCHN?tag=dammaiprasad-21&linkCode=ll1
+3️⃣ *Fire-Boltt Ninja X Ring Smart Watch with 1.96” Large Display*
+💰 Deal Price: *₹999* (90% OFF | MRP: ~₹9,990~)
+👉 Full price history: https://bharatbazaro.com/deal/B0G61JSXWJ.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0G61JSXWJ?tag=dammaiprasad-21&linkCode=ll1
 
-4️⃣ *Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS Controller*
-💰 Deal Price: *₹999* (96% OFF | MRP: ~₹25,491~)
-👉 Full price history: https://bharatbazaro.com/deal/B098ZPRGGZ.html
-🛒 Buy on Amazon: https://www.amazon.in/dp/B098ZPRGGZ?tag=dammaiprasad-21&linkCode=ll1
+4️⃣ *TEAKWOOD LEATHERS Unisex 8 Wheels Trolley Bag, Hard Cabin wi*
+💰 Deal Price: *₹859* (90% OFF | MRP: ~₹8,590~)
+👉 Full price history: https://bharatbazaro.com/deal/B0D2TVS3M3.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0D2TVS3M3?tag=dammaiprasad-21&linkCode=ll1
 
-5️⃣ *LG 27GS60QC 68.4cm (27 Inch) Ultragear Curved (1000R) QHD (2*
-💰 Deal Price: *₹999* (95% OFF | MRP: ~₹21,153~)
-👉 Full price history: https://bharatbazaro.com/deal/B0DMS8VK96.html
-🛒 Buy on Amazon: https://www.amazon.in/dp/B0DMS8VK96?tag=dammaiprasad-21&linkCode=ll1
+5️⃣ *Caprese Maree Sling Small Bag for Women|Adjustable Strap for*
+💰 Deal Price: *₹696* (90% OFF | MRP: ~₹6,960~)
+👉 Full price history: https://bharatbazaro.com/deal/B0F24RW9D2.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0F24RW9D2?tag=dammaiprasad-21&linkCode=ll1
 
 🔥 *More live loots refreshed every 30 mins:* https://bharatbazaro.com
 ```
@@ -37,23 +37,23 @@
 
 ## 2. 🐦 X (Twitter) Deals Thread
 ```text
-⚡ 5 CRAZY AMAZON INDIA PRICE DROPS TODAY (03 Dec 2026)
+⚡ 5 CRAZY AMAZON INDIA PRICE DROPS TODAY (05 Dec 2026)
 
 We track 10,000+ items every 30 minutes with Keepa price history charts.
 
 Here are today's verified loot drops 👇 🧵
 
-1/ Faber 3in1 Chimney with Air purifier & Fan,60 cm,1
-📉 ₹999 (99% Off)
-🔗 https://bharatbazaro.com/deal/B08THV7ZKD.html
+1/ Hikvision Car Dash Camera K5|2K Dual Channel|3 Inc
+📉 ₹2,930 (91% Off)
+🔗 https://bharatbazaro.com/deal/B0BGT9TWL6.html
 
-2/ Xiaomi (108 cm) 43 inch FX 4K QD-Mini LED Smart | 
-📉 ₹999 (98% Off)
-🔗 https://bharatbazaro.com/deal/B0H2BYVZWM.html
+2/ SLEEP REVOLUTION: CareFoam Orthopedic Pillow!
+📉 ₹499 (91% Off)
+🔗 https://bharatbazaro.com/deal/B0D4QWY4S4.html
 
-3/ Acer Chromebook, Intel Celeron- N4500 Processor, 4
-📉 ₹999 (97% Off)
-🔗 https://bharatbazaro.com/deal/B0H6MJBCHN.html
+3/ Fire-Boltt Ninja X Ring Smart Watch with 1.96” Lar
+📉 ₹999 (90% Off)
+🔗 https://bharatbazaro.com/deal/B0G61JSXWJ.html
 
 Explore all verified drops: https://bharatbazaro.com
 ```
@@ -62,17 +62,17 @@ Explore all verified drops: https://bharatbazaro.com
 
 ## 3. 🤖 Reddit / DesiDime Markdown Post (/r/dealsindia, /r/IndianShoppingDeals)
 ```markdown
-### [Verified Deals] Top Amazon India Price Drops & Hidden Coupons for 03 Dec 2026
+### [Verified Deals] Top Amazon India Price Drops & Hidden Coupons for 05 Dec 2026
 
 Hey everyone, here is a curated list of verified price drops on Amazon India today, cross-checked against Keepa 90-day price history:
 
 | Product | Deal Price | MRP | Discount | Link |
 | :--- | :--- | :--- | :--- | :--- |
-| Faber 3in1 Chimney with Air purifier & Fan,60 | ₹999 | ₹80,500 | 99% Off | [Price history](https://bharatbazaro.com/deal/B08THV7ZKD.html) |
-| Xiaomi (108 cm) 43 inch FX 4K QD-Mini LED Sma | ₹999 | ₹49,998 | 98% Off | [Price history](https://bharatbazaro.com/deal/B0H2BYVZWM.html) |
-| Acer Chromebook, Intel Celeron- N4500 Process | ₹999 | ₹35,167 | 97% Off | [Price history](https://bharatbazaro.com/deal/B0H6MJBCHN.html) |
-| Ewer 12 Stage RO Water Purifier with RO+UV+UF | ₹999 | ₹25,491 | 96% Off | [Price history](https://bharatbazaro.com/deal/B098ZPRGGZ.html) |
-| LG 27GS60QC 68.4cm (27 Inch) Ultragear Curved | ₹999 | ₹21,153 | 95% Off | [Price history](https://bharatbazaro.com/deal/B0DMS8VK96.html) |
+| Hikvision Car Dash Camera K5|2K Dual Channel| | ₹2,930 | ₹32,172 | 91% Off | [Price history](https://bharatbazaro.com/deal/B0BGT9TWL6.html) |
+| SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | ₹499 | ₹5,367 | 91% Off | [Price history](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
+| Fire-Boltt Ninja X Ring Smart Watch with 1.96 | ₹999 | ₹9,990 | 90% Off | [Price history](https://bharatbazaro.com/deal/B0G61JSXWJ.html) |
+| TEAKWOOD LEATHERS Unisex 8 Wheels Trolley Bag | ₹859 | ₹8,590 | 90% Off | [Price history](https://bharatbazaro.com/deal/B0D2TVS3M3.html) |
+| Caprese Maree Sling Small Bag for Women|Adjus | ₹696 | ₹6,960 | 90% Off | [Price history](https://bharatbazaro.com/deal/B0F24RW9D2.html) |
 
 *Full live radar and price error finder:* [BharatBazaro.com](https://bharatbazaro.com)
 ```

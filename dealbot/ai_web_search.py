@@ -136,7 +136,8 @@ def search_gemini_grounded(timeout: float = 10.0) -> List[WebDealCandidate]:
         logger.debug("search_gemini_grounded: GEMINI_API_KEY not configured, skipping.")
         return []
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    model = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview").strip() or "gemini-3-flash-preview"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     prompt = (
         "Search Google for today's newest Amazon India (amazon.in) price drops, loot deals, "
         "all-time low electronics, home appliances, smartphones, audio, daily essentials deals, "

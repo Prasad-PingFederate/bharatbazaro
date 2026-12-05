@@ -162,27 +162,10 @@ class handler(BaseHTTPRequestHandler):
         except Exception:
             pass
 
-        # 5. Verify ASIN against data/image_cache.json to prevent Amazon 404 dog page on legacy links
-        is_verified = True
-        try:
-            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-            cache_path = os.path.join(base_dir, "data", "image_cache.json")
-            if os.path.exists(cache_path):
-                import json as _json
-                with open(cache_path, "r", encoding="utf-8") as cf:
-                    verified_map = _json.load(cf)
-                if isinstance(verified_map, dict) and len(verified_map) > 0:
-                    is_verified = asin in verified_map
-        except Exception:
-            is_verified = True
-
+        # 5. Redirect valid ASINs directly to Amazon India product page with affiliate tag & linkCode=ll1
         requested_tag = (query.get("tag", [""])[0]).strip()
         active_tag = _resolve_affiliate_tag(asin, requested_tag)
-
-        if is_verified:
-            dest_url = f"https://www.amazon.in/dp/{asin}?tag={active_tag}&linkCode=ll1&ascsubtag={subtag}"
-        else:
-            dest_url = f"https://www.amazon.in/gp/goldbox?tag={active_tag}&linkCode=ll2&ascsubtag=bb-recovered-{subtag}"
+        dest_url = f"https://www.amazon.in/dp/{asin}?tag={active_tag}&linkCode=ll1&ascsubtag={subtag}"
 
         self.send_response(302)
         self.send_header("Location", dest_url)

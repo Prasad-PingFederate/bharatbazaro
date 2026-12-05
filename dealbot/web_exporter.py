@@ -319,7 +319,7 @@ def sync_live_deals_json_from_dealdash(output_dir: Path, timeout: float = 6.0) -
 
 
 def append_ascsubtag(base_url: Optional[str], asin: str, subtag: str = "bb-grid") -> str:
-    """Cleanly append or replace ascsubtag on base affiliate URL while preserving cohort tracking ID."""
+    """Cleanly append or replace ascsubtag on base affiliate URL while preserving cohort tracking ID and linkCode=ll1."""
     try:
         from dealbot.affiliate_tags import get_affiliate_tag_for_asin
         tag = get_affiliate_tag_for_asin(asin)
@@ -330,14 +330,17 @@ def append_ascsubtag(base_url: Optional[str], asin: str, subtag: str = "bb-grid"
             parsed = urllib.parse.urlsplit(str(base_url))
             query_dict = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
             flat_qs = {k: v[0] if isinstance(v, list) and len(v) == 1 else v for k, v in query_dict.items()}
-            flat_qs["ascsubtag"] = subtag
             flat_qs["tag"] = tag
+            if not flat_qs.get("linkCode"):
+                flat_qs["linkCode"] = "ll1"
+            flat_qs["ascsubtag"] = subtag
             new_query = urllib.parse.urlencode(flat_qs, doseq=True)
             return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, parsed.fragment))
         except Exception:
             clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_url)).rstrip("?&")
             sep = "&" if "?" in clean else "?"
-            return f"{clean}{sep}ascsubtag={subtag}"
+            lc = "" if "linkCode=" in clean else "linkCode=ll1&"
+            return f"{clean}{sep}{lc}ascsubtag={subtag}"
     return f"https://www.amazon.in/dp/{asin}?tag={tag}&linkCode=ll1&ascsubtag={subtag}"
 
 
@@ -499,6 +502,8 @@ def load_unified_verified_metadata(root_dir: Optional[Path] = None) -> Dict[str,
                         entry["title"] = html.unescape(t).strip()
                     orig_p = parse_rupees(item.get("original_price"))
                     curr_p = parse_rupees(item.get("current_price"))
+                    if curr_p and curr_p > 0:
+                        entry["verified_price"] = curr_p
                     if orig_p and curr_p and orig_p > curr_p:
                         entry["mrp"] = orig_p
                         entry["mrp_verified"] = True
@@ -571,18 +576,34 @@ def process_remote_deals_feed(
 
         live_price = int(round(float(item.get("live_price") or item.get("effective_price") or item.get("price") or 0)))
         eff_price = int(round(float(item.get("effective_price") or live_price or 0)))
-        if eff_price <= 0:
-            continue
-
         raw_mrp = int(round(float(item.get("mrp") or 0)))
         raw_disc_pct = int(round(float(item.get("discount_pct") or item.get("effective_discount_pct") or 0)))
 
-        # Strip synthetic 1.5x MRP (33% OFF) unless verified in seed metadata
+        # Repair corrupted upstream ₹999 (and dummy ₹1,999 MRP) fallback prices using verified seed prices
+        verified_seed_price = int(meta.get("verified_price") or 0)
+        is_dummy_999 = (eff_price == 999 or live_price == 999)
+        if is_dummy_999 and verified_seed_price > 0 and verified_seed_price != 999:
+            if verified_seed_price < 49:
+                # Skip scraping glitch items (e.g. ₹18 pot) that were masked as ₹999
+                continue
+            live_price = verified_seed_price
+            eff_price = verified_seed_price
+            if raw_mrp == 1999 and not (meta.get("mrp_verified") and meta.get("mrp")):
+                raw_mrp = 0
+                raw_disc_pct = 0
+        elif is_dummy_999 and raw_mrp >= 4500 and verified_seed_price != 999:
+            # Block unverified ₹999 glitch on high-MRP items (e.g. TV/Chimney/Air Fryer)
+            continue
+
+        if eff_price < 49:
+            continue
+
+        # Strip synthetic 1.5x MRP (33% OFF) and fake 999/1999 pairs unless verified in seed metadata
         mrp_verified = False
         if meta.get("mrp_verified") and meta.get("mrp") and int(meta["mrp"]) > eff_price:
             mrp = int(meta["mrp"])
             mrp_verified = True
-        elif raw_mrp > eff_price and not is_synthetic_mrp(eff_price, raw_mrp, raw_disc_pct):
+        elif raw_mrp > eff_price and not is_synthetic_mrp(eff_price, raw_mrp, raw_disc_pct) and not (eff_price == 999 and raw_mrp == 1999):
             mrp = raw_mrp
             mrp_verified = True
         else:
@@ -593,6 +614,13 @@ def process_remote_deals_feed(
             disc_pct = int(round(((mrp - live_price) / mrp) * 100)) if mrp > live_price > 0 else int(round(((mrp - eff_price) / mrp) * 100))
             eff_disc_pct = int(round(((mrp - eff_price) / mrp) * 100))
             savings = max(0, mrp - eff_price)
+            # Reject impossible >=92% discounts unless verified in seed metadata at the same price
+            if eff_disc_pct >= 92 and verified_seed_price != eff_price:
+                mrp = 0
+                mrp_verified = False
+                disc_pct = 0
+                eff_disc_pct = 0
+                savings = 0
         else:
             mrp = 0
             disc_pct = 0
@@ -623,7 +651,7 @@ def process_remote_deals_feed(
             active_tag = get_affiliate_tag_for_asin(asin)
         except Exception:
             active_tag = "dammaiprasad-21"
-        base_url = f"https://www.amazon.in/dp/{asin}?tag={active_tag}"
+        base_url = f"https://www.amazon.in/dp/{asin}?tag={active_tag}&linkCode=ll1"
         aff_url_grid = append_ascsubtag(base_url, asin, "bb-grid")
         aff_url_seo = append_ascsubtag(base_url, asin, "bb-seo")
         aff_url_bazarai = append_ascsubtag(base_url, asin, "bb-bazarai")
@@ -633,8 +661,8 @@ def process_remote_deals_feed(
         trending_score = score
         buy_conf = int(min(99, max(75, int(75 + score / 15))))
 
-        is_loot = bool(item.get("is_loot") or eff_disc_pct >= 50 or epc >= 200)
-        price_ctx = "all_time_low" if (epc >= 100 or eff_disc_pct >= 40) else "real_drop"
+        is_loot = bool(eff_disc_pct >= 50 or (item.get("is_loot") and eff_disc_pct >= 40))
+        price_ctx = "all_time_low" if (mrp_verified and eff_disc_pct >= 55) else "real_drop"
 
         # Parse timestamp safely so last_verified_at_epoch is always a valid int
         item_updated = item.get("last_verified_at_epoch") or item.get("updated_at")
@@ -741,7 +769,7 @@ def process_remote_deals_feed(
                         s_tag = get_affiliate_tag_for_asin(s_asin)
                     except Exception:
                         s_tag = "dammaiprasad-21"
-                    s_base = f"https://www.amazon.in/dp/{s_asin}?tag={s_tag}"
+                    s_base = f"https://www.amazon.in/dp/{s_asin}?tag={s_tag}&linkCode=ll1"
                     s_score = float(sd.get("agent_score") or 82.0)
                     seed_obj = {
                         "id": f"amazon:{s_asin}",
@@ -1025,21 +1053,38 @@ def map_ui_category(deal_category: str, title: str) -> str:
     t = (title or "").lower()
     c = (deal_category or "").lower()
 
-    if c in ("mobiles", "mobile", "smartphones", "smartphone") or any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("phone", "phones", "mobile", "mobiles", "smartphone", "smartphones", "iphone", "galaxy", "case", "cases", "charger", "chargers", "cable", "cables", "tempered glass", "power bank", "oneplus", "redmi", "realme", "iqoo", "poco", "motorola")):
-        return "Mobiles & Accessories"
-    if c in ("audio", "headphones") or any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("headphone", "headphones", "earphone", "earphones", "earbud", "earbuds", "audio", "speaker", "speakers", "soundbar", "tws", "neckband", "bluetooth speaker", "mic", "microphone")):
-        return "Audio & Headphones"
-    if c in ("computers", "laptops", "laptop") or any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("laptop", "laptops", "macbook", "pc", "desktop", "monitor", "monitors", "keyboard", "mouse", "ssd", "ram", "hard drive", "processor", "gpu", "printer", "chromebook", "nvme")):
+    # Check high-precision title signals first so mislabelled upstream categories get corrected
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("laptop", "laptops", "macbook", "desktop", "monitor", "monitors", "keyboard", "mouse", "ssd", "ram", "hard drive", "processor", "gpu", "graphics card", "gt610", "rtx", "gtx", "printer", "chromebook", "nvme", "gaming pc", "mini pc")):
         return "Laptops & Computing"
-    if c in ("home", "kitchen", "appliances") or any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("cooker", "fryer", "air fryer", "pan", "bottle", "purifier", "vacuum", "mixer", "grinder", "kitchen", "kettle", "bedsheet", "curtain", "furniture", "appliance", "blender", "iron", "toaster", "lunch box", "geyser", "induction", "chimney")):
-        return "Home & Kitchen"
-    if c == "fashion" or any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("shirt", "t-shirt", "tshirt", "shoe", "shoes", "sneaker", "sneakers", "jeans", "saree", "kurta", "jacket", "sandals", "wallet", "backpack", "watch", "watches", "sling bag", "toiletry bag", "dress")):
-        return "Fashion & Footwear"
-    if c in ("beauty", "grocery") or any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("shampoo", "cream", "serum", "perfume", "soap", "tea", "coffee", "biscuit", "almond", "oil", "chocolate", "snack", "diaper", "face wash", "sunscreen", "lotion", "moisturizer", "cleanser", "ghee", "atta")):
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("headphone", "headphones", "earphone", "earphones", "earbud", "earbuds", "airdopes", "speaker", "speakers", "soundbar", "tws", "neckband", "bluetooth speaker", "mic", "microphone")):
+        return "Audio & Headphones"
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("smartphone", "smartphones", "iphone", "galaxy", "power bank", "oneplus", "redmi", "realme", "iqoo", "poco", "motorola", "tempered glass", "phone case", "mobile charger")):
+        return "Mobiles & Accessories"
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("shampoo", "conditioner", "cream", "serum", "perfume", "soap", "tea", "coffee", "biscuit", "almond", "oil", "chocolate", "snack", "diaper", "face wash", "sunscreen", "lotion", "moisturizer", "cleanser", "ghee", "atta", "compact powder", "lipstick", "kajal", "eyeliner", "foundation", "deodorant", "body wash", "shower gel", "detergent", "dishwash", "protein", "honey", "oats", "masala")):
         return "Personal Care & Grocery"
-    if c == "electronics" or any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("tv", "television", "camera", "drone", "trimmer", "smartwatch", "gadget")):
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("shirt", "t-shirt", "tshirt", "shoe", "shoes", "sneaker", "sneakers", "slipper", "slippers", "flip flop", "sandal", "sandals", "loafer", "oxford", "jeans", "saree", "kurta", "jacket", "wallet", "backpack", "watch", "watches", "sling bag", "toiletry bag", "handbag", "dress", "briefs", "boxer", "sunglass", "sunglasses", "luggage", "suitcase", "trolley", "duffle")):
+        return "Fashion & Footwear"
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("cooker", "fryer", "air fryer", "pan", "cookware", "dinner set", "tawa", "kadhai", "cutting board", "chopping board", "oil dispenser", "bottle", "flask", "shaker", "purifier", "vacuum", "mixer", "grinder", "kitchen", "kettle", "bedsheet", "curtain", "furniture", "sofa", "bed", "mattress", "pillow", "chair", "table", "shelf", "rack", "drying stand", "appliance", "blender", "iron", "toaster", "lunch box", "geyser", "water heater", "induction", "chimney", "exhaust fan", "ceiling fan", "led lamp", "bulb", "fairy light", "string light", "plant pot", "planter", "yoga mat", "dumbbell", "mop", "storage", "organizer", "towel", "blanket", "pichkari", "scooter", "bicycle", "mountain bike")):
+        return "Home & Kitchen"
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("tv", "television", "qled", "camera", "dash cam", "drone", "trimmer", "smartwatch", "smart watch", "gadget", "router", "webcam", "projector", "rfid")):
         return "Electronics & Audio"
-    return "Electronics & Audio"
+
+    # Fall back to upstream category tag
+    if c in ("mobiles", "mobile", "smartphones", "smartphone") or any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in ("phone", "phones", "mobile", "mobiles", "charger", "chargers", "cable", "cables")):
+        return "Mobiles & Accessories"
+    if c in ("audio", "headphones"):
+        return "Audio & Headphones"
+    if c in ("computers", "laptops", "laptop"):
+        return "Laptops & Computing"
+    if c in ("home", "kitchen", "appliances"):
+        return "Home & Kitchen"
+    if c == "fashion":
+        return "Fashion & Footwear"
+    if c in ("beauty", "grocery"):
+        return "Personal Care & Grocery"
+    if c == "electronics":
+        return "Electronics & Audio"
+    return "Home & Kitchen"
 
 
 def parse_posted_epoch(posted_at: Union[str, int, float, None]) -> int:
@@ -1517,7 +1562,7 @@ def export_web_feed(
                         "older_deals_count": len(older_deals),
                         "loot_count": sum(1 for d in fresh_deals if d.get("is_loot")),
                         "coupon_deals_count": sum(1 for d in fresh_deals if (d.get("coupon_discount") or d.get("coupon_text") or d.get("promo_code") or d.get("bank_offer"))),
-                        "all_time_lows_count": sum(1 for d in fresh_deals if (d.get("price_context") in ("all_time_low", "real_drop") or d.get("is_further_drop"))),
+                        "all_time_lows_count": sum(1 for d in fresh_deals if (d.get("price_context") == "all_time_low" or d.get("is_further_drop"))),
                         "max_discount_pct": max((d.get("effective_discount_pct") or d.get("discount_pct") or 0 for d in fresh_deals), default=0),
                         "total_savings_available": sum(d.get("savings_inr") or 0 for d in fresh_deals),
                         "telegram_url": tg_url,
@@ -1877,7 +1922,7 @@ def export_web_feed(
         "older_deals_count": len(older_deals),
         "loot_count": sum(1 for d in fresh_deals if d.get("is_loot")),
         "coupon_deals_count": sum(1 for d in fresh_deals if (d.get("coupon_discount") or d.get("coupon_text") or d.get("promo_code") or d.get("bank_offer"))),
-        "all_time_lows_count": sum(1 for d in fresh_deals if (d.get("price_context") in ("all_time_low", "real_drop") or d.get("is_further_drop"))),
+        "all_time_lows_count": sum(1 for d in fresh_deals if (d.get("price_context") == "all_time_low" or d.get("is_further_drop"))),
         "max_discount_pct": max((d.get("effective_discount_pct") or d.get("discount_pct") or 0 for d in fresh_deals), default=0),
         "total_savings_available": sum(d.get("savings_inr") or 0 for d in fresh_deals),
         "telegram_url": tg_url,
@@ -1963,7 +2008,7 @@ def export_web_data(store=None, **kwargs):
         "older_deals_count": 0,
         "loot_count": sum(1 for d in deals if d.get("is_loot")),
         "coupon_deals_count": sum(1 for d in deals if (d.get("coupon_discount") or d.get("coupon_text") or d.get("promo_code") or d.get("bank_offer"))),
-        "all_time_lows_count": sum(1 for d in deals if (d.get("price_context") in ("all_time_low", "real_drop") or d.get("is_further_drop"))),
+        "all_time_lows_count": sum(1 for d in deals if (d.get("price_context") == "all_time_low" or d.get("is_further_drop"))),
         "max_discount_pct": max((d.get("effective_discount_pct") or d.get("discount_pct") or 0 for d in deals), default=0),
         "total_savings_available": sum(d.get("savings_inr") or 0 for d in deals),
         "telegram_url": tg_url,

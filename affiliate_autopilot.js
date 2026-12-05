@@ -53,11 +53,67 @@
     { term: 'Tata CLiQ', url: 'https://www.tatacliq.com/offers', store: 'tatacliq' },
     { term: 'Mamaearth', url: 'https://mamaearth.in/offers', store: 'mamaearth' },
     { term: 'boAt', url: 'https://www.boat-lifestyle.com/collections/daily-deals', store: 'boat' },
-    { term: 'Philips', url: 'https://www.amazon.in/s?k=Philips+appliances&tag=' + AMAZON_TAG + '&ascsubtag=bb-cueword-philips', store: 'amazon' },
-    { term: 'Prestige', url: 'https://www.amazon.in/s?k=Prestige+kitchen&tag=' + AMAZON_TAG + '&ascsubtag=bb-cueword-prestige', store: 'amazon' },
-    { term: 'Havells', url: 'https://www.amazon.in/s?k=Havells+appliances&tag=' + AMAZON_TAG + '&ascsubtag=bb-cueword-havells', store: 'amazon' },
+    { term: 'Philips', url: 'https://www.amazon.in/s?k=Philips+appliances&tag=' + AMAZON_TAG + '&linkCode=ll1&ascsubtag=bb-cueword-philips', store: 'amazon' },
+    { term: 'Prestige', url: 'https://www.amazon.in/s?k=Prestige+kitchen&tag=' + AMAZON_TAG + '&linkCode=ll1&ascsubtag=bb-cueword-prestige', store: 'amazon' },
+    { term: 'Havells', url: 'https://www.amazon.in/s?k=Havells+appliances&tag=' + AMAZON_TAG + '&linkCode=ll1&ascsubtag=bb-cueword-havells', store: 'amazon' },
     { term: 'Samsung', url: 'https://www.croma.com/searchB?q=Samsung%3Arelevance', store: 'croma' },
   ];
+
+  var NET_CACHE_KEY = 'bb_linkkit_networks_v1';
+  var NET_CACHE_TTL_MS = 5 * 60 * 1000;
+  var activeNetworkState = {
+    anyMultiStore: false,
+    flipkartDirect: false,
+    loaded: false,
+  };
+
+  function isStoreMonetized(storeId) {
+    if (storeId === 'amazon') return true;
+    if (storeId === 'flipkart') return Boolean(activeNetworkState.flipkartDirect || activeNetworkState.anyMultiStore);
+    return Boolean(activeNetworkState.anyMultiStore);
+  }
+
+  function applyNetworkPayload(networks) {
+    if (!networks || typeof networks !== 'object') return;
+    activeNetworkState.anyMultiStore = Boolean(networks.any_multi_store_active);
+    activeNetworkState.flipkartDirect = Boolean(networks.flipkart_direct && networks.flipkart_direct.active);
+    activeNetworkState.loaded = true;
+  }
+
+  function loadNetworkStatus(cb) {
+    try {
+      var raw = sessionStorage.getItem(NET_CACHE_KEY);
+      if (raw) {
+        var cached = JSON.parse(raw);
+        if (cached && cached.ts && Date.now() - cached.ts < NET_CACHE_TTL_MS && cached.networks) {
+          applyNetworkPayload(cached.networks);
+          cb();
+          return;
+        }
+      }
+    } catch (_) {}
+
+    if (typeof fetch !== 'function') {
+      cb();
+      return;
+    }
+
+    fetch('/api/link-kit', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.networks) {
+          applyNetworkPayload(data.networks);
+          try {
+            sessionStorage.setItem(NET_CACHE_KEY, JSON.stringify({ ts: Date.now(), networks: data.networks }));
+          } catch (_) {}
+        }
+      })
+      .catch(function () {})
+      .finally(function () {
+        activeNetworkState.loaded = true;
+        cb();
+      });
+  }
 
   function getPageSlug() {
     var p = (location.pathname || '/').replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '');
@@ -122,35 +178,38 @@
 
   function pickCompareStores(title) {
     var t = (String(title || '') + ' ' + location.pathname).toLowerCase();
+    var candidates;
     if (/shoe|sneaker|shirt|jeans|kurta|dress|watch|bag|sling|fashion|puma|nike|adidas|caprese/.test(t)) {
-      return [
+      candidates = [
         { id: 'myntra', label: 'Myntra' },
         { id: 'ajio', label: 'AJIO' },
         { id: 'flipkart', label: 'Flipkart' },
       ];
-    }
-    if (/serum|cream|shampoo|perfume|beauty|skin|hair|face|groom|makeup|lotion|soap/.test(t)) {
-      return [
+    } else if (/serum|cream|shampoo|perfume|beauty|skin|hair|face|groom|makeup|lotion|soap/.test(t)) {
+      candidates = [
         { id: 'nykaa', label: 'Nykaa' },
         { id: 'flipkart', label: 'Flipkart' },
         { id: 'myntra', label: 'Myntra' },
       ];
-    }
-    if (/laptop|tv|earbud|headphone|speaker|soundbar|ssd|phone|smartwatch|mixer|geyser|iron|fan|fryer|microwave|washing|fridge|croma|sony|samsung|boat|havells|philips|lenovo|hp|dell/.test(t)) {
-      return [
+    } else if (/laptop|tv|earbud|headphone|speaker|soundbar|ssd|phone|smartwatch|mixer|geyser|iron|fan|fryer|microwave|washing|fridge|croma|sony|samsung|boat|havells|philips|lenovo|hp|dell/.test(t)) {
+      candidates = [
         { id: 'flipkart', label: 'Flipkart' },
         { id: 'croma', label: 'Croma' },
         { id: 'tatacliq', label: 'Tata CLiQ' },
       ];
+    } else {
+      candidates = [
+        { id: 'flipkart', label: 'Flipkart' },
+        { id: 'myntra', label: 'Myntra' },
+        { id: 'tatacliq', label: 'Tata CLiQ' },
+      ];
     }
-    return [
-      { id: 'flipkart', label: 'Flipkart' },
-      { id: 'myntra', label: 'Myntra' },
-      { id: 'tatacliq', label: 'Tata CLiQ' },
-    ];
+    return candidates.filter(function (st) {
+      return isStoreMonetized(st.id);
+    });
   }
 
-  // 1. Auto-Affiliation Scanner (rewrites non-Amazon partner links to /out; keeps Amazon 100% direct)
+  // 1. Auto-Affiliation Scanner (ensures Amazon links have tag + linkCode=ll1; rewrites partner links to /out)
   function scanOutboundLinks(root) {
     var scope = root && root.querySelectorAll ? root : document;
     var anchors = scope.querySelectorAll('a[href]');
@@ -164,11 +223,16 @@
         continue;
       }
 
-      // Ensure Amazon direct links always carry our direct tag
-      if (/amazon\.in/i.test(href) && !/[?&]tag=/.test(href)) {
+      // Ensure Amazon direct links always carry our direct tag + linkCode=ll1
+      if (/amazon\.in/i.test(href)) {
         try {
           var amzU = new URL(href);
-          amzU.searchParams.set('tag', AMAZON_TAG);
+          if (!amzU.searchParams.get('tag')) {
+            amzU.searchParams.set('tag', AMAZON_TAG);
+          }
+          if (!amzU.searchParams.get('linkCode')) {
+            amzU.searchParams.set('linkCode', 'll1');
+          }
           if (!amzU.searchParams.get('ascsubtag')) {
             amzU.searchParams.set('ascsubtag', 'bb-auto-' + pageSlug);
           }
@@ -190,10 +254,15 @@
     }
   }
 
-  // 2. Multi-Store Partner Bar (below Brand Loot Bar on Storefront / Category pages)
+  // 2. Multi-Store Partner Bar (ONLY rendered for stores with an active monetized network ID)
   function injectPartnerStoreBar() {
     if (document.getElementById('bbPartnerStoresStrip')) return;
     if (/^\/(promote|admin|db-explorer|db|privacy|terms)/i.test(location.pathname)) return;
+
+    var monetizedStores = PARTNER_STORES_BAR.filter(function (s) {
+      return isStoreMonetized(s.id);
+    });
+    if (!monetizedStores.length) return;
 
     var anchorEl = document.querySelector('.bb-brand-loot-section');
     if (!anchorEl || !anchorEl.parentNode) return;
@@ -203,7 +272,7 @@
     sec.className = 'bb-partner-strip-section';
     sec.setAttribute('aria-label', 'Compare & Shop Across Indian Partner Stores');
 
-    var linksHtml = PARTNER_STORES_BAR.map(function (s) {
+    var linksHtml = monetizedStores.map(function (s) {
       var outHref = buildOutUrl(s.url, 'partner_bar', 'store-' + s.id);
       return (
         '<a href="' + outHref + '" target="_blank" rel="sponsored noopener" class="bb-partner-chip" data-bb-monetized="1" title="Shop live offers on ' + s.label + '">' +
@@ -221,8 +290,10 @@
     anchorEl.parentNode.insertBefore(sec, anchorEl.nextSibling);
   }
 
-  // 3. Cross-Store Compare Chips on Deal Cards & /deal/*.html Detail Pages
+  // 3. Cross-Store Compare Chips (ONLY rendered when at least one compare store is actively monetized)
   function injectCompareRows(root) {
+    if (!activeNetworkState.anyMultiStore && !activeNetworkState.flipkartDirect) return;
+
     var scope = root && root.querySelectorAll ? root : document;
     var pageSlug = getPageSlug();
 
@@ -238,8 +309,10 @@
       var query = extractShortQuery(titleEl.textContent || titleEl.getAttribute('title') || '');
       if (!query) continue;
 
-      var asin = card.getAttribute('data-asin') || 'deal';
       var stores = pickCompareStores(query);
+      if (!stores.length) continue;
+
+      var asin = card.getAttribute('data-asin') || 'deal';
       var row = document.createElement('div');
       row.className = 'bb-compare-row';
       row.setAttribute('aria-label', 'Compare prices on other Indian stores');
@@ -265,28 +338,35 @@
         var detailQuery = extractShortQuery(h1.textContent || '');
         if (detailQuery) {
           var detailStores = pickCompareStores(detailQuery);
-          var box = document.createElement('div');
-          box.id = 'bbDetailCompareBox';
-          box.className = 'bb-detail-compare-box';
-          var chips = detailStores.map(function (st) {
-            var target = buildSearchTarget(st.id, detailQuery);
-            var href = buildOutUrl(target, 'compare_detail', 'cmp-' + st.id + '-' + pageSlug);
-            return '<a href="' + href + '" target="_blank" rel="sponsored noopener" class="bb-compare-chip" data-bb-monetized="1">Check on ' + st.label + ' ↗</a>';
-          }).join('');
-          box.innerHTML =
-            '<span class="bb-compare-label">Compare Price Across Stores:</span>' +
-            '<div class="bb-detail-compare-links">' + chips + '</div>';
-          infoCol.appendChild(box);
+          if (detailStores.length) {
+            var box = document.createElement('div');
+            box.id = 'bbDetailCompareBox';
+            box.className = 'bb-detail-compare-box';
+            var chips = detailStores.map(function (st) {
+              var target = buildSearchTarget(st.id, detailQuery);
+              var href = buildOutUrl(target, 'compare_detail', 'cmp-' + st.id + '-' + pageSlug);
+              return '<a href="' + href + '" target="_blank" rel="sponsored noopener" class="bb-compare-chip" data-bb-monetized="1">Check on ' + st.label + ' ↗</a>';
+            }).join('');
+            box.innerHTML =
+              '<span class="bb-compare-label">Compare Price Across Stores:</span>' +
+              '<div class="bb-detail-compare-links">' + chips + '</div>';
+            infoCol.appendChild(box);
+          }
         }
       }
     }
   }
 
-  // 4. CueWords Contextual Auto-Linker (editorial paragraphs only, max 5 links per page)
+  // 4. CueWords Contextual Auto-Linker (editorial paragraphs only, strictly monetized stores only)
   function applyCueWords() {
     if (/^\/(promote|admin|db-explorer|db)/i.test(location.pathname)) return;
     if (document.body.dataset.bbCuewordsApplied === '1') return;
     document.body.dataset.bbCuewordsApplied = '1';
+
+    var activeCuewords = CUEWORDS.filter(function (cw) {
+      return isStoreMonetized(cw.store);
+    });
+    if (!activeCuewords.length) return;
 
     var containers = document.querySelectorAll('.seo-content p, article.guide-content p, .guide-article p, .seo-text-block p');
     if (!containers.length) return;
@@ -314,8 +394,8 @@
         var val = tn.nodeValue;
         if (!val || val.trim().length < 4) continue;
 
-        for (var c = 0; c < CUEWORDS.length && linksInserted < MAX_LINKS; c++) {
-          var cw = CUEWORDS[c];
+        for (var c = 0; c < activeCuewords.length && linksInserted < MAX_LINKS; c++) {
+          var cw = activeCuewords[c];
           if (usedTerms[cw.term]) continue;
           var rx = new RegExp('\\b(' + cw.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'i');
           var m = val.match(rx);
@@ -353,26 +433,32 @@
 
   function runAll() {
     if (!document.body) return;
-    injectPartnerStoreBar();
+    // Immediately ensure Amazon direct links carry tag + linkCode=ll1
     scanOutboundLinks(document);
-    injectCompareRows(document);
-    applyCueWords();
 
-    // Watch dynamic deal re-renders (#dealsGrid, #instantSearchPanel, #bazaroAiMessages)
-    var watchIds = ['dealsGrid', 'olderDealsGrid', 'instantSearchPanel', 'bazaroAiMessages'];
-    var observer = new MutationObserver(function (mutations) {
-      for (var i = 0; i < mutations.length; i++) {
-        var target = mutations[i].target;
-        if (target && target.nodeType === 1) {
-          scanOutboundLinks(target);
-          injectCompareRows(target);
+    // Check which multi-store affiliate networks are genuinely configured before injecting partner UI
+    loadNetworkStatus(function () {
+      injectPartnerStoreBar();
+      scanOutboundLinks(document);
+      injectCompareRows(document);
+      applyCueWords();
+
+      // Watch dynamic deal re-renders (#dealsGrid, #instantSearchPanel, #bazaroAiMessages)
+      var watchIds = ['dealsGrid', 'olderDealsGrid', 'instantSearchPanel', 'bazaroAiMessages'];
+      var observer = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var target = mutations[i].target;
+          if (target && target.nodeType === 1) {
+            scanOutboundLinks(target);
+            injectCompareRows(target);
+          }
         }
+      });
+      for (var j = 0; j < watchIds.length; j++) {
+        var el = document.getElementById(watchIds[j]);
+        if (el) observer.observe(el, { childList: true, subtree: true });
       }
     });
-    for (var j = 0; j < watchIds.length; j++) {
-      var el = document.getElementById(watchIds[j]);
-      if (el) observer.observe(el, { childList: true, subtree: true });
-    }
   }
 
   if (document.readyState === 'loading') {

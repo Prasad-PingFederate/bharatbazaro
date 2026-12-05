@@ -107,7 +107,7 @@ import logging
 import os
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -1316,6 +1316,14 @@ def generate_page_html(
     new_head = build_head_html(page_cfg, page_deals)
     html_out = re.sub(r'<head>.*?</head>', new_head, html_out, count=1, flags=re.DOTALL)
 
+    # 1b. Keep featured daily deals chip pointing to today's valid daily deals page
+    today_ist = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+    html_out = re.sub(
+        r'href=["\']/deals/\d{4}-\d{2}-\d{2}\.html["\']',
+        f'href="/deals/{today_ist}.html"',
+        html_out,
+    )
+
     # 2. Hero Title & Subtitle
     html_out = re.sub(
         r'<h1\s+class=["\']hero-title["\']>.*?</h1>',
@@ -1571,9 +1579,9 @@ def render_product_page_html(
 
     bot_username = os.getenv("TELEGRAM_BOT_USERNAME", "DealDash_ai_Bot").lstrip("@")
     target_price = max(1, int(eff_price * 0.90))
-    raw_title_clean = re.sub(r"[^\w\s-]", "", str(deal.get("title") or "deal")).strip()
-    kw_slug = "-".join(raw_title_clean.split()[:4]).lower() or "deal"
-    cat_slug = str(deal.get("category") or "general").lower()[:12]
+    raw_title_clean = re.sub(r"[^A-Za-z0-9\s-]", "", str(deal.get("title") or "deal")).strip()
+    kw_slug = re.sub(r"[^a-z0-9-]+", "", "-".join(raw_title_clean.split()[:4]).lower())[:28] or "deal"
+    cat_slug = re.sub(r"[^a-z0-9]+", "", str(deal.get("category") or "general").lower())[:12] or "general"
     track_telegram_url = f"https://t.me/{bot_username}?start=track_{cat_slug}_{target_price}_{kw_slug}"
 
     svg_placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg=="
@@ -1667,11 +1675,11 @@ def render_product_page_html(
         "sku": asin,
         "brand": {
             "@type": "Brand",
-            "name": brand
+            "name": str(deal.get("brand") or deal.get("category") or "Amazon")
         },
         "offers": {
             "@type": "Offer",
-            "url": affiliate_url,
+            "url": raw_aff,
             "priceCurrency": "INR",
             "price": str(eff_price),
             "priceValidUntil": str(deal.get("expires_at") or "2026-12-31")[:10],
@@ -1870,9 +1878,6 @@ def render_product_page_html(
         <span class="badge-status online">● AI Deal Radar Active</span>
       </div>
       <div class="header-right">
-        <a href="/promote" class="btn btn-promote btn-sm" title="Post a live deal">
-          <span>Promote</span>
-        </a>
         <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">
           <span>📢 Join Telegram</span>
         </a>

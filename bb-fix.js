@@ -101,40 +101,15 @@
   function ensureHelperChrome() {
     if (!document.body) return;
 
-    // Ensure Promote CTA exists in header/mobile nav on subpages
-    if (!document.querySelector('a[href="/promote"]')) {
-      var host = document.querySelector('.header-actions') || document.querySelector('.header-right');
-      if (host) {
-        var pa = document.createElement('a');
-        pa.href = '/promote';
-        pa.className = 'btn btn-promote';
-        pa.title = 'Post a live deal';
-        pa.innerHTML = '<span>Promote</span>';
-        var tg = host.querySelector('a.btn-telegram');
-        if (tg) host.insertBefore(pa, tg);
-        else host.appendChild(pa);
-      }
-      var mob = document.getElementById('mobileBottomNav');
-      if (mob) {
-        var ml = document.createElement('a');
-        ml.href = '/promote';
-        ml.className = 'mobile-nav-btn';
-        ml.innerHTML = '<span class="nav-icon">📣</span><span class="nav-label">Promote</span>';
-        var mt = document.getElementById('mNavTelegram');
-        if (mt) mob.insertBefore(ml, mt);
-        else mob.appendChild(ml);
-      }
-    }
-
     // Subpage quick bar (only on non-home pages)
     var p = location.pathname || '';
-    if (p !== '/' && !p.endsWith('/index.html') && !document.getElementById('bb-bar')) {
+    if (p !== '/' && !p.endsWith('/index.html') && !/^\/(promote|admin|db-explorer|db)/i.test(p) && !document.getElementById('bb-bar')) {
       var b = document.createElement('div');
       b.id = 'bb-bar';
       b.innerHTML =
         '<a href="javascript:history.back()" class="bb-p">&#8592; Back</a>' +
         '<a href="/index.html">&#127968; Home</a>' +
-        '<a href="/promote" class="bb-p">Promote</a>' +
+        '<a href="/deals.html" class="bb-p">&#128293; Today&#39;s Loots</a>' +
         '<a href="/beauty.html">&#10024; Beauty Deals</a>' +
         '<a href="/fashion.html">&#8986; Fashion &amp; Watches</a>' +
         '<a href="/home.html">&#127969; Home &amp; Kitchen</a>';

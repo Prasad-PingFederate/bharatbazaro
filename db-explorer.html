@@ -1105,7 +1105,7 @@ PAGESPEED_API_KEY=&lt;optional-google-psi-key&gt;</pre>
             box.textContent = 'No clicks recorded yet. Click any deal or test button to see real-time telemetry.';
           } else {
             const subHtml = bySub.map(s => `<span style="display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:5px 10px;margin:4px;color:#f8fafc;"><b>${escapeHtml(s.subtag)}</b>: <span style="color:#10b981;font-weight:800;">${Number(s.count) || 0}</span></span>`).join('');
-            const asinHtml = topAsins.slice(0, 6).map(a => `<a href="https://www.amazon.in/dp/${escapeHtml(a.asin)}?tag=dammaiprasad-21" target="_blank" style="display:inline-block;background:#0f172a;border:1px solid #f59e0b;border-radius:6px;padding:4px 9px;margin:4px;color:#fbbf24;text-decoration:none;font-family:monospace;">${escapeHtml(a.asin)} (${Number(a.count) || 0}) ↗</a>`).join('');
+            const asinHtml = topAsins.slice(0, 6).map(a => `<a href="https://www.amazon.in/dp/${escapeHtml(a.asin)}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-db-top" target="_blank" style="display:inline-block;background:#0f172a;border:1px solid #f59e0b;border-radius:6px;padding:4px 9px;margin:4px;color:#fbbf24;text-decoration:none;font-family:monospace;">${escapeHtml(a.asin)} (${Number(a.count) || 0}) ↗</a>`).join('');
             box.innerHTML = `<div style="margin-bottom:10px;"><b style="color:#cbd5e1;">By Placement Subtag:</b><br>${subHtml}</div><div><b style="color:#cbd5e1;">Top Clicked ASINs:</b><br>${asinHtml}</div>`;
           }
         }

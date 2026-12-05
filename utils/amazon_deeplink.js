@@ -1,11 +1,18 @@
 /**
  * utils/amazon_deeplink.js
- * Smart Amazon India App Deep-Link redirector for /go/:asin and /a/:asin.
- * - Mobile (Android): Uses Android Intent URI targeting `in.amazon.mShop.android.shopping`
- *   with automatic `S.browser_fallback_url` to the affiliate web URL.
- * - Mobile (iOS): Triggers `com.amazon.mobile.shopping://` with instant fallback to the
- *   HTTPS Universal Link so Safari/in-app browsers hand off to the Amazon app or web cleanly.
- * - Desktop / Bots / `?web=1`: Instant HTTP 302 redirect to Amazon web with affiliate tag.
+ * High-conversion Amazon India redirector for /go/:asin and /a/:asin.
+ *
+ * Default behavior (Mobile Android, iOS, Desktop, In-App WebViews, Bots):
+ * - Instant HTTP 302 redirect directly to the canonical HTTPS Universal Link / App Link:
+ *   https://www.amazon.in/dp/{ASIN}?tag={TAG}&linkCode=ll1&ascsubtag={SUBTAG}
+ * - Why: Modern Android App Links and Apple Universal Links natively open the Amazon India
+ *   Shopping App directly from an HTTPS 302 with full affiliate tag + ascsubtag preservation,
+ *   zero interstitial spinner delay, zero Chrome intent:// gesture blocks, and zero iOS
+ *   "address invalid" prompts inside WhatsApp/Telegram/Safari/Instagram browsers.
+ *
+ * Opt-in interstitial (`?interstitial=1` or `?app=1`):
+ * - Renders a clean user-gesture app launcher card where tapping the button invokes
+ *   the native intent/scheme while auto-continuing via the HTTPS Universal Link.
  */
 
 const AMAZON_INDIA_ANDROID_PKG = 'in.amazon.mShop.android.shopping';
@@ -51,8 +58,6 @@ export function renderAppDeepLinkHtml({ asin, platform, webUrl, androidIntentUrl
   const jsPayload = JSON.stringify({
     platform,
     webUrl,
-    androidIntentUrl,
-    iosAppUrl,
   });
 
   return `<!DOCTYPE html>
@@ -61,7 +66,7 @@ export function renderAppDeepLinkHtml({ asin, platform, webUrl, androidIntentUrl
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Opening Amazon Shopping App…</title>
+  <title>Opening Amazon India…</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -120,42 +125,19 @@ export function renderAppDeepLinkHtml({ asin, platform, webUrl, androidIntentUrl
 <body>
   <main class="card">
     <div class="spinner" aria-hidden="true"></div>
-    <h1>Opening in Amazon App…</h1>
-    <p>Taking you straight to product <strong>${safeAsin}</strong> in the Amazon India app.</p>
+    <h1>Opening Amazon India…</h1>
+    <p>Taking you straight to product <strong>${safeAsin}</strong> with verified affiliate tracking.</p>
     <a id="openAppBtn" class="btn btn-primary" href="${safePrimaryAppUrl}" rel="sponsored noopener">Open in Amazon App</a>
-    <a id="openWebBtn" class="btn btn-secondary" href="${safeWebUrl}" rel="sponsored noopener">Continue in Browser</a>
+    <a id="openWebBtn" class="btn btn-secondary" href="${safeWebUrl}" rel="sponsored noopener">Continue on Amazon.in</a>
     <div class="meta">As an Amazon Associate I earn from qualifying purchases.</div>
   </main>
   <script>
     (function () {
       var cfg = ${jsPayload};
-      var appOpened = false;
-      var fallbackTimer = null;
-
-      function markOpened() {
-        appOpened = true;
-        if (fallbackTimer) clearTimeout(fallbackTimer);
-      }
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) markOpened();
-      });
-      window.addEventListener('pagehide', markOpened);
-      window.addEventListener('blur', markOpened);
-
-      if (cfg.platform === 'android') {
-        window.location.replace(cfg.androidIntentUrl);
-        fallbackTimer = setTimeout(function () {
-          if (!appOpened) window.location.replace(cfg.webUrl);
-        }, 1200);
-      } else if (cfg.platform === 'ios') {
-        window.location.href = cfg.iosAppUrl;
-        fallbackTimer = setTimeout(function () {
-          if (!appOpened) window.location.replace(cfg.webUrl);
-        }, 900);
-      } else {
+      // Automatically continue via clean HTTPS Universal Link (avoids blocked auto-intents)
+      setTimeout(function () {
         window.location.replace(cfg.webUrl);
-      }
+      }, 350);
     })();
   </script>
 </body>
@@ -164,14 +146,18 @@ export function renderAppDeepLinkHtml({ asin, platform, webUrl, androidIntentUrl
 
 export function sendSmartAmazonRedirect({ req, res, asin, activeTag, subtag, url }) {
   const webUrl = buildAmazonWebUrl(asin, activeTag, subtag);
+  const wantInterstitial =
+    url.searchParams.get('interstitial') === '1' ||
+    url.searchParams.get('app') === '1';
   const forceWeb = url.searchParams.get('web') === '1' || url.searchParams.get('app') === '0';
-  const forceApp = url.searchParams.get('app') === '1';
   const platform = detectDevicePlatform(req.headers?.['user-agent'] || '');
 
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
-  if (forceWeb || (!forceApp && (platform === 'desktop' || platform === 'bot'))) {
+  // Default to instant HTTP 302 HTTPS redirect across all devices so Android App Links &
+  // Apple Universal Links open the Amazon Shopping App cleanly with zero interstitial drop-off.
+  if (forceWeb || !wantInterstitial || platform === 'desktop' || platform === 'bot') {
     return res.redirect(302, webUrl);
   }
 

@@ -3,12 +3,12 @@
  * Vercel Serverless Function: HTTP 302 Shortlink Redirect (/a/[asin])
  */
 
-import { isVerifiedLiveAsin, recordAffiliateClick } from '../utils/click_logger.js';
+import { recordAffiliateClick } from '../utils/click_logger.js';
 import { getAffiliateTagForAsin, PRIMARY_AFFILIATE_TAG } from '../utils/affiliate_tags.js';
 import { getStoredTagOverride } from '../utils/sales_db.js';
 import { sendSmartAmazonRedirect } from '../utils/amazon_deeplink.js';
 
-const ASIN_REGEX = /^[A-Z0-9]{10}$/i;
+const ASIN_REGEX = /^(?:B0[A-Z0-9]{8}|[0-9]{9}[0-9X]|B[A-Z0-9]{9})$/i;
 
 export default async function handler(req, res) {
   const url = new URL(req.url, `https://${req.headers.host || 'bharatbazaro.com'}`);
@@ -19,7 +19,8 @@ export default async function handler(req, res) {
     if (m) asin = m[1].toUpperCase();
   }
 
-  if (!asin || !ASIN_REGEX.test(asin)) {
+  if (!asin || !ASIN_REGEX.test(asin) || !/\d/.test(asin)) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     return res.redirect(302, `https://www.amazon.in/gp/goldbox?tag=${encodeURIComponent(PRIMARY_AFFILIATE_TAG)}&linkCode=ll2&ascsubtag=bb-invalid`);
   }
 
@@ -40,11 +41,6 @@ export default async function handler(req, res) {
     referrer: referer,
     userAgent,
   });
-
-  if (!isVerifiedLiveAsin(asin)) {
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    return res.redirect(302, `https://www.amazon.in/gp/goldbox?tag=${encodeURIComponent(activeTag)}&linkCode=ll2&ascsubtag=bb-recovered-${encodeURIComponent(rawSubtag)}`);
-  }
 
   return sendSmartAmazonRedirect({ req, res, asin, activeTag, subtag: rawSubtag, url });
 }

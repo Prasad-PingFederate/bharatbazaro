@@ -15,22 +15,13 @@ import sqlite3
 import time
 
 AFFILIATE_TAG = os.getenv("AMAZON_TAG") or os.getenv("AMAZON_AFFILIATE_TAG") or "dammaiprasad-21"
-AMAZON_OFFERS_TAG = os.getenv("AMAZON_OFFERS_TAG") or "amazonoffers0ca-21"
-AMAZON_OFFERS_ASINS = {
-    "B0FBLWG64W", "B0FJYJ8LVY", "B0CL7CMTXS", "B0FN4K4MPY",
-    "B0BRNCBF1Y", "B0FCLPQG26", "B0GPQKGRYC", "B0FS17S4WK",
-    "B0CJM2NST8", "B0G12SRPB9", "B0F93Z2PRJ", "B09K7RLCPL",
-}
-ALLOWED_TAGS = {AFFILIATE_TAG, AMAZON_OFFERS_TAG, "dammaiprasad-21", "amazonoffers0ca-21"}
+AMAZON_OFFERS_TAG = AFFILIATE_TAG
+AMAZON_OFFERS_ASINS = set()
+ALLOWED_TAGS = {AFFILIATE_TAG, "dammaiprasad-21"}
 ASIN_REGEX = re.compile(r"^[A-Z0-9]{10}$", re.I)
 
 
 def _resolve_affiliate_tag(asin: str, requested_tag: str = "") -> str:
-    req = (requested_tag or "").strip()
-    if req in ALLOWED_TAGS:
-        return req
-    if (asin or "").strip().upper() in AMAZON_OFFERS_ASINS:
-        return AMAZON_OFFERS_TAG
     return AFFILIATE_TAG
 
 # Channel normalization mapping

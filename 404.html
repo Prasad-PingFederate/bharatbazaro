@@ -15,15 +15,7 @@
       var rawSub = params.get('subtag') || (params.get('channel') ? 'bb-' + params.get('channel') : 'bb-short');
       var subtag = encodeURIComponent(rawSub.replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50) || 'bb-short');
 
-      var OFFERS_ASINS = {
-        B0FBLWG64W: 1, B0FJYJ8LVY: 1, B0CL7CMTXS: 1, B0FN4K4MPY: 1,
-        B0BRNCBF1Y: 1, B0FCLPQG26: 1, B0GPQKGRYC: 1, B0FS17S4WK: 1,
-        B0CJM2NST8: 1, B0G12SRPB9: 1, B0F93Z2PRJ: 1, B09K7RLCPL: 1
-      };
-      var reqTag = (params.get('tag') || '').trim();
-      var activeTag = (reqTag === 'amazonoffers0ca-21' || reqTag === 'dammaiprasad-21')
-        ? reqTag
-        : (OFFERS_ASINS[asin] ? 'amazonoffers0ca-21' : 'dammaiprasad-21');
+      var activeTag = 'dammaiprasad-21';
 
       if (navigator.sendBeacon) {
         try {

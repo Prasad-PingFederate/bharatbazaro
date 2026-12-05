@@ -223,13 +223,11 @@
         continue;
       }
 
-      // Ensure Amazon direct links always carry our direct tag + linkCode=ll1
+      // Ensure every Amazon direct link strictly uses dammaiprasad-21 + linkCode=ll1
       if (/amazon\.in/i.test(href)) {
         try {
           var amzU = new URL(href);
-          if (!amzU.searchParams.get('tag')) {
-            amzU.searchParams.set('tag', AMAZON_TAG);
-          }
+          amzU.searchParams.set('tag', AMAZON_TAG);
           if (!amzU.searchParams.get('linkCode')) {
             amzU.searchParams.set('linkCode', 'll1');
           }

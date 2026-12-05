@@ -1,14 +1,17 @@
 {
-  "last_updated_ist": "2026-12-05 07:17 IST",
-  "last_updated_epoch": 1796435252,
-  "total_live_deals": 188,
-  "total_all_deals": 188,
-  "fresh_deals_count": 188,
+  "last_updated_ist": "2026-12-05 06:39 IST",
+  "last_updated_epoch": 1796432999,
+  "total_live_deals": 190,
+  "total_all_deals": 190,
+  "fresh_deals_count": 190,
   "older_deals_count": 0,
-  "loot_count": 141,
+  "loot_count": 152,
   "coupon_deals_count": 0,
-  "all_time_lows_count": 132,
-  "max_discount_pct": 91,
-  "total_savings_available": 1052713,
-  "telegram_url": "https://t.me/Flash_Deals_Flipkart_Amazon"
+  "all_time_lows_count": 190,
+  "max_discount_pct": 99,
+  "total_savings_available": 1161896,
+  "telegram_url": "https://t.me/Flash_Deals_Flipkart_Amazon",
+  "total_deals": 188,
+  "active_deals": 188,
+  "affiliate_tag": "dammaiprasad-21"
 }

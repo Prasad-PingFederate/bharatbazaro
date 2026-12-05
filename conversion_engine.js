@@ -8,31 +8,20 @@
   'use strict';
 
   const BB_TAG = 'dammaiprasad-21';
-  const ALLOWED_TAGS = new Set(['dammaiprasad-21', 'amazonoffers0ca-21']);
-
-  function extractAllowedTag(rawUrl) {
-    try {
-      const u = new URL(String(rawUrl || ''));
-      const t = u.searchParams.get('tag');
-      if (t && ALLOWED_TAGS.has(t)) return t;
-    } catch (_) {}
-    return BB_TAG;
-  }
 
   function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-coupon') {
     if (!urlOrAsin) return `https://www.amazon.in/?tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     const raw = String(urlOrAsin).trim();
-    const activeTag = extractAllowedTag(raw);
     const exactAsin = raw.match(/^[A-Z0-9]{10}$/i);
     const pathAsin = raw.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/)([A-Z0-9]{10})/i);
     const asin = exactAsin ? exactAsin[0].toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
     if (asin) {
-      return `https://www.amazon.in/dp/${asin}?tag=${activeTag}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+      return `https://www.amazon.in/dp/${asin}?tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     }
     try {
       const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
       ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach(p => u.searchParams.delete(p));
-      u.searchParams.set('tag', activeTag);
+      u.searchParams.set('tag', BB_TAG);
       u.searchParams.set('linkCode', 'll1');
       u.searchParams.set('ascsubtag', subtag);
       return u.toString();

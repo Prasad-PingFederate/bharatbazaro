@@ -529,7 +529,6 @@
           <input type="number" id="upsertOrigPrice" class="db-input" style="min-width:0;" placeholder="MRP ₹" min="1" required>
           <input type="number" id="upsertDealPrice" class="db-input" style="min-width:0;" placeholder="Deal Price ₹" min="1" required>
           <select id="upsertTag" class="db-select">
-            <option value="amazonoffers0ca-21">amazonoffers0ca-21 (Amazon Offers)</option>
             <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
           </select>
           <button type="submit" class="db-btn db-btn-green" style="justify-content:center;">Save to /db</button>
@@ -540,7 +539,6 @@
           <input type="search" id="salesSearchInput" class="db-input" placeholder="Search Sales DB by ASIN, title, category, or tracking ID...">
           <select id="salesTagFilter" class="db-select">
             <option value="">All Tracking IDs</option>
-            <option value="amazonoffers0ca-21">amazonoffers0ca-21 (Amazon Offers Test Cohort)</option>
             <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
           </select>
           <span id="salesDbCountLabel" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">Loading…</span>
@@ -846,14 +844,14 @@ PAGESPEED_API_KEY=&lt;optional-google-psi-key&gt;</pre>
 
         <section class="db-panel">
           <div class="db-panel-header">
-            <h2 class="db-panel-title">🛡️ Zero-404 &amp; Dual Tracking ID Redirect Tester</h2>
+            <h2 class="db-panel-title">🛡️ Zero-404 &amp; Tracking ID Redirect Tester</h2>
           </div>
           <p style="font-size:0.84rem;color:var(--db-muted);margin-top:0;">
-            Test live redirects across both Amazon Associates tracking IDs: <code>amazonoffers0ca-21</code> (12-product test cohort) and <code>dammaiprasad-21</code> (primary).
+            Test live redirects using the unified Amazon Associates tracking ID <code>dammaiprasad-21</code> (with <code>linkCode=ll1</code>).
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <a href="/go/B09K7RLCPL?subtag=bb-db-offers-test" target="_blank" class="db-btn db-btn-primary">🧪 Test amazonoffers0ca-21 (Philips Air Fryer) ↗</a>
-            <a href="/go/B0G12SRPB9?subtag=bb-db-offers-test" target="_blank" class="db-btn db-btn-primary">🧪 Test amazonoffers0ca-21 (Yoga Mat ₹299) ↗</a>
+            <a href="/go/B09K7RLCPL?subtag=bb-db-primary-test" target="_blank" class="db-btn db-btn-green">✓ Test dammaiprasad-21 (Philips Air Fryer) ↗</a>
+            <a href="/go/B0G12SRPB9?subtag=bb-db-primary-test" target="_blank" class="db-btn db-btn-green">✓ Test dammaiprasad-21 (Yoga Mat ₹299) ↗</a>
             <a href="/go/B0F8QC2Z7C?subtag=bb-db-primary-test" target="_blank" class="db-btn db-btn-green">✓ Test dammaiprasad-21 (Havells Purifier) ↗</a>
             <a href="/go/B0BN8H1L7K?subtag=bb-db-test" target="_blank" class="db-btn">🛡️ Test Legacy Recovery (B0BN8H1L7K) ↗</a>
           </div>
@@ -1260,18 +1258,17 @@ PAGESPEED_API_KEY=&lt;optional-google-psi-key&gt;</pre>
             ].join('');
           }
 
-          // Render Dual Amazon Tracking ID Summary Strip
+          // Render Unified Amazon Tracking ID Summary Strip
           const stripEl = document.getElementById('trackingIdSummaryStrip');
           if (stripEl && Array.isArray(data.trackingIdSummary)) {
             stripEl.innerHTML = data.trackingIdSummary.map((row) => {
-              const isOffers = row.tag === 'amazonoffers0ca-21';
-              const border = isOffers ? '#f97316' : '#10b981';
-              const label = isOffers ? '🧪 Amazon Offers Cohort' : '🏷️ Primary Tracking ID';
+              const border = '#10b981';
+              const label = '🏷️ Primary Tracking ID';
               return `
                 <div style="background:var(--db-bg);border:1px solid ${border};border-radius:10px;padding:12px 14px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
                     <strong style="color:#fff;font-family:monospace;font-size:0.9rem;">${escapeHtml(row.tag)}</strong>
-                    <span class="db-ep-badge ${isOffers ? 'db-ep-status-on_track' : 'db-ep-status-ahead'}">${label}</span>
+                    <span class="db-ep-badge db-ep-status-ahead">${label}</span>
                   </div>
                   <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.8rem;color:#cbd5e1;">
                     <span>Deals: <strong style="color:#fff;">${Number(row.deals) || 0}</strong></span>
@@ -1294,8 +1291,6 @@ PAGESPEED_API_KEY=&lt;optional-google-psi-key&gt;</pre>
           }
 
           tbody.innerHTML = deals.map((d) => {
-            const isOffers = d.affiliateTag === 'amazonoffers0ca-21';
-            const altTag = isOffers ? 'dammaiprasad-21' : 'amazonoffers0ca-21';
             const linkHtml = d.shortUrl
               ? `<a href="${escapeHtml(safeExternalHref(d.shortUrl))}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">${escapeHtml(d.shortUrl.replace(/^https?:\/\//, '').slice(0, 34))} ↗</a>`
               : `<span style="color:#94a3b8;">Pending</span>`;
@@ -1308,8 +1303,7 @@ PAGESPEED_API_KEY=&lt;optional-google-psi-key&gt;</pre>
                 <td title="${escapeHtml(d.title)}">${escapeHtml(String(d.title || '').slice(0, 52))}</td>
                 <td><strong style="color:#34d399;">${inr(d.dealPrice)}</strong> <span style="color:#94a3b8;">(${Number(d.discountPct) || 0}% OFF)</span></td>
                 <td>
-                  <span class="db-ep-badge ${isOffers ? 'db-ep-status-on_track' : 'db-ep-status-ahead'}" style="font-family:monospace;text-transform:none;">${escapeHtml(d.affiliateTag)}</span>
-                  <button type="button" class="db-tab-btn" style="padding:2px 7px;margin-left:6px;font-size:0.72rem;" data-switch-asin="${escapeHtml(d.asin)}" data-next-tag="${escapeHtml(altTag)}" title="Switch to ${escapeHtml(altTag)}">⇄</button>
+                  <span class="db-ep-badge db-ep-status-ahead" style="font-family:monospace;text-transform:none;">${escapeHtml(d.affiliateTag || 'dammaiprasad-21')}</span>
                 </td>
                 <td>${linkHtml}</td>
                 <td>${twentyHtml}</td>

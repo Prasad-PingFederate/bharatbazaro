@@ -782,10 +782,8 @@
           <label>Amazon ASIN
             <input type="text" id="dispatchAsinInput" placeholder="e.g. B09K7RLCPL" maxlength="10" required>
           </label>
-          <label>Tracking ID Override
+          <label>Tracking ID
             <select id="dispatchTagSelect">
-              <option value="">Auto (Use Deal Cohort)</option>
-              <option value="amazonoffers0ca-21">amazonoffers0ca-21 (Amazon Offers)</option>
               <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
             </select>
           </label>
@@ -1151,20 +1149,10 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
-    const AMAZON_OFFERS_TAG = "amazonoffers0ca-21";
     const PRIMARY_TAG = "dammaiprasad-21";
-    const AMAZON_OFFERS_ASINS = new Set([
-      "B0FBLWG64W", "B0FJYJ8LVY", "B0CL7CMTXS", "B0FN4K4MPY",
-      "B0BRNCBF1Y", "B0FCLPQG26", "B0GPQKGRYC", "B0FS17S4WK",
-      "B0CJM2NST8", "B0G12SRPB9", "B0F93Z2PRJ", "B09K7RLCPL"
-    ]);
 
-    function getActiveAffiliateTag(d) {
-      if (d && (d.affiliate_tag === AMAZON_OFFERS_TAG || d.affiliate_tag === PRIMARY_TAG)) {
-        return d.affiliate_tag;
-      }
-      const asin = String(d?.asin || "").trim().toUpperCase();
-      return asin && AMAZON_OFFERS_ASINS.has(asin) ? AMAZON_OFFERS_TAG : PRIMARY_TAG;
+    function getActiveAffiliateTag() {
+      return PRIMARY_TAG;
     }
 
     function shortLink(d, ch) {
@@ -2341,11 +2329,7 @@
       if (badgesEl) {
         badgesEl.innerHTML = "";
         const activeTag = getActiveAffiliateTag(deal);
-        if (activeTag === AMAZON_OFFERS_TAG) {
-          badgesEl.innerHTML += '<span class="badge badge-test">🧪 Tag: amazonoffers0ca-21</span>';
-        } else {
-          badgesEl.innerHTML += '<span class="badge badge-wa">🏷️ Tag: dammaiprasad-21</span>';
-        }
+        badgesEl.innerHTML += `<span class="badge badge-wa">🏷️ Tag: ${activeTag}</span>`;
         if (dec.strategy_role === "high_payout_anchor") {
           badgesEl.innerHTML += '<span class="badge badge-anchor">🏆 Featured Drop</span>';
         } else if (dec.strategy_role === "cookie_magnet") {

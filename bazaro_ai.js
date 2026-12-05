@@ -1,12 +1,16 @@
 /**
- * BazarAI — Interactive AI Deal, Discount & Shopping Assistant for BharatBazaro.com
- * Brand: ⚡ BazarAI • AI Discounts & Coupon Finder
+ * BazarAI — World-Class Zero-API-Ready Autonomous Shopping Agent for BharatBazaro.com
+ * Brand: ⚡ BazarAI • AI Shopping Agent & Affiliate Deal Finder
  *
- * Implements 4 Core Conversational Intents:
- * 1. Product, Category, Brand & Budget Deal Search (with interactive mini deal cards)
- * 2. 20-Crore Amazon Catalog Custom Affiliate Filter Generator (4★+ & 25%+ off)
- * 3. Link/ASIN Analysis (Instant Keepa Price History Chart & Buy Verdict)
- * 4. Amazon India Sales Calendar, Bank Discount Stacking & Timing Advice
+ * Conversion & Agent Suite (100% Functional with Zero API Key Required):
+ * 1. Strict Relevance Search + Live Amazon India Discovery + 4★+ Filtered Affiliate Portals
+ * 2. Free Voice Search (English + Hinglish via Browser Web Speech API)
+ * 3. Inline 1-Tap Price Drop Alerts on Every Product Card (Browser / Email / Telegram)
+ * 4. Smart Gift & Bundle Builder ("Gift for mom under 1500", "Winter essentials")
+ * 5. India Bank Offer & No-Cost EMI Calculator (3/6/9M EMI + ICICI 5% + Sale Bank 10%)
+ * 6. Cross-Store Monetized Compare Strip (Flipkart / Croma / Myntra / Nykaa)
+ * 7. 1-Tap Affiliate Link & Viral WhatsApp/Telegram Post Converter
+ * 8. Side-by-Side Comparison Table & Interactive 90-Day SVG Price History Chart
  */
 
 (function () {
@@ -14,32 +18,72 @@
 
   const AFFILIATE_TAG = 'dammaiprasad-21';
 
+  const FALLBACK_IMG_SVG =
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='44%' font-size='44' text-anchor='middle' dominant-baseline='middle'>⚡</text><text x='50%' y='72%' font-size='13' font-weight='bold' fill='%2364748b' text-anchor='middle' font-family='sans-serif'>Amazon Verified</text></svg>";
+
+  const STOP_WORDS = new Set([
+    'a', 'an', 'the', 'is', 'are', 'to', 'of', 'in', 'on', 'at', 'by', 'for', 'with', 'from', 'and', 'or',
+    'my', 'your', 'me', 'i', 'we', 'you', 'please', 'pls', 'plz', 'can', 'could', 'want', 'need', 'looking',
+    'search', 'find', 'show', 'give', 'get', 'suggest', 'recommend', 'buy', 'best', 'top', 'good', 'great',
+    'cheap', 'cheapest', 'sasta', 'budget', 'deal', 'deals', 'offer', 'offers', 'loot', 'loots', 'discount',
+    'discounts', 'price', 'drop', 'drops', 'sale', 'amazon', 'india', 'link', 'links', 'affiliate', 'product',
+    'products', 'item', 'items', 'under', 'below', 'less', 'than', 'within', 'above', 'over', 'between',
+    'upto', 'up', 'rs', 'inr', 'rupees', 'bucks', 'only', 'today', 'ke', 'liye', 'ka', 'ki', 'chahiye', 'dikhao',
+  ]);
+
+  const SYNONYM_GROUPS = [
+    ['earbuds', 'earbud', 'earphones', 'earphone', 'tws', 'buds', 'airdopes', 'airpods'],
+    ['headphones', 'headphone', 'headset', 'neckband'],
+    ['speaker', 'speakers', 'soundbar'],
+    ['watch', 'watches', 'smartwatch', 'smartwatches'],
+    ['phone', 'phones', 'mobile', 'mobiles', 'smartphone', 'smartphones'],
+    ['laptop', 'laptops', 'notebook', 'chromebook'],
+    ['mouse', 'mice'],
+    ['keyboard', 'keyboards'],
+    ['geyser', 'geysers', 'water heater'],
+    ['mixer', 'mixie', 'grinder', 'blender'],
+    ['cooker', 'cookware', 'kadhai', 'tawa', 'pan'],
+    ['bottle', 'bottles', 'flask', 'shaker', 'sipper'],
+    ['purifier', 'ro', 'water purifier'],
+    ['fan', 'fans', 'bldc'],
+    ['iron', 'steam iron', 'dry iron'],
+    ['fryer', 'air fryer', 'airfryer'],
+    ['trimmer', 'trimmers', 'shaver', 'grooming'],
+    ['shoe', 'shoes', 'sneaker', 'sneakers', 'slipper', 'slippers', 'sandal'],
+    ['bag', 'bags', 'backpack', 'sling', 'trolley'],
+    ['tv', 'television', 'smart tv', 'qled'],
+    ['powerbank', 'power bank', 'charger', 'cable'],
+  ];
+
   function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-bazarai') {
-    if (!urlOrAsin) return `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=${subtag}`;
+    const safeSub = String(subtag || 'bb-bazarai').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || 'bb-bazarai';
+    if (!urlOrAsin) return `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=${safeSub}`;
     const raw = String(urlOrAsin).trim();
     const exactAsin = raw.match(/^[A-Z0-9]{10}$/i);
     const pathAsin = raw.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/)([A-Z0-9]{10})/i);
-    const asin = exactAsin ? exactAsin[0].toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
+    const asin = exactAsin ? exactAsin[0].toUpperCase() : pathAsin ? pathAsin[1].toUpperCase() : null;
     if (asin) {
-      return `https://www.amazon.in/dp/${asin}?tag=${AFFILIATE_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+      return `https://www.amazon.in/dp/${asin}?tag=${AFFILIATE_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(safeSub)}`;
     }
     try {
       const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
-      ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach(p => u.searchParams.delete(p));
+      ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach((p) => u.searchParams.delete(p));
       u.searchParams.set('tag', AFFILIATE_TAG);
-      u.searchParams.set('ascsubtag', subtag);
+      u.searchParams.set('linkCode', u.pathname.includes('/s') ? 'll2' : 'll1');
+      u.searchParams.set('ascsubtag', safeSub);
       return u.toString();
     } catch {
-      return `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=${subtag}`;
+      return `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=${safeSub}`;
     }
   }
 
   // ── State ──────────────────────────────────────────────────────────────────
   let chatHistory = [];
   let liveDealsCache = [];
-  let aiBriefingCache = null;
   let isExpanded = false;
   let isTyping = false;
+  let speechRecognition = null;
+  let isListening = false;
 
   // ── DOM References ─────────────────────────────────────────────────────────
   let el = {};
@@ -60,7 +104,21 @@
       typingIndicator: document.getElementById('bazaroAiTyping'),
       form: document.getElementById('bazaroAiForm'),
       input: document.getElementById('bazaroAiInput'),
+      voiceBtn: document.getElementById('bazaroAiVoiceBtn'),
     };
+
+    // Ensure voice button exists on every page (even static category/deal pages)
+    if (el.form && !el.voiceBtn) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'bazaroAiVoiceBtn';
+      btn.className = 'drawer-voice-btn';
+      btn.title = 'Voice Search (English & Hindi)';
+      btn.setAttribute('aria-label', 'Voice search');
+      btn.textContent = '🎤';
+      el.form.insertBefore(btn, el.form.firstChild);
+      el.voiceBtn = btn;
+    }
   }
 
   // ── 1. INITIALIZATION ──────────────────────────────────────────────────────
@@ -70,94 +128,300 @@
 
     loadChatHistory();
     setupEventListeners();
+    setupVoiceSearch();
     setupWelcomeTooltip();
-
-    // Load live deals cache
     loadLiveDeals();
-    loadAiBriefing();
-
-    // Check context (e.g. product page or price store)
     checkPageContextGreeting();
   }
 
-  function setupEventListeners() {
-    if (el.launcher) {
-      el.launcher.addEventListener('click', toggleDrawer);
-    }
-    if (el.closeBtn) {
-      el.closeBtn.addEventListener('click', closeDrawer);
-    }
-    if (el.clearBtn) {
-      el.clearBtn.addEventListener('click', clearChatHistory);
-    }
-    if (el.expandBtn) {
-      el.expandBtn.addEventListener('click', toggleExpand);
-    }
-    if (el.form) {
-      el.form.addEventListener('submit', handleFormSubmit);
-    }
-    if (el.chipsTray) {
-      el.chipsTray.addEventListener('click', handleChipClick);
-    }
-    if (el.tooltipClose) {
-      el.tooltipClose.addEventListener('click', dismissTooltip);
+  function setupVoiceSearch() {
+    const SpeechRec = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+    if (!el.voiceBtn) return;
+    if (!SpeechRec) {
+      el.voiceBtn.style.display = 'none';
+      return;
     }
 
-    // Close on ESC key
+    el.voiceBtn.addEventListener('click', () => {
+      if (isListening && speechRecognition) {
+        try { speechRecognition.stop(); } catch (_) {}
+        return;
+      }
+      try {
+        speechRecognition = new SpeechRec();
+        speechRecognition.lang = 'en-IN';
+        speechRecognition.interimResults = false;
+        speechRecognition.maxAlternatives = 1;
+
+        speechRecognition.onstart = () => {
+          isListening = true;
+          el.voiceBtn.classList.add('listening');
+          if (el.input) el.input.placeholder = 'Listening... speak product or budget (e.g. earbuds under 1500)';
+        };
+
+        speechRecognition.onresult = (event) => {
+          const transcript = event?.results?.[0]?.[0]?.transcript?.trim();
+          if (transcript) {
+            sendPromptDirectly(transcript);
+          }
+        };
+
+        speechRecognition.onerror = () => {
+          stopVoiceUi();
+        };
+
+        speechRecognition.onend = () => {
+          stopVoiceUi();
+        };
+
+        speechRecognition.start();
+      } catch {
+        stopVoiceUi();
+      }
+    });
+  }
+
+  function stopVoiceUi() {
+    isListening = false;
+    if (el.voiceBtn) el.voiceBtn.classList.remove('listening');
+    if (el.input) el.input.placeholder = 'Speak or type product, gift bundle, EMI, or paste Amazon link...';
+  }
+
+  function setupEventListeners() {
+    if (el.launcher) el.launcher.addEventListener('click', toggleDrawer);
+    if (el.closeBtn) el.closeBtn.addEventListener('click', closeDrawer);
+    if (el.clearBtn) el.clearBtn.addEventListener('click', clearChatHistory);
+    if (el.expandBtn) el.expandBtn.addEventListener('click', toggleExpand);
+    if (el.form) el.form.addEventListener('submit', handleFormSubmit);
+    if (el.chipsTray) el.chipsTray.addEventListener('click', handleChipClick);
+    if (el.tooltipClose) el.tooltipClose.addEventListener('click', dismissTooltip);
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && el.drawer && !el.drawer.classList.contains('hidden')) {
         closeDrawer();
       }
     });
 
-    // Deal click and WhatsApp share telemetry
+    // Channel select toggle inside inline alert boxes
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('.bazar-alert-select');
+      if (!sel) return;
+      const box = sel.closest('.bazar-inline-alert-box');
+      if (!box) return;
+      const contactInput = box.querySelector('.bazar-alert-contact');
+      if (!contactInput) return;
+      if (sel.value === 'browser') {
+        contactInput.classList.add('hidden');
+      } else {
+        contactInput.classList.remove('hidden');
+        contactInput.placeholder = sel.value === 'email' ? 'you@email.com' : '@telegram_username';
+      }
+    });
+
+    // Delegated clicks inside chat widget
     document.addEventListener('click', (e) => {
-      const buyBtn = e.target.closest('.bazar-btn-buy, .mini-card-img-link, .mini-card-title');
+      // 1. Follow-up suggestion chip
+      const followBtn = e.target.closest('.bazar-followup-chip');
+      if (followBtn && el.widget && el.widget.contains(followBtn)) {
+        const prompt = followBtn.getAttribute('data-prompt');
+        if (prompt && !isTyping) sendPromptDirectly(prompt);
+        return;
+      }
+
+      // 2. 1-Tap Copy (Affiliate Link OR Viral WhatsApp/Telegram Post)
+      const copyBtn = e.target.closest('.bazar-btn-copy');
+      if (copyBtn) {
+        e.preventDefault();
+        const textToCopy = copyBtn.getAttribute('data-copy-text') || copyBtn.getAttribute('data-url') || '';
+        if (!textToCopy) return;
+        copyTextToClipboard(textToCopy).then((ok) => {
+          const orig = copyBtn.dataset.origLabel || copyBtn.innerHTML;
+          copyBtn.dataset.origLabel = orig;
+          copyBtn.innerHTML = ok ? '<span>✅ Copied!</span>' : '<span>🔗 Copy</span>';
+          copyBtn.classList.add('copied');
+          setTimeout(() => {
+            copyBtn.innerHTML = orig;
+            copyBtn.classList.remove('copied');
+          }, 1800);
+        });
+        return;
+      }
+
+      // 3. Toggle Inline 1-Tap Alert Drawer on Mini Card
+      const alertToggleBtn = e.target.closest('.bazar-btn-alert');
+      if (alertToggleBtn) {
+        e.preventDefault();
+        const card = alertToggleBtn.closest('.bazar-mini-card');
+        const box = card ? card.querySelector('.bazar-inline-alert-box') : null;
+        if (box) {
+          box.classList.toggle('hidden');
+          const inp = box.querySelector('.bazar-alert-target');
+          if (inp && !box.classList.contains('hidden')) inp.focus();
+        }
+        return;
+      }
+
+      // 4. Save Inline Price Drop Alert (works on server AND static/mobile hosts!)
+      const alertSaveBtn = e.target.closest('.bazar-alert-save-btn');
+      if (alertSaveBtn) {
+        e.preventDefault();
+        handleInlineAlertSave(alertSaveBtn);
+        return;
+      }
+
+      // 5. Inline Chart Inspect Button
+      const inspectBtn = e.target.closest('.bazar-btn-inspect');
+      if (inspectBtn) {
+        e.preventDefault();
+        const asin = inspectBtn.getAttribute('data-asin');
+        if (asin && !isTyping) sendPromptDirectly(`Check price history for ${asin}`);
+        return;
+      }
+
+      // 6. Outbound Affiliate Click Telemetry
+      const buyBtn = e.target.closest('.bazar-btn-buy, .mini-card-img-link, .mini-card-title, .bazar-cmp-buy, .bazar-cross-btn');
       if (buyBtn && navigator.sendBeacon) {
         const href = buyBtn.getAttribute('href') || '';
-        const m = href.match(/\/a\/([A-Z0-9]{10})/i) || href.match(/\/dp\/([A-Z0-9]{10})/i);
+        const m = href.match(/\/dp\/([A-Z0-9]{10})/i) || href.match(/\/a\/([A-Z0-9]{10})/i);
         const asin = m ? m[1].toUpperCase() : '';
         try {
-          navigator.sendBeacon('/api/track-click', JSON.stringify({
-            asin: asin,
-            subtag: 'bb-bazarai',
-            channel: 'bazarai',
-            action: 'click_buy',
-            source: 'bazarai_mini_card',
-            timestamp: new Date().toISOString()
-          }));
+          navigator.sendBeacon(
+            '/api/track-click',
+            JSON.stringify({
+              asin,
+              subtag: 'bb-bazarai',
+              channel: 'bazarai',
+              action: 'click_buy',
+              source: buyBtn.classList.contains('bazar-cross-btn') ? 'bazarai_cross_store' : 'bazarai_agent',
+              timestamp: new Date().toISOString(),
+            })
+          );
         } catch (_) {}
         if (typeof window.gtag === 'function') {
           try {
             window.gtag('event', 'affiliate_click', {
               event_category: 'outbound',
               event_label: href,
-              asin: asin,
-              subtag: 'bb-bazarai'
+              asin,
+              subtag: 'bb-bazarai',
             });
           } catch (_) {}
         }
       }
+
+      // 7. WhatsApp Share Telemetry
       const waBtn = e.target.closest('.bazar-btn-share-wa');
       if (waBtn && navigator.sendBeacon) {
         try {
-          navigator.sendBeacon('/api/track-click', JSON.stringify({
-            subtag: 'bb-wa',
-            channel: 'whatsapp',
-            action: 'share_whatsapp',
-            source: 'bazarai_share',
-            timestamp: new Date().toISOString()
-          }));
+          navigator.sendBeacon(
+            '/api/track-click',
+            JSON.stringify({
+              subtag: 'bb-wa',
+              channel: 'whatsapp',
+              action: 'share_whatsapp',
+              source: 'bazarai_share',
+              timestamp: new Date().toISOString(),
+            })
+          );
         } catch (_) {}
       }
     });
   }
 
+  async function handleInlineAlertSave(saveBtn) {
+    const box = saveBtn.closest('.bazar-inline-alert-box');
+    if (!box) return;
+    const asin = box.getAttribute('data-asin') || '';
+    const title = box.getAttribute('data-title') || `Amazon Product (${asin})`;
+    const currentPrice = Number(box.getAttribute('data-current-price') || 0);
+    const targetInput = box.querySelector('.bazar-alert-target');
+    const channelSel = box.querySelector('.bazar-alert-select');
+    const contactInput = box.querySelector('.bazar-alert-contact');
+    const msgEl = box.querySelector('.bazar-alert-msg');
+
+    const targetPrice = Math.round(Number(targetInput ? targetInput.value : 0));
+    const channel = channelSel ? channelSel.value : 'browser';
+    const contact = contactInput ? contactInput.value.trim() : '';
+
+    if (!Number.isFinite(targetPrice) || targetPrice <= 0) {
+      if (msgEl) {
+        msgEl.className = 'bazar-alert-msg error';
+        msgEl.textContent = 'Enter a valid ₹ target price.';
+      }
+      return;
+    }
+    if (channel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) {
+      if (msgEl) {
+        msgEl.className = 'bazar-alert-msg error';
+        msgEl.textContent = 'Enter a valid email address.';
+      }
+      return;
+    }
+    if (channel === 'telegram' && !/^(?:@[a-zA-Z0-9_]{4,32}|-?\d{5,15})$/.test(contact)) {
+      if (msgEl) {
+        msgEl.className = 'bazar-alert-msg error';
+        msgEl.textContent = 'Enter @username or Telegram Chat ID.';
+      }
+      return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving...';
+
+    // Always persist locally for instant mobile/offline reliability
+    try {
+      const existing = JSON.parse(localStorage.getItem('bb_price_alerts') || '[]');
+      const filtered = Array.isArray(existing) ? existing.filter((a) => a.asin !== asin) : [];
+      filtered.unshift({ asin, title, targetPrice, currentPrice, channel, contact, createdAt: Date.now() });
+      localStorage.setItem('bb_price_alerts', JSON.stringify(filtered.slice(0, 50)));
+    } catch (_) {}
+
+    let savedOnServer = false;
+    try {
+      const resp = await fetch('/api/price-alerts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ asin, title, targetPrice, currentPrice, channel, contact }),
+      });
+      if (resp.ok) savedOnServer = true;
+    } catch (_) {}
+
+    saveBtn.disabled = false;
+    saveBtn.textContent = '✅ Saved';
+    if (msgEl) {
+      msgEl.className = 'bazar-alert-msg';
+      msgEl.textContent = savedOnServer
+        ? `✅ Alert active! We'll notify you below ₹${targetPrice.toLocaleString('en-IN')}.`
+        : `✅ Saved on this device! We'll alert you below ₹${targetPrice.toLocaleString('en-IN')}.`;
+    }
+  }
+
+  async function copyTextToClipboard(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
   // ── 2. TOOLTIP & DRAWER CONTROLS ───────────────────────────────────────────
   function setupWelcomeTooltip() {
-    if (el.tooltip) {
-      el.tooltip.classList.add('hidden');
-    }
+    if (el.tooltip) el.tooltip.classList.add('hidden');
     const sInput = document.getElementById('searchInput');
     if (sInput) {
       sInput.addEventListener('focus', () => dismissTooltip());
@@ -168,19 +432,13 @@
   function dismissTooltip(e) {
     if (e) e.stopPropagation();
     if (el.tooltip) el.tooltip.classList.add('hidden');
-    try {
-      localStorage.setItem('bb_bazar_ai_tooltip_seen', '1');
-    } catch (_) {}
+    try { localStorage.setItem('bb_bazar_ai_tooltip_seen', '1'); } catch (_) {}
   }
 
   function toggleDrawer() {
     if (!el.drawer) return;
-    const isHidden = el.drawer.classList.contains('hidden');
-    if (isHidden) {
-      openDrawer();
-    } else {
-      closeDrawer();
-    }
+    if (el.drawer.classList.contains('hidden')) openDrawer();
+    else closeDrawer();
   }
 
   function openDrawer() {
@@ -190,9 +448,7 @@
     if (el.unreadBadge) el.unreadBadge.classList.add('hidden');
     if (el.launcher) el.launcher.classList.add('active');
     scrollToBottom();
-    setTimeout(() => {
-      if (el.input) el.input.focus();
-    }, 200);
+    setTimeout(() => { if (el.input) el.input.focus(); }, 180);
   }
 
   function closeDrawer() {
@@ -219,9 +475,7 @@
     }
     try {
       const res = await fetch('/data/live_deals.json');
-      if (res.ok) {
-        liveDealsCache = await res.json();
-      }
+      if (res.ok) liveDealsCache = await res.json();
     } catch (err) {
       console.warn('BazarAI: could not fetch live_deals.json', err);
     }
@@ -237,24 +491,20 @@
     });
     const top = rankDeals(strongDeals).slice(0, 3);
     if (!top.length) return;
-    addBotMessage("🔥 **Today's Highest-Converting Amazon Offers**\n\nVerified 40%+ drops, all-time lows, and live clip-on coupons. Weak or zero-commission items are left out.", {
-      cards: top,
-    });
-  }
-
-  async function loadAiBriefing() {
-    try {
-      const res = await fetch('/data/ai_briefing.json');
-      if (res.ok) {
-        aiBriefingCache = await res.json();
+    addBotMessage(
+      "🔥 **Today's Highest-Saving Verified Drops**\nSpeak (`🎤`) or type **any product**, ask for a **Gift Bundle**, calculate **Bank/EMI savings**, or paste an **Amazon link** for a 90-day chart + instant affiliate share post!",
+      {
+        cards: top,
+        sourceSummary: '✅ Verified Deal Radar • Live Drops',
+        followUps: ['🎁 Gift for mom under ₹1500', '⚖️ Compare top 2', '💳 EMI for ₹15000'],
       }
-    } catch (_) {}
+    );
   }
 
   // ── 4. CHAT HISTORY & MESSAGING ────────────────────────────────────────────
   function loadChatHistory() {
     try {
-      const saved = sessionStorage.getItem('bb_bazar_ai_chat');
+      const saved = sessionStorage.getItem('bb_bazar_ai_chat_v3');
       if (saved) {
         chatHistory = JSON.parse(saved);
         renderAllMessages();
@@ -262,31 +512,34 @@
       }
     } catch (_) {}
 
-    // Initial default greeting if no history
-    const welcomeText = "👋 I'm **BazarAI**. I only surface offers that are actually strong: all-time lows, 40%+ drops, and live coupons.\n\nTry *earbuds under ₹999*, *today's best loot*, or paste an Amazon link.";
-    addBotMessage(welcomeText, { isGreeting: true });
+    addBotMessage(
+      "👋 I'm **BazarAI**, your zero-fluff Amazon India Shopping Agent.\n\nTry speaking (`🎤`) or typing any product + budget, building a **Gift Bundle**, calculating **No-Cost EMI**, or pasting any **Amazon/amzn.in link**!",
+      {
+        isGreeting: true,
+        followUps: ['🎁 Gift for mom under ₹1500', '🔥 Havells geyser', '💳 EMI for ₹15000'],
+      }
+    );
   }
 
   function saveChatHistory() {
     try {
-      sessionStorage.setItem('bb_bazar_ai_chat', JSON.stringify(chatHistory.slice(-40)));
+      sessionStorage.setItem('bb_bazar_ai_chat_v3', JSON.stringify(chatHistory.slice(-30)));
     } catch (_) {}
   }
 
   function clearChatHistory() {
     chatHistory = [];
-    sessionStorage.removeItem('bb_bazar_ai_chat');
+    try { sessionStorage.removeItem('bb_bazar_ai_chat_v3'); } catch (_) {}
     if (el.messagesContainer) el.messagesContainer.innerHTML = '';
-    const resetText = "👋 Conversation reset! What product, discount, or Amazon link can I analyze for you?";
-    addBotMessage(resetText);
+    addBotMessage('👋 Fresh session started! Speak (`🎤`) or type any product, gift bundle, EMI query, or paste an Amazon link.', {
+      followUps: ['🚨 Top loot deals under ₹499', '🎁 Winter essentials under ₹3000', '📅 Amazon 2027 sales'],
+    });
   }
 
   function renderAllMessages() {
     if (!el.messagesContainer) return;
     el.messagesContainer.innerHTML = '';
-    chatHistory.forEach((msg) => {
-      renderSingleMessageDom(msg);
-    });
+    chatHistory.forEach((msg) => renderSingleMessageDom(msg));
     scrollToBottom();
   }
 
@@ -308,7 +561,9 @@
     if (isBot) {
       const header = document.createElement('div');
       header.className = 'bazar-bubble-header';
-      header.innerHTML = '<span class="bazar-avatar-mini">⚡</span> <span class="bazar-author">BazarAI</span>';
+      header.innerHTML =
+        '<span class="bazar-avatar-mini">⚡</span> <span class="bazar-author">BazarAI Agent</span>' +
+        (msg.sourceSummary ? `<span class="bazar-agent-meta">${escapeHtml(msg.sourceSummary)}</span>` : '');
       bubble.appendChild(header);
     }
 
@@ -317,24 +572,67 @@
     textContent.innerHTML = formatMarkdown(msg.text);
     bubble.appendChild(textContent);
 
-    // Cards / Rich payload
-    if (msg.cards && msg.cards.length > 0) {
+    // 1. Smart Gift / Essentials Bundle Card
+    if (msg.bundle && Array.isArray(msg.bundle.items) && msg.bundle.items.length >= 2) {
+      bubble.appendChild(renderBundleCard(msg.bundle));
+    }
+
+    // 2. Bank Offer & No-Cost EMI Calculator Card
+    if (msg.emiCard) {
+      bubble.appendChild(renderEmiCard(msg.emiCard));
+    }
+
+    // 3. Dedicated 1-Tap Alert Preset Card
+    if (msg.alertPreset) {
+      bubble.appendChild(renderAlertPresetCard(msg.alertPreset));
+    }
+
+    // 4. Side-by-Side Comparison Table
+    if (msg.comparison && Array.isArray(msg.comparison.items) && msg.comparison.items.length >= 2) {
+      bubble.appendChild(renderComparisonCard(msg.comparison));
+    }
+
+    // 5. Mini Product Cards (skip if already shown inside bundle or comparison)
+    if (msg.cards && msg.cards.length > 0 && !msg.comparison && !msg.bundle) {
       const cardsWrap = document.createElement('div');
       cardsWrap.className = 'bazar-cards-tray';
-      msg.cards.forEach((card) => {
-        cardsWrap.appendChild(renderMiniCard(card));
-      });
+      msg.cards.forEach((card) => cardsWrap.appendChild(renderMiniCard(card)));
       bubble.appendChild(cardsWrap);
     }
 
-    // Amazon Custom Filter Card
+    // 6. Interactive 90-Day Price Chart / ASIN Inspector Card
+    if (msg.inspection || msg.keepaChart) {
+      bubble.appendChild(renderInspectionCard(msg.inspection || msg.keepaChart));
+    }
+
+    // 7. 1-Tap Affiliate Link & Viral Post Kit
+    if (msg.linkKit) {
+      bubble.appendChild(renderLinkKitCard(msg.linkKit));
+    }
+
+    // 8. Amazon 4★+ Filtered Affiliate Portal Card
     if (msg.customFilter) {
       bubble.appendChild(renderCustomFilterCard(msg.customFilter));
     }
 
-    // Keepa Chart Card
-    if (msg.keepaChart) {
-      bubble.appendChild(renderKeepaChartCard(msg.keepaChart));
+    // 9. Cross-Store Monetized Compare Strip (Flipkart / Croma / Myntra)
+    if (Array.isArray(msg.crossStoreLinks) && msg.crossStoreLinks.length > 0) {
+      bubble.appendChild(renderCrossStoreStrip(msg.crossStoreLinks));
+    }
+
+    // 10. Follow-Up Suggestion Chips
+    if (isBot && Array.isArray(msg.followUps) && msg.followUps.length > 0) {
+      const followWrap = document.createElement('div');
+      followWrap.className = 'bazar-followups';
+      msg.followUps.forEach((prompt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bazar-followup-chip';
+        btn.setAttribute('data-prompt', prompt.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\s]+/u, '').trim() || prompt);
+        btn.textContent = prompt;
+        followWrap.appendChild(btn);
+      });
+      bubble.appendChild(followWrap);
     }
 
     const time = document.createElement('div');
@@ -347,11 +645,7 @@
   }
 
   function addUserMessage(text) {
-    const msg = {
-      sender: 'user',
-      text: text,
-      timestamp: Date.now(),
-    };
+    const msg = { sender: 'user', text, timestamp: Date.now() };
     chatHistory.push(msg);
     renderSingleMessageDom(msg);
     saveChatHistory();
@@ -361,10 +655,19 @@
   function addBotMessage(text, options = {}) {
     const msg = {
       sender: 'bot',
-      text: text,
+      text,
       cards: options.cards || null,
-      customFilter: options.customFilter || null,
+      comparison: options.comparison || null,
+      inspection: options.inspection || null,
       keepaChart: options.keepaChart || null,
+      bundle: options.bundle || null,
+      emiCard: options.emiCard || null,
+      linkKit: options.linkKit || null,
+      alertPreset: options.alertPreset || null,
+      customFilter: options.customFilter || null,
+      crossStoreLinks: options.crossStoreLinks || null,
+      sourceSummary: options.sourceSummary || null,
+      followUps: options.followUps || null,
       timestamp: Date.now(),
     };
     chatHistory.push(msg);
@@ -373,9 +676,11 @@
     scrollToBottom();
   }
 
-  function showTyping() {
+  function showTyping(statusText) {
     isTyping = true;
     if (el.typingIndicator) {
+      const txt = el.typingIndicator.querySelector('.typing-text');
+      if (txt) txt.textContent = statusText || 'BazarAI is searching verified deals & live Amazon.in...';
       el.typingIndicator.classList.remove('hidden');
       scrollToBottom();
     }
@@ -383,92 +688,351 @@
 
   function hideTyping() {
     isTyping = false;
-    if (el.typingIndicator) {
-      el.typingIndicator.classList.add('hidden');
-    }
+    if (el.typingIndicator) el.typingIndicator.classList.add('hidden');
   }
 
   function scrollToBottom() {
     if (el.messagesContainer) {
       setTimeout(() => {
         el.messagesContainer.scrollTop = el.messagesContainer.scrollHeight;
-      }, 50);
+      }, 60);
     }
   }
 
-  // ── 5. RICH HTML COMPONENTS INSIDE CHAT ────────────────────────────────────
+  // ── 5. RICH CRO & AGENT CARDS INSIDE CHAT ──────────────────────────────────
   function formatMarkdown(text) {
     if (!text) return '';
-    let out = text
+    let out = String(text)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
 
-    // Bold **text**
     out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    // Italic *text*
     out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    // Code `text`
     out = out.replace(/`([^`]+)`/g, '<code class="bazar-code">$1</code>');
-    // Markdown link [text](url)
-    out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="bazar-link">$1</a>');
-    // Newline to <br>
+    out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, rawHref) => {
+      const href = String(rawHref || '').trim();
+      const safe = /^(https?:\/\/|\/)/i.test(href) ? href : '#';
+      const external = safe.startsWith('http');
+      return `<a href="${escapeHtml(safe)}"${external ? ' target="_blank" rel="sponsored noopener noreferrer"' : ''} class="bazar-link">${label}</a>`;
+    });
     out = out.replace(/\n/g, '<br>');
-
     return out;
   }
 
-  function renderMiniCard(deal) {
-    const asin = deal.asin || '';
-    const title = deal.title || 'Amazon Deal';
-    const effPrice = deal.effective_price || deal.list_price || 0;
-    const mrp = deal.mrp || 0;
-    const discPct = deal.effective_discount_pct || deal.discount_pct || 0;
-    const imgUrl = deal.image_url || `https://m.media-amazon.com/images/P/${asin}.jpg`;
-    const shortAffUrl = asin ? `https://bharatbazaro.com/a/${asin}?subtag=bb-bazarai` : toSafeAffiliateUrl(asin, 'bb-bazarai');
-    const dealPageUrl = `/deal/${asin}.html`;
-    const buyConf = deal.buy_confidence || 85;
+  function buildInlineAlertBoxHtml(asin, title, currentPrice, suggestedTarget, openByDefault = false) {
+    const defaultTarget = suggestedTarget || (currentPrice > 0 ? Math.max(99, Math.round((currentPrice * 0.9) / 10) * 10) : 999);
+    return `
+      <div class="bazar-inline-alert-box${openByDefault ? '' : ' hidden'}" data-asin="${escapeHtml(asin)}" data-title="${escapeHtml(title)}" data-current-price="${currentPrice}">
+        <div class="bazar-alert-title">🔔 Notify me when ${escapeHtml(asin)} drops below:</div>
+        <div class="bazar-alert-row">
+          <input type="number" class="bazar-alert-input bazar-alert-target" value="${defaultTarget}" min="1" step="10" aria-label="Target price in INR" placeholder="Target ₹">
+          <select class="bazar-alert-select" aria-label="Alert channel">
+            <option value="browser">Browser</option>
+            <option value="email">Email</option>
+            <option value="telegram">Telegram</option>
+          </select>
+          <button type="button" class="bazar-alert-save-btn">Save</button>
+        </div>
+        <input type="text" class="bazar-alert-input bazar-alert-contact hidden" placeholder="you@email.com">
+        <div class="bazar-alert-msg"></div>
+      </div>
+    `;
+  }
 
-    const waShareText = encodeURIComponent(
-      `🔥 *LOOT DEAL: ${discPct}% OFF on Amazon!*\n` +
-      `📦 *${title}*\n\n` +
-      `💰 Deal Price: *₹${effPrice.toLocaleString('en-IN')}* (MRP ~₹${mrp.toLocaleString('en-IN')}~)\n` +
-      `📉 Discount: *${discPct}% OFF*\n` +
-      (deal.coupon_text ? `🎟️ Coupon: *${deal.coupon_text}*\n` : '') +
-      `🛒 *Order on Amazon:* https://bharatbazaro.com/a/${asin}?subtag=bb-wa`
-    );
+  function renderMiniCard(deal) {
+    const asin = String(deal.asin || '').trim().toUpperCase();
+    const title = deal.title || 'Amazon India Product';
+    const effPrice = Math.round(Number(deal.effective_price || deal.price || deal.list_price || 0));
+    const mrp = Math.round(Number(deal.mrp || 0));
+    const savings = mrp > effPrice && effPrice > 0 ? mrp - effPrice : 0;
+    const discPct = Math.round(Number(deal.effective_discount_pct || deal.discount_pct || 0));
+    const iciciNet = effPrice > 0 ? Math.round(effPrice * 0.95) : 0;
+    const emi6m = effPrice >= 3000 ? Math.round(effPrice / 6) : 0;
+    const rawImg = deal.image_url || '';
+    const imgUrl = rawImg && !rawImg.includes('/images/P/') ? rawImg : FALLBACK_IMG_SVG;
+    const directAffUrl = deal.affiliate_url || toSafeAffiliateUrl(asin, 'bb-bazarai');
+    const waAffUrl = toSafeAffiliateUrl(asin, 'bb-wa');
+    const dealPageUrl = deal.deal_page || '';
+    const isLiveFetch = deal.source === 'amazon_live' || deal.source === 'amazon_catalog_discovery';
+
+    const waPricePart =
+      effPrice > 0
+        ? `💰 *₹${effPrice.toLocaleString('en-IN')}*${mrp > effPrice ? ` (MRP ~₹${mrp.toLocaleString('en-IN')}~${discPct > 0 ? `, ${discPct}% OFF` : ''})` : ''}`
+        : '💰 Check live Amazon India offer';
+    const waShareText = encodeURIComponent(`🔥 *${title.slice(0, 90)}*\n${waPricePart}\n🛒 ${waAffUrl}`);
     const waUrl = `https://api.whatsapp.com/send?text=${waShareText}`;
+
+    const badgeHtml = isLiveFetch
+      ? '<span class="bazar-source-tag live">⚡ Live Amazon.in</span>'
+      : '<span class="bazar-source-tag radar">✅ Verified Radar</span>';
+    const savePill = savings >= 150 ? `<span class="bazar-save-tag">🔥 Save ₹${savings.toLocaleString('en-IN')}</span>` : '';
+    const ratingHtml = deal.rating ? `<span class="bazar-rating-tag">⭐ ${Number(deal.rating).toFixed(1)}</span>` : '';
 
     const card = document.createElement('div');
     card.className = 'bazar-mini-card';
     card.innerHTML = `
+      <div class="mini-card-badges">
+        ${badgeHtml}
+        ${savePill || ratingHtml}
+      </div>
       <div class="mini-card-top">
-        <a href="${shortAffUrl}" target="_blank" rel="sponsored noopener" class="mini-card-img-link" title="Open Deal on Amazon.in">
-          <img src="${imgUrl}" alt="${escapeHtml(title)}" class="mini-card-img" loading="lazy" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'200\\' height=\\'200\\' viewBox=\\'0 0 200 200\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%23f1f5f9\\'/><text x=\\'50%\\' y=\\'45%\\' font-size=\\'48\\' text-anchor=\\'middle\\' dominant-baseline=\\'middle\\'>⚡</text><text x=\\'50%\\' y=\\'72%\\' font-size=\\'13\\' font-weight=\\'bold\\' fill=\\'%2364748b\\' text-anchor=\\'middle\\' font-family=\\'sans-serif\\'>Amazon Verified Deal</text></svg>';}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'200\\' height=\\'200\\' viewBox=\\'0 0 200 200\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%23f1f5f9\\'/><text x=\\'50%\\' y=\\'45%\\' font-size=\\'48\\' text-anchor=\\'middle\\' dominant-baseline=\\'middle\\'>⚡</text><text x=\\'50%\\' y=\\'72%\\' font-size=\\'13\\' font-weight=\\'bold\\' fill=\\'%2364748b\\' text-anchor=\\'middle\\' font-family=\\'sans-serif\\'>Amazon Verified Deal</text></svg>';">
+        <a href="${escapeHtml(directAffUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="mini-card-img-link" title="Open on Amazon.in">
+          <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" class="mini-card-img" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG_SVG}';">
         </a>
         <div class="mini-card-details">
-          <a href="${shortAffUrl}" target="_blank" rel="sponsored noopener" class="mini-card-title" title="${escapeHtml(title)}">${escapeHtml(title)}</a>
+          <a href="${escapeHtml(directAffUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="mini-card-title" title="${escapeHtml(title)}">${escapeHtml(title)}</a>
           <div class="mini-card-price-row">
-            <span class="mini-card-price">₹${effPrice.toLocaleString('en-IN')}</span>
-            ${mrp > effPrice ? `<span class="mini-card-mrp">₹${mrp.toLocaleString('en-IN')}</span>` : ''}
+            ${effPrice > 0 ? `<span class="mini-card-price">₹${effPrice.toLocaleString('en-IN')}</span>` : `<span class="mini-card-price live-check">Check Live ₹</span>`}
+            ${mrp > effPrice && effPrice > 0 ? `<span class="mini-card-mrp">₹${mrp.toLocaleString('en-IN')}</span>` : ''}
             ${discPct > 0 ? `<span class="mini-card-disc">${discPct}% OFF</span>` : ''}
           </div>
+          ${iciciNet > 0 ? `<div class="mini-card-icici">💳 ₹${iciciNet.toLocaleString('en-IN')} w/ ICICI 5%</div>` : ''}
+          ${emi6m > 0 ? `<div class="mini-card-emi">📅 No-Cost EMI ~₹${emi6m.toLocaleString('en-IN')}/mo</div>` : ''}
           ${deal.coupon_text ? `<div class="mini-card-coupon">🎟️ ${escapeHtml(deal.coupon_text)}</div>` : ''}
-          ${reasonLine(deal)}
+          ${!isLiveFetch ? reasonLine(deal) : ''}
         </div>
       </div>
       <div class="mini-card-actions">
-        <a href="${shortAffUrl}" target="_blank" rel="sponsored noopener" class="bazar-btn-buy" title="Open on Amazon with Deal Tracking">
+        <a href="${escapeHtml(directAffUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="bazar-btn-buy" title="Open verified Amazon affiliate link">
           <span>🛒 Buy on Amazon ↗</span>
         </a>
-        <a href="${waUrl}" target="_blank" rel="noopener" class="bazar-btn-share-wa" title="Share Deal on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;background:#15803d;color:#ffffff;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;text-decoration:none;">
-          <span>💬 WhatsApp</span>
-        </a>
-        <a href="${dealPageUrl}" class="bazar-btn-chart" title="View Keepa Chart & 90-Day Price History">
-          <span>📈 Price Graph</span>
+        <button type="button" class="bazar-btn-alert" title="Set 1-tap price drop alert">
+          <span>🔔 Alert</span>
+        </button>
+        <button type="button" class="bazar-btn-copy" data-url="${escapeHtml(directAffUrl)}" title="Copy affiliate link">
+          <span>🔗 Copy</span>
+        </button>
+        ${dealPageUrl
+          ? `<a href="${escapeHtml(dealPageUrl)}" class="bazar-btn-chart" title="Open 90-day interactive price chart"><span>📈 Chart</span></a>`
+          : `<button type="button" class="bazar-btn-chart bazar-btn-inspect" data-asin="${escapeHtml(asin)}" title="Inspect ASIN price chart"><span>📈 Chart</span></button>`}
+        <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="bazar-btn-share-wa" title="Share on WhatsApp">
+          <span>💬 WA</span>
         </a>
       </div>
+      ${buildInlineAlertBoxHtml(asin, title, effPrice, 0, false)}
     `;
+    return card;
+  }
+
+  function renderBundleCard(bundle) {
+    const card = document.createElement('div');
+    card.className = 'bazar-bundle-card';
+    const itemsHtml = bundle.items
+      .map((item, idx) => {
+        const aff = item.affiliate_url || toSafeAffiliateUrl(item.asin, 'bb-bazarai-bundle');
+        return `
+          <div class="bazar-bundle-item">
+            <div class="bazar-bundle-item-info">
+              <div class="bazar-bundle-item-name">#${idx + 1} ${escapeHtml(item.title)}</div>
+              <div class="bazar-bundle-item-price">₹${Number(item.price || 0).toLocaleString('en-IN')}${item.discount_pct ? ` · ${item.discount_pct}% OFF` : ''}</div>
+            </div>
+            <a href="${escapeHtml(aff)}" target="_blank" rel="sponsored noopener noreferrer" class="bazar-cmp-buy">Buy ↗</a>
+          </div>
+        `;
+      })
+      .join('');
+
+    card.innerHTML = `
+      <div class="bazar-bundle-head">
+        <span class="bazar-bundle-title">🎁 ${escapeHtml(bundle.title)}</span>
+        ${bundle.totalSavings > 0 ? `<span class="bazar-bundle-save">Save ₹${Number(bundle.totalSavings).toLocaleString('en-IN')}</span>` : ''}
+      </div>
+      <div class="bazar-bundle-list">${itemsHtml}</div>
+      <div class="bazar-bundle-footer">
+        <span>Total: <strong>₹${Number(bundle.totalPrice).toLocaleString('en-IN')}</strong></span>
+        <span>ICICI 5%: <strong>₹${Number(bundle.iciciNetTotal).toLocaleString('en-IN')}</strong></span>
+      </div>
+    `;
+    return card;
+  }
+
+  function renderEmiCard(emi) {
+    const card = document.createElement('div');
+    card.className = 'bazar-emi-card';
+    const plansHtml = (emi.plans || [])
+      .map(
+        (p) => `
+        <div class="bazar-emi-box">
+          <span>${escapeHtml(p.label)}</span>
+          <strong>₹${Number(p.monthly).toLocaleString('en-IN')}/mo</strong>
+        </div>
+      `
+      )
+      .join('');
+
+    card.innerHTML = `
+      <div class="bazar-emi-head">💳 NO-COST EMI &amp; BANK SAVINGS — ₹${Number(emi.amount).toLocaleString('en-IN')}</div>
+      <div class="bazar-emi-grid">${plansHtml}</div>
+      <div class="bazar-bank-rows">
+        <div class="bazar-bank-row">
+          <span>Amazon Pay ICICI Card (5% Cashback)</span>
+          <strong>₹${Number(emi.icici.netPrice).toLocaleString('en-IN')} (-₹${Number(emi.icici.cashback).toLocaleString('en-IN')})</strong>
+        </div>
+        ${emi.saleBank && emi.saleBank.eligible
+          ? `<div class="bazar-bank-row">
+              <span>Sale Instant Bank 10% (SBI/HDFC/ICICI)</span>
+              <strong>₹${Number(emi.saleBank.netPrice).toLocaleString('en-IN')} (-₹${Number(emi.saleBank.discount).toLocaleString('en-IN')})</strong>
+            </div>`
+          : ''}
+      </div>
+    `;
+    return card;
+  }
+
+  function renderAlertPresetCard(preset) {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = buildInlineAlertBoxHtml(preset.asin, preset.title, preset.currentPrice, preset.targetPrice, true);
+    return wrap.firstElementChild;
+  }
+
+  function renderLinkKitCard(kit) {
+    const card = document.createElement('div');
+    card.className = 'bazar-linkkit-card';
+    const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(kit.whatsappPost || kit.affiliateUrl)}`;
+    card.innerHTML = `
+      <div class="bazar-linkkit-head">⚡ 1-TAP AFFILIATE LINK &amp; VIRAL POST KIT</div>
+      <div class="bazar-linkkit-url">${escapeHtml(kit.affiliateUrl)}</div>
+      <div class="bazar-linkkit-actions">
+        <button type="button" class="bazar-btn-copy" data-copy-text="${escapeHtml(kit.affiliateUrl)}"><span>🔗 Copy Link</span></button>
+        <button type="button" class="bazar-btn-copy" data-copy-text="${escapeHtml(kit.whatsappPost || kit.affiliateUrl)}"><span>📋 WA Post</span></button>
+        <button type="button" class="bazar-btn-copy" data-copy-text="${escapeHtml(kit.telegramPost || kit.affiliateUrl)}"><span>✈️ TG Post</span></button>
+        <a href="${escapeHtml(waShareUrl)}" target="_blank" rel="noopener noreferrer" class="bazar-btn-share-wa"><span>💬 Share WA</span></a>
+      </div>
+    `;
+    return card;
+  }
+
+  function renderCrossStoreStrip(links) {
+    const wrap = document.createElement('div');
+    wrap.className = 'bazar-cross-store';
+    const btns = links
+      .map(
+        (item) => `
+        <a href="${escapeHtml(item.trackUrl || item.rawUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="bazar-cross-btn">
+          <span>${escapeHtml(item.icon || '🛒')} ${escapeHtml(item.shortName || item.name)} ↗</span>
+        </a>
+      `
+      )
+      .join('');
+    wrap.innerHTML = `
+      <div class="bazar-cross-label">🔄 Compare Live Price Across Other Stores</div>
+      <div class="bazar-cross-btns">${btns}</div>
+    `;
+    return wrap;
+  }
+
+  function renderComparisonCard(comparison) {
+    const wrap = document.createElement('div');
+    wrap.className = 'bazar-compare-card';
+
+    const rowsHtml = comparison.items
+      .map((item, idx) => {
+        const priceTxt = item.price > 0 ? `₹${item.price.toLocaleString('en-IN')}` : 'Live ₹';
+        const iciciTxt = item.icici_net_price > 0 ? `₹${item.icici_net_price.toLocaleString('en-IN')}` : '—';
+        const discTxt = item.discount_pct > 0 ? `${item.discount_pct}%` : '—';
+        const badges = (item.badges || [])
+          .slice(0, 2)
+          .map((b) => `<span class="bazar-cmp-badge">${escapeHtml(b)}</span>`)
+          .join('');
+        const affUrl = item.affiliate_url || toSafeAffiliateUrl(item.asin, 'bb-bazarai-compare');
+
+        return `
+          <tr>
+            <td class="bazar-cmp-prod">
+              <div class="bazar-cmp-title">#${idx + 1} ${escapeHtml(item.shortTitle || item.title)}</div>
+              ${badges ? `<div class="bazar-cmp-badges">${badges}</div>` : ''}
+            </td>
+            <td class="bazar-cmp-num"><strong>${priceTxt}</strong>${item.mrp > item.price ? `<div class="bazar-cmp-mrp">₹${item.mrp.toLocaleString('en-IN')}</div>` : ''}</td>
+            <td class="bazar-cmp-num">${discTxt}</td>
+            <td class="bazar-cmp-num bazar-cmp-icici">${iciciTxt}</td>
+            <td class="bazar-cmp-act">
+              <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="bazar-cmp-buy">Buy ↗</a>
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
+
+    wrap.innerHTML = `
+      <div class="bazar-compare-header">⚖️ AGENT SIDE-BY-SIDE COMPARISON</div>
+      <div class="bazar-compare-scroll">
+        <table class="bazar-compare-table">
+          <thead>
+            <tr><th>Product</th><th>Price</th><th>Off</th><th>ICICI 5%</th><th>Link</th></tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+    return wrap;
+  }
+
+  function renderInspectionCard(data) {
+    const deal = data.deal || data;
+    const hist = data.history || data;
+    const asin = String(deal.asin || hist.asin || '').trim().toUpperCase();
+    const title = deal.title || `Amazon Product (${asin})`;
+    const price = Math.round(Number(deal.price || hist.price || 0));
+    const mrp = Math.round(Number(deal.mrp || hist.mrp || 0));
+    const histMin = Math.round(Number(hist.historical_min || price || 0));
+    const histAvg = Math.round(Number(hist.historical_avg || mrp || price || 0));
+    const histMax = Math.round(Number(hist.historical_max || mrp || price || 0));
+    const iciciNet = Math.round(Number(hist.icici_net_price || (price > 0 ? price * 0.95 : 0)));
+    const directAffUrl = deal.affiliate_url || toSafeAffiliateUrl(asin, 'bb-bazarai-inspect');
+    const dealPageUrl = deal.deal_page || '';
+
+    const card = document.createElement('div');
+    card.className = 'bazar-keepa-card';
+    card.innerHTML = `
+      <div class="keepa-card-header">
+        <span class="keepa-badge">📈 INTERACTIVE 90-DAY PRICE HISTORY</span>
+        <span class="keepa-asin">ASIN: ${escapeHtml(asin)}</span>
+      </div>
+      <div class="bazar-inspect-stats">
+        <div class="bazar-stat-box"><span>Live</span><strong>${price > 0 ? `₹${price.toLocaleString('en-IN')}` : 'Check'}</strong></div>
+        <div class="bazar-stat-box"><span>90D Low</span><strong>${histMin > 0 ? `₹${histMin.toLocaleString('en-IN')}` : '—'}</strong></div>
+        <div class="bazar-stat-box"><span>90D Avg</span><strong>${histAvg > 0 ? `₹${histAvg.toLocaleString('en-IN')}` : '—'}</strong></div>
+        <div class="bazar-stat-box highlight"><span>ICICI 5%</span><strong>${iciciNet > 0 ? `₹${iciciNet.toLocaleString('en-IN')}` : '—'}</strong></div>
+      </div>
+      <div class="bazar-inline-chart-host"></div>
+      <div class="keepa-verdict">
+        <div class="verdict-title">${escapeHtml(hist.verdictTitle || '🟢 Verified Price Inspection')}</div>
+        <div class="verdict-desc">${escapeHtml(hist.verdictText || 'Hover or tap the chart above to inspect historical pricing before buying.')}</div>
+      </div>
+      <div class="keepa-actions">
+        <a href="${escapeHtml(directAffUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="bazar-btn-buy">
+          <span>🛒 Check Live on Amazon ↗</span>
+        </a>
+        <button type="button" class="bazar-btn-copy" data-url="${escapeHtml(directAffUrl)}" title="Copy affiliate link">
+          <span>🔗 Copy</span>
+        </button>
+        ${dealPageUrl ? `<a href="${escapeHtml(dealPageUrl)}" class="bazar-btn-chart"><span>📄 Deal Page</span></a>` : ''}
+      </div>
+    `;
+
+    const chartHost = card.querySelector('.bazar-inline-chart-host');
+    if (chartHost && typeof window !== 'undefined' && window.BharatBazaroPriceChart && typeof window.BharatBazaroPriceChart.mount === 'function') {
+      try {
+        window.BharatBazaroPriceChart.mount(chartHost, {
+          asin,
+          days: 90,
+          price,
+          mrp,
+          historicalMin: histMin,
+          historicalAvg: histAvg,
+          historicalMax: histMax,
+          title,
+          compact: true,
+          showExtras: false,
+        });
+      } catch (_) {
+        chartHost.innerHTML = `<div class="bazar-chart-fallback">Interactive chart available on <a href="${escapeHtml(directAffUrl)}" target="_blank" rel="sponsored noopener noreferrer">Amazon.in</a>.</div>`;
+      }
+    } else if (chartHost) {
+      chartHost.innerHTML = `<div class="bazar-chart-fallback">Live 90-day tracking active for <strong>${escapeHtml(asin)}</strong>.</div>`;
+    }
+
     return card;
   }
 
@@ -477,128 +1041,59 @@
     card.className = 'bazar-custom-filter-card';
     card.innerHTML = `
       <div class="filter-card-header">
-        <span class="filter-badge">🎯 20-CRORE AMAZON CATALOG RADAR</span>
+        <span class="filter-badge">🎯 LIVE AMAZON.IN FILTERED AFFILIATE PORTAL</span>
       </div>
       <div class="filter-card-body">
-        <div class="filter-query">Search: <b>"${escapeHtml(filterData.query)}"</b></div>
+        <div class="filter-query">Keyword: <b>"${escapeHtml(filterData.query)}"</b></div>
         <div class="filter-specs">
-          ${filterData.maxPrice ? `<span class="spec-pill">Budget: Under ₹${filterData.maxPrice.toLocaleString('en-IN')}</span>` : '<span class="spec-pill">Budget: All</span>'}
-          <span class="spec-pill">⭐ 4★+ Rated Only</span>
-          <span class="spec-pill">📉 25%+ Verified Discount</span>
+          ${filterData.maxPrice ? `<span class="spec-pill">Under ₹${Number(filterData.maxPrice).toLocaleString('en-IN')}</span>` : '<span class="spec-pill">All Budgets</span>'}
+          <span class="spec-pill">⭐ 4★+ Rated</span>
+          <span class="spec-pill">📉 25%+ Off</span>
         </div>
-        <p class="filter-desc">We constructed an instant filtered Amazon discount portal with real-time stock & seller ratings:</p>
       </div>
       <div class="filter-card-actions">
-        <a href="${filterData.amazonUrl}" target="_blank" rel="sponsored noopener" class="bazar-filter-btn primary">
-          <span>🛒 View "${escapeHtml(filterData.query)}" Deals on Amazon.in ↗</span>
+        <a href="${escapeHtml(filterData.amazonUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="bazar-filter-btn primary">
+          <span>🛒 Open All "${escapeHtml(filterData.query)}" Deals on Amazon.in ↗</span>
         </a>
-        <a href="${filterData.steepDiscountUrl}" target="_blank" rel="sponsored noopener" class="bazar-filter-btn secondary">
-          <span>🔥 View 50%+ Off Deals Only ↗</span>
-        </a>
+        <div class="filter-secondary-row">
+          <a href="${escapeHtml(filterData.steepDiscountUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="bazar-filter-btn secondary">
+            <span>🔥 50%+ Off Only ↗</span>
+          </a>
+          <button type="button" class="bazar-btn-copy filter-copy-btn" data-url="${escapeHtml(filterData.amazonUrl)}">
+            <span>🔗 Copy Link</span>
+          </button>
+        </div>
       </div>
     `;
     return card;
   }
 
-  function renderKeepaChartCard(keepaData) {
-    const card = document.createElement('div');
-    card.className = 'bazar-keepa-card';
-    const asin = keepaData.asin;
-    const shortAffUrl = asin ? `https://bharatbazaro.com/a/${asin}?subtag=bb-bazarai` : toSafeAffiliateUrl(asin, 'bb-bazarai');
-    const chartUrl = `https://graph.keepa.com/pricehistory.png?asin=${asin}&domain=in&salesrank=1&range=90`;
-    const dealPageUrl = `/deal/${asin}.html`;
-
-    card.innerHTML = `
-      <div class="keepa-card-header">
-        <span class="keepa-badge">📈 LIVE KEEPA PRICE HISTORY (90 DAYS)</span>
-        <span class="keepa-asin">ASIN: ${asin}</span>
-      </div>
-      <div class="keepa-img-wrap" onclick="window.open('${dealPageUrl}', '_blank')" title="Click to view full analysis">
-        <img src="${chartUrl}" alt="Keepa Price History Chart for ${asin}" class="keepa-chart-img" loading="lazy">
-      </div>
-      <div class="keepa-verdict">
-        <div class="verdict-title">${keepaData.verdictTitle || '🟢 Buy Verdict: Verified Deal'}</div>
-        <div class="verdict-desc">${escapeHtml(keepaData.verdictText || 'Compare current price against the 90-day chart above before purchasing.')}</div>
-      </div>
-      <div class="keepa-actions">
-        <a href="${shortAffUrl}" target="_blank" rel="sponsored noopener" class="bazar-btn-buy">
-          <span>🛒 Check Live Price on Amazon.in ↗</span>
-        </a>
-        <a href="${dealPageUrl}" class="bazar-btn-chart">
-          <span>📄 View Deal Page</span>
-        </a>
-      </div>
-    `;
-    return card;
-  }
-
+  // ── 6. DECISION / SCORING HELPERS ──────────────────────────────────────────
   function getDealDecision(deal) {
     if (typeof window !== 'undefined' && window.BBDecision && typeof window.BBDecision.heuristic === 'function') {
-      try {
-        return window.BBDecision.heuristic(deal);
-      } catch (_) {}
+      try { return window.BBDecision.heuristic(deal); } catch (_) {}
     }
     const price = Number(deal.effective_price || deal.price || deal.list_price) || 0;
     const mrp = Number(deal.mrp) || price || 1;
-    const rating = Number(deal.rating) || 0;
-    const reviews = Number(deal.reviews || deal.review_count) || 0;
-    const inStock = deal.inStock !== false && !deal.price_spiked;
     const disc = Number(deal.effective_discount_pct || deal.discount_pct) || 0;
-    const hasCoupon = !!(deal.coupon_text || deal.promo_code || deal.couponValue);
-    const isATL = deal.price_context === "all_time_low";
-    const isLoot = !!deal.is_loot;
-    const category = String(deal.category || "").toLowerCase();
-
     const discount = Math.max(0, (mrp - price) / mrp) || disc / 100;
-    let score = 0;
-    score += Math.min(discount / 0.40, 1.2) * 0.42;
-    score += isATL ? 0.28 : deal.price_context === "real_drop" ? 0.15 : 0;
-    score += isLoot ? 0.12 : 0;
-    score += hasCoupon ? 0.10 : 0;
-    score += rating >= 4.2 && reviews >= 500 ? 0.18 : rating >= 4.0 ? 0.08 : 0;
-    score += inStock ? 0.12 : -0.3;
-
-    if (price > 0 && price <= 499) score += 0.12;
-    else if (price > 0 && price <= 999) score += 0.08;
-    else if (price > 25000 && !isATL) score -= 0.15;
-    if (category.includes('smartphone') || category.includes('mobile')) score -= 0.40;
-
-    const promote = score >= 0.62 && inStock && discount >= 0.28;
-    let verdict = "kill";
-    if (score >= 0.82 && (discount >= 0.40 || isATL)) verdict = "frontpage";
-    else if (score >= 0.62) verdict = "test";
-    else if (score >= 0.40) verdict = "hold";
-
-    let channel = "hold";
-    if (promote && (discount >= 0.35 || isATL || hasCoupon || price <= 999)) channel = "whatsapp";
-    else if (promote) channel = "telegram";
-
-    return {
-      model: "heuristic-sales",
-      source: "heuristic",
-      verdict,
-      promote,
-      confidence: Math.min(score, 0.96),
-      best_channel: channel,
-    };
+    const isATL = deal.price_context === 'all_time_low';
+    const score = Math.min(discount / 0.4, 1.2) * 0.5 + (isATL ? 0.3 : 0.1);
+    const verdict = score >= 0.8 ? 'frontpage' : score >= 0.55 ? 'test' : 'hold';
+    return { verdict, confidence: Math.min(score, 0.95), best_channel: verdict === 'frontpage' ? 'whatsapp' : 'telegram' };
   }
 
   function reasonLine(deal) {
     const bits = [];
-    const dec = getDealDecision(deal);
-    if (dec.best_channel === 'whatsapp' || dec.verdict === 'frontpage') {
-      bits.push('🔥 WhatsApp Hot Pick');
-    }
     if (deal.price_context === 'all_time_low') bits.push('All-time low');
     else if (deal.price_context === 'real_drop') bits.push('Real drop');
     if (deal.is_loot) bits.push('Loot');
-    if (deal.coupon_text || deal.promo_code) bits.push('Coupon active');
-    const disc = deal.effective_discount_pct || deal.discount_pct || 0;
-    if (disc >= 40) bits.push(disc + '% off');
-    const price = Number(deal.effective_price || deal.list_price || 0);
+    if (deal.coupon_text || deal.promo_code) bits.push('Coupon');
+    const disc = Number(deal.effective_discount_pct || deal.discount_pct || 0);
+    if (disc >= 40) bits.push(`${disc}% off`);
+    const price = Number(deal.effective_price || deal.price || deal.list_price || 0);
     if (price > 0 && price <= 499) bits.push('Under ₹499');
-    else if (price > 0 && price <= 999) bits.push('Under ₹999');
-    if (!bits.length) bits.push((deal.buy_confidence || 85) + '% confidence');
+    if (!bits.length) return '';
     return `<div class="mini-card-conf"><span class="conf-dot">🟢</span><span>${escapeHtml(bits.join(' · '))}</span></div>`;
   }
 
@@ -606,58 +1101,10 @@
     if (!d || d.expired || d.price_spiked) return -1;
     const price = Number(d.effective_price || d.list_price || 0);
     if (!price || price <= 0) return -1;
-
-    const dec = getDealDecision(d);
-    if (dec.verdict === 'kill') return -1;
-
     const disc = Number(d.effective_discount_pct || d.discount_pct || 0);
-    const isATL = d.price_context === 'all_time_low';
-    const isRealDrop = d.price_context === 'real_drop';
-    const hasCoupon = !!(d.coupon_text || d.promo_code);
-    const category = String(d.category || '').toLowerCase();
-    const title = String(d.title || '').toLowerCase();
-
-    let s = (dec.confidence || 0) * 50;
-    if (d.epc_score) s += Number(d.epc_score) * 2;
-
-    // Deep discounts convert highest on WhatsApp & web
-    if (disc >= 60) s += 40;
-    else if (disc >= 45) s += 30;
-    else if (disc >= 35) s += 20;
-    else if (disc < 20 && !isATL && !hasCoupon) s -= 35;
-
-    if (isATL) s += 35;
-    else if (isRealDrop) s += 18;
-    if (d.is_loot) s += 20;
-    if (hasCoupon) s += 22;
-
-    const rating = Number(d.rating) || 0;
-    const reviews = Number(d.reviews || d.review_count) || 0;
-    if (rating >= 4.2 && reviews >= 200) s += 18;
-    else if (rating >= 4.0) s += 10;
-    else if (rating > 0 && rating < 3.8) s -= 25;
-
-    // Sweet-spot impulse pricing for WhatsApp / Indian shoppers
-    if (price <= 499) s += 25;
-    else if (price <= 999) s += 18;
-    else if (price <= 2499) s += 8;
-    else if (price > 25000 && !isATL) s -= 30;
-
-    // Priority for high-commission impulse categories
-    const isHighComm = /kitchen|home|cookware|appliance|beauty|grooming|personal|skincare|hair|fashion|footwear|essential|grocery|snack|stationery|cable|charger|tool/.test(category + ' ' + title);
-    if (isHighComm) s += 18;
-
-    // Penalty on 0% commission categories
-    if (category.includes('smartphone') || category.includes('mobile') || title.includes('smartphone')) {
-      s -= 60;
-    }
-
-    if (dec.verdict === 'frontpage') s += 35;
-    else if (dec.verdict === 'test') s += 15;
-    else if (dec.verdict === 'hold') s -= 20;
-
-    if (dec.best_channel === 'whatsapp') s += 15;
-
+    let s = disc + (d.price_context === 'all_time_low' ? 30 : 0) + (d.coupon_text ? 18 : 0) + (d.is_loot ? 15 : 0);
+    if (price <= 499) s += 18;
+    else if (price <= 999) s += 12;
     return s;
   }
 
@@ -665,60 +1112,16 @@
     if (!d || d.expired || d.price_spiked) return false;
     const price = Number(d.effective_price || d.list_price || 0);
     if (!price || price <= 0) return false;
-
-    const category = String(d.category || '').toLowerCase();
-    if (category.includes('smartphone') || category.includes('mobile')) return false;
-
-    const dec = getDealDecision(d);
-    if (dec.verdict !== 'frontpage' && dec.verdict !== 'test') return false;
-
     const disc = Number(d.effective_discount_pct || d.discount_pct || 0);
-    const isATL = d.price_context === 'all_time_low';
-    const hasCoupon = !!(d.coupon_text || d.promo_code);
-    const rating = Number(d.rating) || 0;
-
-    const hasDeepDiscount = disc >= 40 && (rating >= 3.8 || rating === 0);
-    const hasAllTimeLow = isATL && disc >= 25;
-    const hasStrongCoupon = hasCoupon && disc >= 30;
-    const isLoot = !!d.is_loot && disc >= 35;
-    const isImpulseLoot = price <= 999 && disc >= 35 && (rating >= 3.8 || rating === 0);
-
-    return hasDeepDiscount || hasAllTimeLow || hasStrongCoupon || isLoot || isImpulseLoot;
+    return disc >= 35 || d.price_context === 'all_time_low' || !!(d.coupon_text || d.promo_code) || !!d.is_loot;
   }
 
   function rankDeals(list) {
-    return (list || []).filter((d) => dealScore(d) > 0).sort((a, b) => {
-      const aEpc = Number(a.epc_score || 0);
-      const bEpc = Number(b.epc_score || 0);
-      if (bEpc !== aEpc) return bEpc - aEpc;
-      return dealScore(b) - dealScore(a);
-    });
-  }
-
-  const SYNONYMS = {
-    earbuds: ['earbud', 'earphones', 'earphone', 'tws', 'buds', 'airdopes'],
-    earphones: ['earbuds', 'earbud', 'tws', 'neckband'],
-    headphones: ['headphone', 'headset'],
-    watch: ['smartwatch', 'watches'],
-    phone: ['mobile', 'smartphone'],
-    mouse: ['mice'],
-    laptop: ['notebook'],
-    trimmer: ['shaver', 'grooming'],
-    mixer: ['grinder', 'blender'],
-    tv: ['television', 'bravia'],
-  };
-
-  function expandWord(w) {
-    const out = [w];
-    Object.keys(SYNONYMS).forEach((key) => {
-      const group = [key].concat(SYNONYMS[key]);
-      if (group.indexOf(w) !== -1) group.forEach((g) => { if (out.indexOf(g) === -1) out.push(g); });
-    });
-    return out;
+    return (list || []).filter((d) => dealScore(d) > 0).sort((a, b) => dealScore(b) - dealScore(a));
   }
 
   function escapeHtml(str) {
-    return String(str || '')
+    return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -726,104 +1129,75 @@
       .replace(/'/g, '&#039;');
   }
 
-  // ── 6. CONTEXT-AWARE GREETING ─────────────────────────────────────────────
-  function checkPageContextGreeting() {
-    const pathname = (typeof window !== 'undefined' && window.location.pathname ? window.location.pathname : '').toLowerCase();
-
-    // 1. If on an individual product page (/deal/{asin}.html)
+  // ── 7. PAGE CONTEXT GREETING ───────────────────────────────────────────────
+  function getPageContext() {
+    const pathname = typeof window !== 'undefined' && window.location.pathname ? window.location.pathname : '/';
     const matchAsin = pathname.match(/\/deal\/([A-Z0-9]{10})/i);
-    if (matchAsin) {
-      const asin = matchAsin[1].toUpperCase();
+    return {
+      path: pathname,
+      asin: matchAsin ? matchAsin[1].toUpperCase() : '',
+      title: typeof document !== 'undefined' ? (document.title || '').split('—')[0].trim() : '',
+    };
+  }
+
+  function checkPageContextGreeting() {
+    const ctx = getPageContext();
+    if (ctx.asin) {
       setTimeout(() => {
-        greetProductContext(asin);
-      }, 500);
-      return;
-    }
-
-    // 2. If on a Price Store page
-    if (pathname.includes('under-99')) {
-      updateGreetingForPriceStore(99);
-    } else if (pathname.includes('under-299')) {
-      updateGreetingForPriceStore(299);
-    } else if (pathname.includes('under-499')) {
-      updateGreetingForPriceStore(499);
-    } else if (pathname.includes('under-999')) {
-      updateGreetingForPriceStore(999);
-    } else if (pathname.includes('coupons')) {
-      updateGreetingForCoupons();
-    }
-  }
-
-  function greetProductContext(asin) {
-    // Look up deal in cache or DOM
-    let deal = liveDealsCache.find((d) => d.asin === asin);
-    if (!deal && document.title) {
-      deal = {
-        asin: asin,
-        title: document.title.split('—')[0].trim(),
-      };
-    }
-    if (!deal) return;
-
-    const title = deal.title || `Product (${asin})`;
-    const effPrice = deal.effective_price || deal.list_price || 0;
-    const discPct = deal.effective_discount_pct || deal.discount_pct || 0;
-    const buyConf = deal.buy_confidence || 85;
-
-    const text = `👋 I see you're checking out **${title}**!\n\n` +
-      `• **Current Price:** ₹${effPrice.toLocaleString('en-IN')}${discPct ? ` (${discPct}% OFF)` : ''}\n` +
-      `• **Buy Confidence:** ${buyConf}% Rating\n` +
-      (deal.coupon_text ? `• **Coupon Trick:** 🎟️ ${deal.coupon_text}\n` : '') +
-      `\nAsk me if you want to check its **price history**, compare it with **alternatives**, or know when the next **Amazon sale** drops!`;
-
-    // Only add if not already greeted for this asin
-    if (!chatHistory.some((m) => m.text && m.text.includes(asin))) {
-      addBotMessage(text, {
-        keepaChart: {
-          asin: asin,
-          verdictTitle: `🟢 Verified Analysis for ${asin}`,
-          verdictText: 'Real-time 90-day price trend tracking. Tap to inspect full history chart.',
-        },
-      });
+        if (chatHistory.some((m) => m.text && m.text.includes(ctx.asin))) return;
+        const deal = liveDealsCache.find((d) => String(d.asin || '').toUpperCase() === ctx.asin);
+        const title = (deal && deal.title) || ctx.title || `Product (${ctx.asin})`;
+        const price = deal ? Number(deal.effective_price || deal.list_price || 0) : 0;
+        const aff = toSafeAffiliateUrl(ctx.asin, 'bb-bazarai-page');
+        addBotMessage(
+          `👋 Viewing **${title}** (\`${ctx.asin}\`)!\nInspect its **90-day chart**, set a **1-tap drop alert**, or grab its **viral share post** below.`,
+          {
+            inspection: {
+              deal: {
+                asin: ctx.asin,
+                title,
+                price,
+                mrp: deal ? Number(deal.mrp || 0) : 0,
+                affiliate_url: aff,
+                deal_page: `/deal/${ctx.asin}.html`,
+              },
+              history: {
+                asin: ctx.asin,
+                price,
+                mrp: deal ? Number(deal.mrp || 0) : 0,
+                historical_min: deal ? Number(deal.historical_min || price) : price,
+                historical_avg: deal ? Number(deal.historical_avg || price) : price,
+                verdictTitle: '🟢 Live Deal Page Companion',
+                verdictText: 'Interactive 90-day trend chart & ICICI 5% net calculation ready.',
+              },
+            },
+            followUps: [
+              `🔔 Alert me when ${ctx.asin} drops below ₹${Math.max(99, Math.round((price * 0.9) / 10) * 10 || 999)}`,
+              price >= 3000 ? `💳 EMI for ₹${price}` : `🔍 Alternatives to ${title.split(' ')[0]}`,
+            ],
+          }
+        );
+      }, 450);
     }
   }
 
-  function updateGreetingForPriceStore(price) {
-    if (chatHistory.length <= 1) {
-      const storeText = `⚡ **Amazon Under ₹${price} Store Active!**\n\nI'm tracking live budget loot drops under ₹${price}. Ask me for specific items like *"cables under ${price}"*, *"earbuds"*, *"skincare"*, or *"kitchen loots"*!`;
-      addBotMessage(storeText);
-    }
+  // ── 8. AUTONOMOUS AGENT SUBMISSION PIPELINE ────────────────────────────────
+  function sendPromptDirectly(promptText) {
+    const clean = String(promptText || '').trim();
+    if (!clean || isTyping) return;
+    if (el.input) el.input.value = '';
+    addUserMessage(clean);
+    runAgentTurn(clean);
   }
 
-  function updateGreetingForCoupons() {
-    if (chatHistory.length <= 1) {
-      const couponText = `🎟️ **Amazon Hidden Coupons & Bank Offers Radar Active!**\n\nI scan and index stackable clip-on coupons, Subscribe & Save offers, and 10% instant bank discounts across Amazon India. Looking for coupons in a specific category? Ask me!`;
-      addBotMessage(couponText);
-    }
-  }
-
-  // ── 7. NATURAL LANGUAGE & INTENT ENGINE ────────────────────────────────────
-  async function handleFormSubmit(e) {
+  function handleFormSubmit(e) {
     e.preventDefault();
     if (isTyping) return;
     const rawInput = el.input ? el.input.value.trim() : '';
     if (!rawInput) return;
-
     if (el.input) el.input.value = '';
     addUserMessage(rawInput);
-    showTyping();
-
-    // Process with intelligent intent engine
-    setTimeout(async () => {
-      try {
-        await processUserIntent(rawInput);
-      } catch (err) {
-        console.error('BazarAI error:', err);
-        addBotMessage("⚠️ I encountered a temporary hiccup analyzing deals. Here's a direct Amazon search link tagged for deals:\n\n[🛒 Browse Amazon 4★+ Deals](https://www.amazon.in/s?k=" + encodeURIComponent(rawInput) + `&tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-bazarai)`);
-      } finally {
-        hideTyping();
-      }
-    }, 280);
+    runAgentTurn(rawInput);
   }
 
   function handleChipClick(e) {
@@ -831,261 +1205,290 @@
     if (!chip) return;
     const prompt = chip.getAttribute('data-prompt');
     if (!prompt) return;
-
-    if (el.input) el.input.value = prompt;
-    handleFormSubmit(new Event('submit'));
+    sendPromptDirectly(prompt);
   }
 
-  async function processUserIntent(userInput) {
-    const text = userInput.trim();
+  function getTypingStatusForPrompt(text) {
     const lower = text.toLowerCase();
-
-    // ── Intent 3: Amazon Link / ASIN Extraction (Priority 1) ─────────────────
-    const asinMatch = extractAsin(text);
-    if (asinMatch) {
-      handleAsinIntent(asinMatch, text);
-      return;
-    }
-
-    // ── Intent 4: Amazon Sales Calendar, Discount Stacking & Timing ──────────
-    if (
-      lower.includes('sale') ||
-      lower.includes('calendar') ||
-      lower.includes('great indian') ||
-      lower.includes('prime day') ||
-      lower.includes('republic day') ||
-      lower.includes('freedom') ||
-      lower.includes('when to buy') ||
-      lower.includes('wait for sale') ||
-      lower.includes('card discount') ||
-      lower.includes('stack') ||
-      lower.includes('bank offer')
-    ) {
-      handleFaqAndCalendarIntent(lower);
-      return;
-    }
-
-    // ── Intent 1 & 2: Deal Search & Custom Catalog Filter ────────────────────
-    handleDealSearchIntent(text, lower);
+    if (/(amazon\.in|amzn\.in|amzn\.to|\bb0[a-z0-9]{8}\b)/i.test(text)) return '🔍 Resolving link, 90D chart & affiliate kit...';
+    if (/\b(compare|vs|versus|better)\b/i.test(lower)) return '⚖️ Building side-by-side comparison table...';
+    if (/\b(gift|bundle|combo|kit|essentials)\b/i.test(lower)) return '🎁 Curating best-value product bundle...';
+    if (/\b(emi|installment|icici|bank)\b/i.test(lower)) return '💳 Calculating EMI & bank card savings...';
+    return '⚡ Searching verified radar & live Amazon.in products...';
   }
 
-  // ── Intent 3 Helper: ASIN & Link Analysis ──────────────────────────────────
-  function extractAsin(input) {
-    // 1. Direct standard Amazon URLs: /dp/B0... /gp/product/B0...
-    const urlMatch = input.match(/(?:dp|gp\/product|exec\/obidos\/ASIN|aw\/d)\/([A-Z0-9]{10})/i);
-    if (urlMatch) return urlMatch[1].toUpperCase();
-
-    // 2. Standalone ASIN
-    const standalone = input.match(/\b(B0[A-Z0-9]{8})\b/i);
-    if (standalone) return standalone[1].toUpperCase();
-
-    // 3. Any 10-char alphanumeric if amazon.in link
-    if (input.includes('amazon.in') || input.includes('amzn.')) {
-      const loose = input.match(/\/([A-Z0-9]{10})(?:[/?#]|$)/i);
-      if (loose) return loose[1].toUpperCase();
-    }
-
-    return null;
+  function buildCompactHistoryForApi() {
+    return chatHistory.slice(0, -1).slice(-6).map((m) => ({
+      role: m.sender === 'bot' ? 'model' : 'user',
+      text: String(m.text || '').slice(0, 320),
+      deals: Array.isArray(m.cards)
+        ? m.cards.slice(0, 4).map((d) => ({
+            asin: d.asin,
+            title: d.title,
+            price: d.price || d.effective_price || 0,
+            mrp: d.mrp || 0,
+            discount_pct: d.discount_pct || d.effective_discount_pct || 0,
+            affiliate_url: d.affiliate_url || toSafeAffiliateUrl(d.asin, 'bb-bazarai'),
+            source: d.source || 'verified_radar',
+          }))
+        : undefined,
+    }));
   }
 
-  function handleAsinIntent(asin, originalInput) {
-    const matchingDeal = liveDealsCache.find((d) => d.asin === asin);
+  async function runAgentTurn(userInput) {
+    showTyping(getTypingStatusForPrompt(userInput));
 
-    if (matchingDeal) {
-      const effPrice = matchingDeal.effective_price || matchingDeal.list_price || 0;
-      const mrp = matchingDeal.mrp || 0;
-      const disc = matchingDeal.effective_discount_pct || matchingDeal.discount_pct || 0;
-      const buyConf = matchingDeal.buy_confidence || 85;
+    try {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 14000) : null;
 
-      const reply = `🔍 **Found in Live Radar!**\n\n` +
-        `**${matchingDeal.title}**\n` +
-        `• **Live Effective Price:** ₹${effPrice.toLocaleString('en-IN')}${mrp > effPrice ? ` (MRP: ₹${mrp.toLocaleString('en-IN')}, ${disc}% OFF)` : ''}\n` +
-        `• **Buy Confidence:** ${buyConf}% Score\n` +
-        (matchingDeal.coupon_text ? `• **Coupon Trick:** 🎟️ ${matchingDeal.coupon_text}\n` : '') +
-        `\nHere is the live **90-Day Keepa Price History Chart** confirming whether this is an all-time low:`;
-
-      addBotMessage(reply, {
-        keepaChart: {
-          asin: asin,
-          verdictTitle: buyConf >= 85 ? '🟢 Strong Buy: Price is at or near All-Time Low' : '🟡 Fair Deal: Check Price Chart below',
-          verdictText: `Verified live by BharatBazaro Deal Radar. Direct Amazon link tagged for partner savings.`,
-        },
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller ? controller.signal : undefined,
+        body: JSON.stringify({
+          message: userInput,
+          history: buildCompactHistoryForApi(),
+          pageContext: getPageContext(),
+        }),
       });
-    } else {
-      const reply = `🔍 **Analyzed Amazon ASIN: ${asin}**\n\n` +
-        `I generated the real-time **90-Day Keepa Price History Chart** below so you can inspect whether the current price is a true drop or an inflated MRP:`;
 
-      addBotMessage(reply, {
-        keepaChart: {
-          asin: asin,
-          verdictTitle: '📊 90-Day Price Trend & History Inspection',
-          verdictText: 'Inspect the Keepa price chart below. Click the Amazon button to check live stock & on-page checkbox coupons.',
-        },
-      });
+      if (timer) clearTimeout(timer);
+
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.ok && data.reply) {
+          addBotMessage(data.reply, {
+            cards: Array.isArray(data.deals) && data.deals.length > 0 ? data.deals : null,
+            comparison: data.comparison || null,
+            inspection: data.inspection || null,
+            bundle: data.bundle || null,
+            emiCard: data.emiCard || null,
+            linkKit: data.linkKit || null,
+            alertPreset: data.alertPreset || null,
+            customFilter: data.customFilter || null,
+            crossStoreLinks: Array.isArray(data.crossStoreLinks) ? data.crossStoreLinks : null,
+            sourceSummary: data.sourceSummary || null,
+            followUps: Array.isArray(data.followUps) ? data.followUps : null,
+          });
+          return;
+        }
+      }
+
+      runStrictOfflineFallback(userInput);
+    } catch (_) {
+      runStrictOfflineFallback(userInput);
+    } finally {
+      hideTyping();
     }
   }
 
-  // ── Intent 4 Helper: Sales Calendar & Buying Advice ────────────────────────
-  function handleFaqAndCalendarIntent(lower) {
-    if (lower.includes('calendar') || lower.includes('sale') || lower.includes('when')) {
-      const calendarReply =
-        `📅 **Amazon India Official Sale Calendar (2026):**\n\n` +
-        `1. **Great Indian Festival** — *October/November (Diwali Season)*: Biggest discounts of the year (up to 80% off electronics & fashion).\n` +
-        `2. **Prime Day India** — *July*: Exclusive lightning price errors & prime-only cashback.\n` +
-        `3. **Great Republic Day Sale** — *January 15–20*: Massive smartphone & laptop deals.\n` +
-        `4. **Great Summer Sale** — *May*: Air conditioners, refrigerators, and coolers.\n` +
-        `5. **Great Freedom Festival** — *August 6–10*: Independence Day price drops.\n` +
-        `6. **Mega Electronics & Salary Days** — *1st–7th of every month*: Extra bank card discounts.\n\n` +
-        `💡 **Should you buy now or wait?**\n` +
-        `If a product on BharatBazaro shows a **Buy Confidence score of 85%+** or an **All-Time Low** badge, buy immediately — the price is already matching or beating typical sale pricing!`;
-
-      addBotMessage(calendarReply);
-      return;
-    }
-
-    if (lower.includes('stack') || lower.includes('card') || lower.includes('coupon') || lower.includes('trick')) {
-      const stackReply =
-        `💡 **How to Stack Triple Discounts on Amazon India:**\n\n` +
-        `1. **Step 1: On-Page Checkbox Coupon** — Tick the green/orange checkbox on the product page (e.g. *Apply ₹200 coupon*) before adding to cart.\n` +
-        `2. **Step 2: Amazon Subscribe & Save** — For groceries, supplements, or household goods, select *Subscribe & Save* for an instant 5%–10% off (you can cancel anytime in 1 tap).\n` +
-        `3. **Step 3: Instant Bank Discount** — At payment, select eligible cards (HDFC, SBI, ICICI, or Axis) for an instant 10% discount, or use **Amazon Pay ICICI Credit Card** for an unconditional 5% unlimited cashback!`;
-
-      addBotMessage(stackReply);
-      return;
-    }
-  }
-
-  // ── Intent 1 & 2 Helper: Deal Search & Custom Catalog Filter ──────────────
-  function handleDealSearchIntent(rawText, lower) {
-    const budget = parseBudgetConstraints(lower);
-    const keywords = extractSearchKeywords(lower);
-    const wantBest = /top|best|loot|sasta|strong|really good|aaj/.test(lower);
-    const wantCoupon = /coupon|promo|hidden/.test(lower);
-
-    let pool = filterLocalDeals(keywords, budget);
-    if (wantCoupon) pool = pool.filter((d) => d.coupon_text || d.promo_code);
-    if (wantBest && !keywords.query) pool = liveDealsCache.filter(isStrongOffer);
-
-    const ranked = rankDeals(pool);
-    const strong = ranked.filter(isStrongOffer);
-    const show = (strong.length ? strong : ranked).slice(0, 4);
-
-    if (!show.length) {
-      const customFilter = buildCustomAmazonFilter(keywords.query || rawText, budget.maxPrice);
-      addBotMessage(`No strong live offer for **"${keywords.query || rawText}"**. I will not pad this with a weak discount. Here is a 4★, 25%+ Amazon filter instead:`, {
-        customFilter: customFilter,
-      });
-      return;
-    }
-
-    const honest = strong.length
-      ? `These are real offers${budget.maxPrice ? ` under ₹${budget.maxPrice.toLocaleString('en-IN')}` : ''}. Ranked by drop, not by what was posted first.`
-      : `Nothing here is an all-time low or a 35%+ drop. These are the least-bad matches. Check the price chart before you buy.`;
-
-    addBotMessage(honest, { cards: show });
-    if (keywords.query) {
-      addBotMessage(`Wider Amazon search, 4★ and 25%+ only:`, {
-        customFilter: buildCustomAmazonFilter(keywords.query, budget.maxPrice),
-      });
-    }
-  }
-
-  function parseBudgetConstraints(lower) {
+  // ── 9. STRICT OFFLINE FALLBACK (Static Host Only — Zero Random Padding!) ───
+  function parseBudgetOffline(lower) {
+    const clean = lower.replace(/,/g, '');
     let maxPrice = null;
     let minPrice = null;
-
-    // "under 999", "below 500", "less than 1500", "within 2000", "< 1000"
-    const underMatch = lower.match(/(?:under|below|less\s+than|within|<=?)\s*(?:rs\.?|inr|₹)?\s*(\d+)/i);
-    if (underMatch) {
-      maxPrice = parseInt(underMatch[1], 10);
+    const underK = clean.match(/(?:under|below|less\s+than|within|upto|max|around)\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)\s*k\b/i);
+    if (underK) maxPrice = Math.round(parseFloat(underK[1]) * 1000);
+    if (!maxPrice) {
+      const under = clean.match(/(?:under|below|less\s+than|within|upto|max|<=?)\s*(?:rs\.?|inr|₹)?\s*(\d{2,6})(?!\s*k\b)/i);
+      if (under) maxPrice = parseInt(under[1], 10);
     }
-
-    // "above 1000", "over 2000", "> 1500"
-    const aboveMatch = lower.match(/(?:above|over|more\s+than|>=?)\s*(?:rs\.?|inr|₹)?\s*(\d+)/i);
-    if (aboveMatch) {
-      minPrice = parseInt(aboveMatch[1], 10);
-    }
-
-    // "between 500 and 1500"
-    const betweenMatch = lower.match(/(?:between)\s*(?:rs\.?|inr|₹)?\s*(\d+)\s*(?:and|to|-)\s*(?:rs\.?|inr|₹)?\s*(\d+)/i);
-    if (betweenMatch) {
-      minPrice = parseInt(betweenMatch[1], 10);
-      maxPrice = parseInt(betweenMatch[2], 10);
-    }
-
-    // "999 rs", "500 rupees"
-    if (!maxPrice && !minPrice) {
-      const rsMatch = lower.match(/(\d{2,6})\s*(?:rs|rupees|inr|bucks)/i);
-      if (rsMatch) {
-        maxPrice = parseInt(rsMatch[1], 10);
-      }
-    }
-
+    const above = clean.match(/(?:above|over|more\s+than|min|>=?)\s*(?:rs\.?|inr|₹)?\s*(\d{2,6})(?!\s*k\b)/i);
+    if (above) minPrice = parseInt(above[1], 10);
     return { minPrice, maxPrice };
   }
 
-  function extractSearchKeywords(lower) {
-    // Remove budget phrases and noise words
-    let cleaned = lower
-      .replace(/(?:under|below|less\s+than|within|above|over|between)\s*(?:rs\.?|inr|₹)?\s*\d+/gi, '')
-      .replace(/\d+\s*(?:rs|rupees|inr|bucks)/gi, '')
-      .replace(/\b(?:deals?|loots?|offers?|price|drops?|discount|coupons?|show|me|best|top|find|give|get|buy)\b/gi, '')
-      .replace(/[^\w\s₹]/g, ' ')
+  function extractTokensOffline(raw) {
+    const cleaned = String(raw || '')
+      .toLowerCase()
+      .replace(/(?:under|below|less\s+than|within|upto|above|over|around|max|min)\s*(?:rs\.?|inr|₹)?\s*\d[\d,]*(?:\.\d+)?k?/gi, ' ')
+      .replace(/(?:₹|rs\.?)\s*\d[\d,]*/gi, ' ')
+      .replace(/[^\w\s-]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
 
-    return {
-      query: cleaned,
-      raw: lower,
-    };
+    const tokens = [
+      ...new Set(
+        cleaned
+          .split(/\s+/)
+          .map((t) => t.replace(/^-+|-+$/g, ''))
+          .filter((t) => t.length >= 2 && !STOP_WORDS.has(t) && !/^\d+$/.test(t))
+      ),
+    ];
+    return { cleanQuery: tokens.join(' '), tokens };
   }
 
-  function filterLocalDeals(keywords, budget) {
-    if (!liveDealsCache || liveDealsCache.length === 0) return [];
-    const q = (keywords.query || '').toLowerCase();
-    const words = q.split(/\s+/).filter((w) => w.length > 2);
-
-    return liveDealsCache.filter((d) => {
-      if (d.expired || d.price_spiked) return false;
-      const price = d.effective_price || d.list_price || 0;
-      if (budget.maxPrice && price > budget.maxPrice) return false;
-      if (budget.minPrice && price < budget.minPrice) return false;
-      if (!words.length) return true;
-
-      const hay = [d.title, d.brand, d.category, d.asin].join(' ').toLowerCase();
-      return words.every((w) => expandWord(w).some((alt) => hay.includes(alt)));
+  function expandOfflineToken(tok) {
+    const out = new Set([tok]);
+    if (tok.endsWith('s') && tok.length > 3) out.add(tok.slice(0, -1));
+    if (!tok.endsWith('s') && tok.length > 2) out.add(`${tok}s`);
+    SYNONYM_GROUPS.forEach((g) => {
+      if (g.includes(tok)) g.forEach((x) => out.add(x));
     });
+    return [...out];
+  }
+
+  function hasWordHit(hay, word) {
+    if (!word) return false;
+    if (word.includes(' ') || word.includes('-')) return hay.includes(word);
+    const esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\b${esc}`, 'i').test(hay);
   }
 
   function buildCustomAmazonFilter(query, maxPrice) {
-    const cleanQuery = query.replace(/[^\w\s-]/g, ' ').trim() || 'deals';
+    const cleanQuery = String(query || '').replace(/[^\w\s-]/g, ' ').replace(/\s+/g, ' ').trim() || 'amazon deals';
     const baseUrl = 'https://www.amazon.in/s';
+    const rhParts = ['p_72:1318476031', 'p_n_pct-off-with-tax:2665399031'];
+    if (maxPrice && maxPrice > 0) rhParts.push(`p_36:-${maxPrice * 100}`);
+    const amazonUrl = `${baseUrl}?k=${encodeURIComponent(cleanQuery)}&rh=${encodeURIComponent(rhParts.join(','))}&s=review-rank&tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-bazarai`;
 
-    // Amazon search params:
-    // p_72:1318476031 = 4★ & Above
-    // p_n_pct-off-with-tax:2665399031 = 25% Off or more
-    // p_36:-{maxPrice * 100} = Up to maxPrice in paise
-    let rhParts = ['p_72:1318476031', 'p_n_pct-off-with-tax:2665399031'];
-    if (maxPrice && maxPrice > 0) {
-      rhParts.push(`p_36:-${maxPrice * 100}`);
+    const steepRh = ['p_72:1318476031', 'p_n_pct-off-with-tax:2665401031'];
+    if (maxPrice && maxPrice > 0) steepRh.push(`p_36:-${maxPrice * 100}`);
+    const steepDiscountUrl = `${baseUrl}?k=${encodeURIComponent(cleanQuery)}&rh=${encodeURIComponent(steepRh.join(','))}&s=review-rank&tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-bazarai-50off`;
+
+    return { query: cleanQuery, maxPrice, amazonUrl, steepDiscountUrl };
+  }
+
+  function runStrictOfflineFallback(rawInput) {
+    const text = String(rawInput || '').trim();
+    const lower = text.toLowerCase();
+
+    // 1. Offline EMI calculator
+    if (/\b(emi|installment|icici\s+cashback|bank\s+calculator)\b/i.test(lower)) {
+      const cleanNum = text.replace(/,/g, '');
+      const kMatch = cleanNum.match(/(\d+(?:\.\d+)?)\s*k\b/i);
+      const amount = kMatch ? Math.round(parseFloat(kMatch[1]) * 1000) : Number((cleanNum.match(/\b(\d{3,6})\b/) || [])[1] || 0);
+      if (amount >= 300) {
+        const iciciCashback = Math.round(amount * 0.05);
+        const saleOff = amount >= 5000 ? Math.min(1500, Math.round(amount * 0.1)) : amount >= 1500 ? Math.min(750, Math.round(amount * 0.1)) : 0;
+        addBotMessage(`💳 **No-Cost EMI & Bank Card Savings for ₹${amount.toLocaleString('en-IN')}**`, {
+          emiCard: {
+            amount,
+            plans: [
+              { months: 3, monthly: Math.round(amount / 3), label: '3M No-Cost' },
+              { months: 6, monthly: Math.round(amount / 6), label: '6M No-Cost' },
+              { months: 9, monthly: Math.round(amount / 9), label: '9M No-Cost' },
+            ],
+            icici: { cashback: iciciCashback, netPrice: amount - iciciCashback },
+            saleBank: { discount: saleOff, netPrice: amount - saleOff, eligible: saleOff > 0 },
+          },
+          sourceSummary: '💳 Bank & EMI Calculator',
+        });
+        return;
+      }
     }
-    const rh = rhParts.join(',');
 
-    const amazonUrl = `${baseUrl}?k=${encodeURIComponent(cleanQuery)}&rh=${encodeURIComponent(rh)}&s=review-rank&tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-bazarai`;
+    // 2. Direct ASIN / URL inspection + 1-Tap Link Kit
+    const asinMatch =
+      text.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/)([A-Z0-9]{10})/i) ||
+      text.match(/\b(B0[A-Z0-9]{8})\b/i);
+    if (asinMatch) {
+      const asin = asinMatch[1].toUpperCase();
+      const found = liveDealsCache.find((d) => String(d.asin || '').toUpperCase() === asin);
+      const price = found ? Math.round(Number(found.effective_price || found.list_price || 0)) : 0;
+      const title = found ? found.title : `Amazon India Product (${asin})`;
+      const aff = toSafeAffiliateUrl(asin, 'bb-bazarai-inspect');
+      const waPost = `🔥 *${title}*\n${price > 0 ? `💰 Deal Price: ₹${price.toLocaleString('en-IN')}\n` : ''}🛒 Grab Offer: ${aff}\n#ad · BharatBazaro.com`;
 
-    // 50%+ off URL
-    const steepRhParts = ['p_72:1318476031', 'p_n_pct-off-with-tax:2665401031'];
-    if (maxPrice && maxPrice > 0) {
-      steepRhParts.push(`p_36:-${maxPrice * 100}`);
+      addBotMessage(`🔍 **Analyzed Amazon ASIN: \`${asin}\`**\nInspect the interactive 90-day chart and 1-tap affiliate share kit below:`, {
+        inspection: {
+          deal: { asin, title, price, mrp: found ? Math.round(Number(found.mrp || 0)) : 0, affiliate_url: aff, deal_page: found ? `/deal/${asin}.html` : '' },
+          history: {
+            asin,
+            price,
+            mrp: found ? Math.round(Number(found.mrp || 0)) : 0,
+            historical_min: found ? Number(found.historical_min || price) : price,
+            historical_avg: found ? Number(found.historical_avg || price) : price,
+            verdictTitle: found ? '🟢 Verified in Live Radar' : '📊 90-Day Price Trend Analysis',
+            verdictText: 'Compare live price against tracked lows and check for clip-on coupons on Amazon.',
+          },
+        },
+        linkKit: { asin, title, affiliateUrl: aff, whatsappPost: waPost, telegramPost: waPost },
+        sourceSummary: '📈 ASIN Inspector & Link Kit',
+      });
+      return;
     }
-    const steepDiscountUrl = `${baseUrl}?k=${encodeURIComponent(cleanQuery)}&rh=${encodeURIComponent(steepRhParts.join(','))}&s=review-rank&tag=${AFFILIATE_TAG}&linkCode=ll2&ascsubtag=bb-bazarai`;
 
-    return {
-      query: cleanQuery,
-      maxPrice: maxPrice,
-      amazonUrl: amazonUrl,
-      steepDiscountUrl: steepDiscountUrl,
-    };
+    // 3. Sales calendar
+    if (/sale\s+calendar|republic\s+day|sankranti|pongal|prime\s+day|card\s+discount|stack|bank\s+offer/i.test(lower)) {
+      addBotMessage(
+        `📅 **Upcoming Amazon India Mega Sales (Dec 2026 – Jan 2027):**\n` +
+          `1. **[Year-End & Winter Clearance](/sales/new-year-winter-clearance-sale-2027.html)** — *Dec 25 – Jan 5*\n` +
+          `2. **[Sankranti / Pongal / Lohri Deals](/sales/sankranti-pongal-lohri-deals-2027.html)** — *Jan 10 – Jan 15*\n` +
+          `3. **[Great Republic Day Sale 2027](/sales/amazon-great-republic-day-sale-2027.html)** — *Jan 15 – Jan 20*\n\n` +
+          `💳 Tip: Stack on-page clip-on coupons + **Amazon Pay ICICI 5% unlimited cashback**!`,
+        { sourceSummary: '📅 India Sale Calendar' }
+      );
+      return;
+    }
+
+    // 4. Strict relevance filtering over liveDealsCache
+    const budget = parseBudgetOffline(lower);
+    const { cleanQuery, tokens } = extractTokensOffline(text);
+    const onlyCoupons = /\b(coupon|coupons|promo|voucher)\b/i.test(lower);
+
+    let pool = liveDealsCache.filter((d) => {
+      if (!d || d.expired || d.price_spiked) return false;
+      const price = Number(d.effective_price || d.list_price || 0);
+      if (price <= 0) return false;
+      if (budget.maxPrice && price > budget.maxPrice) return false;
+      if (budget.minPrice && price < budget.minPrice) return false;
+      if (onlyCoupons && !(d.coupon_text || d.promo_code)) return false;
+      return true;
+    });
+
+    if (tokens.length > 0) {
+      pool = pool.filter((d) => {
+        const title = String(d.title || '').toLowerCase();
+        const brand = String(d.brand || '').toLowerCase();
+        const cat = String(d.category || '').toLowerCase();
+        let matched = 0;
+        let titleBrandHits = 0;
+        tokens.forEach((tok) => {
+          const variants = expandOfflineToken(tok);
+          if (variants.some((v) => hasWordHit(title, v) || hasWordHit(brand, v))) {
+            matched += 1;
+            titleBrandHits += 1;
+          } else if (variants.some((v) => hasWordHit(cat, v))) {
+            matched += 0.6;
+          }
+        });
+        return tokens.length === 1 ? titleBrandHits >= 1 : tokens.length === 2 ? titleBrandHits >= 2 : matched / tokens.length >= 0.65 && titleBrandHits >= 2;
+      });
+    }
+
+    const show = rankDeals(pool).slice(0, 4).map((d) => ({
+      ...d,
+      price: Math.round(Number(d.effective_price || d.list_price || 0)),
+      affiliate_url: toSafeAffiliateUrl(d.asin, 'bb-bazarai'),
+      deal_page: `/deal/${d.asin}.html`,
+      source: 'verified_radar',
+    }));
+
+    const customFilter = cleanQuery ? buildCustomAmazonFilter(cleanQuery, budget.maxPrice) : null;
+
+    if (show.length > 0) {
+      addBotMessage(
+        `Found **${show.length} relevant verified match${show.length > 1 ? 'es' : ''}**${cleanQuery ? ` for **"${cleanQuery}"**` : ''}${budget.maxPrice ? ` under ₹${budget.maxPrice.toLocaleString('en-IN')}` : ''}:`,
+        {
+          cards: show,
+          customFilter,
+          sourceSummary: `✅ Verified Deal Radar • ${show.length} match${show.length > 1 ? 'es' : ''}`,
+          followUps: ['🔥 Top deals under ₹499', '💳 EMI for ₹15000'],
+        }
+      );
+      return;
+    }
+
+    addBotMessage(
+      `No exact local drop cached for **"${cleanQuery || text}"** right now — I never pad results with unrelated random items. Open this **4★+ 25%+ Off Amazon India Affiliate Portal** for live matching products:`,
+      {
+        customFilter: buildCustomAmazonFilter(cleanQuery || text, budget.maxPrice),
+        sourceSummary: '🎯 Filtered Amazon.in Affiliate Portal',
+        followUps: ['🔥 Today\'s top loots', '🎁 Gift for mom under ₹1500'],
+      }
+    );
   }
 
   // ── Auto-initialize on DOM ready ───────────────────────────────────────────

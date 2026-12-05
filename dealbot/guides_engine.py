@@ -7,6 +7,7 @@ comparison tables, pre-rendered live deal widgets, and embedded BazarAI shopping
 import json
 import logging
 import os
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -398,7 +399,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
       <header style="margin-bottom: 24px;">
         <span style="font-size: 2.2rem;">{spec['icon']}</span>
         <h1 style="font-size: 1.85rem; font-weight: 800; line-height: 1.3; margin: 12px 0; color: var(--text-main);">{spec['h1']}</h1>
-        <p style="font-size: 0.95rem; color: var(--text-secondary);">By <b>BharatBazaro Deal Intelligence Team</b> • Updated October 2026 • 24/7 Price Drop Radar</p>
+        <p style="font-size: 0.95rem; color: var(--text-secondary);">By <b>BharatBazaro Deal Intelligence Team</b> • Updated {datetime.now().strftime('%B %Y')} • 24/7 Price Drop Radar</p>
       </header>
 
       <div style="background: var(--bg-card); border-left: 4px solid #10b981; padding: 16px 20px; border-radius: 4px; margin-bottom: 28px;">

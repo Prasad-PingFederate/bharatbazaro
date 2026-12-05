@@ -1357,12 +1357,38 @@ def render_seo_crawl_hub_section(
         if today_slug
         else ""
     )
+    festival_cards = ""
+    try:
+        from dealbot.festival_pages import get_festival_hub_links
+        fest_items = get_festival_hub_links()
+        festival_cards = "\n".join(
+            f'          <a href="{f["url"]}" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(15,23,42,0.85));border:1px solid rgba(245,158,11,0.38);text-decoration:none;">'
+            f'<span style="font-size:0.72rem;font-weight:800;color:#fbbf24;letter-spacing:0.03em;">{html_lib.escape(f["badge"])}</span>'
+            f'<span style="font-size:0.92rem;font-weight:800;color:#f8fafc;">{html_lib.escape(f["short_label"])} →</span>'
+            f'<span style="font-size:0.76rem;color:#94a3b8;">{html_lib.escape(f["expected_window"])}</span>'
+            f'</a>'
+            for f in fest_items
+        )
+    except Exception:
+        festival_cards = ""
+
+    festival_block = (
+        f'''      <div style="margin-bottom:18px;">
+        <div style="font-size:0.86rem;font-weight:800;color:#fbbf24;margin-bottom:10px;">🎉 Upcoming India Festival Sale Hubs (Dec 2026 – Jan 2027)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;">
+{festival_cards}
+        </div>
+      </div>'''
+        if festival_cards
+        else ""
+    )
     return f'''
     <section id="seoCrawlHub" class="seo-crawl-hub" style="margin: 36px 0 12px; padding: 24px; border-radius: 16px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.18);">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-        <h2 style="font-size:1.15rem;font-weight:800;color:#f8fafc;margin:0;">🧭 Browse Brand Hubs, Budget Collections &amp; Price History Directory</h2>
+        <h2 style="font-size:1.15rem;font-weight:800;color:#f8fafc;margin:0;">🧭 Browse Festival Sales, Brand Hubs &amp; Price History Directory</h2>
         <span style="font-size:0.8rem;color:#94a3b8;">Direct links to verified 90-day Amazon India price charts</span>
       </div>
+{festival_block}
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
         <a href="/deals.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🔥 All Live Deals</a>
         <a href="/home.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🏠 Home &amp; Kitchen</a>
@@ -2467,7 +2493,8 @@ def update_sitemap_xml(
 
     for extra in extra_urls or []:
         if extra:
-            candidate_urls.append((extra, today, "daily", "0.85"))
+            prio = "0.95" if "/sales/" in extra else "0.85"
+            candidate_urls.append((extra, today, "daily", prio))
 
     # 5. Top Conversion-Ranked Live Programmatic Deal Pages (ordered, never orphan, zero dummy ASINs)
     ordered_asins: List[str] = []
@@ -2551,12 +2578,18 @@ def pre_render_all_pages(deals: List[Dict[str, Any]], stats: Dict[str, Any], roo
 
     base_html = base_index_path.read_text(encoding="utf-8")
 
-    # 1. Generate brand hubs & today's daily digest first so index.html links every active brand
+    # 1. Generate festival sale hubs, brand hubs & today's daily digest first so index.html links all of them
     extra_urls: List[str] = []
     active_brands: List[Dict[str, Any]] = []
     try:
+        from dealbot.festival_pages import generate_festival_hub_pages
+        extra_urls.extend(generate_festival_hub_pages(deals, root_dir))
+    except Exception as e:
+        logger.error(f"Failed to generate festival hub pages: {e}", exc_info=True)
+
+    try:
         from dealbot.seo_pages import generate_brand_and_daily_pages, get_active_brands
-        extra_urls = generate_brand_and_daily_pages(deals, root_dir)
+        extra_urls.extend(generate_brand_and_daily_pages(deals, root_dir))
         active_brands = get_active_brands(deals)
     except Exception as e:
         logger.error(f"Failed to generate brand/daily pages: {e}", exc_info=True)

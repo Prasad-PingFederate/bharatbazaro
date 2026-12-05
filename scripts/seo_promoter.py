@@ -190,6 +190,11 @@ def generate_llms_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 - [Best Gadgets Under ₹999](https://{HOST}/under-999.html)
 - [Hidden Checkbox Coupons Finder](https://{HOST}/coupons.html)
 
+## Upcoming India Festival Sale Hubs (Dec 2026 – Jan 2027)
+- [Amazon Great Republic Day Sale 2027 — Dates, SBI Offers & Live Deals](https://{HOST}/sales/amazon-great-republic-day-sale-2027.html)
+- [Makar Sankranti, Pongal & Lohri 2027 Amazon India Deals](https://{HOST}/sales/sankranti-pongal-lohri-deals-2027.html)
+- [Christmas, Year-End & New Year 2027 Winter Clearance Deals](https://{HOST}/sales/new-year-winter-clearance-sale-2027.html)
+
 ## Evergreen Buying Guides
 - [Best Earbuds & Headphones Deals (2026 Guide)](https://{HOST}/guides/best-earbuds-headphones-deals-india.html)
 - [Mobile & Smartphone Price Drops Today](https://{HOST}/guides/best-mobile-smartphone-price-drops-india.html)

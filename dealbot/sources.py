@@ -732,105 +732,15 @@ def fetch_amazon_movers_and_shakers(min_discount: int = 20) -> List[Deal]:
 
 def fetch_keepa_deals(min_discount: int = 35, max_items: int = 30) -> List[Deal]:
     """
-    Query Keepa's real-time /deal API for genuine Amazon.in historical-low drops
-    when KEEPA_API_KEY is configured in the environment.
+    Zero-cost Self-Hosted Keepa Radar (₹0/month — no paid Keepa API subscription required).
+    Delegates to `dealbot.self_hosted_keepa.fetch_self_hosted_keepa_deals()`.
     """
-    api_key = os.getenv("KEEPA_API_KEY", "").strip()
-    if not api_key:
-        return []
-
-    from dealbot.regions import get_region_config
-    cfg = get_region_config()
-    domain_id = int(cfg.get("keepa_domain", 10))
-    domain = cfg.get("domain", "amazon.in")
-    partner_tag = (
-        os.getenv("AMAZON_PARTNER_TAG")
-        or os.getenv("AMAZON_AFFILIATE_TAG")
-        or "dammaiprasad-21"
-    ).strip()
-
-    selection = {
-        "page": 0,
-        "domainId": domain_id,
-        "priceTypes": [1],  # New price
-        "deltaPercentRange": [max(25, int(min_discount)), 92],
-        "currentRange": [9900, 1500000],  # ₹99 to ₹15,000 in paise
-        "isLowest": True,
-        "minRating": 40,  # 4.0+ stars
-        "sortType": 4,    # Highest percentage drop
-        "hasReviews": True,
-    }
-    deals: List[Deal] = []
     try:
-        resp = requests.get(
-            "https://api.keepa.com/deal",
-            params={"key": api_key, "selection": json.dumps(selection)},
-            headers={"User-Agent": USER_AGENT},
-            timeout=15,
-        )
-        if resp.status_code != 200:
-            logger.warning(f"Keepa /deal API returned status {resp.status_code}")
-            return []
-        payload = resp.json()
-        raw_deals = (payload.get("deals") or {}).get("dr") or []
-        for item in raw_deals[:max_items]:
-            asin = str(item.get("asin") or "").strip().upper()
-            title = str(item.get("title") or "").strip()
-            if not asin or not title or not re.fullmatch(r"[A-Z0-9]{10}", asin):
-                continue
-            current_arr = item.get("current") or []
-            avg_arr = item.get("avg") or []
-            # Keepa prices are stored in paise (cents) -> divide by 100
-            raw_new = current_arr[1] if len(current_arr) > 1 else -1
-            raw_bb = current_arr[18] if len(current_arr) > 18 else -1
-            raw_mrp = current_arr[4] if len(current_arr) > 4 else -1
-            eff_paise = raw_bb if (isinstance(raw_bb, (int, float)) and raw_bb > 0) else raw_new
-            if not isinstance(eff_paise, (int, float)) or eff_paise <= 0:
-                continue
-            eff_price = int(round(eff_paise / 100.0))
-            if eff_price < 49 or eff_price > 35000:
-                continue
-
-            avg_90_paise = -1
-            if len(avg_arr) > 1 and isinstance(avg_arr[1], list) and len(avg_arr[1]) > 1:
-                avg_90_paise = avg_arr[1][1]
-            elif len(avg_arr) > 0 and isinstance(avg_arr[0], list) and len(avg_arr[0]) > 1:
-                avg_90_paise = avg_arr[0][1]
-
-            mrp_paise = raw_mrp if (isinstance(raw_mrp, (int, float)) and raw_mrp > eff_paise) else avg_90_paise
-            if not isinstance(mrp_paise, (int, float)) or mrp_paise <= eff_paise:
-                continue
-            mrp_price = int(round(mrp_paise / 100.0))
-            disc_pct = int(round((mrp_price - eff_price) / mrp_price * 100))
-            if disc_pct < min_discount:
-                continue
-
-            img_csv = str(item.get("image") or "")
-            first_img = img_csv.split(",")[0].strip() if img_csv else ""
-            image_url = f"https://m.media-amazon.com/images/I/{first_img}" if first_img else _amazon_image(asin)
-            aff_url = f"https://www.{domain}/dp/{asin}?tag={partner_tag}&linkCode=ll1"
-
-            deal = Deal(
-                id=f"amz-{asin}",
-                retailer="Amazon",
-                title=clean_title(title),
-                url=aff_url,
-                current_price=f"₹{eff_price}",
-                original_price=f"₹{mrp_price}",
-                discount_percent=disc_pct,
-                effective_price=eff_price,
-                canonical_product_id=f"amazon:{asin}",
-                image_url=image_url,
-                source_platform="keepa_deals",
-                matched_sources=["keepa_deals"],
-                source_count=1,
-            )
-            if deal.is_valid():
-                deals.append(deal)
-        logger.info(f"Ingested {len(deals)} real-time Keepa historical-low deals")
+        from dealbot.self_hosted_keepa import fetch_self_hosted_keepa_deals
+        return fetch_self_hosted_keepa_deals(min_discount=min_discount)[:max_items]
     except Exception as exc:
-        logger.warning(f"Keepa /deal API fetch error: {exc}")
-    return deals
+        logger.debug(f"Self-hosted Keepa radar fetch skipped: {exc}")
+        return []
 
 def get_amazon_creators_token(client_id: str, client_secret: str) -> Optional[str]:
     """Retrieve and cache OAuth2 Bearer token for Amazon Creators API."""
@@ -982,9 +892,8 @@ def collect_all_deals() -> List[Deal]:
             lambda: fetch_extra_feeds(min_discount=min_disc),
             lambda: fetch_reddit_deals(min_discount=min_disc),
             lambda: fetch_amazon_movers_and_shakers(min_discount=min_disc),
+            lambda: fetch_keepa_deals(min_discount=max(25, min_disc)),
         ]
-        if os.getenv("KEEPA_API_KEY", "").strip():
-            tasks.append(lambda: fetch_keepa_deals(min_discount=max(30, min_disc)))
         if os.getenv("AI_WEB_SEARCH_ENABLED", "true").lower() == "true":
             try:
                 from dealbot.ai_web_search import fetch_ai_web_search_deals

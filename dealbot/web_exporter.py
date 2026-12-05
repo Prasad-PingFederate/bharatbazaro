@@ -689,6 +689,23 @@ def process_remote_deals_feed(
         else:
             realistic_avg = None
 
+        # Enrich with real self-hosted Keepa ledger history whenever tracked observations exist
+        tracked_min = eff_price
+        tracked_max = mrp if mrp > eff_price else None
+        tracked_days = 1
+        try:
+            from dealbot.self_hosted_keepa import get_tracked_stats_for_asin
+            ts = get_tracked_stats_for_asin(asin, current_price=eff_price, mrp=mrp)
+            if ts:
+                tracked_days = int(ts.get("tracked_days") or 1)
+                tracked_min = min(eff_price, int(ts.get("tracked_min") or eff_price))
+                if int(ts.get("tracked_max") or 0) > (tracked_max or 0):
+                    tracked_max = int(ts["tracked_max"])
+                if tracked_days >= 2 and int(ts.get("tracked_avg") or 0) > 0:
+                    realistic_avg = int(ts["tracked_avg"])
+        except Exception:
+            pass
+
         # Parse timestamp safely so last_verified_at_epoch is always a valid int
         item_updated = item.get("last_verified_at_epoch") or item.get("updated_at")
         verified_epoch = parse_posted_epoch(item_updated) if item_updated else now_epoch
@@ -727,9 +744,10 @@ def process_remote_deals_feed(
             "trending_score": trending_score,
             "buy_confidence": buy_conf,
             "price_context": price_ctx,
-            "historical_min": eff_price,
+            "historical_min": tracked_min,
             "historical_avg": realistic_avg,
-            "historical_max": mrp if mrp > eff_price else None,
+            "historical_max": tracked_max,
+            "tracked_days": tracked_days,
             "is_loot": is_loot,
             "is_diwali_steal": False,
             "is_cookie_magnet": bool(eff_price <= 499),

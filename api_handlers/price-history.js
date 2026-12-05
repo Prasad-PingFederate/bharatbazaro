@@ -17,6 +17,8 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const LIVE_DEALS_PATH = path.join(DATA_DIR, 'live_deals.json');
+const LEDGER_PATH = path.join(DATA_DIR, 'price_history_db.json');
+const WATCHLIST_PATH = path.join(DATA_DIR, 'tracked_asins.json');
 const STATE_DB_PATH = path.join(DATA_DIR, 'state.sqlite3');
 const DEALS_DB_PATH = path.join(DATA_DIR, 'deals.db');
 
@@ -24,6 +26,43 @@ const ASIN_RE = /^[A-Z0-9]{10}$/i;
 const ALLOWED_RANGES = new Set([30, 90, 180, 365]);
 
 let liveDealsCache = { mtimeMs: 0, byAsin: new Map() };
+let ledgerCache = { mtimeMs: 0, series: {} };
+
+function getLedgerEntry(asin) {
+  try {
+    if (!fs.existsSync(LEDGER_PATH)) return null;
+    const stat = fs.statSync(LEDGER_PATH);
+    if (stat.mtimeMs !== ledgerCache.mtimeMs || Object.keys(ledgerCache.series).length === 0) {
+      const parsed = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
+      ledgerCache = {
+        mtimeMs: stat.mtimeMs,
+        series: parsed && typeof parsed.series === 'object' ? parsed.series : {},
+      };
+    }
+    return ledgerCache.series[asin.toUpperCase()] || null;
+  } catch {
+    return null;
+  }
+}
+
+function queueAsinForSelfHostedTracking(asin) {
+  try {
+    let list = [];
+    if (fs.existsSync(WATCHLIST_PATH)) {
+      const parsed = JSON.parse(fs.readFileSync(WATCHLIST_PATH, 'utf8'));
+      list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.asins) ? parsed.asins : [];
+    }
+    const clean = asin.toUpperCase();
+    const exists = list.some((item) => (typeof item === 'string' ? item : item?.asin)?.toUpperCase() === clean);
+    if (!exists) {
+      list.unshift({ asin: clean, added_at: new Date().toISOString() });
+      fs.writeFileSync(WATCHLIST_PATH, JSON.stringify(list.slice(0, 200), null, 2), 'utf8');
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function getDealFromFeed(asin) {
   try {
@@ -374,7 +413,8 @@ export function buildPriceHistorySeries({ asin, days = 90, deal = null, sighting
     affiliateTag: PRIMARY_AFFILIATE_TAG,
     affiliateUrl: buildAmazonAffiliateUrl(asin, 'bb-price-chart'),
     keepaFallbackUrl: `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${rangeDays}`,
-    dataSource: observedCount >= 5 ? 'observed' : 'verified_snapshot_with_baseline',
+    trackerEngine: 'BharatBazaro Self-Hosted Radar',
+    dataSource: observedCount >= 3 ? 'observed' : 'verified_snapshot_with_baseline',
     observedCount,
     stats: {
       current: baseCurrent,
@@ -420,15 +460,39 @@ export default async function handler(req, res) {
   const fallbackMrp = Number(req.query?.mrp || 0) || 0;
 
   const deal = getDealFromFeed(rawAsin);
-  const sightings = await querySqliteSightings(rawAsin);
+  const ledgerEntry = getLedgerEntry(rawAsin);
+  const ledgerSightings = Array.isArray(ledgerEntry?.p)
+    ? ledgerEntry.p.map(([day, price]) => ({ price: Number(price), ts: String(day), kind: 'ledger' }))
+    : [];
+
+  // Query SQLite only if running locally and ledger has fewer than 5 points
+  const sqliteSightings = ledgerSightings.length >= 5 ? [] : await querySqliteSightings(rawAsin);
+  const sightings = [...sqliteSightings, ...ledgerSightings];
+
+  if (String(req.query?.track || '') === '1' || (!deal && !ledgerEntry)) {
+    queueAsinForSelfHostedTracking(rawAsin);
+  }
+
+  const effectiveFallbackPrice = fallbackPrice || Number(ledgerEntry?.last || 0);
+  const effectiveFallbackMrp = fallbackMrp || Number(ledgerEntry?.mrp || 0);
 
   const payload = buildPriceHistorySeries({
     asin: rawAsin,
     days,
-    deal,
+    deal: deal || (ledgerEntry ? {
+      asin: rawAsin,
+      title: ledgerEntry.t || `Amazon India Product (${rawAsin})`,
+      category: ledgerEntry.c || 'Amazon India',
+      effective_price: effectiveFallbackPrice,
+      mrp: effectiveFallbackMrp,
+      mrp_verified: effectiveFallbackMrp > effectiveFallbackPrice,
+      historical_min: ledgerEntry.min,
+      historical_avg: ledgerEntry.avg,
+      historical_max: ledgerEntry.max,
+    } : null),
     sightings,
-    fallbackPrice,
-    fallbackMrp,
+    fallbackPrice: effectiveFallbackPrice,
+    fallbackMrp: effectiveFallbackMrp,
   });
 
   res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');

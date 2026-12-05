@@ -1422,8 +1422,12 @@ body {
 .card-footer {
   padding: 0 16px 16px;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
+}
+
+.card-footer > * {
+  min-width: 0;
 }
 
 .btn-buy-deal {
@@ -4181,7 +4185,7 @@ html[data-theme="light"] .bazaro-ai-tooltip::after {
 
 #dealsGrid.compact-view .deal-card {
   display: grid;
-  grid-template-columns: 180px 1fr 180px;
+  grid-template-columns: 164px minmax(0, 1fr) 236px;
   grid-template-rows: auto;
   align-items: center;
   padding: 16px 20px;
@@ -4202,15 +4206,15 @@ html[data-theme="light"] .bazaro-ai-tooltip::after {
 }
 
 #dealsGrid.compact-view .card-image-wrap {
-  height: 150px;
-  width: 150px;
+  height: 146px;
+  width: 146px;
   border-radius: var(--radius-md, 10px);
   padding: 8px;
 }
 
 #dealsGrid.compact-view .card-img {
-  max-height: 134px;
-  max-width: 134px;
+  max-height: 130px;
+  max-width: 130px;
   object-fit: contain;
 }
 
@@ -4218,23 +4222,87 @@ html[data-theme="light"] .bazaro-ai-tooltip::after {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 #dealsGrid.compact-view .card-footer {
   margin-top: 0;
-  flex-direction: column;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  align-items: stretch;
 }
 
-@media (max-width: 768px) {
+#dealsGrid.compact-view .card-footer .btn-buy-deal {
+  grid-column: 1 / -1;
+  order: 1;
+  width: 100%;
+  white-space: nowrap;
+}
+
+#dealsGrid.compact-view .card-footer .btn-chart-deal {
+  order: 2;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+#dealsGrid.compact-view .card-footer .btn-card-share {
+  order: 3;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px !important;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#dealsGrid.compact-view .card-footer .btn-price-alert,
+#dealsGrid.compact-view .card-footer .btn-alert-deal {
+  grid-column: 1 / -1;
+  order: 4;
+  width: 100%;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
   #dealsGrid.compact-view .deal-card {
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 120px minmax(0, 1fr);
     grid-template-rows: auto auto;
-    gap: 10px;
+    gap: 12px;
+  }
+  #dealsGrid.compact-view .card-image-wrap {
+    height: 112px;
+    width: 112px;
+  }
+  #dealsGrid.compact-view .card-img {
+    max-height: 98px;
+    max-width: 98px;
   }
   #dealsGrid.compact-view .card-footer {
     grid-column: 1 / -1;
-    flex-direction: row;
+    grid-template-columns: 1fr auto auto;
+  }
+  #dealsGrid.compact-view .card-footer .btn-buy-deal {
+    grid-column: 1 / -1;
+  }
+  #dealsGrid.compact-view .card-footer .btn-price-alert,
+  #dealsGrid.compact-view .card-footer .btn-alert-deal {
+    grid-column: 1 / 2;
+    order: 2;
+  }
+  #dealsGrid.compact-view .card-footer .btn-chart-deal {
+    order: 3;
+  }
+  #dealsGrid.compact-view .card-footer .btn-card-share {
+    order: 4;
   }
 }
 

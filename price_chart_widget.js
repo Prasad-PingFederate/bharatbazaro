@@ -360,7 +360,7 @@
         <span><i class="bb-leg-swatch bb-leg-price"></i>Amazon Price</span>
         <span><i class="bb-leg-swatch bb-leg-avg"></i>${payload.days}D Average (${fmtInr(payload.stats.average)})</span>
         <span><i class="bb-leg-swatch bb-leg-low"></i>Lowest (${fmtInr(payload.stats.lowest)})</span>
-        <span class="bb-chart-source-note">${payload.observedCount >= 5 ? `${payload.observedCount} verified radar checks` : 'Live price + tracked historical range'}</span>
+        <span class="bb-chart-source-note">${payload.observedCount >= 2 ? `BharatBazaro Tracker · ${payload.observedCount} tracked days` : 'BharatBazaro Radar · Live verified price'}</span>
       </div>
     `;
 

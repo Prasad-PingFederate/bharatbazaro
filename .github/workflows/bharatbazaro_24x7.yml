@@ -69,7 +69,6 @@ jobs:
           AI_TIMEOUT_SECONDS: '12'
           AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG || vars.AMAZON_AFFILIATE_TAG || 'dammaiprasad-21' }}
           AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG || vars.AMAZON_AFFILIATE_TAG || 'dammaiprasad-21' }}
-          KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
           TELEGRAM_CHANNEL_LINK: ${{ vars.TELEGRAM_CHANNEL_LINK || 'https://t.me/Flash_Deals_Flipkart_Amazon' }}
           WHATSAPP_CHANNEL_LINK: ${{ vars.WHATSAPP_CHANNEL_LINK || 'https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2' }}
           X_ACCOUNT_LINK: ${{ vars.X_ACCOUNT_LINK || 'https://x.com/PrasadDammai' }}
@@ -95,6 +94,8 @@ jobs:
           git pull --rebase -X theirs origin main || true
           echo "Starting BharatBazaro 24/7 Radar Cycle at $(date -u)"
           python run_once.py || true
+          # Self-Hosted Keepa Alternative (₹0/mo): update compact time-series price ledger & detect genuine drops
+          python -m dealbot.self_hosted_keepa || true
           # Guarantee feed export and SSG pages even if Telegram publishing encountered network timeouts
           python -c "from dealbot.publisher import StateStore; from dealbot.web_exporter import export_web_data; export_web_data()" || true
           # Check and dispatch deduplicated Customer Target-Price Drop Alerts

@@ -13,6 +13,7 @@ import sitemapHandler from '../api_handlers/sitemap.js';
 import trackClickHandler from '../api_handlers/track-click.js';
 import linkKitHandler from '../api_handlers/link-kit.js';
 import outHandler from '../api_handlers/out.js';
+import priceHistoryHandler from '../api_handlers/price-history.js';
 
 const EXACT_ROUTES = new Map([
   ['/api/admin', adminHandler],
@@ -30,6 +31,7 @@ const EXACT_ROUTES = new Map([
   ['/api/link-kit', linkKitHandler],
   ['/api/out', outHandler],
   ['/out', outHandler],
+  ['/api/price-history', priceHistoryHandler],
 ]);
 
 const AVAILABLE_ROUTES = [
@@ -47,6 +49,7 @@ const AVAILABLE_ROUTES = [
   '/api/price-alerts',
   '/api/internal/deals/upsert',
   '/api/link-kit',
+  '/api/price-history',
   '/out',
   '/go/:asin',
   '/a/:asin',

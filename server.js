@@ -18,6 +18,7 @@ import promoteDispatchHandler from './api_handlers/promote/dispatch.js';
 import seoGrowthHandler from './api_handlers/seo/growth.js';
 import outHandler from './api_handlers/out.js';
 import linkKitHandler from './api_handlers/link-kit.js';
+import priceHistoryHandler from './api_handlers/price-history.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -94,6 +95,7 @@ app.all('/api/promote/dispatch', wrapHandler(promoteDispatchHandler));
 app.all('/api/seo/growth', wrapHandler(seoGrowthHandler));
 app.all('/api/admin', wrapHandler(adminHandler));
 app.all('/api/link-kit', wrapHandler(linkKitHandler));
+app.all('/api/price-history', wrapHandler(priceHistoryHandler));
 app.get(['/out', '/api/out'], wrapHandler(outHandler));
 app.get(['/go/:asin', '/go'], wrapHandler(goHandler));
 app.get(['/a/:asin', '/a'], wrapHandler(aHandler));

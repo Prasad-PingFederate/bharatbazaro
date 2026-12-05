@@ -887,23 +887,24 @@ def is_high_commission_impulse(d: Dict[str, Any]) -> int:
 
 
 def visitor_rank(d: Dict[str, Any]) -> tuple:
-    """Higher tuple sorts first. High commission impulse categories, Loot, and deep discounts outrank low-ROI gear."""
+    """Higher tuple sorts first. High-velocity impulse & sweet-spot anchor steals outrank heavy appliances & weak discounts."""
     disc = _disc(d)
+    price = float(d.get("effective_price") or d.get("list_price") or 0)
     loot = 1 if d.get("is_loot") else 0
     coupon = 1 if ((d.get("coupon_discount") or 0) > 0 or d.get("coupon_text")) else 0
-    shareable = 1 if loot or disc >= 40 else 0
     impulse_boost = is_high_commission_impulse(d)
-    # Anything under 25% off is a normal price unless it was explicitly flagged as loot.
+    # Anything under 25% off is a normal price unless explicitly flagged as loot
     not_weak = 0 if (disc < 25 and not loot) else 1
+    # Sweet-spot impulse & mid-ticket anchor (₹99-₹9,999) outranks heavy >₹15k appliances
+    sweet_spot = 1 if (49 <= price <= 9999) else 0
     return (
         not_weak,
+        sweet_spot,
         impulse_boost,
+        float(d.get("epc_score") or d.get("trending_score") or d.get("score") or 0),
         loot,
-        shareable,
         coupon,
         disc,
-        _savings(d),
-        float(d.get("trending_score") or d.get("score") or 0),
     )
 
 
@@ -1614,6 +1615,8 @@ def render_product_page_html(
 
     hist_min = deal.get("historical_min") or eff_price
     hist_avg = deal.get("historical_avg") or (mrp if mrp > eff_price else eff_price)
+    hist_max = deal.get("historical_max") or (mrp if mrp > eff_price else eff_price)
+    coupon_disc = int(deal.get("coupon_discount") or 0)
 
     expired_banner_html = ""
     if is_expired:
@@ -2001,9 +2004,18 @@ def render_product_page_html(
         </div>
       </div>
 
-      <div style="background: #ffffff; border-radius: 12px; padding: 16px; text-align: center; overflow: hidden;">
-        <img src="{keepa_chart_url}" alt="Keepa Price History Chart for {title}" style="max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 8px;" loading="lazy">
-      </div>
+      <div
+        data-bb-price-chart
+        data-asin="{asin}"
+        data-days="90"
+        data-price="{eff_price}"
+        data-mrp="{mrp}"
+        data-historical-min="{hist_min}"
+        data-historical-avg="{hist_avg}"
+        data-historical-max="{hist_max}"
+        data-coupon-discount="{coupon_disc}"
+        data-title="{title}"
+      ></div>
     </section>
 
     <!-- How to Claim Checklist -->
@@ -2162,6 +2174,7 @@ def render_product_page_html(
   {mobile_sticky_bar_html}
 
   <script src="/decision_models/decision.js"></script>
+  <script src="/price_chart_widget.js"></script>
   <script src="/bazaro_ai.js"></script>
   <script src="/conversion_engine.js"></script>
 

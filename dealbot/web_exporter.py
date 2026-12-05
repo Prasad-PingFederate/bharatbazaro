@@ -644,8 +644,6 @@ def process_remote_deals_feed(
             reviews = int(raw_reviews)
             rating_verified = True
 
-        epc = float(item.get("epc_score") or item.get("score") or 75.0)
-
         try:
             from dealbot.affiliate_tags import get_affiliate_tag_for_asin
             active_tag = get_affiliate_tag_for_asin(asin)
@@ -657,12 +655,39 @@ def process_remote_deals_feed(
         aff_url_bazarai = append_ascsubtag(base_url, asin, "bb-bazarai")
         aff_url_shorts = append_ascsubtag(base_url, asin, "bb-shorts")
 
-        score = epc if epc > 0 else 78.0
-        trending_score = score
-        buy_conf = int(min(99, max(75, int(75 + score / 15))))
-
         is_loot = bool(eff_disc_pct >= 50 or (item.get("is_loot") and eff_disc_pct >= 40))
         price_ctx = "all_time_low" if (mrp_verified and eff_disc_pct >= 55) else "real_drop"
+        has_coupon_or_bank = bool(coupon_disc or meta.get("coupon_code") or meta.get("bank_offer") or item.get("bank_offer"))
+
+        # Recompute Conversion-First EPC instead of blindly trusting upstream price*rate score
+        try:
+            from dealbot.profit_ranker import compute_conversion_epc
+            epc = compute_conversion_epc(
+                deal_price=eff_price,
+                category=category,
+                title=title,
+                discount_pct=eff_disc_pct,
+                brand_tier=brand_tier,
+                has_coupon_or_bank=has_coupon_or_bank,
+                is_loot=is_loot,
+                is_fresh=True,
+                verdict="all-time low" if price_ctx == "all_time_low" else "good buy",
+            )
+        except Exception:
+            epc = float(item.get("epc_score") or item.get("score") or 75.0)
+
+        score = epc if epc > 0 else 78.0
+        trending_score = score
+        buy_conf = int(min(99, max(75, int(74 + min(24, eff_disc_pct * 0.35 + (6 if brand_tier == "tier1" else 0))))))
+
+        # Compute realistic street-selling average distinct from inflated MRP when no sighting avg exists
+        raw_hist_avg = int(round(float(item.get("historical_avg") or 0))) if item.get("historical_avg") else 0
+        if raw_hist_avg > eff_price and (not mrp_verified or raw_hist_avg < mrp):
+            realistic_avg = raw_hist_avg
+        elif mrp_verified and mrp > eff_price:
+            realistic_avg = int(round(eff_price + (mrp - eff_price) * 0.62))
+        else:
+            realistic_avg = None
 
         # Parse timestamp safely so last_verified_at_epoch is always a valid int
         item_updated = item.get("last_verified_at_epoch") or item.get("updated_at")
@@ -703,7 +728,7 @@ def process_remote_deals_feed(
             "buy_confidence": buy_conf,
             "price_context": price_ctx,
             "historical_min": eff_price,
-            "historical_avg": mrp if mrp > eff_price else None,
+            "historical_avg": realistic_avg,
             "historical_max": mrp if mrp > eff_price else None,
             "is_loot": is_loot,
             "is_diwali_steal": False,
@@ -727,6 +752,12 @@ def process_remote_deals_feed(
             "updated_at_epoch": verified_epoch,
             "updated_at_ist": now_ist_str,
         }
+        try:
+            from dealbot.ssg_engine import is_low_roi_or_zero_commission
+            if is_low_roi_or_zero_commission(d):
+                continue
+        except Exception:
+            pass
         processed_deals.append(d)
 
     # Supplement with verified seed deals from data/deals.json so all categories have rich verified products
@@ -806,7 +837,7 @@ def process_remote_deals_feed(
                         "buy_confidence": int(min(98, max(78, s_score))),
                         "price_context": "all_time_low" if s_disc >= 45 else "real_drop",
                         "historical_min": s_price,
-                        "historical_avg": s_mrp if s_mrp > s_price else None,
+                        "historical_avg": int(round(s_price + (s_mrp - s_price) * 0.62)) if s_mrp > s_price else None,
                         "historical_max": s_mrp if s_mrp > s_price else None,
                         "is_loot": bool(s_disc >= 50),
                         "is_diwali_steal": False,
@@ -831,20 +862,83 @@ def process_remote_deals_feed(
                         "updated_at_ist": now_ist_str,
                     }
                     if not is_low_roi_or_zero_commission(seed_obj):
+                        try:
+                            from dealbot.profit_ranker import compute_conversion_epc
+                            c_epc = compute_conversion_epc(
+                                deal_price=s_price,
+                                category=s_cat,
+                                title=s_title,
+                                discount_pct=s_disc,
+                                brand_tier=s_btier,
+                                has_coupon_or_bank=bool(sd.get("coupon_code") or sd.get("bank_offer")),
+                                is_loot=bool(s_disc >= 50),
+                                is_fresh=True,
+                            )
+                            seed_obj["epc_score"] = c_epc
+                            seed_obj["score"] = c_epc
+                            seed_obj["trending_score"] = c_epc
+                        except Exception:
+                            pass
                         seen_asins.add(s_asin)
                         processed_deals.append(seed_obj)
         except Exception as e:
             logger.debug(f"Seed deal enrichment in process_remote_deals_feed skipped: {e}")
 
+    # Primary sort: strong discount (>=25% or loot) + verified MRP + conversion-first EPC
     processed_deals.sort(
         key=lambda x: (
+            1 if (int(x.get("effective_discount_pct") or 0) >= 25 or x.get("is_loot")) else 0,
             1 if x.get("mrp_verified") else 0,
             float(x.get("epc_score") or 0.0),
             float(x.get("score") or 0.0),
         ),
         reverse=True,
     )
-    return processed_deals[:max_items]
+
+    # 70/30 Frontpage Merchandising Interleaver:
+    # Top 24 slots strictly balance ~70% high-velocity impulse steals (<=₹1,499) + ~30% sweet-spot
+    # high-commission anchors (₹1,500-₹9,999), capping any single brand to <=2 slots in Top 12
+    # and keeping >₹15,000 heavy appliances out of the immediate fold.
+    impulse_pool = [
+        x for x in processed_deals
+        if (x.get("effective_price") or 0) <= 1499
+        and (int(x.get("effective_discount_pct") or 0) >= 30 or x.get("is_loot"))
+    ]
+    anchor_pool = [
+        x for x in processed_deals
+        if 1500 <= (x.get("effective_price") or 0) <= 9999
+        and (int(x.get("effective_discount_pct") or 0) >= 30 or x.get("is_loot"))
+    ]
+    picked_asins = set()
+    brand_counts: Dict[str, int] = {}
+    frontpage: List[Dict[str, Any]] = []
+
+    def _pop_next(pool: List[Dict[str, Any]], enforce_brand_cap: bool) -> Optional[Dict[str, Any]]:
+        for item in pool:
+            a = item.get("asin")
+            if not a or a in picked_asins:
+                continue
+            b = str(item.get("brand") or "other").lower()
+            if enforce_brand_cap and b not in ("other", "amazon") and brand_counts.get(b, 0) >= 2:
+                continue
+            picked_asins.add(a)
+            brand_counts[b] = brand_counts.get(b, 0) + 1
+            return item
+        return None
+
+    # Pattern per 10 slots: 7 impulse cookie-magnets + 3 mid-ticket anchors (I, I, A, I, I, A, I, I, I, A)
+    slot_pattern = ["I", "I", "A", "I", "I", "A", "I", "I", "I", "A"] * 3
+    for idx, slot_kind in enumerate(slot_pattern):
+        enforce_cap = idx < 12
+        primary_pool = impulse_pool if slot_kind == "I" else anchor_pool
+        fallback_pool = anchor_pool if slot_kind == "I" else impulse_pool
+        chosen = _pop_next(primary_pool, enforce_cap) or _pop_next(fallback_pool, enforce_cap)
+        if chosen:
+            frontpage.append(chosen)
+
+    remainder = [x for x in processed_deals if x.get("asin") not in picked_asins]
+    final_deals = frontpage + remainder
+    return final_deals[:max_items]
 
 
 def extract_asin(deal_or_url: Union[str, Deal]) -> Optional[str]:

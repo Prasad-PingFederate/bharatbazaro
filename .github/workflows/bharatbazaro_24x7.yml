@@ -2,9 +2,9 @@ name: BharatBazaro 24/7 Deal Radar & Web Feed Engine
 
 on:
   schedule:
-    # 24/7 Trigger: runs every 30 minutes at minute 07 and 37 UTC (48 times a day)
-    # Stays off the crowded :00 and :30 GitHub Actions queue spikes
-    - cron: '7,37 * * * *'
+    # 24/7 Trigger: runs every 15 minutes at :03, :18, :33, :48 UTC (96 times a day)
+    # Catches short-lived 5-20 min Amazon India loot drops while avoiding :00/:30 GitHub queue spikes
+    - cron: '3,18,33,48 * * * *'
 
   push:
     branches: [main]
@@ -69,6 +69,7 @@ jobs:
           AI_TIMEOUT_SECONDS: '12'
           AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG || vars.AMAZON_AFFILIATE_TAG || 'dammaiprasad-21' }}
           AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG || vars.AMAZON_AFFILIATE_TAG || 'dammaiprasad-21' }}
+          KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
           TELEGRAM_CHANNEL_LINK: ${{ vars.TELEGRAM_CHANNEL_LINK || 'https://t.me/Flash_Deals_Flipkart_Amazon' }}
           WHATSAPP_CHANNEL_LINK: ${{ vars.WHATSAPP_CHANNEL_LINK || 'https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2' }}
           X_ACCOUNT_LINK: ${{ vars.X_ACCOUNT_LINK || 'https://x.com/PrasadDammai' }}

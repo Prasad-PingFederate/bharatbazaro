@@ -505,7 +505,11 @@
 
         const validDeals = rawList
           .map(normalizeAndVerifyDeal)
-          .filter(Boolean);
+          .filter(Boolean)
+          .map((d, idx) => {
+            d._feedIdx = idx;
+            return d;
+          });
 
         if (state.knownAsins.size > 0) {
           const freshDeals = validDeals.filter(d => !state.knownAsins.has(d.asin));
@@ -798,30 +802,21 @@
         <div class="inspector-info">
           <div class="inspector-asin-chip">ASIN: <code id="inspectorAsin">${escapeHtml(asin)}</code></div>
           <h3 data-nosnippet class="inspector-title" id="inspectorTitle">${escapeHtml(titleText)}</h3>
-          <p class="inspector-desc">Keepa price history chart and verified direct affiliate purchasing link generated on the fly:</p>
+          <p class="inspector-desc">Interactive Amazon India price history, buy verdict, bank offer calculator, and direct affiliate link:</p>
           <div class="inspector-actions">
             <a id="inspectorBuyBtn" href="${escapeHtml(partnerUrl)}" target="_blank" rel="sponsored noopener" class="btn btn-primary">
               View Deal on Amazon ↗
             </a>
             <button id="inspectorCopyBtn" type="button" class="btn btn-secondary">
-              📋 Copy Tracked Link
+              Copy Tracked Link
             </button>
             <button id="inspectorWhatsAppBtn" type="button" class="btn btn-whatsapp" style="background:#25d366;color:#fff;font-weight:700;">
-              📲 Share to WhatsApp
+              Share to WhatsApp
             </button>
-            <a id="inspectorKeepaBtn" href="https://keepa.com/#!product/10-${escapeHtml(asin)}" target="_blank" rel="noopener" class="btn btn-outline">
-              📈 Price History Chart ↗
-            </a>
           </div>
         </div>
         <div class="inspector-graph-container">
-          <div class="inspector-timeframes">
-            <span class="timeframe-label">History:</span>
-            <button class="timeframe-btn ${state.activeInspectorRange === 30 ? 'active' : ''}" data-range="30">30 Days</button>
-            <button class="timeframe-btn ${state.activeInspectorRange === 90 ? 'active' : ''}" data-range="90">90 Days</button>
-            <button class="timeframe-btn ${state.activeInspectorRange === 365 ? 'active' : ''}" data-range="365">1 Year</button>
-          </div>
-          <img id="inspectorGraphImg" src="https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${state.activeInspectorRange}&v=${Date.now()}" alt="Keepa Price History Chart" class="inspector-graph-img" loading="lazy">
+          <div id="inspectorInteractiveChart"></div>
         </div>
       </div>
     `;
@@ -833,10 +828,10 @@
     if (copyBtn) {
       copyBtn.onclick = () => {
         navigator.clipboard.writeText(partnerUrl).then(() => {
-          copyBtn.textContent = '✅ Copied!';
+          copyBtn.textContent = 'Copied!';
           showToast('Tracked affiliate link copied to clipboard!');
           setTimeout(() => {
-            copyBtn.textContent = '📋 Copy Tracked Link';
+            copyBtn.textContent = 'Copy Tracked Link';
           }, 2000);
         });
       };
@@ -845,30 +840,33 @@
     const waBtn = el.asinInspectorCard.querySelector('#inspectorWhatsAppBtn');
     if (waBtn) {
       waBtn.onclick = () => {
-        const text = `🔥 Check out this verified Amazon deal: ${partnerUrl}`;
+        const text = `Check out this verified Amazon deal: ${partnerUrl}`;
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       };
     }
 
-    el.asinInspectorCard.querySelectorAll('.inspector-timeframes .timeframe-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const range = parseInt(btn.getAttribute('data-range'), 10) || 90;
-        updateInspectorChart(asin, range);
+    const chartHost = el.asinInspectorCard.querySelector('#inspectorInteractiveChart');
+    if (chartHost && window.BharatBazaroPriceChart) {
+      window.BharatBazaroPriceChart.mount(chartHost, {
+        asin,
+        days: state.activeInspectorRange || 90,
+        price: deal ? (deal.effective_price || deal.list_price || 0) : 0,
+        mrp: deal ? (deal.mrp || 0) : 0,
+        historicalMin: deal ? (deal.historical_min || 0) : 0,
+        historicalAvg: deal ? (deal.historical_avg || 0) : 0,
+        historicalMax: deal ? (deal.historical_max || 0) : 0,
+        couponDiscount: deal ? (deal.coupon_discount || 0) : 0,
+        title: titleText,
+        compact: true,
+        showExtras: true,
       });
-    });
+    }
 
     el.asinInspectorCard.classList.remove('hidden');
   }
 
-  function updateInspectorChart(asin, range) {
+  function updateInspectorChart(_asin, range) {
     state.activeInspectorRange = range;
-    const img = document.getElementById('inspectorGraphImg');
-    if (img) {
-      img.src = `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${range}&v=${Date.now()}`;
-    }
-    document.querySelectorAll('.inspector-timeframes .timeframe-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-range') === String(range));
-    });
   }
 
   function hideAsinInspector() {
@@ -1019,30 +1017,7 @@
         break;
       case 'score':
         result.sort((a, b) => {
-          const aFresh = (a.is_fresh !== false && (a.age_hours === undefined || a.age_hours <= 24.0)) ? 1 : 0;
-          const bFresh = (b.is_fresh !== false && (b.age_hours === undefined || b.age_hours <= 24.0)) ? 1 : 0;
-          if (bFresh !== aFresh) return bFresh - aFresh;
-
-          // 0. Prioritize highest EPC score from DealDash canonical feed
-          const aEpc = Number(a.epc_score || 0);
-          const bEpc = Number(b.epc_score || 0);
-          if (bEpc !== aEpc) return bEpc - aEpc;
-
-          // 1. Evaluate BBDecision.heuristic (sales-first decision engine)
-          const decA = (window.BBDecision && typeof window.BBDecision.heuristic === 'function')
-            ? window.BBDecision.heuristic(a)
-            : null;
-          const decB = (window.BBDecision && typeof window.BBDecision.heuristic === 'function')
-            ? window.BBDecision.heuristic(b)
-            : null;
-
-          // Rank frontpage > test > hold > kill
-          const verdictRanks = { frontpage: 4, test: 3, hold: 2, kill: 1 };
-          const aVerdict = decA ? (verdictRanks[decA.verdict] || 1) : 2;
-          const bVerdict = decB ? (verdictRanks[decB.verdict] || 1) : 2;
-          if (bVerdict !== aVerdict) return bVerdict - aVerdict;
-
-          // 2. Severe penalty for 0%-commission mobiles and laptops > Rs 35,000 to bottom rows
+          // 1. Severe penalty for 0%-commission mobiles and laptops > Rs 35,000 to bottom rows
           const getZeroRoiPenalty = (d) => {
             const cat = (d.category || '').toLowerCase();
             const t = (d.title || '').toLowerCase();
@@ -1059,8 +1034,47 @@
           const bPenalty = getZeroRoiPenalty(b);
           if (aPenalty !== bPenalty) return aPenalty - bPenalty;
 
-          // 3. Priority Boost for High-Commission (5%-9%) Impulse Categories & sweet-spot impulse deals (Rs 99-999)
-          // Home & Kitchen, Small Appliances (geysers, kettles, air fryers), Personal Care/Beauty, Daily Essentials/Grocery
+          // 2. Weak discounts (<25% off) never steal frontpage slots from real drops
+          const aWeak = (a.effective_discount_pct || a.discount_pct || 0) < 25 ? 1 : 0;
+          const bWeak = (b.effective_discount_pct || b.discount_pct || 0) < 25 ? 1 : 0;
+          if (aWeak !== bWeak) return aWeak - bWeak;
+
+          // 3. Freshness gate (<= 24h verified preferred)
+          const aFresh = (a.is_fresh !== false && (a.age_hours === undefined || a.age_hours <= 24.0)) ? 1 : 0;
+          const bFresh = (b.is_fresh !== false && (b.age_hours === undefined || b.age_hours <= 24.0)) ? 1 : 0;
+          if (bFresh !== aFresh) return bFresh - aFresh;
+
+          // 4. Evaluate BBDecision.heuristic (sales-first decision engine)
+          const decA = (window.BBDecision && typeof window.BBDecision.heuristic === 'function')
+            ? window.BBDecision.heuristic(a)
+            : null;
+          const decB = (window.BBDecision && typeof window.BBDecision.heuristic === 'function')
+            ? window.BBDecision.heuristic(b)
+            : null;
+          const aKilled = decA && decA.verdict === 'kill' ? 1 : 0;
+          const bKilled = decB && decB.verdict === 'kill' ? 1 : 0;
+          if (aKilled !== bKilled) return aKilled - bKilled;
+
+          // 5. Preserve the server's 70/30 Frontpage Merchandising Mix (Top 30 slots:
+          // 70% ₹99-₹1,499 impulse cookie magnets + 30% ₹1,500-₹9,999 high-commission anchors, max 2/brand)
+          const aIdx = typeof a._feedIdx === 'number' ? a._feedIdx : 99999;
+          const bIdx = typeof b._feedIdx === 'number' ? b._feedIdx : 99999;
+          const aTopSlot = aIdx < 30 ? 1 : 0;
+          const bTopSlot = bIdx < 30 ? 1 : 0;
+          if (aTopSlot !== bTopSlot) return bTopSlot - aTopSlot;
+          if (aTopSlot && bTopSlot) return aIdx - bIdx;
+
+          // 6. Below top 30 slots: BBDecision verdict > Conversion-First EPC > High-Commission Impulse
+          const verdictRanks = { frontpage: 4, test: 3, hold: 2, kill: 1 };
+          const aVerdict = decA ? (verdictRanks[decA.verdict] || 1) : 2;
+          const bVerdict = decB ? (verdictRanks[decB.verdict] || 1) : 2;
+          if (bVerdict !== aVerdict) return bVerdict - aVerdict;
+
+          const aEpc = Number(a.epc_score || 0);
+          const bEpc = Number(b.epc_score || 0);
+          if (Math.abs(bEpc - aEpc) > 0.5) return bEpc - aEpc;
+
+          // 7. Priority Boost for High-Commission (5%-9%) Impulse Categories & sweet-spot impulse deals (Rs 99-999)
           const isHighCommissionImpulse = (d) => {
             const cat = (d.category || '').toLowerCase();
             const t = (d.title || '').toLowerCase();
@@ -1082,18 +1096,6 @@
           const bImpulse = isHighCommissionImpulse(b);
           if (bImpulse !== aImpulse) return bImpulse - aImpulse;
 
-          // Priority Boost for Cookie-Magnet FMCG & Daily Essentials (Dove, Surf Excel, Colgate, Nivea under ₹499 with >=40% off)
-          const isTopMagnet = (d) => {
-            const effP = d.effective_price || d.list_price || 999999;
-            const disc = d.effective_discount_pct || d.discount_pct || 0;
-            const isFmcg = d.is_daily_essential || d.is_cookie_magnet || (d.category && d.category.includes('Personal Care')) || /dove|colgate|nivea|pears|surf excel|ariel|vim|comfort|harpic|lizol|dettol|presto|minimalist|cetaphil|tresemme|cadbury|happilo/i.test(d.title || '');
-            return isFmcg && effP <= 499 && disc >= 40;
-          };
-          const aMag = isTopMagnet(a) ? 1 : 0;
-          const bMag = isTopMagnet(b) ? 1 : 0;
-          if (aMag !== bMag) return bMag - aMag;
-
-          // Decision confidence / heuristic score
           const aScore = decA ? (decA.reasons?.score || decA.confidence || 0) : (a.trending_score || a.score || 0);
           const bScore = decB ? (decB.reasons?.score || decB.confidence || 0) : (b.trending_score || b.score || 0);
           if (Math.abs(bScore - aScore) > 0.05) return bScore - aScore;
@@ -1861,10 +1863,10 @@
     ];
 
     modalContainer.innerHTML = `
-      <div class="modal-card">
+      <div class="modal-card bb-modal-card-wide">
         <div class="modal-header">
           <div class="modal-title-wrap">
-            <span class="modal-badge">📈 PRICE INTELLIGENCE</span>
+            <div class="bb-modal-kicker">Price Intelligence · ASIN ${escapeHtml(asin)}</div>
             <h2 id="modalTitle" class="modal-title">${escapeHtml(deal.title)}</h2>
           </div>
           <button id="closeModalBtn" class="btn-close-modal" aria-label="Close Modal">✕</button>
@@ -1890,32 +1892,11 @@
             </div>
           </div>
 
-          <div class="modal-timeframes-bar">
-            <span class="timeframe-label">Keepa Timeframe:</span>
-            <div class="modal-timeframe-btns">
-              <button class="timeframe-btn ${state.activeModalRange === 30 ? 'active' : ''}" data-range="30">30 Days</button>
-              <button class="timeframe-btn ${state.activeModalRange === 90 ? 'active' : ''}" data-range="90">90 Days (Default)</button>
-              <button class="timeframe-btn ${state.activeModalRange === 365 ? 'active' : ''}" data-range="365">1 Year</button>
-            </div>
-          </div>
-
-          <div class="modal-chart-container">
-            <div class="chart-loading" id="chartLoading">Loading live Keepa Price Chart...</div>
-            <img id="modalChartImg" src="" alt="Keepa Price History Chart" class="modal-chart-img" loading="lazy">
-          </div>
-
-          <div class="modal-verdict-box" id="modalVerdictBox">
-            <div class="verdict-header">
-              <span class="verdict-icon">🤖</span>
-              <span class="verdict-title">Autonomous AI Buy Verdict</span>
-              <span class="verdict-pill" id="modalVerdictPill">HIGH CONFIDENCE</span>
-            </div>
-            <p class="verdict-text" id="modalVerdictText">Analyzing deal price dynamics...</p>
-          </div>
+          <!-- Interactive Hoverable Price History Chart + Verdict + Bank Calculator + Drop Alert -->
+          <div id="modalInteractiveChartHost"></div>
 
           <div class="modal-claim-box" id="modalClaimBox">
             <div class="claim-box-header">
-              <span class="claim-box-icon">💡</span>
               <span class="claim-box-title" id="modalClaimTitle">How to Get This Price</span>
             </div>
             <ol class="claim-steps-list" id="modalClaimStepsList">
@@ -1930,11 +1911,8 @@
         </div>
 
         <div class="modal-footer">
-          <button id="modalSetAlertBtn" type="button" class="btn btn-outline">
-            <span>🔔 Set Price Alert</span>
-          </button>
           <button id="modalShareBtn" type="button" class="btn btn-outline">
-            <span>📤 Share Deal</span>
+            <span>Share Deal</span>
           </button>
           <a id="modalBuyBtn" href="${escapeHtml(toSafeAffiliateUrl(deal.asin || deal.affiliate_url, 'bb-modal'))}" target="_blank" rel="sponsored noopener" class="btn btn-primary btn-lg">
             <span>View Deal on Amazon ↗</span>
@@ -1949,49 +1927,29 @@
     const shareBtn = modalContainer.querySelector('#modalShareBtn');
     if (shareBtn) shareBtn.addEventListener('click', () => shareDeal(deal));
 
-    const alertBtn = modalContainer.querySelector('#modalSetAlertBtn');
-    if (alertBtn) {
-      alertBtn.addEventListener('click', () => {
-        closeModal();
-        openPriceAlertModal(deal);
+    const chartHost = modalContainer.querySelector('#modalInteractiveChartHost');
+    if (chartHost && window.BharatBazaroPriceChart) {
+      window.BharatBazaroPriceChart.mount(chartHost, {
+        asin,
+        days: state.activeModalRange || 90,
+        price: effPrice,
+        mrp: mrpVerified ? deal.mrp : 0,
+        historicalMin: deal.historical_min || 0,
+        historicalAvg: deal.historical_avg || 0,
+        historicalMax: deal.historical_max || 0,
+        couponDiscount: deal.coupon_discount || 0,
+        title: deal.title || '',
+        compact: false,
+        showExtras: true,
       });
     }
-
-    modalContainer.querySelectorAll('.modal-timeframe-btns .timeframe-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const range = parseInt(btn.getAttribute('data-range'), 10) || 90;
-        updateModalChart(asin, range);
-      });
-    });
-
-    updateModalChart(asin, state.activeModalRange);
-    renderModalAiVerdict(deal, effPrice);
 
     modalContainer.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
 
-  function updateModalChart(asin, range) {
+  function updateModalChart(_asin, range) {
     state.activeModalRange = range;
-    const chartLoading = document.getElementById('chartLoading');
-    const modalChartImg = document.getElementById('modalChartImg');
-    if (chartLoading) chartLoading.style.display = 'block';
-    if (modalChartImg) {
-      modalChartImg.style.opacity = '0.3';
-      modalChartImg.onload = () => {
-        if (chartLoading) chartLoading.style.display = 'none';
-        modalChartImg.style.opacity = '1';
-      };
-      modalChartImg.onerror = () => {
-        if (chartLoading) chartLoading.style.display = 'none';
-        modalChartImg.style.opacity = '1';
-      };
-      modalChartImg.src = `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${range}&v=${Date.now()}`;
-    }
-
-    document.querySelectorAll('.modal-timeframe-btns .timeframe-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-range') === String(range));
-    });
   }
 
   function renderModalAiVerdict(deal, effPrice) {

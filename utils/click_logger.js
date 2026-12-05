@@ -60,12 +60,22 @@ function isWritablePath(filePath) {
   }
 }
 
+export function classifyPriceTier(price) {
+  const p = Number(price) || 0;
+  if (p <= 0) return 'unknown';
+  if (p <= 499) return 'under_499';
+  if (p <= 1499) return '500_to_1499';
+  if (p <= 4999) return '1500_to_4999';
+  return '5000_plus';
+}
+
 export function recordAffiliateClick({
   asin = '',
   subtag = 'bb-general',
   channel = 'web',
   action = 'click_deal',
   price = 0,
+  category = '',
   referrer = '',
   userAgent = '',
   affiliateTag = '',
@@ -75,7 +85,9 @@ export function recordAffiliateClick({
   const cleanChannel = String(channel || 'web').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 32);
   const cleanAction = String(action || 'click_deal').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
   const cleanTag = String(affiliateTag || '').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40);
+  const cleanCat = String(category || '').trim().slice(0, 50);
   const numPrice = Number(price) || 0;
+  const priceTier = classifyPriceTier(numPrice);
   const device = /mobile|android|iphone|ipad/i.test(userAgent) ? 'mobile' : 'desktop';
   const createdAt = Math.floor(Date.now() / 1000);
   const isoTs = new Date().toISOString();
@@ -97,6 +109,8 @@ export function recordAffiliateClick({
       subtag: cleanSubtag,
       channel: cleanChannel,
       action: cleanAction,
+      category: cleanCat || undefined,
+      price_tier: priceTier,
       affiliate_tag: cleanTag || undefined,
       price: numPrice,
       device,
@@ -141,4 +155,74 @@ conn.close()
       () => {}
     );
   }
+}
+
+export function getWeeklyClickSummary(days = 7) {
+  const windowDays = Math.max(1, Math.min(90, Number(days) || 7));
+  const cutoffEpoch = Math.floor(Date.now() / 1000) - windowDays * 86400;
+  const candidates = [TMP_CLICK_LOG_PATH, CLICK_LOG_PATH];
+  const entries = [];
+  const seenKeys = new Set();
+
+  for (const filePath of candidates) {
+    try {
+      if (!fs.existsSync(filePath)) continue;
+      const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      if (!Array.isArray(parsed)) continue;
+      for (const row of parsed) {
+        const ts = Number(row?.created_at) || Math.floor(Date.parse(row?.timestamp || '') / 1000) || 0;
+        if (ts < cutoffEpoch) continue;
+        const dedupe = `${row.asin || ''}:${ts}:${row.action || ''}:${row.subtag || ''}`;
+        if (seenKeys.has(dedupe)) continue;
+        seenKeys.add(dedupe);
+        entries.push(row);
+      }
+    } catch (_) {}
+  }
+
+  const byCategory = {};
+  const byPriceTier = { under_499: 0, '500_to_1499': 0, '1500_to_4999': 0, '5000_plus': 0, unknown: 0 };
+  const byChannel = {};
+  const byDevice = { mobile: 0, desktop: 0 };
+  const byAsin = {};
+
+  for (const e of entries) {
+    const cat = e.category || 'Uncategorized';
+    byCategory[cat] = (byCategory[cat] || 0) + 1;
+    const tier = e.price_tier || classifyPriceTier(e.price);
+    byPriceTier[tier] = (byPriceTier[tier] || 0) + 1;
+    const ch = e.channel || 'web';
+    byChannel[ch] = (byChannel[ch] || 0) + 1;
+    const dev = e.device === 'mobile' ? 'mobile' : 'desktop';
+    byDevice[dev] = (byDevice[dev] || 0) + 1;
+    if (e.asin) {
+      byAsin[e.asin] = (byAsin[e.asin] || 0) + 1;
+    }
+  }
+
+  const sortCounts = (obj) =>
+    Object.entries(obj)
+      .sort((a, b) => b[1] - a[1])
+      .map(([name, clicks]) => ({ name, clicks }));
+
+  const topCategories = sortCounts(byCategory);
+  const topAsins = sortCounts(byAsin).slice(0, 10).map((x) => ({ asin: x.name, clicks: x.clicks }));
+  const topTier = Object.entries(byPriceTier)
+    .filter(([k]) => k !== 'unknown')
+    .sort((a, b) => b[1] - a[1])[0];
+
+  return {
+    window_days: windowDays,
+    total_clicks: entries.length,
+    by_category: topCategories,
+    by_price_tier: byPriceTier,
+    by_channel: sortCounts(byChannel),
+    by_device: byDevice,
+    top_asins: topAsins,
+    recommendation:
+      entries.length === 0
+        ? 'No outbound clicks logged in this window yet — focus on daily Telegram, WhatsApp, and Shorts distribution.'
+        : `Top tier is ${topTier?.[0] || 'under_499'} (${topTier?.[1] || 0} clicks)${topCategories[0] ? ` and top category is ${topCategories[0].name} (${topCategories[0].clicks} clicks)` : ''}. Boost similar impulse steals in your Top 12.`,
+    generated_at: new Date().toISOString(),
+  };
 }

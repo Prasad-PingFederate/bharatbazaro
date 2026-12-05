@@ -146,10 +146,32 @@ function extractRequestContext(req) {
   return { routePath, queryObj };
 }
 
+async function ensureRequestBody(req) {
+  if (req.body !== undefined) return;
+  const method = String(req.method || 'GET').toUpperCase();
+  if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) return;
+  if (typeof req.on !== 'function' || req.readableEnded) return;
+  const chunks = [];
+  await new Promise((resolve) => {
+    req.on('data', (c) => chunks.push(Buffer.isBuffer(c) ? c : Buffer.from(c)));
+    req.on('end', resolve);
+    req.on('error', resolve);
+  });
+  if (!chunks.length) return;
+  const raw = Buffer.concat(chunks).toString('utf8').trim();
+  if (!raw) return;
+  try {
+    req.body = JSON.parse(raw);
+  } catch {
+    req.body = raw;
+  }
+}
+
 export default async function handler(req, res) {
   ensureResponseHelpers(res);
 
   try {
+    await ensureRequestBody(req);
     const { routePath, queryObj } = extractRequestContext(req);
     const lowerPath = routePath.toLowerCase();
 

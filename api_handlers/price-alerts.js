@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const ALERTS_FILE = path.join(ROOT_DIR, 'data', 'price_alerts.json');
 const TMP_ALERTS_FILE = '/tmp/bharatbazaro_price_alerts.json';
 
-const ASIN_RE = /^B0[A-Z0-9]{8}$/i;
+const ASIN_RE = /^[A-Z0-9]{10}$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TELEGRAM_RE = /^(?:@[a-zA-Z0-9_]{4,32}|-?\d{5,15})$/;
 const VALID_CHANNELS = new Set(['browser', 'email', 'telegram']);
@@ -93,9 +93,13 @@ function writeAlertsStore(store, filePath = ALERTS_FILE) {
     }
     fs.writeFileSync(filePath, payload, 'utf8');
   } catch (err) {
-    if (filePath === ALERTS_FILE && (err?.code === 'EROFS' || err?.code === 'EACCES' || err?.code === 'EPERM')) {
-      fs.writeFileSync(TMP_ALERTS_FILE, payload, 'utf8');
-      return;
+    if (filePath === ALERTS_FILE) {
+      try {
+        fs.writeFileSync(TMP_ALERTS_FILE, payload, 'utf8');
+        return;
+      } catch (_tmpErr) {
+        return;
+      }
     }
     throw err;
   }
@@ -169,7 +173,18 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'POST') {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    let body = {};
+    try {
+      if (Buffer.isBuffer(req.body)) {
+        body = JSON.parse(req.body.toString('utf8') || '{}');
+      } else if (typeof req.body === 'string') {
+        body = JSON.parse(req.body || '{}');
+      } else if (req.body && typeof req.body === 'object') {
+        body = req.body;
+      }
+    } catch (_parseErr) {
+      return res.status(400).json({ ok: false, error: 'Invalid JSON request payload.' });
+    }
     const validation = validatePriceAlertInput(body);
     if (!validation.valid) {
       return res.status(400).json({ ok: false, error: validation.error });

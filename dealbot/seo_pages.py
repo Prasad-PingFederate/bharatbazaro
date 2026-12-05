@@ -105,17 +105,125 @@ def _seo_card(d: Dict[str, Any], idx: int) -> str:
     )
 
 
-def _shell(title: str, h1: str, subtitle: str, canonical: str, cards_html: str, schema: str, today_slug: str, today_human: str) -> str:
+def get_active_brands(deals: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
+    """Return metadata for brand hubs that have at least 1 live verified deal."""
+    safe_deals = [d for d in (deals or []) if isinstance(d, dict) and not (d.get("is_expired") or d.get("status") == "expired")]
+    active: List[Dict[str, Any]] = []
+    for slug, name, tokens, desc in BRAND_PAGES:
+        matched = [d for d in safe_deals if _brand_hit(d, tokens)]
+        if matched:
+            active.append({
+                "slug": slug,
+                "name": name,
+                "url": f"/brand/{slug}.html",
+                "canonical": f"{SITE}/brand/{slug}.html",
+                "count": len(matched),
+                "description": desc,
+            })
+    return active
+
+
+def _brand_editorial_and_faq(name: str, slug: str, matched: List[Dict[str, Any]], today_human: str):
+    """Build unique, genuinely useful brand buying-guide HTML + FAQPage schema items."""
+    prices = [
+        int(round(float(d.get("effective_price") or d.get("list_price") or d.get("price") or 0)))
+        for d in matched
+    ]
+    prices = [p for p in prices if p > 0]
+    discounts = [int(round(_deal_discount(d))) for d in matched if _deal_discount(d) > 0]
+    min_price = min(prices) if prices else 0
+    max_disc = max(discounts) if discounts else 0
+    avg_disc = int(round(sum(discounts) / len(discounts))) if discounts else 0
+
+    min_price_txt = f"₹{min_price:,}" if min_price > 0 else "verified live prices"
+    disc_txt = f"up to {max_disc}% off" if max_disc > 0 else "verified live Amazon discounts"
+    avg_txt = f"{avg_disc}% average markdown" if avg_disc > 0 else "tracked markdowns"
+
+    faqs = [
+        (
+            f"How does BharatBazaro verify {name} price drops on Amazon India?",
+            f"Every {name} listing on this page is tracked continuously by our self-hosted 90-day price history radar on Amazon.in. We compare today's effective selling price against recorded historical lows and verified MRP so inflated fake discounts are filtered out automatically.",
+        ),
+        (
+            f"How can I save extra on {name} deals today ({today_human})?",
+            f"Click any verified {name} product page to inspect its 90-day interactive price chart, check for clip-on Amazon checkbox coupons before adding to cart, and stack eligible Indian bank instant discounts (Amazon Pay ICICI 5% unlimited cashback, SBI, or HDFC card offers) at checkout.",
+        ),
+        (
+            f"What if a {name} product I want is above my budget right now?",
+            f"Open the product's price history page on BharatBazaro and set a free target price drop alert. You can also join our Telegram and WhatsApp live radar channels to get instant alerts whenever {name} prices hit a new all-time low on Amazon India.",
+        ),
+    ]
+
+    faq_cards = "\n".join(
+        f'<details open style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px 16px;">'
+        f'<summary style="font-weight:700;color:#f8fafc;cursor:pointer;font-size:15px;">{q}</summary>'
+        f'<p style="color:#cbd5e1;font-size:14px;line-height:1.65;margin:10px 0 0;">{a}</p>'
+        f'</details>'
+        for q, a in faqs
+    )
+
+    editorial_html = f"""
+    <section style="margin-top:36px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;">
+      <h2 style="font-size:20px;margin:0 0 12px;color:#f8fafc;">{name} Amazon India Price Tracker &amp; Buying Guide ({today_human})</h2>
+      <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0 0 14px;">
+        BharatBazaro is currently tracking <strong>{len(matched)} verified {name} deal{'s' if len(matched) != 1 else ''}</strong> on Amazon India, starting from <strong>{min_price_txt}</strong> with savings {disc_txt} ({avg_txt}). Unlike static coupon blogs that leave expired prices online for weeks, our autonomous radar refreshes Amazon India listings throughout the day and removes out-of-stock or overpriced items automatically.
+      </p>
+      <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0 0 18px;">
+        Before buying any {name} product, tap the deal title above to open its dedicated <strong>90-day interactive price trend chart</strong>, check whether the current price sits near its lowest recorded level, and view net effective pricing with Indian credit card cashback and clip-on coupons. Looking for budget picks across other brands? Explore our <a href="/under-499.html" style="color:#38bdf8;">Under ₹499 Store</a>, <a href="/home.html" style="color:#38bdf8;">Home &amp; Kitchen Loots</a>, <a href="/beauty.html" style="color:#38bdf8;">Beauty &amp; Grooming Deals</a>, or <a href="/coupons.html" style="color:#38bdf8;">Hidden Amazon Coupons</a>.
+      </p>
+      <h3 style="font-size:16px;margin:0 0 12px;color:#fbbf24;">Frequently Asked Questions — {name} Deals on Amazon.in</h3>
+      <div style="display:grid;gap:12px;">
+        {faq_cards}
+      </div>
+    </section>
+    """
+
+    faq_ld = {
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in faqs
+        ],
+    }
+    return editorial_html, faq_ld
+
+
+def _shell(
+    title: str,
+    h1: str,
+    subtitle: str,
+    canonical: str,
+    cards_html: str,
+    schema: str,
+    today_slug: str,
+    today_human: str,
+    robots: str = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    active_brands: Optional[List[Dict[str, Any]]] = None,
+    editorial_html: str = "",
+) -> str:
     import html as html_lib
     from dealbot.ssg_engine import analytics_tags
 
+    brand_links = "".join(
+        f'<a href="{b["url"]}" style="color:#e2e8f0;text-decoration:none;">{html_lib.escape(b["name"])}</a>'
+        for b in (active_brands or [])[:8]
+    )
     nav = (
-        f'<a href="/deals/{today_slug}.html" style="color:#38bdf8;text-decoration:none;font-weight:700;">Amazon deals today</a>'
-        '<a href="/under-499.html" style="color:#e2e8f0;text-decoration:none;">Under 499</a>'
-        '<a href="/brand/boat.html" style="color:#e2e8f0;text-decoration:none;">boAt</a>'
-        '<a href="/brand/samsung.html" style="color:#e2e8f0;text-decoration:none;">Samsung</a>'
-        '<a href="/brand/havells.html" style="color:#e2e8f0;text-decoration:none;">Havells</a>'
-        '<a href="/brand/oneplus.html" style="color:#e2e8f0;text-decoration:none;">OnePlus</a>'
+        f'<a href="/deals/{today_slug}.html" style="color:#38bdf8;text-decoration:none;font-weight:700;">Today\'s Deals</a>'
+        '<a href="/home.html" style="color:#e2e8f0;text-decoration:none;">Home &amp; Kitchen</a>'
+        '<a href="/beauty.html" style="color:#e2e8f0;text-decoration:none;">Beauty</a>'
+        '<a href="/fashion.html" style="color:#e2e8f0;text-decoration:none;">Fashion</a>'
+        '<a href="/electronics.html" style="color:#e2e8f0;text-decoration:none;">Electronics</a>'
+        '<a href="/under-499.html" style="color:#e2e8f0;text-decoration:none;">Under ₹499</a>'
+        f'{brand_links}'
+    )
+    footer_brands = " | ".join(
+        f'<a href="{b["url"]}" style="color:#38bdf8;text-decoration:none;">{html_lib.escape(b["name"])} Deals</a>'
+        for b in (active_brands or [])
     )
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
@@ -125,7 +233,7 @@ def _shell(title: str, h1: str, subtitle: str, canonical: str, cards_html: str, 
   <title>{html_lib.escape(title)}</title>
   <meta name="description" content="{html_lib.escape(subtitle)}" />
   <link rel="canonical" href="{canonical}" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="robots" content="{robots}" />
   {analytics_tags()}
   <meta property="og:title" content="{html_lib.escape(title)}" />
   <meta property="og:description" content="{html_lib.escape(subtitle)}" />
@@ -133,6 +241,9 @@ def _shell(title: str, h1: str, subtitle: str, canonical: str, cards_html: str, 
   <meta property="og:image" content="{SITE}/og-banner.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{html_lib.escape(title)}" />
+  <meta name="twitter:description" content="{html_lib.escape(subtitle)}" />
+  <meta name="twitter:image" content="{SITE}/og-banner.png" />
   <link rel="stylesheet" href="/style.css" />
   <script type="application/ld+json">{schema}</script>
 </head>
@@ -142,13 +253,18 @@ def _shell(title: str, h1: str, subtitle: str, canonical: str, cards_html: str, 
     <nav style="display:flex;flex-wrap:wrap;gap:14px;font-size:14px;">{nav}</nav>
   </header>
   <main style="max-width:1200px;margin:0 auto;padding:24px;">
+    <nav aria-label="Breadcrumb" style="font-size:13px;color:#94a3b8;margin-bottom:14px;">
+      <a href="/" style="color:#38bdf8;text-decoration:none;">Home</a> &gt; <span>{html_lib.escape(h1)}</span>
+    </nav>
     <h1 style="font-size:28px;margin-bottom:8px;">{html_lib.escape(h1)}</h1>
     <p style="color:#94a3b8;margin-bottom:24px;">{html_lib.escape(subtitle)} Updated {today_human} IST.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;">{cards_html}</div>
+    {editorial_html}
   </main>
   <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
     <p>As an Amazon Associate I earn from qualifying purchases. Prices and availability are subject to change.</p>
-    <p><a href="/" style="color:#38bdf8;">Home</a> | <a href="/sitemap.xml" style="color:#38bdf8;">Sitemap</a></p>
+    <p style="margin-top:8px;"><a href="/" style="color:#38bdf8;">Home</a> | <a href="/deals.html" style="color:#38bdf8;">All Deals</a> | <a href="/beauty.html" style="color:#38bdf8;">Beauty</a> | <a href="/home.html" style="color:#38bdf8;">Home &amp; Kitchen</a> | <a href="/under-499.html" style="color:#38bdf8;">Under ₹499</a> | <a href="/coupons.html" style="color:#38bdf8;">Coupons</a> | <a href="/sitemap.xml" style="color:#38bdf8;">Sitemap</a></p>
+    {f'<p style="margin-top:8px;">{footer_brands}</p>' if footer_brands else ''}
   </footer>
 </body>
 </html>
@@ -156,14 +272,13 @@ def _shell(title: str, h1: str, subtitle: str, canonical: str, cards_html: str, 
 
 
 def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None, root_dir: Optional[Path] = None) -> List[str]:
-    """Write /brand/*.html and /deals/YYYY-MM-DD.html. Returns canonical URLs for the sitemap."""
+    """Write /brand/*.html and /deals/YYYY-MM-DD.html. Returns indexable canonical URLs for the sitemap."""
     from dealbot.ssg_engine import visitor_rank
 
     ist = timezone(timedelta(hours=5, minutes=30))
     now = datetime.now(ist)
     today_slug = now.strftime("%Y-%m-%d")
     today_human = now.strftime("%d %B %Y")
-    yesterday = (now - timedelta(days=1)).strftime("%Y-%m-%d")
     if root_dir is None:
         root_dir = Path(__file__).resolve().parent.parent
     if not deals:
@@ -173,6 +288,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
             deals = loaded if isinstance(loaded, list) else []
     deals = [d for d in (deals or []) if isinstance(d, dict)]
     ranked = sorted(deals, key=visitor_rank, reverse=True)
+    active_brands = get_active_brands(ranked)
     urls: List[str] = []
 
     brand_dir = root_dir / "brand"
@@ -190,39 +306,82 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
             f'<a href="{amz_50_url}" target="_blank" rel="nofollow sponsored noopener" style="background:#059669;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;">🔥 50%+ OFF {name} Loots ↗</a>'
             f'</div></div>'
         )
+        canonical = f"{SITE}/brand/{slug}.html"
         if matched:
             cards = "\n".join(_seo_card(d, i) for i, d in enumerate(matched)) + "\n" + brand_cta_box
+            editorial_html, faq_ld = _brand_editorial_and_faq(name, slug, matched, today_human)
+            list_items = [
+                {
+                    "@type": "ListItem",
+                    "position": idx,
+                    "name": str(d.get("title") or f"{name} Deal"),
+                    "url": f"{SITE}/deal/{str(d.get('asin') or '').strip()}.html",
+                }
+                for idx, d in enumerate(matched, 1)
+                if d.get("asin")
+            ]
+            schema_graph = [
+                {
+                    "@type": "CollectionPage",
+                    "name": f"{name} Amazon India deals today",
+                    "description": desc,
+                    "url": canonical,
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                        {"@type": "ListItem", "position": 2, "name": f"{name} Deals", "item": canonical},
+                    ],
+                },
+                faq_ld,
+            ]
+            if list_items:
+                schema_graph.append({
+                    "@type": "ItemList",
+                    "name": f"Verified {name} Deals on Amazon India",
+                    "numberOfItems": len(list_items),
+                    "itemListElement": list_items,
+                })
+            schema = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, ensure_ascii=False)
+            robots_meta = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+            urls.append(canonical)
         else:
+            # 0-deal brand shell: keep accessible for users, mark noindex so Google never throttles crawl budget on empty hubs
             cards = (
                 brand_cta_box +
-                f'<p style="grid-column:1/-1;color:#94a3b8;margin-top:8px;">No tracked {name} flash price drop in this hourly batch — use the buttons above to browse live 4★+ {name} discounts on Amazon.in, or '
-                '<a href="/" style="color:#38bdf8;">browse all 187 verified deals on our live radar</a>.</p>'
+                f'<p style="grid-column:1/-1;color:#94a3b8;margin-top:8px;">No tracked {name} flash price drop in this batch — use the buttons above to browse live 4★+ {name} discounts on Amazon.in, or '
+                f'<a href="/" style="color:#38bdf8;">browse all {len(ranked)} verified deals on our live radar</a>.</p>'
             )
-        canonical = f"{SITE}/brand/{slug}.html"
-        schema = json.dumps(
-            {
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
-                "name": f"{name} Amazon India deals today",
-                "description": desc,
-                "url": canonical,
-            },
-            ensure_ascii=False,
-        )
+            editorial_html = ""
+            schema = json.dumps(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "CollectionPage",
+                    "name": f"{name} Amazon India deals today",
+                    "description": desc,
+                    "url": canonical,
+                },
+                ensure_ascii=False,
+            )
+            robots_meta = "noindex, follow"
+
         (brand_dir / f"{slug}.html").write_text(
             _shell(
-                f"{name} deals today on Amazon India | BharatBazaro",
-                f"{name} deals on Amazon India",
+                f"{name} Deals Today on Amazon India | BharatBazaro",
+                f"{name} Deals on Amazon India",
                 desc,
                 canonical,
                 cards,
                 schema,
                 today_slug,
                 today_human,
+                robots=robots_meta,
+                active_brands=active_brands,
+                editorial_html=editorial_html,
             ),
             encoding="utf-8",
         )
-        urls.append(canonical)
 
     daily_dir = root_dir / "deals"
     daily_dir.mkdir(parents=True, exist_ok=True)
@@ -232,36 +391,64 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     top = ranked[:24]
     cards = "\n".join(_seo_card(d, i) for i, d in enumerate(top)) or "<p>No live deals in this cycle.</p>"
     daily_url = f"{SITE}/deals/{today_slug}.html"
+    daily_list_items = [
+        {
+            "@type": "ListItem",
+            "position": idx,
+            "name": str(d.get("title") or "Amazon Deal"),
+            "url": f"{SITE}/deal/{str(d.get('asin') or '').strip()}.html",
+        }
+        for idx, d in enumerate(top, 1)
+        if d.get("asin")
+    ]
+    daily_editorial = f"""
+    <section style="margin-top:36px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;">
+      <h2 style="font-size:20px;margin:0 0 12px;color:#f8fafc;">Daily Amazon India Price Drop Digest — {today_human}</h2>
+      <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0;">
+        This daily roundup highlights the top 24 conversion-ranked Amazon India price drops verified by BharatBazaro's 24/7 self-hosted price history engine on {today_human}. Each listing links to a dedicated 90-day price chart page where you can inspect lowest recorded prices, stackable clip-on coupons, and Indian bank instant discount breakdowns.
+      </p>
+    </section>
+    """
     schema = json.dumps(
         {
             "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": f"Amazon deals today ({today_human}): verified price drops in India",
-            "datePublished": f"{today_slug}T06:00:00+05:30",
-            "dateModified": now.isoformat(),
-            "image": [f"{SITE}/og-banner.png"],
-            "author": {"@type": "Organization", "name": "BharatBazaro"},
-            "publisher": {"@type": "Organization", "name": "BharatBazaro", "url": SITE},
+            "@graph": [
+                {
+                    "@type": "Article",
+                    "headline": f"Amazon India Deals Today ({today_human}): Verified Price Drops",
+                    "datePublished": f"{today_slug}T06:00:00+05:30",
+                    "dateModified": now.isoformat(),
+                    "image": [f"{SITE}/og-banner.png"],
+                    "author": {"@type": "Organization", "name": "BharatBazaro"},
+                    "publisher": {"@type": "Organization", "name": "BharatBazaro", "url": SITE},
+                },
+                {
+                    "@type": "ItemList",
+                    "name": f"Top Amazon India Deals for {today_human}",
+                    "numberOfItems": len(daily_list_items),
+                    "itemListElement": daily_list_items,
+                },
+            ],
         },
         ensure_ascii=False,
     )
     (daily_dir / f"{today_slug}.html").write_text(
         _shell(
-            f"Amazon deals today ({today_human}) | BharatBazaro",
-            f"Amazon deals today ({today_human})",
-            f"Verified Amazon India price drops and coupons for {today_human}.",
+            f"Amazon Deals Today ({today_human}) | BharatBazaro",
+            f"Amazon Deals Today ({today_human})",
+            f"Today's top verified Amazon India price drops, all-time lows, and hidden checkbox coupons for {today_human} with 90-day price history.",
             daily_url,
             cards,
             schema,
             today_slug,
             today_human,
+            active_brands=active_brands,
+            editorial_html=daily_editorial,
         ),
         encoding="utf-8",
     )
     urls.append(daily_url)
-    if (daily_dir / f"{yesterday}.html").exists():
-        urls.append(f"{SITE}/deals/{yesterday}.html")
-    logger.info("Wrote %s brand pages and %s", len(BRAND_PAGES), daily_url)
+    logger.info("Wrote %s brand pages (%s active in sitemap) and %s", len(BRAND_PAGES), len(active_brands), daily_url)
     return urls
 
 

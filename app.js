@@ -2273,6 +2273,18 @@
     }
   }
 
+  window.addEventListener('bb:price-alerts-updated', (ev) => {
+    try {
+      const detail = ev && ev.detail;
+      if (detail && detail.asin && detail.alert) {
+        state.priceAlerts[detail.asin] = detail.alert;
+      } else {
+        state.priceAlerts = JSON.parse(localStorage.getItem('bb_price_alerts') || '{}');
+      }
+      renderDeals();
+    } catch (_e) {}
+  });
+
   // ── 11C. WEB SPEECH API VOICE SEARCH (en-IN & hi-IN + Spoken Budget Intents)
   function applyVoiceTranscript(transcript) {
     const raw = String(transcript || '').trim();
@@ -2449,10 +2461,20 @@
     const effPrice = deal.effective_price || deal.list_price || 0;
     const mrp = (deal.mrp_verified !== false && deal.mrp > effPrice) ? deal.mrp : 0;
     const discPct = deal.effective_discount_pct || deal.discount_pct || 0;
-    const directAffUrl = toSafeAffiliateUrl(deal.asin, 'bb-wa-share');
-    const couponLine = (deal.coupon_text || deal.promo_code) ? `\n🎟️ Coupon: *${deal.coupon_text || deal.promo_code}*` : '';
+    const shortTitle = String(deal.title || 'Amazon India Deal').trim().slice(0, 78);
+    const dealPageUrl = deal.asin
+      ? `https://bharatbazaro.com/deal/${encodeURIComponent(deal.asin)}`
+      : 'https://bharatbazaro.com';
     const mrpPart = mrp > effPrice ? ` (MRP ~₹${formatNumber(mrp)}~)` : '';
-    const shareText = `🔥 *LOOT DEAL: ${discPct}% OFF on Amazon!*\n📦 *${deal.title}*\n\n💰 Deal Price: *₹${formatNumber(effPrice)}*${mrpPart}${couponLine}\n\n🛒 *1-Tap Buy on Amazon:*\n${directAffUrl}`;
+    const discPart = discPct > 0 ? ` · ${discPct}% OFF` : '';
+    const couponPart = (deal.coupon_text || deal.promo_code) ? ` + ${deal.coupon_text || deal.promo_code}` : '';
+
+    // Crisp 3-line Indian WhatsApp forward: scannable, Amazon-policy safe, drives repeat traffic to BharatBazaro
+    const shareText = [
+      `🔥 *${shortTitle}* — *₹${formatNumber(effPrice)}*${discPart}${mrpPart}${couponPart}`,
+      `📉 Live Deal & Price History: ${dealPageUrl}`,
+      `⚡ Today's top Amazon India steals: https://bharatbazaro.com`,
+    ].join('\n');
 
     if (navigator.sendBeacon) {
       try {
@@ -2462,17 +2484,33 @@
           channel: 'whatsapp',
           action: 'share_whatsapp',
           price: effPrice,
+          category: deal.category || '',
           timestamp: new Date().toISOString()
         }));
       } catch (_) {}
     }
 
-    navigator.clipboard.writeText(shareText).then(() => {
-      showToast('📋 WhatsApp deal copied! Opening WhatsApp...');
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener');
-    }).catch(() => {
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener');
-    });
+    const openWhatsApp = () => {
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      const a = document.createElement('a');
+      a.href = waUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(shareText).then(() => {
+        showToast('📋 3-line WhatsApp deal copied! Opening WhatsApp...');
+        openWhatsApp();
+      }).catch(() => {
+        openWhatsApp();
+      });
+    } else {
+      openWhatsApp();
+    }
   }
 
   // ── 13. WATCHLIST & PROMO COPY ─────────────────────────────────────────────
@@ -3243,6 +3281,7 @@
           const href = link.getAttribute('href') || '';
           const m = href.match(/\/dp\/([A-Z0-9]{10})/i) || href.match(/\/a\/([A-Z0-9]{10})/i);
           const asin = m ? m[1].toUpperCase() : '';
+          const matchedDeal = asin ? state.allDeals.find(d => d.asin === asin) : null;
           const subMatch = href.match(/ascsubtag=([a-zA-Z0-9_\-]+)/i) || href.match(/subtag=([a-zA-Z0-9_\-]+)/i);
           const subtag = subMatch ? subMatch[1] : 'bb-grid';
           try {
@@ -3251,6 +3290,8 @@
               subtag,
               channel: 'web',
               action: 'click_deal',
+              price: matchedDeal ? (matchedDeal.effective_price || matchedDeal.list_price || 0) : 0,
+              category: matchedDeal ? (matchedDeal.category || '') : '',
               source: 'web_grid',
               timestamp: new Date().toISOString()
             }));

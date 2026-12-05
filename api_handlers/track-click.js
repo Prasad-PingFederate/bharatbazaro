@@ -4,7 +4,7 @@
  * and increments click counts in utils/sales_db.js.
  */
 
-import { recordAffiliateClick } from '../utils/click_logger.js';
+import { recordAffiliateClick, getWeeklyClickSummary } from '../utils/click_logger.js';
 import { getAffiliateTagForAsin } from '../utils/affiliate_tags.js';
 import { getStoredTagOverride, incrementDealMetric } from '../utils/sales_db.js';
 
@@ -22,12 +22,17 @@ function parseBody(req) {
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
+  }
+
+  if (req.method === 'GET') {
+    const days = Number(req.query?.days || 7) || 7;
+    return res.status(200).json({ ok: true, summary: getWeeklyClickSummary(days) });
   }
 
   if (req.method !== 'POST') {
@@ -46,6 +51,7 @@ export default async function handler(req, res) {
     channel: body.channel || 'web',
     action: body.action || 'click_deal',
     price: Number(body.price) || 0,
+    category: body.category || '',
     referrer: req.headers?.referer || body.source || '',
     userAgent: req.headers?.['user-agent'] || '',
     affiliateTag: activeTag,

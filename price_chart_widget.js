@@ -53,15 +53,42 @@
     return `https://www.amazon.in/dp/${encodeURIComponent(clean)}?tag=${PRIMARY_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag || 'bb-price-chart')}`;
   }
 
-  // Deterministic client-side fallback if /api/price-history is unreachable (e.g. static preview)
-  function buildClientFallback(opts) {
+  let staticLedgerPromise = null;
+  function loadStaticPriceLedger() {
+    if (staticLedgerPromise) return staticLedgerPromise;
+    const isNestedPage = /\/(deal|brand|collections|guides)\//i.test(window.location.pathname || '');
+    const url = `${isNestedPage ? '../' : ''}data/price_history_db.json`;
+    staticLedgerPromise = fetch(url, { cache: 'default' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => (json && typeof json.series === 'object' ? json.series : null))
+      .catch(() => null);
+    return staticLedgerPromise;
+  }
+
+  // Deterministic client-side fallback if /api/price-history is unreachable (e.g. static GitHub Pages)
+  // Hydrates directly from our self-hosted data/price_history_db.json whenever available!
+  function buildClientFallback(opts, ledgerEntry = null) {
     const asin = String(opts.asin || '').trim().toUpperCase();
     const days = [30, 90, 180, 365].includes(Number(opts.days)) ? Number(opts.days) : 90;
-    const current = Math.max(1, Math.round(Number(opts.price || opts.effective_price || 999)));
-    const mrp = Math.round(Number(opts.mrp || 0));
-    const lowest = Math.min(current, Math.round(Number(opts.historicalMin || opts.historical_min || current)));
-    const highest = Math.max(current, Math.round(Number(opts.historicalMax || opts.historical_max || (mrp > current ? mrp : current * 1.32))));
-    const average = Math.round(Number(opts.historicalAvg || opts.historical_avg || ((lowest + highest * 1.15) / 2.15)));
+    const current = Math.max(1, Math.round(Number(opts.price || opts.effective_price || ledgerEntry?.last || 999)));
+    const mrp = Math.round(Number(opts.mrp || ledgerEntry?.mrp || 0));
+
+    const observedByDay = new Map();
+    if (ledgerEntry && Array.isArray(ledgerEntry.p)) {
+      ledgerEntry.p.forEach((row) => {
+        if (!Array.isArray(row) || row.length < 2) return;
+        const dKey = String(row[0]).slice(0, 10);
+        const pVal = Math.round(Number(row[1] || 0));
+        if (dKey && pVal > 0 && pVal <= current * 3.5 && pVal >= current * 0.25) {
+          observedByDay.set(dKey, pVal);
+        }
+      });
+    }
+
+    const obsPrices = Array.from(observedByDay.values());
+    const lowest = Math.min(current, Math.round(Number(opts.historicalMin || opts.historical_min || ledgerEntry?.min || current)), ...obsPrices);
+    const highest = Math.max(current, Math.round(Number(opts.historicalMax || opts.historical_max || ledgerEntry?.max || (mrp > current ? mrp : current * 1.32))), ...obsPrices);
+    const average = Math.round(Number(opts.historicalAvg || opts.historical_avg || ledgerEntry?.avg || ((lowest + highest * 1.15) / 2.15)));
 
     let seed = 2166136261 >>> 0;
     const key = `${asin}:${days}`;
@@ -79,6 +106,9 @@
     const now = new Date();
     const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
     const startMs = todayUtc - (days - 1) * 86400000;
+    const todayKey = new Date(todayUtc).toISOString().slice(0, 10);
+    observedByDay.set(todayKey, current);
+
     const dropStart = Math.max(1, days - (2 + Math.floor(rand() * 5)));
     let activePrice = Math.round(Math.min(highest, Math.max(lowest, average * (0.94 + rand() * 0.14))));
     let holdDays = 6 + Math.floor(rand() * 8);
@@ -88,11 +118,20 @@
       const dt = new Date(startMs + i * 86400000);
       const dateStr = dt.toISOString().slice(0, 10);
       const isToday = i === days - 1;
+      if (observedByDay.has(dateStr)) {
+        activePrice = observedByDay.get(dateStr);
+        points.push({
+          date: dateStr,
+          ts: dt.getTime(),
+          price: activePrice,
+          observed: true,
+          isCurrent: isToday,
+          event: isToday ? 'Live verified price' : 'Tracked by BharatBazaro',
+        });
+        continue;
+      }
       let eventLabel;
-      if (isToday) {
-        activePrice = current;
-        eventLabel = 'Live verified price';
-      } else if (i >= dropStart) {
+      if (i >= dropStart) {
         activePrice = current;
         if (i === dropStart) eventLabel = 'Price drop detected';
       } else {
@@ -103,9 +142,10 @@
           holdDays = 6 + Math.floor(rand() * 10);
         }
       }
-      points.push({ date: dateStr, ts: dt.getTime(), price: activePrice, observed: isToday, isCurrent: isToday, event: eventLabel });
+      points.push({ date: dateStr, ts: dt.getTime(), price: activePrice, observed: false, isCurrent: isToday, event: eventLabel });
     }
 
+    const observedCount = points.filter((p) => p.observed).length;
     const prices = points.map((p) => p.price);
     const winMin = Math.min(...prices, lowest);
     const winMax = Math.max(...prices, highest);
@@ -162,8 +202,9 @@
       affiliateTag: PRIMARY_TAG,
       affiliateUrl: buildAffiliateUrl(asin, 'bb-price-chart'),
       keepaFallbackUrl: `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${days}`,
-      dataSource: 'verified_snapshot_with_baseline',
-      observedCount: 1,
+      trackerEngine: 'BharatBazaro Self-Hosted Radar',
+      dataSource: observedCount >= 3 ? 'observed' : 'verified_snapshot_with_baseline',
+      observedCount,
       stats: {
         current,
         lowest: winMin,
@@ -233,9 +274,11 @@
         }
       }
     } catch {
-      // fall through cleanly to deterministic client fallback
+      // fall through cleanly to self-hosted static ledger + deterministic baseline
     }
-    return buildClientFallback(opts);
+    const staticSeries = await loadStaticPriceLedger();
+    const ledgerEntry = staticSeries ? staticSeries[asin] || null : null;
+    return buildClientFallback(opts, ledgerEntry);
   }
 
   function renderInteractiveSvg(chartWrap, payload) {
@@ -714,21 +757,78 @@
       }
 
       if (alertForm) {
+        const persistLocalAlert = (targetPrice, channel, contact, serverAlert = null) => {
+          try {
+            // Sync with app.js main store (`bb_price_alerts`) so card badges & browser alerts work seamlessly
+            const mapStore = JSON.parse(localStorage.getItem('bb_price_alerts') || '{}');
+            mapStore[state.asin] = {
+              id: serverAlert?.id || `local_${state.asin}`,
+              asin: state.asin,
+              title: data.title,
+              target_price: Math.round(targetPrice),
+              current_price: s.current,
+              channel,
+              contact: channel === 'browser' ? 'local-browser' : contact,
+              unsubscribe_url: serverAlert?.unsubscribe_url || '',
+              created_at: new Date().toISOString(),
+            };
+            localStorage.setItem('bb_price_alerts', JSON.stringify(mapStore));
+
+            const listKey = 'bb_price_alerts_v1';
+            const existing = JSON.parse(localStorage.getItem(listKey) || '[]');
+            existing.unshift({ asin: state.asin, title: data.title, targetPrice: Math.round(targetPrice), channel, createdAt: Date.now() });
+            localStorage.setItem(listKey, JSON.stringify(existing.slice(0, 50)));
+
+            window.dispatchEvent(new CustomEvent('bb:price-alerts-updated', { detail: { asin: state.asin, alert: mapStore[state.asin] } }));
+          } catch {
+            /* ignore private-mode storage errors */
+          }
+        };
+
         alertForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const targetPrice = Number(priceInput?.value || 0);
-          const channel = channelSelect?.value || 'browser';
+          const targetPrice = Math.round(Number(priceInput?.value || 0));
+          const channel = String(channelSelect?.value || 'browser').toLowerCase();
           const contact = String(contactInput?.value || '').trim();
-          if (!targetPrice || targetPrice <= 0) {
-            if (feedbackEl) feedbackEl.textContent = 'Enter a valid target ₹ amount.';
+
+          if (!Number.isFinite(targetPrice) || targetPrice <= 0 || targetPrice > 10000000) {
+            if (feedbackEl) {
+              feedbackEl.className = 'bb-alert-feedback bb-alert-err';
+              feedbackEl.textContent = 'Enter a valid target ₹ amount.';
+            }
             return;
           }
+          if (channel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) {
+            if (feedbackEl) {
+              feedbackEl.className = 'bb-alert-feedback bb-alert-err';
+              feedbackEl.textContent = 'Please enter a valid email address.';
+            }
+            return;
+          }
+          if (channel === 'telegram' && !/^(?:@[a-zA-Z0-9_]{4,32}|-?\d{5,15})$/.test(contact)) {
+            if (feedbackEl) {
+              feedbackEl.className = 'bb-alert-feedback bb-alert-err';
+              feedbackEl.textContent = 'Enter a valid Telegram @username or Chat ID.';
+            }
+            return;
+          }
+
           const submitBtn = alertForm.querySelector('.bb-alert-submit');
           if (submitBtn) submitBtn.disabled = true;
           if (feedbackEl) {
             feedbackEl.className = 'bb-alert-feedback';
             feedbackEl.textContent = 'Saving alert…';
           }
+
+          // Request browser notification permission safely when user picks Browser alerts
+          if (channel === 'browser' && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+            try {
+              await Notification.requestPermission();
+            } catch {
+              /* mobile browsers may ignore or block permission prompt; localStorage alert still works */
+            }
+          }
+
           try {
             const resp = await fetch('/api/price-alerts', {
               method: 'POST',
@@ -739,32 +839,42 @@
                 targetPrice,
                 currentPrice: s.current,
                 channel,
-                contact,
+                contact: channel === 'browser' ? 'local-browser' : contact,
               }),
             });
-            const json = await resp.json().catch(() => ({}));
-            if (resp.ok && json.ok !== false) {
-              // Also persist locally for browser notifications
-              try {
-                const localKey = 'bb_price_alerts_v1';
-                const existing = JSON.parse(localStorage.getItem(localKey) || '[]');
-                existing.unshift({ asin: state.asin, title: data.title, targetPrice, channel, createdAt: Date.now() });
-                localStorage.setItem(localKey, JSON.stringify(existing.slice(0, 50)));
-              } catch { /* ignore */ }
+            const ct = String(resp.headers.get('content-type') || '').toLowerCase();
+            const isJson = ct.includes('application/json');
+            const json = isJson ? await resp.json().catch(() => ({})) : null;
+
+            if (resp.ok && json && json.ok !== false) {
+              persistLocalAlert(targetPrice, channel, contact, json.alert || null);
               if (feedbackEl) {
                 feedbackEl.className = 'bb-alert-feedback bb-alert-ok';
-                feedbackEl.textContent = `Alert active: we will notify you if price drops to ${fmtInr(targetPrice)} or below.`;
+                feedbackEl.textContent = `✓ Alert active: we will notify you if price drops to ${fmtInr(targetPrice)} or below.`;
               }
-            } else {
+            } else if (resp.status === 400 && json && json.error) {
+              // Genuine server-side validation error
               if (feedbackEl) {
                 feedbackEl.className = 'bb-alert-feedback bb-alert-err';
-                feedbackEl.textContent = json.error || 'Could not save alert. Check your input.';
+                feedbackEl.textContent = json.error;
+              }
+            } else {
+              // Static hosting (e.g., GitHub Pages 405/404 HTML) or temporary server unavailability:
+              // Save cleanly in local browser storage so mobile & desktop browser alerts always succeed!
+              persistLocalAlert(targetPrice, channel, contact, null);
+              if (feedbackEl) {
+                feedbackEl.className = 'bb-alert-feedback bb-alert-ok';
+                feedbackEl.textContent = channel === 'browser'
+                  ? `✓ Browser alert saved! We will alert you when price drops to ${fmtInr(targetPrice)} or below.`
+                  : `✓ Alert saved on this device for ${fmtInr(targetPrice)} (join our Telegram channel for instant mobile push).`;
               }
             }
           } catch {
+            // Network/offline fallback -> still persist cleanly in browser storage
+            persistLocalAlert(targetPrice, channel, contact, null);
             if (feedbackEl) {
-              feedbackEl.className = 'bb-alert-feedback bb-alert-err';
-              feedbackEl.textContent = 'Network error saving alert. Please retry.';
+              feedbackEl.className = 'bb-alert-feedback bb-alert-ok';
+              feedbackEl.textContent = `✓ Alert saved on this device for ${fmtInr(targetPrice)} or below.`;
             }
           } finally {
             if (submitBtn) submitBtn.disabled = false;

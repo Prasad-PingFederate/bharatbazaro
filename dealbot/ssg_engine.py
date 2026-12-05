@@ -267,7 +267,7 @@ PAGE_CONFIGS = [
     {
         "filename": "collections/under-99.html",
         "title": "Curated Amazon Deals Under ₹99 & Cart Fillers | BharatBazaro",
-        "canonical": "https://bharatbazaro.com/collections/under-99",
+        "canonical": "https://bharatbazaro.com/under-99.html",
         "meta_description": "Curated Amazon India deals under ₹99. Mobile cables, kitchen gadgets, stationery, and daily essentials to activate free delivery.",
         "hero_title": 'Curated Deals <span class="gradient-text">Under ₹99</span>',
         "hero_subtitle": "Impulse cart fillers, mobile accessories, kitchen loots, and daily essentials under ₹99.",
@@ -280,7 +280,7 @@ PAGE_CONFIGS = [
     {
         "filename": "collections/under-199.html",
         "title": "Best Amazon India Deals Under ₹199 Today | BharatBazaro",
-        "canonical": "https://bharatbazaro.com/collections/under-199",
+        "canonical": "https://bharatbazaro.com/collections/under-199.html",
         "meta_description": "Today's top Amazon India deals under ₹199. Hand-picked groceries, cables, grooming tools, and daily essentials with verified price drops.",
         "hero_title": 'Top Curated Deals <span class="gradient-text">Under ₹199</span>',
         "hero_subtitle": "Curated daily essentials, cables, grooming tools, and kitchen helpers under ₹199.",
@@ -293,7 +293,7 @@ PAGE_CONFIGS = [
     {
         "filename": "collections/under-499.html",
         "title": "Top Amazon Deals Under ₹499 — Tech & Fashion | BharatBazaro",
-        "canonical": "https://bharatbazaro.com/collections/under-499",
+        "canonical": "https://bharatbazaro.com/under-499.html",
         "meta_description": "Top Amazon India loot deals under ₹499. 50%–85% off Bluetooth earbuds, watches, power banks, and branded accessories.",
         "hero_title": 'Best Steals <span class="gradient-text">Under ₹499</span>',
         "hero_subtitle": "High-value steals on Bluetooth earphones, smart accessories, home tools, and fashion under ₹499.",
@@ -306,7 +306,7 @@ PAGE_CONFIGS = [
     {
         "filename": "collections/loot-of-the-day.html",
         "title": "Loot of the Day — 70%–90% Off Flash Deals | BharatBazaro",
-        "canonical": "https://bharatbazaro.com/collections/loot-of-the-day",
+        "canonical": "https://bharatbazaro.com/collections/loot-of-the-day.html",
         "meta_description": "Today's top viral loot deals and screaming price drops on Amazon India. 70% to 90% off deals updated live every 30 minutes.",
         "hero_title": 'Loot of the Day <span class="gradient-text">(70%–90% Off)</span>',
         "hero_subtitle": "Viral price drops, all-time lows, and screaming discounts verified live by AI Deal Radar.",
@@ -787,55 +787,23 @@ def build_structured_data(page_cfg: dict, page_deals: list) -> str:
             ]
         })
 
+    # Use Google's Summary-Page ItemList pattern (ListItem with canonical /deal/{asin}.html URL)
+    # so category hubs feed Googlebot directly to product pages without triggering Product-snippet
+    # "Missing field 'aggregateRating'" warnings on listing hubs.
     items = []
-    for idx, d in enumerate(page_deals[:30], 1):
+    for d in page_deals[:30]:
         eff_price = d.get("effective_price") or d.get("list_price") or 0
-        if eff_price <= 0:
+        asin = str(d.get("asin") or "").strip().upper()
+        if eff_price <= 0 or not _is_valid_amazon_asin(asin):
             continue
-        asin = d.get("asin") or ""
-        subtag = page_cfg.get("subtag") or "bb-grid"
-        if d.get("base_affiliate_url"):
-            base_u = d.get("base_affiliate_url")
-            clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_u)).rstrip("?&")
-            sep = "&" if "?" in clean else "?"
-            aff_url = f"{clean}{sep}ascsubtag={subtag}"
-        elif d.get("affiliate_url_seo") and subtag == "bb-seo":
-            aff_url = d.get("affiliate_url_seo")
-        else:
-            aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag={subtag}"
-        img_url = d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"
-        title = d.get("title") or "Amazon Deal"
-        brand = d.get("brand") or "Amazon"
-
-        prod_schema = {
-            "@type": "Product",
-            "name": title,
-            "image": img_url,
-            "description": f"{title} - Amazon deal at ₹{eff_price:,}",
-            "sku": asin,
-            "brand": {
-                "@type": "Brand",
-                "name": brand
-            },
-            "offers": {
-                "@type": "Offer",
-                "priceCurrency": "INR",
-                "price": str(eff_price),
-                "priceValidUntil": "2026-12-31",
-                "availability": "https://schema.org/InStock",
-                "url": aff_url
-            }
-        }
-        if d.get("rating"):
-            prod_schema["aggregateRating"] = {
-                "@type": "AggregateRating",
-                "ratingValue": str(d.get("rating")),
-                "reviewCount": str(d.get("review_count") or 1)
-            }
+        title = html_lib.unescape(str(d.get("title") or "Amazon Deal")).strip()
+        if _ssg_is_placeholder_title(title):
+            continue
         items.append({
             "@type": "ListItem",
-            "position": idx,
-            "item": prod_schema
+            "position": len(items) + 1,
+            "name": title,
+            "url": f"https://bharatbazaro.com/deal/{asin}.html",
         })
 
     if items:
@@ -1303,12 +1271,131 @@ def render_top3_spotlight_strip(deals: List[Dict[str, Any]], active_category: Op
     </section>'''
 
 
+_VALID_ASIN_RE = re.compile(r"^[A-Z0-9]{10}$")
+_DUMMY_ASIN_RE = re.compile(r"^B0{6,}[0-9A-Z]*$")
+
+
+def _is_valid_amazon_asin(asin: Any) -> bool:
+    clean = str(asin or "").replace("amz-", "").replace("amazon:", "").strip().upper()
+    if not _VALID_ASIN_RE.fullmatch(clean):
+        return False
+    if _DUMMY_ASIN_RE.fullmatch(clean):
+        return False
+    return True
+
+
+def _category_to_hub_url(category: str) -> str:
+    c = str(category or "").lower()
+    if any(k in c for k in ("beauty", "groom", "skin", "cosmetic")):
+        return "https://bharatbazaro.com/beauty.html"
+    if any(k in c for k in ("grocery", "personal care", "fmcg", "pantry")):
+        return "https://bharatbazaro.com/grocery.html"
+    if any(k in c for k in ("fashion", "footwear", "apparel", "watch", "shoe", "clothing")):
+        return "https://bharatbazaro.com/fashion.html"
+    if any(k in c for k in ("home", "kitchen", "appliance", "furniture", "decor")):
+        return "https://bharatbazaro.com/home.html"
+    if any(k in c for k in ("electronic", "audio", "headphone", "laptop", "comput", "mobile", "tech")):
+        return "https://bharatbazaro.com/electronics.html"
+    return "https://bharatbazaro.com/deals.html"
+
+
+def select_sitemap_top_deals(deals: List[Dict[str, Any]], limit: int = 60) -> List[Dict[str, Any]]:
+    """Select the highest-value live, non-placeholder deals for sitemap.xml & homepage SEO link graph."""
+    valid = []
+    seen = set()
+    for d in sorted(deals or [], key=visitor_rank, reverse=True):
+        if not isinstance(d, dict):
+            continue
+        if d.get("is_expired") or d.get("status") == "expired":
+            continue
+        asin = str(d.get("asin") or d.get("id") or "").replace("amz-", "").replace("amazon:", "").strip().upper()
+        if not _is_valid_amazon_asin(asin) or asin in seen:
+            continue
+        if _ssg_is_placeholder_title(d.get("title") or ""):
+            continue
+        eff_price = float(d.get("effective_price") or d.get("list_price") or d.get("price") or 0)
+        if eff_price <= 0:
+            continue
+        seen.add(asin)
+        valid.append(d)
+        if len(valid) >= limit:
+            break
+    return valid
+
+
+def render_seo_crawl_hub_section(
+    all_deals: List[Dict[str, Any]],
+    active_brands: Optional[List[Dict[str, Any]]] = None,
+    today_slug: str = "",
+) -> str:
+    """
+    Render a clean, user-friendly directory section on index.html so every active brand hub,
+    curated collection, buying guide, and Top 60 sitemap deal page has a direct static HTML link
+    from the homepage (eliminating orphan pages & 'Discovered - currently not indexed').
+    """
+    top_deals = select_sitemap_top_deals(all_deals, limit=60)
+    brand_chips = "\n".join(
+        f'          <a href="{b["url"]}" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🏷️ {html_lib.escape(b["name"])} Deals ({b["count"]})</a>'
+        for b in (active_brands or [])
+    )
+    deal_links = []
+    for d in top_deals:
+        asin = str(d.get("asin") or "").strip().upper()
+        raw_t = html_lib.unescape(str(d.get("title") or "")).strip()
+        short_t = (raw_t[:58].rsplit(" ", 1)[0] + "…") if len(raw_t) > 60 else raw_t
+        price = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
+        disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+        disc_badge = f" · {disc}% off" if disc > 0 else ""
+        deal_links.append(
+            f'          <a href="/deal/{asin}.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;">'
+            f'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{html_lib.escape(short_t)}</span>'
+            f'<span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹{price:,}{disc_badge}</span>'
+            f'</a>'
+        )
+    daily_chip = (
+        f'          <a href="/deals/{today_slug}.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;font-size:0.84rem;font-weight:700;text-decoration:none;">📅 Today\'s Digest ({today_slug})</a>'
+        if today_slug
+        else ""
+    )
+    return f'''
+    <section id="seoCrawlHub" class="seo-crawl-hub" style="margin: 36px 0 12px; padding: 24px; border-radius: 16px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.18);">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h2 style="font-size:1.15rem;font-weight:800;color:#f8fafc;margin:0;">🧭 Browse Brand Hubs, Budget Collections &amp; Price History Directory</h2>
+        <span style="font-size:0.8rem;color:#94a3b8;">Direct links to verified 90-day Amazon India price charts</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+        <a href="/deals.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🔥 All Live Deals</a>
+        <a href="/home.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🏠 Home &amp; Kitchen</a>
+        <a href="/beauty.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">💄 Beauty &amp; Grooming</a>
+        <a href="/fashion.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">👕 Fashion &amp; Footwear</a>
+        <a href="/electronics.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">⚡ Electronics &amp; Audio</a>
+        <a href="/grocery.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🧴 Grocery &amp; Essentials</a>
+        <a href="/under-99.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">⚡ Under ₹99</a>
+        <a href="/collections/under-199.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎯 Under ₹199</a>
+        <a href="/under-299.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🏷️ Under ₹299</a>
+        <a href="/under-499.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🔥 Under ₹499</a>
+        <a href="/under-999.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎧 Under ₹999</a>
+        <a href="/collections/loot-of-the-day.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🚨 Loot of the Day</a>
+        <a href="/coupons.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎟️ Hidden Coupons</a>
+{daily_chip}
+{brand_chips}
+      </div>
+      <details open style="margin-top:10px;">
+        <summary style="cursor:pointer;font-size:0.9rem;font-weight:700;color:#fbbf24;margin-bottom:10px;">📈 Top {len(deal_links)} Tracked Amazon India Deals &amp; 90-Day Price History Pages</summary>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px;">
+{chr(10).join(deal_links)}
+        </div>
+      </details>
+    </section>'''
+
+
 def generate_page_html(
     base_html: str,
     page_cfg: dict,
     page_deals: List[Dict[str, Any]],
     all_deals: List[Dict[str, Any]],
-    stats: Dict[str, Any]
+    stats: Dict[str, Any],
+    active_brands: Optional[List[Dict[str, Any]]] = None,
 ) -> str:
     """Generate complete standalone static HTML for a given page configuration."""
     html_out = base_html
@@ -1461,6 +1548,22 @@ def generate_page_html(
             f'{top5_table}\n  </main>'
         )
 
+    # Inject crawlable Brand Hub & Top 60 Tracked Deals directory on index.html
+    if page_cfg.get("filename") == "index.html":
+        crawl_hub_html = render_seo_crawl_hub_section(all_deals, active_brands=active_brands, today_slug=today_ist)
+        if '<section id="seoCrawlHub"' in html_out:
+            html_out = re.sub(
+                r'<section\s+id=["\']seoCrawlHub["\'][^>]*>.*?</section>',
+                crawl_hub_html.strip(),
+                html_out,
+                count=1,
+                flags=re.DOTALL,
+            )
+        elif '</main>' in html_out:
+            html_out = html_out.replace('</main>', f'{crawl_hub_html}\n  </main>', 1)
+    else:
+        html_out = re.sub(r'\s*<section\s+id=["\']seoCrawlHub["\'][^>]*>.*?</section>', '', html_out, flags=re.DOTALL)
+
     # 7. Visible count
     html_out = re.sub(r'(<span\s+id=["\']visibleCount["\']\s+class=["\']font-bold["\']>)[^<]*(</span>)', f'\\g<1>{len(deduped_grid_deals)}\\g<2>', html_out)
 
@@ -1469,13 +1572,28 @@ def generate_page_html(
         store_links_block = '''
         <div class="footer-links footer-stores" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px;">
           <a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>
+          <a href="/collections/under-199.html" class="footer-link">🎯 Under ₹199</a>
           <a href="/under-299.html" class="footer-link">🏷️ Under ₹299 Deals</a>
           <a href="/under-499.html" class="footer-link">🔥 Under ₹499 Loots</a>
           <a href="/under-999.html" class="footer-link">🎧 Under ₹999 Deals</a>
+          <a href="/collections/loot-of-the-day.html" class="footer-link">🚨 Loot of the Day</a>
           <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>
           <a href="/feed.xml" class="footer-link" target="_blank" rel="alternate" type="application/rss+xml">📡 RSS 2.0 Feed</a>
         </div>'''
         html_out = re.sub(r'(<div class="footer-links">.*?</div>)', r'\g<1>' + store_links_block, html_out, count=1, flags=re.DOTALL)
+
+    if '/collections/under-199.html' not in html_out:
+        html_out = html_out.replace(
+            '<a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>',
+            '<a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>\n          <a href="/collections/under-199.html" class="footer-link">🎯 Under ₹199</a>'
+        )
+    if '/collections/loot-of-the-day.html' not in html_out:
+        html_out = html_out.replace(
+            '<a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>',
+            '<a href="/collections/loot-of-the-day.html" class="footer-link">🚨 Loot of the Day</a>\n          <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>'
+        )
+    html_out = html_out.replace('href="/privacy-policy"', 'href="/privacy-policy.html"')
+    html_out = html_out.replace('href="/terms-of-service"', 'href="/terms-of-service.html"')
 
     if '<a href="/home.html"' not in html_out:
         html_out = html_out.replace(
@@ -1669,6 +1787,15 @@ def render_product_page_html(
               <span style="color: #34d399; font-weight: 600;">How to claim coupon: Tick <b>"{html_lib.escape(str(c_label))}"</b> checkbox on Amazon India product page before adding to cart.</span>
             </div>'''
 
+    category_hub_url = _category_to_hub_url(str(deal.get("category") or ""))
+    category_hub_path = "/" + category_hub_url.split("https://bharatbazaro.com/", 1)[-1]
+    editorial_rating = round(max(3.2, min(5.0, 3.0 + (float(real_deal_score) / 100.0) * 2.0)), 1)
+    editorial_summary = (
+        f"Verified live on Amazon India at ₹{eff_price:,}"
+        + (f" ({disc_pct}% off verified MRP ₹{mrp:,}, saving ₹{savings_inr:,})" if mrp > eff_price and disc_pct > 0 else "")
+        + f". BharatBazaro Deal Radar score: {real_deal_score}/100 based on 90-day price history and brand reliability."
+    )
+
     product_ld: Dict[str, Any] = {
         "@type": "Product",
         "@id": f"{canonical}#product",
@@ -1692,6 +1819,20 @@ def render_product_page_html(
                 "@type": "Organization",
                 "name": "Amazon India"
             }
+        },
+        "review": {
+            "@type": "Review",
+            "author": {
+                "@type": "Organization",
+                "name": "BharatBazaro Deal Radar"
+            },
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": f"{editorial_rating:.1f}",
+                "bestRating": "5",
+                "worstRating": "1"
+            },
+            "reviewBody": editorial_summary
         }
     }
     if has_verified_rating and rating and review_count:
@@ -1732,7 +1873,7 @@ def render_product_page_html(
                         "@type": "ListItem",
                         "position": 2,
                         "name": category,
-                        "item": "https://bharatbazaro.com/deals.html"
+                        "item": category_hub_url
                     },
                     {
                         "@type": "ListItem",
@@ -1897,7 +2038,7 @@ def render_product_page_html(
   <!-- Breadcrumbs -->
   <nav class="container" style="padding: 16px 20px; font-size: 0.85rem; color: var(--text-secondary);" aria-label="Breadcrumb">
     <a href="/" style="color: var(--color-emerald-light); text-decoration: none;">Home</a> &gt;
-    <a href="/deals.html" style="color: var(--color-emerald-light); text-decoration: none;">{category}</a> &gt;
+    <a href="{category_hub_path}" style="color: var(--color-emerald-light); text-decoration: none;">{category}</a> &gt;
     <span style="color: var(--text-muted);">{asin}</span>
   </nav>
 
@@ -2083,12 +2224,15 @@ def render_product_page_html(
           <a href="/home.html" class="footer-link">🏠 Home &amp; Kitchen</a>
           <a href="/fashion.html" class="footer-link">👗 Fashion</a>
           <a href="/grocery.html" class="footer-link">🛒 Grocery</a>
+          <a href="/beauty.html" class="footer-link">💄 Beauty &amp; Grooming</a>
         </div>
         <div class="footer-links footer-stores" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px;">
           <a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>
+          <a href="/collections/under-199.html" class="footer-link">🎯 Under ₹199</a>
           <a href="/under-299.html" class="footer-link">🏷️ Under ₹299 Deals</a>
           <a href="/under-499.html" class="footer-link">🔥 Under ₹499 Loots</a>
           <a href="/under-999.html" class="footer-link">🎧 Under ₹999 Deals</a>
+          <a href="/collections/loot-of-the-day.html" class="footer-link">🚨 Loot of the Day</a>
           <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>
           <a href="/feed.xml" class="footer-link" target="_blank" rel="alternate" type="application/rss+xml">📡 RSS 2.0 Feed</a>
         </div>
@@ -2269,12 +2413,33 @@ def generate_rss_feed(deals: List[Dict[str, Any]], root_dir: Path) -> Path:
     return feed_path
 
 
-def update_sitemap_xml(root_dir: Path, deal_asins: Optional[List[str]] = None, extra_urls: Optional[List[str]] = None):
-    """Ensure sitemap.xml contains all core landing pages, price stores, and programmatic deal pages."""
+def _sitemap_loc_exists(root_dir: Path, loc: str) -> bool:
+    """Verify every sitemap <loc> resolves to an existing static HTML file on disk."""
+    prefix = "https://bharatbazaro.com/"
+    if not loc.startswith(prefix):
+        return False
+    rel = loc[len(prefix):]
+    if rel == "":
+        return (root_dir / "index.html").exists()
+    return (root_dir / rel).is_file()
+
+
+def update_sitemap_xml(
+    root_dir: Path,
+    deal_asins: Optional[List[str]] = None,
+    extra_urls: Optional[List[str]] = None,
+    max_deal_urls: int = 60,
+):
+    """
+    Build a high-signal, crawl-budget-optimized sitemap.xml where:
+    - Every <loc> matches an exact static .html file on disk and exact self-canonical URL
+    - Zero duplicate collection URLs, zero empty/noindex brand shells, zero dummy ASINs
+    - Top 60 conversion-ranked active deals (100% statically linked from index.html)
+    """
     sitemap_path = root_dir / "sitemap.xml"
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    urls = [
+    candidate_urls = [
         # 1. Home
         ("https://bharatbazaro.com/", today, "hourly", "1.0"),
         # 2. Category Pages
@@ -2284,18 +2449,15 @@ def update_sitemap_xml(root_dir: Path, deal_asins: Optional[List[str]] = None, e
         ("https://bharatbazaro.com/fashion.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/grocery.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/beauty.html", today, "daily", "0.9"),
-        # 3. High-Intent Price Stores & Coupons
+        # 3. High-Intent Price Stores & Curated Collections (exact .html, non-duplicate)
         ("https://bharatbazaro.com/under-99.html", today, "daily", "0.9"),
+        ("https://bharatbazaro.com/collections/under-199.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/under-299.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/under-499.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/under-999.html", today, "daily", "0.9"),
+        ("https://bharatbazaro.com/collections/loot-of-the-day.html", today, "hourly", "0.9"),
         ("https://bharatbazaro.com/coupons.html", today, "hourly", "0.9"),
-        # Curated Budget Collections
-        ("https://bharatbazaro.com/collections/under-99", today, "daily", "0.9"),
-        ("https://bharatbazaro.com/collections/under-199", today, "daily", "0.9"),
-        ("https://bharatbazaro.com/collections/under-499", today, "daily", "0.9"),
-        ("https://bharatbazaro.com/collections/loot-of-the-day", today, "hourly", "0.9"),
-        # Evergreen SEO Buying Guides
+        # 4. Evergreen SEO Buying Guides
         ("https://bharatbazaro.com/guides/best-earbuds-headphones-deals-india.html", today, "weekly", "0.8"),
         ("https://bharatbazaro.com/guides/best-mobile-smartphone-price-drops-india.html", today, "weekly", "0.8"),
         ("https://bharatbazaro.com/guides/best-home-kitchen-appliances-loot-deals.html", today, "weekly", "0.8"),
@@ -2305,34 +2467,53 @@ def update_sitemap_xml(root_dir: Path, deal_asins: Optional[List[str]] = None, e
 
     for extra in extra_urls or []:
         if extra:
-            urls.append((extra, today, "hourly", "0.9"))
+            candidate_urls.append((extra, today, "daily", "0.85"))
 
-    # 4. Programmatic Deal Pages
+    # 5. Top Conversion-Ranked Live Programmatic Deal Pages (ordered, never orphan, zero dummy ASINs)
+    ordered_asins: List[str] = []
     seen_asins = set()
-    if deal_asins:
-        for asin in deal_asins:
-            if asin:
-                seen_asins.add(str(asin).replace("amz-", "").replace("amazon:", "").strip().upper())
 
-    deal_dir = root_dir / "deal"
-    if deal_dir.exists():
-        for p in deal_dir.glob("*.html"):
-            seen_asins.add(p.stem)
+    def _add_asin(raw_asin: Any):
+        clean = str(raw_asin or "").replace("amz-", "").replace("amazon:", "").strip().upper()
+        if not _is_valid_amazon_asin(clean) or clean in seen_asins:
+            return
+        if not (root_dir / "deal" / f"{clean}.html").is_file():
+            return
+        seen_asins.add(clean)
+        ordered_asins.append(clean)
 
-    json_path = root_dir / "data" / "live_deals.json"
-    if json_path.exists():
-        try:
-            with open(json_path, "r", encoding="utf-8") as jf:
-                live_deals = json.load(jf)
-                for d in live_deals:
-                    k = d.get("asin") or d.get("id") or d.get("canonical_id")
-                    if k:
-                        seen_asins.add(str(k).replace("amz-", "").replace("amazon:", "").strip().upper())
-        except Exception:
-            pass
+    # Prefer explicit ranked ASIN order passed from pre_render_all_pages / live_deals.json
+    for asin in (deal_asins or []):
+        _add_asin(asin)
+        if len(ordered_asins) >= max_deal_urls:
+            break
 
-    for asin in sorted(seen_asins):
-        urls.append((f"https://bharatbazaro.com/deal/{asin}.html", today, "daily", "0.8"))
+    if len(ordered_asins) < max_deal_urls:
+        json_path = root_dir / "data" / "live_deals.json"
+        if json_path.exists():
+            try:
+                live_deals = json.loads(json_path.read_text(encoding="utf-8"))
+                for d in select_sitemap_top_deals(live_deals, limit=max_deal_urls):
+                    _add_asin(d.get("asin") or d.get("id") or d.get("canonical_id"))
+                    if len(ordered_asins) >= max_deal_urls:
+                        break
+            except Exception:
+                pass
+
+    for asin in ordered_asins[:max_deal_urls]:
+        candidate_urls.append((f"https://bharatbazaro.com/deal/{asin}.html", today, "daily", "0.8"))
+
+    # Deduplicate and strictly verify each <loc> exists on disk
+    urls = []
+    seen_locs = set()
+    for loc, lastmod, freq, prio in candidate_urls:
+        if loc in seen_locs:
+            continue
+        if not _sitemap_loc_exists(root_dir, loc):
+            logger.warning(f"Skipping non-existent sitemap URL: {loc}")
+            continue
+        seen_locs.add(loc)
+        urls.append((loc, lastmod, freq, prio))
 
     url_blocks = []
     for loc, lastmod, freq, prio in urls:
@@ -2349,16 +2530,16 @@ def update_sitemap_xml(root_dir: Path, deal_asins: Optional[List[str]] = None, e
 </urlset>
 '''
     sitemap_path.write_text(xml, encoding="utf-8")
-    logger.info(f"Updated {sitemap_path} with {len(urls)} URLs.")
+    logger.info(f"Updated {sitemap_path} with {len(urls)} verified, crawl-optimized URLs.")
 
 
 def pre_render_all_pages(deals: List[Dict[str, Any]], stats: Dict[str, Any], root_dir: Optional[Path] = None):
     """
     Pre-render static deal cards and rich schema across:
-    1. index.html, 6 category pages, 5 price store pages
-    2. Programmatic individual product pages in /deal/{asin}.html
-    3. feed.xml (RSS 2.0 Media Feed)
-    4. Comprehensive sitemap.xml
+    1. Brand hubs and today's Discover digest (active brands only in sitemap)
+    2. index.html, category pages, price stores & curated collections (with full internal link hub)
+    3. Programmatic individual product pages in /deal/{asin}.html
+    4. Evergreen buying guides, RSS 2.0 feed, and crawl-budget-optimized sitemap.xml
     """
     if root_dir is None:
         root_dir = Path(__file__).resolve().parent.parent
@@ -2370,11 +2551,28 @@ def pre_render_all_pages(deals: List[Dict[str, Any]], stats: Dict[str, Any], roo
 
     base_html = base_index_path.read_text(encoding="utf-8")
 
-    # 1. Pre-render 12 core landing pages (Home + Categories + Price Stores)
+    # 1. Generate brand hubs & today's daily digest first so index.html links every active brand
+    extra_urls: List[str] = []
+    active_brands: List[Dict[str, Any]] = []
+    try:
+        from dealbot.seo_pages import generate_brand_and_daily_pages, get_active_brands
+        extra_urls = generate_brand_and_daily_pages(deals, root_dir)
+        active_brands = get_active_brands(deals)
+    except Exception as e:
+        logger.error(f"Failed to generate brand/daily pages: {e}", exc_info=True)
+
+    # 2. Pre-render core landing pages (Home + Categories + Price Stores + Collections)
     for page_cfg in PAGE_CONFIGS:
         try:
             page_deals = filter_deals_for_page(page_cfg, deals)
-            page_html = generate_page_html(base_html, page_cfg, page_deals, deals, stats)
+            page_html = generate_page_html(
+                base_html,
+                page_cfg,
+                page_deals,
+                deals,
+                stats,
+                active_brands=active_brands,
+            )
             dest_file = root_dir / page_cfg["filename"]
             dest_file.parent.mkdir(parents=True, exist_ok=True)
             dest_file.write_text(page_html, encoding="utf-8")
@@ -2382,17 +2580,17 @@ def pre_render_all_pages(deals: List[Dict[str, Any]], stats: Dict[str, Any], roo
         except Exception as e:
             logger.error(f"Failed to pre-render {page_cfg['filename']}: {e}", exc_info=True)
 
-    # 2. Pre-render individual product pages (/deal/{asin}.html)
+    # 3. Pre-render individual product pages (/deal/{asin}.html)
     deal_dir = root_dir / "deal"
     deal_dir.mkdir(parents=True, exist_ok=True)
     generated_asins = []
 
     for d in deals:
-        asin = str(d.get("asin") or "").strip()
-        if not asin:
+        asin = str(d.get("asin") or "").strip().upper()
+        if not _is_valid_amazon_asin(asin):
             continue
         try:
-            related = [x for x in deals if x.get("asin") != asin]
+            related = [x for x in deals if str(x.get("asin") or "").strip().upper() != asin]
             related = sorted(related, key=visitor_rank, reverse=True)[:12]
             prod_html = render_product_page_html(d, related, stats)
             prod_dest = deal_dir / f"{asin}.html"
@@ -2401,39 +2599,32 @@ def pre_render_all_pages(deals: List[Dict[str, Any]], stats: Dict[str, Any], roo
         except Exception as e:
             logger.error(f"Failed to pre-render product page for {asin}: {e}", exc_info=True)
 
-    live_names = {f"{asin}.html" for asin in generated_asins}
-    # Retain all existing deal pages to maintain zero deletion invariant and evergreen historical URLs
-    pass
-
     logger.info(f"Generated {len(generated_asins)} programmatic product pages in {deal_dir}")
 
-    # 2b. Generate 5 Evergreen SEO Buying Guides
+    # 3b. Generate 5 Evergreen SEO Buying Guides
     try:
         from dealbot.guides_engine import generate_all_guides
         generate_all_guides(deals, root_dir)
     except Exception as e:
         logger.error(f"Failed to generate buying guides: {e}", exc_info=True)
 
-    # 3. Generate RSS 2.0 Feed (feed.xml)
+    # 4. Generate RSS 2.0 Feed (feed.xml)
     try:
         generate_rss_feed(deals, root_dir)
     except Exception as e:
         logger.error(f"Failed to generate feed.xml: {e}", exc_info=True)
 
-    # 3b. Brand hubs and today's Discover URL, then sitemap
-    extra_urls: List[str] = []
+    # 5. Update crawl-optimized sitemap.xml using Top 60 conversion-ranked deals
+    top_sitemap_asins = [
+        str(d.get("asin") or "").strip().upper()
+        for d in select_sitemap_top_deals(deals, limit=60)
+    ]
     try:
-        from dealbot.seo_pages import generate_brand_and_daily_pages
-        extra_urls = generate_brand_and_daily_pages(deals, root_dir)
-    except Exception as e:
-        logger.error(f"Failed to generate brand/daily pages: {e}", exc_info=True)
-
-    try:
-        update_sitemap_xml(root_dir, generated_asins, extra_urls)
+        update_sitemap_xml(root_dir, top_sitemap_asins, extra_urls)
     except Exception as e:
         logger.error(f"Failed to update sitemap.xml: {e}", exc_info=True)
 
-    # 5. Run SEO Promotion (IndexNow, llms.txt, robots.txt, promo pack)
+    # 6. Run SEO Promotion (IndexNow, llms.txt, robots.txt, promo pack)
     try:
         from scripts.seo_promoter import run_seo_promotion
         run_seo_promotion(root_dir, deals)

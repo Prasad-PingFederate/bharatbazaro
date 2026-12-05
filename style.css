@@ -1493,7 +1493,7 @@ body {
   bottom: 0;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(8px);
-  z-index: 100;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1507,7 +1507,9 @@ body {
   width: 100%;
   max-width: 780px;
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: var(--shadow-lg);
   animation: modal-scale 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -1622,9 +1624,32 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   padding: 16px 24px;
   border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 10px;
+    align-items: flex-end;
+  }
+  .modal-card {
+    max-height: 88dvh;
+    border-radius: 18px 18px 12px 12px;
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .modal-footer {
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    justify-content: stretch;
+  }
+  .modal-footer > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
 }
 
 /* ── 10. TOAST NOTIFICATIONS ──────────────────────────────────────────────── */
@@ -2026,7 +2051,7 @@ body {
 
 @media (max-width: 768px) {
   body {
-    padding-bottom: 70px;
+    padding-bottom: 84px;
   }
   .mobile-bottom-nav {
     display: flex;
@@ -2300,16 +2325,39 @@ body {
   margin-left: 2px;
 }
 
-/* Mobile Launcher Placement */
+/* Mobile Launcher Placement — Compact Circular Button so Deal CTAs stay unblocked */
 @media (max-width: 768px) {
   .bazaro-ai-launcher {
-    bottom: 74px; /* Cleanly above mobile bottom navigation */
-    right: 16px;
-    padding: 10px 16px;
+    bottom: 68px;
+    right: 12px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
   }
-  .launcher-label {
-    font-size: 0.85rem;
+  .bazaro-ai-launcher .launcher-label {
+    display: none;
   }
+  .bazaro-ai-launcher .launcher-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    padding: 1px 5px;
+    font-size: 0.65rem;
+    margin-left: 0;
+  }
+  .bazaro-ai-tooltip {
+    display: none !important;
+  }
+}
+
+/* Hide floating AI launcher whenever any deal/alert modal is open */
+body:has(.modal-overlay:not(.hidden)) .bazaro-ai-launcher,
+body:has(.modal-overlay:not(.hidden)) .bazaro-ai-tooltip {
+  display: none !important;
 }
 
 /* 2. Welcome Tooltip Callout */

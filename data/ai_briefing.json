@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2026-12-06 02:24 IST",
-  "generated_at_epoch": 1796504083,
+  "generated_at_ist": "2026-12-06 02:57 IST",
+  "generated_at_epoch": 1796506043,
   "top_loot_summary": [
     {
       "asin": "B0H5CT3NR9",
@@ -125,13 +125,13 @@
     "video_eligible": false,
     "posted_at_epoch": 1796481961,
     "last_verified_at_epoch": 1796481961,
-    "last_verified_at_ist": "2026-12-06 02:24 IST",
-    "age_hours": 6.1,
+    "last_verified_at_ist": "2026-12-06 02:57 IST",
+    "age_hours": 6.7,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-05T20:54:43Z",
+    "updated_at": "2026-12-05T21:27:22Z",
     "updated_at_epoch": 1796481961,
-    "updated_at_ist": "2026-12-06 02:24 IST"
+    "updated_at_ist": "2026-12-06 02:57 IST"
   },
   "best_tier1_deal": {
     "id": "amazon:B0H5CT3NR9",
@@ -189,13 +189,13 @@
     "video_eligible": false,
     "posted_at_epoch": 1796481961,
     "last_verified_at_epoch": 1796481961,
-    "last_verified_at_ist": "2026-12-06 02:24 IST",
-    "age_hours": 6.1,
+    "last_verified_at_ist": "2026-12-06 02:57 IST",
+    "age_hours": 6.7,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-05T20:54:43Z",
+    "updated_at": "2026-12-05T21:27:22Z",
     "updated_at_epoch": 1796481961,
-    "updated_at_ist": "2026-12-06 02:24 IST"
+    "updated_at_ist": "2026-12-06 02:57 IST"
   },
   "category_highlights": {
     "mobiles": {

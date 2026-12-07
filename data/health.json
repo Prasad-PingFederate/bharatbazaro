@@ -1,13 +1,13 @@
 {
-  "timestamp_ist": "2026-12-06 17:02:51 IST",
-  "timestamp_epoch": 1796556771,
+  "timestamp_ist": "2026-12-07 18:22:09 IST",
+  "timestamp_epoch": 1796647929,
   "overall_status": "DEGRADED",
   "checks": [
     {
       "name": "Gemini API",
       "status": "failed",
       "model": "gemini-2.5-flash",
-      "latency_ms": 137,
+      "latency_ms": 96,
       "detail": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. "
     },
     {
@@ -35,7 +35,7 @@
       "name": "Deal Discovery Feeds",
       "status": "warning",
       "candidate_count": 0,
-      "latency_ms": 703,
+      "latency_ms": 458,
       "detail": "Feeds reachable but 0 candidates qualified discount filter"
     },
     {
@@ -43,7 +43,7 @@
       "status": "warning",
       "stock_status": "unknown",
       "live_price": "N/A",
-      "latency_ms": 299,
+      "latency_ms": 495,
       "detail": "Status: unknown, Price: \u20b9N/A"
     },
     {
@@ -51,22 +51,22 @@
       "status": "ok",
       "active_deals": 187,
       "integrity": "ok",
-      "latency_ms": 3,
+      "latency_ms": 24,
       "detail": "PRAGMA: ok, Active Deals: 187"
     },
     {
       "name": "BharatBazaro Live",
       "status": "ok",
       "live_deals": 183,
-      "feed_age_min": 35,
-      "latency_ms": 143,
-      "detail": "183 live deals online (synced 35m ago)"
+      "feed_age_min": 175,
+      "latency_ms": 99,
+      "detail": "183 live deals online (synced 175m ago)"
     },
     {
       "name": "Telegram Bot API",
       "status": "ok",
       "bot_username": "DealDash_ai_Bot",
-      "latency_ms": 372,
+      "latency_ms": 304,
       "detail": "@DealDash_ai_Bot -> Flash Deals 24/7"
     }
   ]

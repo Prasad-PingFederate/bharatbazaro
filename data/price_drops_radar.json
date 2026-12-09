@@ -1,6 +1,6 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-09T02:40:36.350944+00:00",
+  "updated_at": "2026-12-09T04:16:10.288437+00:00",
   "tracked_asins": 190,
   "drops_detected": 1,
   "drops": [
@@ -18,7 +18,7 @@
       "is_all_time_low": true,
       "tracked_days": 8,
       "affiliate_url": "https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-09T02:40:36.350908+00:00"
+      "detected_at": "2026-12-09T04:16:10.288415+00:00"
     }
   ]
 }

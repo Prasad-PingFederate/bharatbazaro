@@ -2503,6 +2503,7 @@ def render_product_page_html(
   <script src="/price_chart_widget.js"></script>
   <script src="/bazaro_ai.js"></script>
   <script src="/conversion_engine.js"></script>
+  <script src="/affiliate_autopilot.js" defer></script>
 
 </body>
 </html>'''

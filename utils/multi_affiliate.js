@@ -409,6 +409,7 @@ export function monetizeMerchantUrl(rawUrl, options = {}) {
   if (cfg.cuelinksPubId) {
     const cueParams = new URLSearchParams();
     cueParams.set('cid', cfg.cuelinksPubId);
+    cueParams.set('source', 'linkkit');
     cueParams.set('subid', subid1);
     if (subid2) cueParams.set('subid2', subid2);
     if (subid3) cueParams.set('subid3', subid3);

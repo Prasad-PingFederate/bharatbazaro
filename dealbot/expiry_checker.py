@@ -53,6 +53,25 @@ FLIPKART_OOS_INDICATORS = [
 OOS_INDICATORS = AMAZON_OOS_INDICATORS
 
 
+def _strip_affiliate_params(url: str) -> str:
+    """Strip affiliate tracking query parameters before any automated HTTP check so bots never generate fake Amazon Associates clicks."""
+    if not url:
+        return url
+    try:
+        from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
+        parsed = urlparse(url)
+        host = (parsed.netloc or "").lower()
+        if "amazon." in host:
+            asin_m = re.search(r"/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})", parsed.path, re.IGNORECASE)
+            if asin_m:
+                return f"https://{parsed.netloc}/dp/{asin_m.group(1).upper()}"
+        blocked = {"tag", "linkcode", "ascsubtag", "ref", "ref_", "affid", "affextparam1", "affextparam2"}
+        clean_qs = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k.lower() not in blocked]
+        return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, urlencode(clean_qs), ""))
+    except Exception:
+        return url
+
+
 def inspect_stock(url: str, timeout: int = 8) -> str:
     """
     Return in_stock, out_of_stock, or unknown.
@@ -61,6 +80,7 @@ def inspect_stock(url: str, timeout: int = 8) -> str:
     """
     if not url:
         return "out_of_stock"
+    url = _strip_affiliate_params(url)
     try:
         headers = dict(DEFAULT_STOCK_HEADERS)
         headers["User-Agent"] = random.choice(CHROME_USER_AGENTS)
@@ -271,6 +291,7 @@ def enrich_amazon_deal(url: str, timeout: int = 8) -> dict:
         result["stock_status"] = "out_of_stock"
         return result
 
+    url = _strip_affiliate_params(url)
     try:
         headers = dict(DEFAULT_STOCK_HEADERS)
         headers["User-Agent"] = random.choice(CHROME_USER_AGENTS)

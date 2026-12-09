@@ -1181,7 +1181,7 @@ def send_telegram_deal(deal: Deal, dry_run: bool = True, copywriter: Optional[AI
             "chat_id": chat_id,
             "text": caption,
             "parse_mode": "HTML",
-            "disable_web_page_preview": False,
+            "disable_web_page_preview": True,
             "reply_markup": reply_markup,
         }
         resp = safe_telegram_post(endpoint, payload=payload, timeout=20)

@@ -7,11 +7,14 @@ from typing import Any, Dict, List, Optional
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Strip forum/RSS noise like "Rs.99 @ Amazon", "@Amazon.in", "[Loot]", etc.
+# Strip forum/RSS noise like "Rs.99 @ Amazon", "₹599 @ Amazon.in", "[HDFC CC]", trailing "Online", etc.
 NOISE_PATTERNS = [
-    re.compile(r"\bRs\.?\s*\d[\d,]*(?:\.\d+)?\s*@\s*Amazon(?:\.in)?\b", re.IGNORECASE),
+    re.compile(r"\b(?:Rs\.?|INR|₹)\s*\d[\d,]*(?:\.\d+)?\s*(?:@\s*|-\s*|\|\s*)?(?:Amazon(?:\.in)?|Flipkart)\b", re.IGNORECASE),
+    re.compile(r"\b(?:Rs\.?|INR|₹)\s*\d[\d,]*(?:\.\d+)?\s*$", re.IGNORECASE),
     re.compile(r"\s*@\s*Amazon(?:\.in)?\b", re.IGNORECASE),
     re.compile(r"^\s*(?:\[[^\]]+\]\s*)+"),
+    re.compile(r"\s*-\s*Amazon(?:\.in)?\s*$", re.IGNORECASE),
+    re.compile(r"\s+(?:Buy\s+)?Online\s*$", re.IGNORECASE),
 ]
 
 # Prevent obvious cross-category leakage into electronics/mobiles
@@ -35,6 +38,13 @@ CAMPAIGNS = [
         "start": "2026-01-13T00:00:00+05:30",
         "end": "2026-01-26T23:59:59+05:30",
         "badge": "REPUBLIC DAY DEAL",
+        "cta": "Grab Republic Day Deal on Amazon",
+    },
+    {
+        "id": "republic_day_2027",
+        "start": "2027-01-10T00:00:00+05:30",
+        "end": "2027-01-26T23:59:59+05:30",
+        "badge": "REPUBLIC DAY SALE",
         "cta": "Grab Republic Day Deal on Amazon",
     },
     {
@@ -69,7 +79,8 @@ def get_active_campaign(now: Optional[datetime] = None) -> Dict[str, str]:
 
 
 def clean_title(raw_title: str) -> str:
-    title = (raw_title or "").strip()
+    import html as _html
+    title = _html.unescape(raw_title or "").strip()
     for pattern in NOISE_PATTERNS:
         title = pattern.sub("", title)
     # Collapse extra spaces & strip dangling unclosed brackets from bad truncation

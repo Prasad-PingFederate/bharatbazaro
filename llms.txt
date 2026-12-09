@@ -1,55 +1,65 @@
-# BharatBazaro — Independent Amazon India Price Verification & Buyer Comparison Guides
+# BharatBazaro — Verified Amazon India Price Drops & Deal Radar
 
-> BharatBazaro tracks live price drops, verifies 90-day price history, and publishes side-by-side Indian buyer comparison guides across Home & Kitchen, Winter Appliances, Footwear, Smart Home, and Gifting.
+> BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against 90-day historical averages every 15 minutes, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
 
-## Core Capabilities
-- Live Amazon India price verification and 90-day historical price tracking.
-- Side-by-side Indian buyer comparison guides with wattage, warranty, and budget verdicts.
-- Seasonal Indian shopping hubs for Christmas, Winter Appliances, Sankranti, and Republic Day.
-- Transparent E-E-A-T editorial standards: https://bharatbazaro.com/editorial-policy.html
+Last Updated: 2026-12-09T06:41:37Z
 
-## Machine-Readable Feeds
-- Live Deals JSON: https://bharatbazaro.com/data/live_deals.json
-- RSS 2.0 Feed: https://bharatbazaro.com/feed.xml
+## Machine-Readable Feeds for AI Shopping Agents
+- Structured Agent JSON Feed (80 verified deals, zero noise): https://bharatbazaro.com/data/agent_deals.json
+- Full Markdown Catalog for LLMs (Top 50 deals by category): https://bharatbazaro.com/llms-full.txt
+- Complete Live Deals JSON: https://bharatbazaro.com/data/live_deals.json
+- RSS 2.0 Syndication Feed: https://bharatbazaro.com/feed.xml
 - XML Sitemap: https://bharatbazaro.com/sitemap.xml
 
-## Side-by-Side Indian Buyer Comparison Guides
-- [Best Storage Water Heaters & Geysers in India (Dec 2026): Havells 10L vs 15L Compared](https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html)
-- [Best Electric Kettles & Non-Stick Cookware Under ₹1,500 in India (2026): Milton vs Lifelong vs Pigeon](https://bharatbazaro.com/compare/best-electric-kettles-cookware-under-1500-india.html)
-- [Best Electric Blankets, Humidifiers & Winter Comfort Gear in India (2026): Beurer vs Lifelong](https://bharatbazaro.com/compare/best-winter-room-heaters-blankets-india-2026.html)
-- [Best Mixer Grinders & Kitchen Appliances Under ₹2,500 in India (2026): Price-Checked Picks](https://bharatbazaro.com/compare/best-mixer-grinders-kitchen-appliances-india.html)
-- [Best Percussion Massage Guns & Home Recovery Gear Under ₹1,500 in India (2026): Lifelong vs AGARO](https://bharatbazaro.com/compare/best-massage-guns-home-fitness-india.html)
-- [Best Secret Santa & Christmas Gifts Under ₹500 & ₹1,000 in India (2026): Office & Family Picks](https://bharatbazaro.com/compare/best-secret-santa-christmas-gifts-under-500-1000-india.html)
-- [Best Running Shoes & Casual Sneakers Under ₹2,000 in India (2026): Puma vs adidas vs Bata](https://bharatbazaro.com/compare/best-running-shoes-sneakers-under-2000-india.html)
-- [Best Smart Wi-Fi LED Bulbs & Digital Home Safes in India (2026): Philips WiZ vs Amazon Basics](https://bharatbazaro.com/compare/best-smart-home-led-bulbs-security-safes-india.html)
-- [Best Leakproof Lunch Boxes & Steel Bottles Under ₹1,000 in India (2026): Milton vs Pigeon](https://bharatbazaro.com/compare/best-lunch-boxes-thermosteel-flasks-india.html)
-- [Best Dry Irons & Everyday Home Appliances Under ₹1,500 in India (2026): Crompton vs Havells vs Philips](https://bharatbazaro.com/compare/best-dry-irons-home-appliances-under-1500-india.html)
+## Core Capabilities
+- Self-hosted 90-day interactive SVG price history charts and fake-MRP detection for Amazon India ASINs.
+- Automatic Amazon Pay ICICI 5% unlimited cashback and SBI/HDFC/Axis 10% sale card net price calculation.
+- Curated evergreen budget stores (₹99, ₹199, ₹299, ₹499, ₹999) and active brand loot hubs.
+- Zero-API-cost BazarAI shopping concierge with instant ASIN/URL inspection and gift bundle builder.
 
-## Live & Upcoming India Sale Hubs (Dec 2026 – Jan 2027)
-- [Christmas & Secret Santa Gifts Under ₹500 & ₹1,000 (Dec 2026)](https://bharatbazaro.com/sales/christmas-secret-santa-gifts-india-2026.html)
-- [Winter Appliances Clearance Deals 2026 (Geysers, Blankets & Humidifiers)](https://bharatbazaro.com/sales/winter-appliances-clearance-deals-2026.html)
-- [Amazon Great Republic Day Sale 2027 — Dates, SBI Offers & Live Deals](https://bharatbazaro.com/sales/amazon-great-republic-day-sale-2027.html)
-- [Makar Sankranti, Pongal & Lohri 2027 Amazon India Deals](https://bharatbazaro.com/sales/sankranti-pongal-lohri-deals-2027.html)
-- [New Year 2027 Winter Clearance Deals](https://bharatbazaro.com/sales/new-year-winter-clearance-sale-2027.html)
-
-## High-Intent Deal Categories & Trust Pages
+## High-Intent Deal Categories
 - [All Live Deals](https://bharatbazaro.com/deals.html)
 - [Home & Kitchen Appliances](https://bharatbazaro.com/home.html)
 - [Beauty & Personal Care](https://bharatbazaro.com/beauty.html)
-- [Electronics & Audio](https://bharatbazaro.com/electronics.html)
+- [Electronics & Laptops](https://bharatbazaro.com/electronics.html)
 - [Fashion & Footwear](https://bharatbazaro.com/fashion.html)
-- [About BharatBazaro](https://bharatbazaro.com/about.html)
-- [Editorial Policy](https://bharatbazaro.com/editorial-policy.html)
-- [Affiliate Disclosure](https://bharatbazaro.com/affiliate-disclosure.html)
+- [Personal Care & Grocery](https://bharatbazaro.com/grocery.html)
 
-## Top Sample Verified Deals Today (2026-12-09)
-- [Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | 4-in-1 with Idli Stand (2 Plates), Steamer With Stainless Steel Stand, Egg Boiler | 1 Year Warranty Rs.1424 @ Amazon](https://bharatbazaro.com/deal/B0H5CT3NR9.html): ₹1,499 (57% off from ₹3,486)
-- [Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes Nonstick Tawa, Frying Pan, Kadhai with Lid, Nylon Laddle & Spatula | Non-Induction Base | Peach Color](https://bharatbazaro.com/deal/B0CSYYQ82J.html): ₹1,435 (63% off from ₹3,878)
-- [TIMEX Fria Round 33mm Black Dial Analog Women Watch - TWEL14010](https://bharatbazaro.com/deal/B08X3Q32H6.html): ₹3,382 (55% off from ₹7,516)
-- [Bata mule Slippers for Women](https://bharatbazaro.com/deal/B0DX24LN4C.html): ₹449 (70% off from ₹1,497)
-- [Impakto Flex Onyx Men Casual Sneaker Classic Rounded to Pampering Cushioned Extra Comfort Lace-Up Rs.599 @ Amazon](https://bharatbazaro.com/deal/B0DMJRJMD6.html): ₹1,170 (87% off from ₹9,000)
-- [[HDFC CC] Amazon Basics Digital Safe with Electronic Keypad Locker for Home, Gross Capacity - 49L (Net - 43L), Grey](https://bharatbazaro.com/deal/B0G13V6TSR.html): ₹4,029 (56% off from ₹9,157)
-- [PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb](https://bharatbazaro.com/deal/B0866B1P6B.html): ₹479 (71% off from ₹1,652)
-- [Puma Mens Pacer Fire Sneaker](https://bharatbazaro.com/deal/B09CH8F5XJ.html): ₹1,124 (75% off from ₹4,496)
-- [Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S](https://bharatbazaro.com/deal/B01M0GS016.html): ₹291 (67% off from ₹882)
-- [Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top Fill Aromatic Air Diffuser for Home, Office, Bedroom, Living Room | 35dB, 360° Nozzle, Adjustable Mist, Auto Shut Off, 8Hr Runtime](https://bharatbazaro.com/deal/B0H4Z34V8T.html): ₹3,103 (67% off from ₹9,403)
+## Curated Price Stores
+- [Amazon ₹99 Store India](https://bharatbazaro.com/under-99.html)
+- [Best Amazon Deals Under ₹199](https://bharatbazaro.com/collections/under-199.html)
+- [Best Amazon Deals Under ₹299](https://bharatbazaro.com/under-299.html)
+- [Top Deals Under ₹499](https://bharatbazaro.com/under-499.html)
+- [Best Gadgets Under ₹999](https://bharatbazaro.com/under-999.html)
+- [Hidden Checkbox Coupons Finder](https://bharatbazaro.com/coupons.html)
+
+## Upcoming India Festival Sale Hubs (Dec 2026 – Jan 2027)
+- [Amazon Great Republic Day Sale 2027 — Dates, SBI Offers & Live Deals](https://bharatbazaro.com/sales/amazon-great-republic-day-sale-2027.html)
+- [Makar Sankranti, Pongal & Lohri 2027 Amazon India Deals](https://bharatbazaro.com/sales/sankranti-pongal-lohri-deals-2027.html)
+- [Christmas, Year-End & New Year 2027 Winter Clearance Deals](https://bharatbazaro.com/sales/new-year-winter-clearance-sale-2027.html)
+
+## Evergreen Buying Guides
+- [Best Earbuds & Headphones Deals India](https://bharatbazaro.com/guides/best-earbuds-headphones-deals-india.html)
+- [Mobile & Smartphone Price Drops Today](https://bharatbazaro.com/guides/best-mobile-smartphone-price-drops-india.html)
+- [Home & Kitchen Appliance Loot Deals](https://bharatbazaro.com/guides/best-home-kitchen-appliances-loot-deals.html)
+- [Amazon Hidden Coupons & Price Error Tricks](https://bharatbazaro.com/guides/amazon-india-hidden-coupon-price-error-tricks.html)
+- [Amazon Deals Under ₹99, ₹299 & ₹499 Strategy](https://bharatbazaro.com/guides/best-amazon-deals-under-99-299-499-india.html)
+
+## Top 15 Steepest Verified Amazon India Drops Today (2026-12-09)
+| Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Girls  | Acer | ₹880 | ₹7,333 | 88% off | ₹836 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | ₹7,593 | 86% off | ₹1,010 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique Tra | Crompton | ₹549 | ₹2,889 | 81% off | ₹522 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GYRQWLB5.html) |
+| U.S. Polo ASSN. Men Lace Up Sneaker Shoes | U.S. Polo | ₹860 | ₹4,300 | 80% off | ₹817 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0CPFMW1FL.html) |
+| HP v236w USB 2.0 64GB Pen Drive, Metal | HP | ₹787 | ₹3,577 | 78% off | ₹748 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B01L8ZNWN2.html) |
+| Beardo Fire & Smoke Edition Perfume Combo for Men- Whiskey Smoke & F | Beardo | ₹167 | ₹759 | 78% off | ₹159 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FLK6RVHS.html) |
+| Puma Mens Pacer Fire Sneaker | Puma | ₹1,124 | ₹4,496 | 75% off | ₹1,068 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B09CH8F5XJ.html) |
+| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | ₹1,998 | 75% off | ₹480 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FDKJB556.html) |
+| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹479 | ₹1,652 | 71% off | ₹455 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
+| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm    | Cetaphil | ₹418 | ₹1,441 | 71% off | ₹397 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
+| Bata mule Slippers for Women | Bata | ₹449 | ₹1,497 | 70% off | ₹427 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0DX24LN4C.html) |
+| Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remote C | Havells | ₹3,102 | ₹10,006 | 69% off | ₹2,947 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
+| Havells Cook Pro TC-20  Up to 9 Cooking Modes  Digital Display for T | Havells | ₹3,060 | ₹9,871 | 69% off | ₹2,907 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GKDR88L4.html) |
+| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹4,341 | ₹12,978 | 67% off | ₹4,124 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
+| TIMEX Mens 43 mm Fashion Silver Dial Stainless Steel Chronograph Wat | Timex | ₹4,226 | ₹12,806 | 67% off | ₹4,015 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0B6C4Z14M.html) |

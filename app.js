@@ -518,6 +518,7 @@
           .filter(Boolean)
           .map((d, idx) => {
             d._feedIdx = idx;
+            if (d.title) d.title = cleanDisplayTitle(d.title);
             return d;
           });
 
@@ -530,6 +531,7 @@
         validDeals.forEach(d => state.knownAsins.add(d.asin));
         state.allDeals = validDeals;
         checkLocalBrowserPriceAlerts(validDeals);
+        initFloatingStealBar(validDeals);
       }
 
       if (statsRes && statsRes.ok) {
@@ -1969,21 +1971,34 @@
   }
 
   // ── 11. LAZY-RENDERED MODAL & CHART LOGIC ──────────────────────────────────
+  function parseRupeeText(text) {
+    const num = Number(String(text || '').replace(/[^\d.]/g, ''));
+    return Number.isFinite(num) && num > 0 ? Math.round(num) : null;
+  }
+
   function openDealModal(asin) {
     if (!asin) return;
-    asin = asin.toUpperCase();
-    let deal = state.allDeals.find(d => d.asin === asin);
+    asin = String(asin).trim().toUpperCase();
+    let deal = state.allDeals.find(d => d && String(d.asin || '').toUpperCase() === asin);
     if (!deal) {
       const cached = state.imageCache[asin] || {};
+      const heroCard = document.getElementById('heroFeaturedDealCard');
+      const matchesHero = heroCard && String(heroCard.getAttribute('data-asin') || '').trim().toUpperCase() === asin;
+      const heroTitleEl = matchesHero ? document.getElementById('heroDealTitle') : null;
+      const heroPriceEl = matchesHero ? document.getElementById('heroDealPrice') : null;
+      const heroMrpEl = matchesHero ? document.getElementById('heroDealMrp') : null;
+      const heroImgEl = matchesHero ? document.getElementById('heroDealImg') : null;
+      const fallbackPrice = cached.price || (heroPriceEl ? parseRupeeText(heroPriceEl.textContent) : null);
+      const fallbackMrp = cached.mrp || (heroMrpEl ? parseRupeeText(heroMrpEl.textContent) : null);
       deal = {
         asin: asin,
-        title: cached.title || `Amazon India Product (${asin})`,
-        effective_price: cached.price || null,
-        list_price: cached.price || null,
-        mrp: cached.mrp || null,
-        mrp_verified: Boolean(cached.mrp && cached.price && cached.mrp > cached.price),
+        title: cached.title || (heroTitleEl && heroTitleEl.textContent.trim()) || `Amazon India Product (${asin})`,
+        effective_price: fallbackPrice,
+        list_price: fallbackPrice,
+        mrp: fallbackMrp,
+        mrp_verified: Boolean(fallbackMrp && fallbackPrice && fallbackMrp > fallbackPrice),
         affiliate_url: `https://www.amazon.in/dp/${asin}?tag=${AMAZON_TAG}&linkCode=ll1`,
-        image_url: cached.image_url || SVG_FALLBACK_DATA_URI,
+        image_url: cached.image_url || (heroImgEl && heroImgEl.getAttribute('src')) || SVG_FALLBACK_DATA_URI,
         price_context: 'normal',
         buy_confidence: 85,
         claim_steps: [
@@ -1996,7 +2011,21 @@
     state.activeModalDeal = deal;
     const effPrice = deal.effective_price || deal.list_price || 0;
     const mrpVerified = deal.mrp_verified !== false && deal.mrp && deal.mrp > effPrice;
-    const modalContainer = el.chartModal || document.getElementById('chartModal');
+    let modalContainer = el.chartModal || document.getElementById('chartModal');
+    if (!modalContainer && document.body) {
+      modalContainer = document.createElement('div');
+      modalContainer.id = 'chartModal';
+      modalContainer.setAttribute('data-nosnippet', '');
+      modalContainer.className = 'modal-overlay hidden';
+      modalContainer.setAttribute('role', 'dialog');
+      modalContainer.setAttribute('aria-modal', 'true');
+      modalContainer.setAttribute('aria-labelledby', 'modalTitle');
+      modalContainer.addEventListener('click', e => {
+        if (e.target === modalContainer) closeModal();
+      });
+      document.body.appendChild(modalContainer);
+      el.chartModal = modalContainer;
+    }
     if (!modalContainer) return;
 
     const steps = deal.claim_steps && deal.claim_steps.length > 0 ? deal.claim_steps : [
@@ -2089,6 +2118,7 @@
     modalContainer.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
   }
+  window.openDealModal = openDealModal;
 
   function updateModalChart(_asin, range) {
     state.activeModalRange = range;
@@ -3156,6 +3186,22 @@
       });
     }
 
+    // Global delegated clicks for Hero Featured Deal Card "Chart" button & any .btn-open-modal outside dealsGrid/top3SpotlightStrip
+    document.addEventListener('click', e => {
+      if (e.defaultPrevented) return;
+      const modalBtn = e.target.closest('.btn-open-modal, #heroDealChartBtn');
+      if (!modalBtn) return;
+      if (el.dealsGrid && el.dealsGrid.contains(modalBtn)) return;
+      if (el.top3SpotlightStrip && el.top3SpotlightStrip.contains(modalBtn)) return;
+      const asinOwner = modalBtn.getAttribute('data-asin')
+        ? modalBtn
+        : modalBtn.closest('[data-asin]');
+      const asin = asinOwner ? String(asinOwner.getAttribute('data-asin') || '').trim() : '';
+      if (!asin) return;
+      e.preventDefault();
+      openDealModal(asin);
+    });
+
     // View Mode Toggle
     if (el.btnViewGrid) el.btnViewGrid.addEventListener('click', () => setViewMode('grid'));
     if (el.btnViewCompact) el.btnViewCompact.addEventListener('click', () => setViewMode('compact'));
@@ -3516,6 +3562,93 @@
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
       .replace(/&#(\d+);/g, (match, dec) => String.fromCharCode(dec));
+  }
+
+  function cleanDisplayTitle(rawTitle) {
+    if (!rawTitle) return '';
+    let t = decodeHtmlEntities(rawTitle).trim();
+    t = t
+      .replace(/\b(?:Rs\.?|INR|₹)\s*\d[\d,]*(?:\.\d+)?\s*(?:@\s*|-\s*|\|\s*)?(?:Amazon(?:\.in)?|Flipkart)\b/gi, '')
+      .replace(/\b(?:Rs\.?|INR|₹)\s*\d[\d,]*(?:\.\d+)?\s*$/gi, '')
+      .replace(/\s*@\s*Amazon(?:\.in)?\b/gi, '')
+      .replace(/^\s*(?:\[[^\]]+\]\s*)+/, '')
+      .replace(/\s*-\s*Amazon(?:\.in)?\s*$/i, '')
+      .replace(/\s+(?:Buy\s+)?Online\s*$/i, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/^[\s\-|:,]+|[\s\-|:,]+$/g, '');
+    return t || decodeHtmlEntities(rawTitle).trim();
+  }
+
+  let floatingStealBound = false;
+  function initFloatingStealBar(deals) {
+    if (!deals || !deals.length || typeof document === 'undefined' || !document.body) return;
+    try {
+      if (sessionStorage.getItem('bb_float_steal_dismissed') === '1') return;
+    } catch (_) {}
+
+    const eligible = deals.filter(d => {
+      if (!d || d.expired || d.price_spiked) return false;
+      const p = Number(d.effective_price || d.list_price) || 0;
+      const disc = Number(d.effective_discount_pct || d.discount_pct) || 0;
+      return p >= 99 && disc >= 35 && d.mrp_verified !== false && d.image_url && !String(d.image_url).includes('/images/P/');
+    });
+    if (!eligible.length) return;
+
+    const topDeal = [...eligible].sort((a, b) => {
+      const sA = (a.is_loot ? 25 : 0) + (a.brand_tier === 'tier1' ? 12 : 0) + (Number(a.effective_discount_pct || a.discount_pct) || 0);
+      const sB = (b.is_loot ? 25 : 0) + (b.brand_tier === 'tier1' ? 12 : 0) + (Number(b.effective_discount_pct || b.discount_pct) || 0);
+      return sB - sA;
+    })[0];
+    if (!topDeal) return;
+
+    const effPrice = Math.round(Number(topDeal.effective_price || topDeal.list_price) || 0);
+    const iciciNet = Math.max(1, Math.round(effPrice * 0.95));
+    const discPct = Math.round(Number(topDeal.effective_discount_pct || topDeal.discount_pct) || 0);
+    const affUrl = toSafeAffiliateUrl(topDeal.asin || topDeal.affiliate_url, 'bb-float-steal');
+    const shortTitle = cleanDisplayTitle(topDeal.title || '').split('|')[0].trim().slice(0, 48);
+
+    let bar = document.getElementById('bbFloatStealBar');
+    if (!bar) {
+      bar = document.createElement('aside');
+      bar.id = 'bbFloatStealBar';
+      bar.className = 'bb-float-steal-bar';
+      bar.setAttribute('aria-label', "Today's Steepest Verified Price Drop");
+      bar.setAttribute('data-nosnippet', '');
+      document.body.appendChild(bar);
+    }
+
+    bar.innerHTML = `
+      <img src="${escapeHtml(topDeal.image_url)}" alt="${escapeHtml(shortTitle)}" class="bb-fs-img" loading="lazy" onerror="this.onerror=null;this.src='${SVG_FALLBACK_DATA_URI}';">
+      <div class="bb-fs-info">
+        <div class="bb-fs-kicker">🔥 Today's Steepest Drop · ${discPct}% OFF</div>
+        <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" class="bb-fs-title">${escapeHtml(shortTitle)}</a>
+        <div class="bb-fs-price"><strong>₹${formatNumber(effPrice)}</strong> <span>· ₹${formatNumber(iciciNet)} net w/ ICICI</span></div>
+      </div>
+      <div class="bb-fs-actions">
+        <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored noopener" class="bb-fs-buy">Grab ↗</a>
+        <button type="button" class="bb-fs-chart btn-open-modal" data-asin="${escapeHtml(topDeal.asin)}" title="Inspect 90-Day Price History">📈</button>
+        <button type="button" class="bb-fs-close" id="bbFloatStealClose" aria-label="Dismiss deal spotlight">&times;</button>
+      </div>
+    `;
+
+    const closeBtn = bar.querySelector('#bbFloatStealClose');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        bar.classList.remove('visible');
+        bar.remove();
+        try { sessionStorage.setItem('bb_float_steal_dismissed', '1'); } catch (_) {}
+      });
+    }
+
+    if (!floatingStealBound) {
+      floatingStealBound = true;
+      window.addEventListener('scroll', () => {
+        const node = document.getElementById('bbFloatStealBar');
+        if (!node) return;
+        const shouldShow = window.scrollY > 850;
+        node.classList.toggle('visible', shouldShow);
+      }, { passive: true });
+    }
   }
 
   function escapeHtml(str) {

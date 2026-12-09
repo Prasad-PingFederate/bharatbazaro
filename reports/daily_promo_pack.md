@@ -1,84 +1,78 @@
-# Track B High-Commission Daily Promo Pack — 09 Dec 2026
+# Daily Viral Social Media Promo Pack — 09 Dec 2026
 
-> Focus: **₹1,000+ High-Commission Deals (6%–9% Home, Kitchen, Winter, Footwear & Gifting)** + **Buyer Comparison Hubs**.
-> Interactive Video Reel & Pin Exporter: `https://bharatbazaro.com/track-b.html`
-
-## 1. 📲 WhatsApp & Telegram High-Ticket Broadcast
+## 1. 📲 WhatsApp & Telegram Channel Broadcast
 ```text
-🔥 *TODAY'S TOP VERIFIED AMAZON INDIA DROPS (09 Dec 2026)*
-💰 *High-Value Home, Winter & Gifting Picks (Verified Live)*
+🚨 *TOP AMAZON INDIA LOOT DEALS (09 Dec 2026)* 🚨
+⚡ *Verified Price Drops & Hidden Coupons by BharatBazaro Radar*
 
-1. *EPIC STEAL: Cult Walking Pad Treadmill!*
-   Price: *₹7,380* (82% OFF | MRP ~₹41,996~)
-   Buy on Amazon App: https://www.amazon.in/dp/B0FN4K4MPY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-trackb
+1️⃣ *Hikvision Car Dash Camera K5|2K Dual Channel|3 Inch Touch Sc*
+💰 Deal Price: *₹2,930* (91% OFF | MRP: ~₹32,172~)
+👉 Full price history: https://bharatbazaro.com/deal/B0BGT9TWL6.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0BGT9TWL6?tag=dammaiprasad-21&linkCode=ll1
 
-2. *Toy Imagine 55-Inch Kids Trampoline with Safety Enclosure Net, S*
-   Price: *₹6,300* (76% OFF | MRP ~₹26,250~)
-   Buy on Amazon App: https://www.amazon.in/dp/B0HB9S9BDQ?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-trackb
+2️⃣ *SLEEP REVOLUTION: CareFoam Orthopedic Pillow!*
+💰 Deal Price: *₹499* (91% OFF | MRP: ~₹5,367~)
+👉 Full price history: https://bharatbazaro.com/deal/B0D4QWY4S4.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1
 
-3. *Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Conver*
-   Price: *₹7,704* (58% OFF | MRP ~₹18,343~)
-   Buy on Amazon App: https://www.amazon.in/dp/B00UJRSM40?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-trackb
+3️⃣ *Fire-Boltt Ninja X Ring Smart Watch with 1.96” Large Display*
+💰 Deal Price: *₹999* (90% OFF | MRP: ~₹9,990~)
+👉 Full price history: https://bharatbazaro.com/deal/B0G61JSXWJ.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0G61JSXWJ?tag=dammaiprasad-21&linkCode=ll1
 
-4. *Havells Delite Kop'ere Water Purifier (Black), RO+UV+pH Balance,*
-   Price: *₹8,289* (56% OFF | MRP ~₹18,839~)
-   Buy on Amazon App: https://www.amazon.in/dp/B0CKVLCMJZ?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-trackb
+4️⃣ *TEAKWOOD LEATHERS Unisex 8 Wheels Trolley Bag, Hard Cabin wi*
+💰 Deal Price: *₹859* (90% OFF | MRP: ~₹8,590~)
+👉 Full price history: https://bharatbazaro.com/deal/B0D2TVS3M3.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0D2TVS3M3?tag=dammaiprasad-21&linkCode=ll1
 
-5. *Havells Aquas Neo Water Purifier, RO + UF Purification, Vital Ma*
-   Price: *₹6,848* (63% OFF | MRP ~₹18,508~)
-   Buy on Amazon App: https://www.amazon.in/dp/B0F8QC2Z7C?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-trackb
+5️⃣ *Caprese Maree Sling Small Bag for Women|Adjustable Strap for*
+💰 Deal Price: *₹696* (90% OFF | MRP: ~₹6,960~)
+👉 Full price history: https://bharatbazaro.com/deal/B0F24RW9D2.html
+🛒 Buy on Amazon: https://www.amazon.in/dp/B0F24RW9D2?tag=dammaiprasad-21&linkCode=ll1
 
-🎄 *Christmas & Secret Santa Gift Guide (Dec 2026):* https://bharatbazaro.com/sales/christmas-secret-santa-gifts-india-2026.html
-⚖️ *Compare Geysers, Cookware & Winter Picks:* https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html
+🔥 *More live loots refreshed every 15 mins:* https://bharatbazaro.com
 ```
 
 ---
 
-## 2. 🎬 20-Second YouTube Shorts / Instagram Reels Script
+## 2. 🐦 X (Twitter) Deals Thread
 ```text
-TITLE: 82% OFF on EPIC STEAL: Cult Walking Pad Treadmill!! (₹7,380 Live Deal)
+⚡ 5 VERIFIED AMAZON INDIA PRICE DROPS TODAY (09 Dec 2026)
 
-[0–3s HOOK — Show slashed MRP ₹41,996 -> ₹7,380]
-"Wait before paying ₹41,996 on Amazon India — this exact EPIC STEAL: Cult Walking Pad Treadmill just dropped to ₹7,380!"
+Checked against 90-day price history (zero fake MRP hikes).
 
-[3–12s VALUE PROOF — Show product photo + verified savings ₹34,616]
-"That is a flat 82% verified price drop, saving you ₹34,616 right now. Check for any green coupon checkbox and 5% Amazon Pay ICICI cashback at checkout."
+Here are today's steepest verified drops 👇 🧵
 
-[12–20s CTA — Point to Pinned Comment / Bio]
-"Direct Amazon App link and full side-by-side comparison are in the pinned comment & bio at BharatBazaro.com. Grab it before stock resets!"
+1/ Hikvision Car Dash Camera K5|2K Dual Channel|3 Inc
+📉 ₹2,930 (91% Off)
+🔗 https://bharatbazaro.com/deal/B0BGT9TWL6.html
 
-PINNED COMMENT:
-Direct Amazon India Link: https://www.amazon.in/dp/B0FN4K4MPY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-trackb
-Full Comparison Guide: https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html
-#AmazonIndiaDeals #IndianShopping #WinterDealsIndia #ChristmasGiftsIndia #BharatBazaro
+2/ SLEEP REVOLUTION: CareFoam Orthopedic Pillow!
+📉 ₹499 (91% Off)
+🔗 https://bharatbazaro.com/deal/B0D4QWY4S4.html
+
+3/ Fire-Boltt Ninja X Ring Smart Watch with 1.96” Lar
+📉 ₹999 (90% Off)
+🔗 https://bharatbazaro.com/deal/B0G61JSXWJ.html
+
+Explore all verified drops: https://bharatbazaro.com
 ```
 
 ---
 
-## 3. 📌 Pinterest India Daily Pin Pack
-```text
-PIN 1 TITLE: Best Secret Santa & Christmas Gifts Under ₹500 & ₹1,000 in India (2026)
-DESCRIPTION: Practical, gender-neutral office Secret Santa & family Christmas gift ideas on Amazon India — verified under ₹500 & ₹1,000 with Prime delivery.
-DESTINATION URL: https://bharatbazaro.com/compare/best-secret-santa-christmas-gifts-under-500-1000-india.html
-
-PIN 2 TITLE: Best Storage Water Heaters & Geysers in India (Dec 2026) — 10L vs 15L
-DESCRIPTION: Compare top Havells 10L & 15L BEE 4-Star and 5-Star storage geysers for Indian winter bathrooms with live Amazon price drops.
-DESTINATION URL: https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html
-```
-
----
-
-## 4. 💬 Reddit / Quora Comparison Table
+## 3. 🤖 Reddit / DesiDime Markdown Post (/r/dealsindia, /r/IndianShoppingDeals)
 ```markdown
-### Verified High-Value Amazon India Price Drops (09 Dec 2026)
+### [Verified Deals] Top Amazon India Price Drops & Hidden Coupons for 09 Dec 2026
 
-| Product | Live Price | Verified MRP | Discount | Direct Comparison / Breakdown |
-| :--- | :--- | :--- | :--- | :--- |
-| EPIC STEAL: Cult Walking Pad Treadmill! | ₹7,380 | ₹41,996 | 82% Off | [Check Breakdown](https://bharatbazaro.com/deal/B0FN4K4MPY.html) |
-| Toy Imagine 55-Inch Kids Trampoline with Safet | ₹6,300 | ₹26,250 | 76% Off | [Check Breakdown](https://bharatbazaro.com/deal/B0HB9S9BDQ.html) |
-| Sony E Mount Full-Frame Ultra-Wide Converter ( | ₹7,704 | ₹18,343 | 58% Off | [Check Breakdown](https://bharatbazaro.com/deal/B00UJRSM40.html) |
-| Havells Delite Kop'ere Water Purifier (Black), | ₹8,289 | ₹18,839 | 56% Off | [Check Breakdown](https://bharatbazaro.com/deal/B0CKVLCMJZ.html) |
-| Havells Aquas Neo Water Purifier, RO + UF Puri | ₹6,848 | ₹18,508 | 63% Off | [Check Breakdown](https://bharatbazaro.com/deal/B0F8QC2Z7C.html) |
+Curated list of verified price drops on Amazon India today, cross-checked against 90-day price history:
 
-Side-by-side Indian buyer comparisons: [BharatBazaro Comparisons](https://bharatbazaro.com/#comparisonHubs)
+| Product | Deal Price | MRP | Discount | ICICI 5% Net | Link |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Hikvision Car Dash Camera K5 2K Dual Channel  | ₹2,930 | ₹32,172 | 91% Off | ₹2,784 | [Price history](https://bharatbazaro.com/deal/B0BGT9TWL6.html) |
+| SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | ₹499 | ₹5,367 | 91% Off | ₹474 | [Price history](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
+| Fire-Boltt Ninja X Ring Smart Watch with 1.96 | ₹999 | ₹9,990 | 90% Off | ₹949 | [Price history](https://bharatbazaro.com/deal/B0G61JSXWJ.html) |
+| TEAKWOOD LEATHERS Unisex 8 Wheels Trolley Bag | ₹859 | ₹8,590 | 90% Off | ₹816 | [Price history](https://bharatbazaro.com/deal/B0D2TVS3M3.html) |
+| Caprese Maree Sling Small Bag for Women Adjus | ₹696 | ₹6,960 | 90% Off | ₹661 | [Price history](https://bharatbazaro.com/deal/B0F24RW9D2.html) |
+
+*Full live radar and 90-day price tracker:* [BharatBazaro.com](https://bharatbazaro.com)
 ```

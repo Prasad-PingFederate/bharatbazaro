@@ -61,9 +61,9 @@ def _brand_hit(d: Dict[str, Any], tokens: tuple) -> bool:
 
 def _seo_card(d: Dict[str, Any], idx: int) -> str:
     import html as html_lib
-    from dealbot.ssg_engine import _ssg_is_placeholder_title, _ssg_is_synthetic_mrp
+    from dealbot.ssg_engine import _ssg_clean_title, _ssg_is_placeholder_title, _ssg_is_synthetic_mrp
 
-    raw_title = html_lib.unescape(str(d.get("title") or "")).strip()
+    raw_title = _ssg_clean_title(d.get("title") or "")
     if _ssg_is_placeholder_title(raw_title):
         return ""
     title = html_lib.escape(raw_title)
@@ -327,11 +327,12 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
         if matched:
             cards = "\n".join(_seo_card(d, i) for i, d in enumerate(matched)) + "\n" + brand_cta_box
             editorial_html, faq_ld = _brand_editorial_and_faq(name, slug, matched, today_human)
+            from dealbot.ssg_engine import _ssg_clean_title
             list_items = [
                 {
                     "@type": "ListItem",
                     "position": idx,
-                    "name": str(d.get("title") or f"{name} Deal"),
+                    "name": _ssg_clean_title(d.get("title") or f"{name} Deal"),
                     "url": f"{SITE}/deal/{str(d.get('asin') or '').strip()}.html",
                 }
                 for idx, d in enumerate(matched, 1)
@@ -412,11 +413,12 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     top = ranked[:24]
     cards = "\n".join(_seo_card(d, i) for i, d in enumerate(top)) or "<p>No live deals in this cycle.</p>"
     daily_url = f"{SITE}/deals/{today_slug}.html"
+    from dealbot.ssg_engine import _ssg_clean_title
     daily_list_items = [
         {
             "@type": "ListItem",
             "position": idx,
-            "name": str(d.get("title") or "Amazon Deal"),
+            "name": _ssg_clean_title(d.get("title") or "Amazon Deal"),
             "url": f"{SITE}/deal/{str(d.get('asin') or '').strip()}.html",
         }
         for idx, d in enumerate(top, 1)

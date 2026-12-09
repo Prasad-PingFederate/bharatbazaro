@@ -207,13 +207,16 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
     deal_cards_html = []
     svg_placeholder = "/fallback-deal.svg"
 
+    import html as html_lib
+    from dealbot.ssg_engine import _ssg_clean_title
+
     for idx, d in enumerate(display_deals):
-        asin = d.get("asin")
-        title = d.get("title")
-        img = d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"
-        eff_p = d.get("effective_price") or d.get("list_price") or 0
-        mrp = d.get("mrp") or d.get("original_price")
-        disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
+        asin = html_lib.escape(str(d.get("asin") or ""))
+        title = html_lib.escape(_ssg_clean_title(d.get("title") or "Amazon Deal"))
+        img = html_lib.escape(str(d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"))
+        eff_p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
+        mrp = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
+        disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
         aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1&ascsubtag=bb-seo"
         img_attr = 'fetchpriority="high" decoding="async" width="220" height="220"' if idx < 3 else 'loading="lazy" decoding="async" width="220" height="220"'
 

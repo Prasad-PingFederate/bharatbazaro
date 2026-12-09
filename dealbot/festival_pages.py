@@ -258,25 +258,30 @@ def _score_deal_for_festival(d: Dict[str, Any], hub: Dict[str, Any]):
 
 
 def _render_festival_deal_card(d: Dict[str, Any], idx: int, subtag: str) -> str:
-    from dealbot.ssg_engine import _ssg_is_placeholder_title, _ssg_is_synthetic_mrp
+    from dealbot.ssg_engine import _ssg_clean_title, _ssg_is_placeholder_title, _ssg_is_synthetic_mrp
 
-    raw_title = html_lib.unescape(str(d.get("title") or "")).strip()
+    raw_title = _ssg_clean_title(d.get("title") or "")
     if _ssg_is_placeholder_title(raw_title):
         return ""
     title = html_lib.escape(raw_title)
     asin = str(d.get("asin") or "").strip().upper()
     eff_price = int(round(float(d.get("effective_price") or d.get("list_price") or d.get("price") or 0)))
+    icici_net = max(1, int(round(eff_price * 0.95)))
     raw_mrp = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
     raw_disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
     if _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, d.get("mrp_verified")):
         mrp_html = ""
         disc = 0
-        save_html = ""
+        save_html = f'<div style="font-size:12px;color:#38bdf8;margin-bottom:10px;">💳 ₹{icici_net:,} net w/ ICICI 5% card</div>'
     else:
         mrp_html = f'<del style="color:#94a3b8;font-size:13px;margin-left:6px;">₹{raw_mrp:,}</del>'
         disc = raw_disc if raw_disc > 0 else int(round(((raw_mrp - eff_price) / raw_mrp) * 100))
         save_inr = max(0, raw_mrp - eff_price)
-        save_html = f'<div style="font-size:12px;color:#34d399;margin-bottom:10px;">You save ₹{save_inr:,} off verified MRP</div>' if save_inr > 0 else ""
+        save_html = (
+            f'<div style="font-size:12px;color:#34d399;margin-bottom:10px;">Save ₹{save_inr:,} · ₹{icici_net:,} net w/ ICICI</div>'
+            if save_inr > 0
+            else f'<div style="font-size:12px;color:#38bdf8;margin-bottom:10px;">💳 ₹{icici_net:,} net w/ ICICI 5% card</div>'
+        )
 
     aff = f"https://www.amazon.in/dp/{asin}?tag={PARTNER_TAG}&linkCode=ll1&ascsubtag={subtag}"
     deal_href = f"/deal/{asin}.html"
@@ -308,7 +313,7 @@ def _render_festival_deal_card(d: Dict[str, Any], idx: int, subtag: str) -> str:
 
 def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, root_dir: Optional[Path] = None) -> List[str]:
     """Generate /sales/*.html festival hub pages and return their canonical URLs for sitemap.xml."""
-    from dealbot.ssg_engine import _is_valid_amazon_asin, _ssg_is_placeholder_title, analytics_tags
+    from dealbot.ssg_engine import _is_valid_amazon_asin, _ssg_clean_title, _ssg_is_placeholder_title, analytics_tags
 
     if root_dir is None:
         root_dir = Path(__file__).resolve().parent.parent
@@ -349,7 +354,7 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
             {
                 "@type": "ListItem",
                 "position": idx,
-                "name": html_lib.unescape(str(d.get("title") or "Amazon Deal")).strip(),
+                "name": _ssg_clean_title(d.get("title") or "Amazon Deal"),
                 "url": f"{SITE}/deal/{str(d.get('asin') or '').strip().upper()}.html",
             }
             for idx, d in enumerate(ranked, 1)

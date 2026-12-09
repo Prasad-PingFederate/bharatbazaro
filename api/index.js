@@ -14,6 +14,7 @@ import trackClickHandler from '../api_handlers/track-click.js';
 import linkKitHandler from '../api_handlers/link-kit.js';
 import outHandler from '../api_handlers/out.js';
 import priceHistoryHandler from '../api_handlers/price-history.js';
+import imgProxyHandler from '../api_handlers/img-proxy.js';
 
 const EXACT_ROUTES = new Map([
   ['/api/admin', adminHandler],
@@ -32,6 +33,7 @@ const EXACT_ROUTES = new Map([
   ['/api/out', outHandler],
   ['/out', outHandler],
   ['/api/price-history', priceHistoryHandler],
+  ['/api/img-proxy', imgProxyHandler],
 ]);
 
 const AVAILABLE_ROUTES = [
@@ -50,6 +52,7 @@ const AVAILABLE_ROUTES = [
   '/api/internal/deals/upsert',
   '/api/link-kit',
   '/api/price-history',
+  '/api/img-proxy',
   '/out',
   '/go/:asin',
   '/a/:asin',

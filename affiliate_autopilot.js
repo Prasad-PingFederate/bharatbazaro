@@ -80,7 +80,19 @@
     activeNetworkState.loaded = true;
   }
 
+  function isStaticHosting() {
+    var h = String(location.hostname || '').toLowerCase();
+    return h === 'bharatbazaro.com' || h === 'www.bharatbazaro.com' || h.endsWith('.github.io');
+  }
+
   function loadNetworkStatus(cb) {
+    // On static GitHub Pages, skip /api/link-kit to avoid HTTP 404 noise and /out redirect errors
+    if (isStaticHosting()) {
+      activeNetworkState.loaded = true;
+      cb();
+      return;
+    }
+
     try {
       var raw = sessionStorage.getItem(NET_CACHE_KEY);
       if (raw) {
@@ -241,13 +253,15 @@
         continue;
       }
 
-      var partner = detectPartner(href);
-      if (partner) {
-        a.dataset.bbOriginalHref = href;
-        a.setAttribute('href', buildOutUrl(href, 'autopilot', 'auto-' + pageSlug + '-' + partner.id));
-        a.setAttribute('rel', 'sponsored noopener');
-        a.setAttribute('target', '_blank');
-        a.dataset.bbMonetized = '1';
+      if (!isStaticHosting() && (activeNetworkState.anyMultiStore || activeNetworkState.flipkartDirect)) {
+        var partner = detectPartner(href);
+        if (partner && isStoreMonetized(partner.id)) {
+          a.dataset.bbOriginalHref = href;
+          a.setAttribute('href', buildOutUrl(href, 'autopilot', 'auto-' + pageSlug + '-' + partner.id));
+          a.setAttribute('rel', 'sponsored noopener');
+          a.setAttribute('target', '_blank');
+          a.dataset.bbMonetized = '1';
+        }
       }
     }
   }
@@ -429,8 +443,79 @@
     }
   }
 
+  function bindUniversalAffiliateTracking() {
+    if (window.__bbUniversalClickBound) return;
+    window.__bbUniversalClickBound = true;
+    document.addEventListener('click', function (ev) {
+      var anchor = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!anchor) return;
+      var href = anchor.getAttribute('href') || '';
+      if (!/amazon\.in/i.test(href)) return;
+      try {
+        var u = new URL(href, location.origin);
+        var asinMatch = u.pathname.match(/\/dp\/([A-Z0-9]{10})/i);
+        var asin = asinMatch ? asinMatch[1].toUpperCase() : '';
+        var subtag = u.searchParams.get('ascsubtag') || 'bb-web';
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'amazon_outbound_click', {
+            event_category: 'affiliate',
+            event_label: asin || u.pathname,
+            asin: asin,
+            subtag: subtag,
+            page_path: location.pathname || '/',
+            transport_type: 'beacon',
+          });
+        }
+      } catch (_) {}
+    }, { passive: true });
+  }
+
+  function injectInAppEscapeBanner() {
+    if (document.getElementById('bbUniversalWebViewBar')) return;
+    var existing = document.getElementById('inAppBrowserBanner');
+    if (existing && !existing.classList.contains('hidden')) return;
+
+    var ua = navigator.userAgent || '';
+    var isInApp = /Instagram|FBAN|FBAV|FB_IAB|Snapchat|Line\//i.test(ua);
+    if (!isInApp) return;
+
+    var isAndroid = /Android/i.test(ua);
+    var cleanUrl = location.href.replace(/^https?:\/\//i, '');
+    var chromeIntent = 'intent://' + cleanUrl + '#Intent;scheme=https;package=com.android.chrome;end';
+
+    var bar = document.createElement('div');
+    bar.id = 'bbUniversalWebViewBar';
+    bar.setAttribute('data-nosnippet', '');
+    bar.style.cssText = 'position:sticky;top:0;z-index:9999;background:#0f172a;border-bottom:2px solid #f59e0b;color:#f8fafc;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;line-height:1.35;';
+
+    var msg = isAndroid
+      ? '<span>⚡ <strong>Open in Chrome</strong> so deals launch logged-in inside the Amazon App.</span>'
+      : '<span>⚡ Tap <strong>⋯ (top right) → Open in Safari</strong> so deals open inside your Amazon App.</span>';
+
+    var action = isAndroid
+      ? '<a href="' + chromeIntent + '" style="background:#16a34a;color:#fff;padding:6px 11px;border-radius:7px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open Chrome ↗</a>'
+      : '';
+
+    bar.innerHTML =
+      msg +
+      '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
+      action +
+      '<button type="button" aria-label="Dismiss" style="background:transparent;border:none;color:#94a3b8;font-size:16px;padding:2px 6px;cursor:pointer;">✕</button>' +
+      '</div>';
+
+    var closeBtn = bar.querySelector('button');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        bar.remove();
+      });
+    }
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
   function runAll() {
     if (!document.body) return;
+    injectInAppEscapeBanner();
+    bindUniversalAffiliateTracking();
     // Immediately ensure Amazon direct links carry tag + linkCode=ll1
     scanOutboundLinks(document);
 

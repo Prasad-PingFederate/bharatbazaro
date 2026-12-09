@@ -1,60 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BharatBazaro</title>
+  <title>Opening Deal — BharatBazaro</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    h1 { font-size: 1.15rem; margin: 0 0 8px; }
+    p { font-size: 0.9rem; color: #94a3b8; margin: 0 0 18px; line-height: 1.5; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+    }
+    .btn-alt {
+      background: rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+    }
+    .disc { font-size: 0.74rem; color: #64748b; margin-top: 8px; }
+  </style>
   <script>
     (function () {
-      var m = location.pathname.match(/\/(?:a|go)\/([A-Za-z0-9]{10})\/?$/);
-      if (!m) return;
-      var asin = m[1].toUpperCase();
-      var params = new URLSearchParams(location.search);
-      var rawSub = params.get('subtag') || (params.get('channel') ? 'bb-' + params.get('channel') : 'bb-short');
-      var subtag = encodeURIComponent(rawSub.replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50) || 'bb-short');
+      var ACTIVE_TAG = 'dammaiprasad-21';
+      var ALLOWED_HOSTS = [
+        'amazon.in', 'amzn.to', 'flipkart.com', 'fkrt.it', 'myntra.com',
+        'ajio.com', 'nykaa.com', 'nykaafashion.com', 'nykaaman.com',
+        'croma.com', 'tatacliq.com', 'reliancedigital.in', 'meesho.com',
+        'boat-lifestyle.com', 'mamaearth.in', 'makemytrip.com'
+      ];
 
-      var activeTag = 'dammaiprasad-21';
-
-      if (navigator.sendBeacon) {
-        try {
-          navigator.sendBeacon('/api/track-click', JSON.stringify({
-            asin: asin,
-            affiliate_tag: activeTag,
-            subtag: subtag,
-            source: 'shortlink_redirect',
-            ref: document.referrer || '',
-            timestamp: new Date().toISOString()
-          }));
-        } catch (_) { }
+      function isAllowedHost(hostname) {
+        var h = String(hostname || '').toLowerCase().replace(/^www\./, '');
+        for (var i = 0; i < ALLOWED_HOSTS.length; i++) {
+          var d = ALLOWED_HOSTS[i];
+          if (h === d || h.endsWith('.' + d)) return true;
+        }
+        return false;
       }
-      if (typeof gtag === 'function') {
+
+      var params = new URLSearchParams(location.search);
+      var path = location.pathname || '/';
+      var targetUrl = null;
+      var asin = null;
+      var subtag = 'bb-short';
+
+      // 1. Rescue /go/{ASIN} and /a/{ASIN} shortlinks on static GitHub Pages
+      var m = path.match(/\/(?:a|go)\/([A-Za-z0-9]{10})\/?$/i);
+      if (m) {
+        asin = m[1].toUpperCase();
+        var rawSub = params.get('subtag') || params.get('ascsubtag') || (params.get('channel') ? 'bb-' + params.get('channel') : 'bb-short');
+        subtag = rawSub.replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50) || 'bb-short';
+        targetUrl = 'https://www.amazon.in/dp/' + encodeURIComponent(asin) +
+          '?tag=' + encodeURIComponent(ACTIVE_TAG) +
+          '&linkCode=ll1&ascsubtag=' + encodeURIComponent(subtag);
+      }
+
+      // 2. Rescue /out?u=<encoded_merchant_url> on static GitHub Pages (strict merchant allowlist)
+      if (!targetUrl && /^\/out\/?$/i.test(path)) {
+        var rawTarget = (params.get('u') || params.get('url') || '').trim();
+        if (rawTarget) {
+          try {
+            var parsed = new URL(rawTarget);
+            if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && isAllowedHost(parsed.hostname)) {
+              if (/amazon\.in$/i.test(parsed.hostname)) {
+                parsed.searchParams.set('tag', ACTIVE_TAG);
+                parsed.searchParams.set('linkCode', 'll1');
+                parsed.searchParams.set('ascsubtag', (params.get('subid') || 'bb-out').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50));
+              }
+              targetUrl = parsed.toString();
+            }
+          } catch (_) {}
+        }
+      }
+
+      if (!targetUrl) return;
+      window.__bbResolvedTarget = targetUrl;
+      window.__bbResolvedAsin = asin;
+
+      if (typeof window.gtag === 'function') {
         try {
-          gtag('event', 'affiliate_click', {
+          window.gtag('event', 'affiliate_click', {
             event_category: 'shortlink_redirect',
-            asin: asin,
-            affiliate_tag: activeTag,
+            asin: asin || 'store_out',
+            affiliate_tag: ACTIVE_TAG,
             subtag: subtag
           });
         } catch (_) {}
       }
 
-      location.replace(
-        "https://www.amazon.in/dp/" + asin +
-        "?tag=" + encodeURIComponent(activeTag) + "&linkCode=ll1&ascsubtag=" + subtag
-      );
+      // Immediate HTTPS Universal Link handoff
+      location.replace(targetUrl);
     })();
   </script>
 </head>
-
-<body style="font-family: system-ui, sans-serif; background:#0e0d0b; color:#f4efe6; padding:32px;">
-  <p id="msg">Page not found. <a href="/" style="color:#ef6a1a">Back to BharatBazaro</a></p>
+<body>
+  <main class="card" id="bbCard">
+    <h1 id="bbTitle">Page Not Found</h1>
+    <p id="bbMsg">This deal link may have expired or moved. Browse today's steepest verified Amazon India price drops below.</p>
+    <a id="bbPrimaryBtn" class="btn" href="/">Explore Today's Live Deals &rarr;</a>
+    <a class="btn btn-alt" href="/sales/christmas-secret-santa-gifts-india-2026.html">Christmas &amp; Secret Santa Gifts</a>
+    <div class="disc">As an Amazon Associate I earn from qualifying purchases.</div>
+  </main>
   <script>
-    if (/\/(?:a|go)\/[A-Za-z0-9]{10}/.test(location.pathname)) {
-      document.getElementById("msg").textContent = "Opening Amazon…";
-    }
+    (function () {
+      if (window.__bbResolvedTarget) {
+        var title = document.getElementById('bbTitle');
+        var msg = document.getElementById('bbMsg');
+        var btn = document.getElementById('bbPrimaryBtn');
+        if (title) title.textContent = 'Opening Verified Deal…';
+        if (msg) msg.textContent = 'Taking you directly to the store. Tap below if the app does not open automatically.';
+        if (btn) {
+          btn.href = window.__bbResolvedTarget;
+          btn.rel = 'sponsored noopener';
+          btn.textContent = window.__bbResolvedAsin ? 'Open Deal in Amazon App ↗' : 'Continue to Store ↗';
+        }
+      }
+    })();
   </script>
 </body>
-
 </html>

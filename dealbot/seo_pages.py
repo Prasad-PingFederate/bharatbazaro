@@ -21,9 +21,15 @@ BRAND_PAGES = (
     ("milton", "Milton", ("milton",), "Verified Milton thermosteel flasks, insulated bottles, tiffins & kitchenware deals on Amazon India updated live every day."),
     ("prestige", "Prestige", ("prestige",), "Best Prestige pressure cookers, induction cooktops, mixer grinders & cookware deals on Amazon India with verified price drops."),
     ("puma", "Puma", ("puma",), "Verified Amazon India discounts on Puma running shoes, sneakers, sportswear, backpacks & apparel updated live every hour."),
+    ("lifelong", "Lifelong", ("lifelong",), "Verified Lifelong home appliances, mixer grinders, massage guns, humidifiers & kitchen cookware price drops on Amazon India."),
+    ("crompton", "Crompton", ("crompton",), "Best Crompton ceiling fans, dry irons, water heaters, LED battens & home appliances on Amazon India with verified price drops."),
+    ("pigeon", "Pigeon", ("pigeon", "stovekraft"), "Verified Pigeon by Stovekraft cookware, stainless bottles, kettles & kitchen essentials on Amazon India at lowest tracked prices."),
+    ("wonderchef", "Wonderchef", ("wonderchef",), "Top Wonderchef Nutri-Blend mixer grinders, cookware sets & kitchen appliances on Amazon India with verified live price drops."),
+    ("zebronics", "Zebronics", ("zebronics",), "Verified Zebronics soundbars, keyboards, speakers & PC accessories on Amazon India with live price drop tracking."),
 )
 
 SITE = "https://bharatbazaro.com"
+AMAZON_TAG = "dammaiprasad-21"
 
 
 def _money(value: Any) -> str:
@@ -81,7 +87,7 @@ def _seo_card(d: Dict[str, Any], idx: int) -> str:
     aff = html_lib.escape(aff, quote=True)
     deal_href = f"/deal/{asin}.html" if asin else aff
 
-    svg_placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg=="
+    svg_placeholder = "/fallback-deal.svg"
     raw_img = str(d.get("image_url") or d.get("image") or "")
     img = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img, quote=True)
     img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
@@ -105,13 +111,13 @@ def _seo_card(d: Dict[str, Any], idx: int) -> str:
     )
 
 
-def get_active_brands(deals: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
-    """Return metadata for brand hubs that have at least 1 live verified deal."""
+def get_active_brands(deals: Optional[List[Dict[str, Any]]] = None, min_deals: int = 3) -> List[Dict[str, Any]]:
+    """Return metadata for brand hubs that have enough live verified deals to avoid thin-page SEO penalties."""
     safe_deals = [d for d in (deals or []) if isinstance(d, dict) and not (d.get("is_expired") or d.get("status") == "expired")]
     active: List[Dict[str, Any]] = []
     for slug, name, tokens, desc in BRAND_PAGES:
         matched = [d for d in safe_deals if _brand_hit(d, tokens)]
-        if matched:
+        if len(matched) >= min_deals:
             active.append({
                 "slug": slug,
                 "name": name,
@@ -120,6 +126,7 @@ def get_active_brands(deals: Optional[List[Dict[str, Any]]] = None) -> List[Dict
                 "count": len(matched),
                 "description": desc,
             })
+    active.sort(key=lambda b: b["count"], reverse=True)
     return active
 
 
@@ -260,12 +267,22 @@ def _shell(
     <p style="color:#94a3b8;margin-bottom:24px;">{html_lib.escape(subtitle)} Updated {today_human} IST.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;">{cards_html}</div>
     {editorial_html}
+    <section aria-label="Amazon India Lightning Deals and Coupons" style="margin-top:28px;padding:20px;border-radius:14px;background:#1e293b;border:1px solid #334155;">
+      <h2 style="font-size:17px;margin:0 0 8px;color:#f8fafc;">🛒 Looking for something else on Amazon India?</h2>
+      <p style="font-size:13px;color:#94a3b8;margin:0 0 14px;">Open Amazon's official Lightning Deals or Free Coupon Hub directly in the Amazon Shopping App to unlock today's extra savings:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="https://www.amazon.in/gp/goldbox?tag={AMAZON_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-goldbox-brand" target="_blank" rel="sponsored noopener" style="padding:10px 16px;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;font-size:13px;text-decoration:none;">⚡ Amazon Today's Deals ↗</a>
+        <a href="https://www.amazon.in/b?node=15325111031&amp;tag={AMAZON_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-coupons-brand" target="_blank" rel="sponsored noopener" style="padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid #475569;color:#fbbf24;font-weight:700;font-size:13px;text-decoration:none;">🎟️ Clip Free Amazon Coupons ↗</a>
+        <a href="https://www.amazon.in/s?k=christmas+gifts+india&amp;tag={AMAZON_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-xmas-brand" target="_blank" rel="sponsored noopener" style="padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid #475569;color:#e2e8f0;font-weight:700;font-size:13px;text-decoration:none;">🎄 Christmas Gifts on Amazon ↗</a>
+      </div>
+    </section>
   </main>
   <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
     <p>As an Amazon Associate I earn from qualifying purchases. Prices and availability are subject to change.</p>
-    <p style="margin-top:8px;"><a href="/" style="color:#38bdf8;">Home</a> | <a href="/deals.html" style="color:#38bdf8;">All Deals</a> | <a href="/beauty.html" style="color:#38bdf8;">Beauty</a> | <a href="/home.html" style="color:#38bdf8;">Home &amp; Kitchen</a> | <a href="/under-499.html" style="color:#38bdf8;">Under ₹499</a> | <a href="/coupons.html" style="color:#38bdf8;">Coupons</a> | <a href="/sitemap.xml" style="color:#38bdf8;">Sitemap</a></p>
+    <p style="margin-top:8px;"><a href="/" style="color:#38bdf8;">Home</a> | <a href="/deals.html" style="color:#38bdf8;">All Deals</a> | <a href="/sales/christmas-secret-santa-gifts-india-2026.html" style="color:#fbbf24;">Christmas Gifts</a> | <a href="/compare/best-water-heaters-geysers-india-2026.html" style="color:#38bdf8;">Comparisons</a> | <a href="/about.html" style="color:#38bdf8;">About</a> | <a href="/editorial-policy.html" style="color:#38bdf8;">Editorial Policy</a> | <a href="/affiliate-disclosure.html" style="color:#38bdf8;">Disclosure</a></p>
     {f'<p style="margin-top:8px;">{footer_brands}</p>' if footer_brands else ''}
   </footer>
+  <script src="/affiliate_autopilot.js" defer></script>
 </body>
 </html>
 """
@@ -344,8 +361,12 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
                     "itemListElement": list_items,
                 })
             schema = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, ensure_ascii=False)
-            robots_meta = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-            urls.append(canonical)
+            if len(matched) >= 3:
+                robots_meta = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+                urls.append(canonical)
+            else:
+                # Keep <3 deal hubs accessible to users while preventing thin-page SEO drag
+                robots_meta = "noindex, follow"
         else:
             # 0-deal brand shell: keep accessible for users, mark noindex so Google never throttles crawl budget on empty hubs
             cards = (

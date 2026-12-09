@@ -18,6 +18,88 @@ PARTNER_TAG = "dammaiprasad-21"
 
 FESTIVAL_HUBS: List[Dict[str, Any]] = [
     {
+        "slug": "christmas-secret-santa-gifts-india-2026",
+        "short_label": "🎄 Christmas & Secret Santa Gifts",
+        "badge": "LIVE NOW • DEC 2026 GIFT GUIDE",
+        "title": "Christmas & Secret Santa Gifts Under ₹499 & ₹999 India 2026 | BharatBazaro",
+        "h1": "Christmas & Secret Santa Gift Ideas on Amazon India (2026) — Best Verified Deals Under ₹299, ₹499 & ₹999",
+        "meta_desc": "Shop verified Christmas & office Secret Santa gifts under ₹299, ₹499 & ₹999 on Amazon India. Fast Prime delivery on flasks, gadgets, watches, bags & skincare.",
+        "keywords": "secret santa gifts under 500 amazon india, christmas gifts under 1000 india, office secret santa gift ideas india 2026, amazon christmas sale india 2026",
+        "expected_window": "Active Now: Dec 8 – Dec 25, 2026 (Order before Dec 21 for guaranteed Christmas delivery)",
+        "bank_offer": "Amazon Pay ICICI 5% Unlimited Cashback + Clip-on Gift Coupons + Prime 1-Day Delivery",
+        "subtag": "bb-fest-xmas26",
+        "match_keywords": ["gift", "bottle", "flask", "watch", "earbud", "speaker", "bag", "sling", "perfume", "grooming", "serum", "lotion", "kettle", "lunch", "tiffin", "massager", "lamp", "bulb", "sneaker", "milton", "boat", "timex", "caprese", "cetaphil", "dove"],
+        "priority_categories": ["home & kitchen", "fashion & footwear", "personal care & grocery", "audio & headphones"],
+        "intro": (
+            "Looking for thoughtful Christmas presents or office Secret Santa gifts in India that look premium without blowing your budget? "
+            "Below are today's steepest verified Amazon India price drops under ₹299, ₹499, and ₹999—covering insulated Milton flasks, "
+            "branded watches, smart bulbs, skincare kits, Bluetooth speakers, and kitchen gifts with fast Amazon Prime doorstep delivery before December 25."
+        ),
+        "playbook_rows": [
+            ["Secret Santa Under ₹299", "Insulated cups, smart accessories, soaps & skincare combos, stationery & kitchen tools", "45% – 80% Off", "Best bulk office & college gift picks"],
+            ["Secret Santa Under ₹499", "Stainless water bottles, lunch boxes, dry irons, grooming kits & daily essentials", "50% – 78% Off", "Most popular ₹500 corporate Secret Santa tier"],
+            ["Christmas Gifts Under ₹999", "Wireless speakers, sling bags, massage gadgets, cookware & branded sneakers", "55% – 85% Off", "High perceived value, 5%–9% top-rated picks"],
+            ["Premium Family Gifts (₹1,000+)", "Electric kettles, humidifiers, mixer grinders, watches & BLDC home upgrades", "45% – 80% Off", "Check 90-day price chart before ordering"],
+        ],
+        "faqs": [
+            (
+                "What are the best Secret Santa gift ideas under ₹500 on Amazon India in 2026?",
+                "Insulated stainless steel water bottles (Milton, Pigeon), smart Wi-Fi LED bulbs (Philips WiZ), personal grooming kits, leak-proof lunch boxes, and branded skincare sets consistently rate highest for office Secret Santa exchanges under ₹500.",
+            ),
+            (
+                "By when should I order Christmas gifts on Amazon India for delivery before December 25?",
+                "Order by December 20–21 for metro cities (Prime 1–2 day delivery) and by December 18 for tier-2 and tier-3 pin codes so your Secret Santa or Christmas gifts arrive well before office parties and Christmas Eve.",
+            ),
+            (
+                "Can I gift-wrap Amazon India deals directly during checkout?",
+                "Yes. Most Fulfilled by Amazon (FBA) products support official Amazon gift wrap and a custom printed gift message during checkout, and the price is hidden automatically on the packing slip.",
+            ),
+            (
+                "How does BharatBazaro verify that Christmas deals are genuinely discounted?",
+                "Every deal listed here links directly to its live Amazon.in product page and tracks verified MRP vs selling price so you avoid artificially inflated festive pricing.",
+            ),
+        ],
+    },
+    {
+        "slug": "winter-appliances-clearance-deals-2026",
+        "short_label": "🔥 Winter Geyser & Home Deals",
+        "badge": "PEAK WINTER • UP TO 80% OFF",
+        "title": "Best Winter Geyser, Humidifier & Electric Blanket Deals India 2026 | BharatBazaro",
+        "h1": "Best Winter Appliance Deals on Amazon India (Dec 2026) — Geysers, Electric Blankets, Kettles & Humidifiers",
+        "meta_desc": "Save 45%–80% on Havells 15L geysers, Beurer electric underblankets, Milton electric kettles & Lifelong humidifiers on Amazon India today.",
+        "keywords": "havells 15l geyser lowest price amazon india, electric blanket deal india, milton electric kettle price drop, ultrasonic humidifier amazon india",
+        "expected_window": "Active Now: Peak Dec 2026 Winter Deals (Updated hourly from live Amazon India stock)",
+        "bank_offer": "No-Cost EMI + Amazon Pay ICICI 5% Cashback + Instant Bank Card Offers on Appliances",
+        "subtag": "bb-fest-winter26",
+        "match_keywords": ["geyser", "water heater", "blanket", "underblanket", "humidifier", "kettle", "iron", "purifier", "mixer", "cooktop", "kadhai", "cookware", "flask", "havells", "beurer", "milton", "crompton", "lifelong", "wonderchef"],
+        "priority_categories": ["home & kitchen"],
+        "intro": (
+            "Winter temperatures are dropping across North, Central, and South India, and demand for storage geysers, electric kettles, "
+            "ultrasonic room humidifiers, and heated blankets is peaking. Our live radar filters verified 45%–80% off price drops on "
+            "Havells, Crompton, Beurer, Milton, and Lifelong appliances so you lock in genuine discounts before stock runs out."
+        ),
+        "playbook_rows": [
+            ["Storage Water Heaters (15L–25L)", "Havells & Crompton 4-Star / 5-Star BEE rated geysers with rust-proof tanks", "45% – 62% Off", "Check free installation & pipe kit offers"],
+            ["Electric Blankets & Room Humidifiers", "Beurer German electric underblankets & Lifelong 5.5L ultrasonic humidifiers", "55% – 80% Off", "Fastest-selling December winter comfort picks"],
+            ["Electric Kettles & Thermosteel Flasks", "Milton 1.2L multi-cooker kettles & Pigeon stainless insulated flasks", "50% – 68% Off", "Great for hostels, WFH desks & family kitchens"],
+            ["Daily Kitchen Upgrades", "750W mixer grinders, induction/infrared cooktops & dry irons", "50% – 75% Off", "High durability + doorstep brand warranty"],
+        ],
+        "faqs": [
+            (
+                "Which 15L geyser offers the best value on Amazon India in December 2026?",
+                "4-Star and 5-Star BEE rated 15L storage water heaters from Havells and Crompton regularly drop 45%–60% below MRP on Amazon India and include 5-year inner tank warranties.",
+            ),
+            (
+                "Are electric underblankets safe for daily winter use in India?",
+                "Certified models like Beurer UB 33 feature multi-level temperature settings, automatic overheat protection, and OEKO-TEX certified cotton fabric—making them energy-efficient alternatives to high-wattage room heaters.",
+            ),
+            (
+                "How do I get the lowest checkout price on winter appliances?",
+                "Tap any deal to open the Amazon Shopping App directly, check for any green clip-on coupon checkbox below the price, and pay with an eligible bank card or Amazon Pay ICICI credit card for 5% extra cashback.",
+            ),
+        ],
+    },
+    {
         "slug": "amazon-great-republic-day-sale-2027",
         "short_label": "🇮🇳 Republic Day Sale 2027",
         "badge": "MEGA Q1 SALE • MID-JAN 2027",
@@ -198,7 +280,7 @@ def _render_festival_deal_card(d: Dict[str, Any], idx: int, subtag: str) -> str:
 
     aff = f"https://www.amazon.in/dp/{asin}?tag={PARTNER_TAG}&linkCode=ll1&ascsubtag={subtag}"
     deal_href = f"/deal/{asin}.html"
-    svg_placeholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzFlMjkzYiIgcng9IjE2Ii8+PHRleHQgeD0iMTUwIiB5PSIxNTUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM5NGExYjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjwvc3ZnPg=="
+    svg_placeholder = "/fallback-deal.svg"
     raw_img = str(d.get("image_url") or d.get("image") or "")
     img = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img, quote=True)
     prio = 'fetchpriority="high" decoding="async"' if idx < 3 else 'loading="lazy" decoding="async"'
@@ -452,6 +534,16 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
         {faq_blocks}
       </div>
     </section>
+
+    <section aria-label="Amazon India Direct Deals and Coupons" style="background:linear-gradient(135deg,rgba(22,163,74,0.12),rgba(15,23,42,0.9));border:1px solid rgba(74,222,128,0.35);border-radius:14px;padding:22px;margin-bottom:16px;">
+      <h2 style="font-size:18px;margin:0 0 8px;color:#f8fafc;">🛒 Didn't see your exact item? Unlock Today's Amazon India Deals</h2>
+      <p style="font-size:13.5px;color:#cbd5e1;margin:0 0 14px;">Launch directly into Amazon India's live Lightning Deals, Free Clip Coupons, or Christmas Gift Store in the Amazon Shopping App:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="https://www.amazon.in/gp/goldbox?tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-goldbox-sales" target="_blank" rel="sponsored noopener" style="padding:10px 16px;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;font-size:13.5px;text-decoration:none;">⚡ Amazon Today's Deals ↗</a>
+        <a href="https://www.amazon.in/b?node=15325111031&amp;tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-coupons-sales" target="_blank" rel="sponsored noopener" style="padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid #475569;color:#fbbf24;font-weight:700;font-size:13.5px;text-decoration:none;">🎟️ Clip Free Amazon Coupons ↗</a>
+        <a href="https://www.amazon.in/s?k=christmas+gifts+india&amp;tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-xmas-sales" target="_blank" rel="sponsored noopener" style="padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid #475569;color:#e2e8f0;font-weight:700;font-size:13.5px;text-decoration:none;">🎄 Browse Christmas Gifts on Amazon ↗</a>
+      </div>
+    </section>
   </main>
 
   <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
@@ -459,13 +551,14 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
     <p style="margin-top:8px;">
       <a href="/" style="color:#38bdf8;">Home</a> |
       <a href="/deals.html" style="color:#38bdf8;">All Deals</a> |
-      <a href="/home.html" style="color:#38bdf8;">Home &amp; Kitchen</a> |
-      <a href="/beauty.html" style="color:#38bdf8;">Beauty</a> |
-      <a href="/fashion.html" style="color:#38bdf8;">Fashion</a> |
-      <a href="/under-499.html" style="color:#38bdf8;">Under ₹499</a> |
-      <a href="/sitemap.xml" style="color:#38bdf8;">Sitemap</a>
+      <a href="/compare/best-water-heaters-geysers-india-2026.html" style="color:#38bdf8;">Buyer Comparisons</a> |
+      <a href="/about.html" style="color:#38bdf8;">About</a> |
+      <a href="/editorial-policy.html" style="color:#38bdf8;">Editorial Policy</a> |
+      <a href="/affiliate-disclosure.html" style="color:#38bdf8;">Disclosure</a> |
+      <a href="/contact.html" style="color:#38bdf8;">Contact</a>
     </p>
   </footer>
+  <script src="/affiliate_autopilot.js" defer></script>
 </body>
 </html>
 """

@@ -85,6 +85,7 @@ jobs:
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           GA_MEASUREMENT_ID: ${{ secrets.GA_MEASUREMENT_ID }}
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+          CLARITY_PROJECT_ID: ${{ secrets.CLARITY_PROJECT_ID }}
           LISTEN_FOR_ENGAGEMENT: 'true'
           USE_REMOTE_FEED: "true"
           DEALDASH_FEED_URL: ${{ vars.DEALDASH_FEED_URL || 'https://raw.githubusercontent.com/Prasad-PingFederate/DealDash_ai_Bot/main/data/deals_feed.json' }}
@@ -109,8 +110,8 @@ jobs:
           bash -c '
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add -A data/ deal/ deals/ brand/ guides/ collections/ 2>/dev/null || true
-            git add *.html feed.xml sitemap.xml robots.txt llms.txt og-banner.png *.txt 2>/dev/null || true
+            git add -A data/ deal/ deals/ brand/ guides/ collections/ sales/ compare/ reports/ 2>/dev/null || true
+            git add *.html *.svg feed.xml sitemap.xml robots.txt llms.txt og-banner.png *.txt 2>/dev/null || true
             if ! git diff --staged --quiet; then
               git commit -m "chore(radar): update live deals, programmatic SEO pages and sitemap [skip ci]" || true
               git pull --rebase -X theirs origin main || (git rebase --abort 2>/dev/null || true; git pull --no-rebase -X ours origin main || true)

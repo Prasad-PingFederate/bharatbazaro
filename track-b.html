@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Track B Daily Cashflow Studio — BharatBazaro</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #162033;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.34);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --green: #16a34a;
+      --green-hover: #15803d;
+      --green-text: #4ade80;
+      --amber: #f59e0b;
+      --amber-text: #fbbf24;
+      --danger: #dc2626;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Top Bar Contract: 3 zones, single row */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .brand-wordmark {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-wordmark span { color: var(--amber); }
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .topbar-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms ease;
+    }
+    .topbar-nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }
+    .topbar-cta {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+    .topbar-cta:hover { background: var(--green-hover); }
+    .topbar-cta:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 820px) {
+      .topbar-nav { display: none; }
+      .topbar-inner { padding: 12px 16px; gap: 12px; }
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 20px 16px 64px; }
+    }
+
+    /* Header Intro */
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .page-head h1 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 6px;
+    }
+    .page-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* KPI Strip (Clean hairline grid, no nested cards) */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 960px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; } }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .kpi-value.accent-green { color: var(--green-text); }
+    .kpi-value.accent-amber { color: var(--amber-text); }
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sec-head h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sec-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    /* Routine Checklist + Calculator Split */
+    .routine-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 1024px) { .routine-grid { grid-template-columns: 1fr; } }
+
+    .checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .checklist-table td {
+      padding: 12px 10px;
+      border-top: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .checklist-table tr:first-child td { border-top: none; }
+    .check-toggle {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .task-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .task-done .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .task-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-ghost {
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--text); }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 150ms ease;
+    }
+    .btn-primary:hover { background: var(--green-hover); }
+
+    .btn-amber {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--amber);
+      color: #0f172a;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-amber:hover { background: #d97706; color: #fff; }
+
+    /* Calculator */
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .calc-row:last-of-type { border-bottom: none; }
+    .calc-range {
+      width: 100%;
+      margin: 10px 0 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    /* Main Workspace: Queue + Studio */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) { .workspace-grid { grid-template-columns: 1fr; } }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .seg-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .input-field, .select-field {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+    .input-field { flex: 1; min-width: 180px; }
+
+    /* Data Table */
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 620px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+    .deal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .deal-table th {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      color: var(--text-muted);
+      text-align: left;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .deal-table th.right, .deal-table td.right { text-align: right; }
+    .deal-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .deal-table tbody tr {
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .deal-table tbody tr:hover { background: rgba(148, 163, 184, 0.08); }
+    .deal-table tbody tr.selected { background: rgba(22, 163, 74, 0.14); }
+    .item-name {
+      font-weight: 600;
+      color: var(--text);
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .item-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Studio Preview */
+    .canvas-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    #studioCanvas {
+      max-width: 100%;
+      max-height: 460px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+    }
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .status-line {
+      font-size: 0.8rem;
+      color: var(--amber-text);
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* Copy Pack Area */
+    .copy-box {
+      width: 100%;
+      min-height: 240px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      padding: 14px;
+      resize: vertical;
+      margin: 12px 0;
+    }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      border: 1px solid var(--green);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .site-foot {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .site-foot a { color: var(--text-secondary); text-decoration: none; }
+    .site-foot a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/track-b.html" class="brand-wordmark">Bharat<span>Bazaro</span> Track B</a>
+      <nav class="topbar-nav" aria-label="Studio Sections">
+        <a href="#dailyRoutine">Daily Routine</a>
+        <a href="#highTicketQueue">High-Ticket Queue</a>
+        <a href="#reelPinStudio">Reel &amp; Pin Maker</a>
+        <a href="#copyPacks">Copy Packs</a>
+        <a href="/promote.html">Promote Desk</a>
+      </nav>
+      <button type="button" id="copyTopBundleBtn" class="topbar-cta">Copy 5-Deal Broadcast</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Track B Daily Cashflow &amp; Social Distribution Studio</h1>
+        <p class="page-meta" id="packMetaLine">Loading live high-commission Amazon India inventory…</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/" class="btn-ghost" style="text-decoration:none;">Open Live Storefront</a>
+        <a href="/sales/christmas-secret-santa-gifts-india-2026.html" class="btn-ghost" style="text-decoration:none;">Christmas Gift Hub</a>
+      </div>
+    </div>
+
+    <!-- Real Commission Metrics Strip -->
+    <section class="kpi-strip" aria-label="Daily Cashflow Targets">
+      <div class="kpi-box">
+        <div class="kpi-label">Daily Posts Completed</div>
+        <div class="kpi-value mono accent-amber" id="kpiPostsDone">0 / 5</div>
+        <div class="kpi-sub" id="kpiDateLabel">Today's checklist</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">High-Ticket Picks Ready (₹1,000+)</div>
+        <div class="kpi-value mono" id="kpiHighTicketCount">0</div>
+        <div class="kpi-sub">6%–9% Amazon India categories</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Selected Item Est. Commission</div>
+        <div class="kpi-value mono accent-green" id="kpiSelectedComm">₹0 / order</div>
+        <div class="kpi-sub" id="kpiSelectedRate">Select any deal below</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Est. Monthly Income at Target</div>
+        <div class="kpi-value mono accent-green" id="kpiMonthlyEst">₹0 / mo</div>
+        <div class="kpi-sub" id="kpiCalcHint">Based on 5% Amazon conversion</div>
+      </div>
+    </section>
+
+    <!-- Row 1: Daily 5-Post Routine + Honest Commission Calculator -->
+    <section id="dailyRoutine" class="routine-grid">
+      <div class="panel" style="margin-bottom:0;">
+        <div class="sec-head">
+          <div>
+            <h2>01. Daily 15-Minute Posting Routine (5 High-ROI Posts)</h2>
+            <p class="sec-sub">Complete all 5 slots daily before Christmas while Google finishes indexing your comparison pages.</p>
+          </div>
+          <button type="button" id="resetTodayBtn" class="btn-ghost">Reset Today</button>
+        </div>
+        <table class="checklist-table">
+          <tbody id="routineList"></tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <div class="sec-head">
+          <div>
+            <h2>02. Commission &amp; Loan Payoff Math</h2>
+            <p class="sec-sub">Why ₹1,000+ Home, Kitchen &amp; Fashion items earn 8x more than ₹300 electronics.</p>
+          </div>
+        </div>
+        <label for="clicksSlider" style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-secondary);">
+          <span>Daily Outbound Clicks Target</span>
+          <strong class="mono" id="clicksTargetVal">300 clicks/day</strong>
+        </label>
+        <input type="range" id="clicksSlider" class="calc-range" min="50" max="1500" step="50" value="300">
+
+        <div class="calc-row">
+          <span style="color:var(--text-muted);">Estimated Orders / Day (5% Amazon CVR)</span>
+          <strong class="mono" id="calcOrdersDay">15 orders</strong>
+        </div>
+        <div class="calc-row">
+          <span style="color:var(--text-muted);">Avg Commission / Order (Selected Pick)</span>
+          <strong class="mono" id="calcAvgComm">₹180</strong>
+        </div>
+        <div class="calc-row">
+          <span style="color:var(--text-muted);">Estimated Daily Commission</span>
+          <strong class="mono" style="color:var(--green-text);" id="calcDailyInr">₹2,700 / day</strong>
+        </div>
+        <div class="calc-row">
+          <span style="color:var(--text-muted);">Estimated 30-Day Commission</span>
+          <strong class="mono" style="color:var(--amber-text);" id="calcMonthlyInr">₹81,000 / mo</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: High-Commission Queue + Reel/Pin Canvas Studio -->
+    <section class="workspace-grid">
+      <!-- Left: Queue -->
+      <div id="highTicketQueue" class="panel" style="margin-bottom:0;">
+        <div class="sec-head">
+          <div>
+            <h2>03. High-Commission Deals &amp; Comparison Hubs</h2>
+            <p class="sec-sub">Click any row to load its 9:16 Reel Video, Pinterest Pin &amp; scripts.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" role="tablist" aria-label="Inventory Filter">
+            <button type="button" class="seg-btn active" data-filter="high">High-Ticket ₹1,000+</button>
+            <button type="button" class="seg-btn" data-filter="compare">Comparison Hubs (10)</button>
+            <button type="button" class="seg-btn" data-filter="seasonal">Christmas &amp; Winter</button>
+            <button type="button" class="seg-btn" data-filter="all">All Live Deals</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="queueSearch" class="input-field" placeholder="Filter by brand, geyser, kettle, sneaker, gift…">
+          <select id="queueSort" class="select-field" aria-label="Sort items">
+            <option value="comm">Sort: Est. ₹ Commission</option>
+            <option value="disc">Sort: Highest % Off</option>
+            <option value="price">Sort: Highest Price</option>
+          </select>
+        </div>
+
+        <div class="table-scroll">
+          <table class="deal-table">
+            <thead>
+              <tr>
+                <th>Item &amp; Category</th>
+                <th class="right">Price</th>
+                <th class="right">Drop</th>
+                <th class="right">Est. ₹/Order</th>
+              </tr>
+            </thead>
+            <tbody id="queueBody">
+              <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:28px;">Loading live inventory…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Studio + Copy Packs -->
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div id="reelPinStudio" class="panel" style="margin-bottom:0;">
+          <div class="sec-head">
+            <div>
+              <h2>04. 9:16 Reel Video &amp; Pinterest Pin Maker</h2>
+              <p class="sec-sub" id="selectedBanner">Select an item on the left to generate assets.</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Canvas Format">
+              <button type="button" class="seg-btn active" data-format="reel">9:16 Reel / Short</button>
+              <button type="button" class="seg-btn" data-format="pin">2:3 Pinterest Pin</button>
+              <button type="button" class="seg-btn" data-format="card">1:1 Deal Card</button>
+            </div>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:6px;">
+            <input type="text" id="customHookInput" class="input-field" placeholder="Optional custom hook headline (e.g., STOP PAYING FULL MRP!)">
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="studioCanvas" width="1080" height="1920"></canvas>
+            <div class="export-bar">
+              <button type="button" id="previewReelBtn" class="btn-ghost">Preview 10s Animation</button>
+              <button type="button" id="recordVideoBtn" class="btn-amber">Download 10s Reel Video (.webm)</button>
+              <button type="button" id="downloadPngBtn" class="btn-primary">Download High-Res PNG</button>
+            </div>
+            <div class="status-line" id="exportStatus" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div id="copyPacks" class="panel" style="margin-bottom:0;">
+          <div class="sec-head">
+            <div>
+              <h2>05. Ready-to-Post Scripts &amp; Direct Links</h2>
+              <p class="sec-sub">Direct Amazon Shopping App links (tag: <span class="mono">dammaiprasad-21</span>) &amp; comparison URLs.</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Copy Channel">
+              <button type="button" class="seg-btn active" data-channel="reel">Reels / Shorts</button>
+              <button type="button" class="seg-btn" data-channel="pin">Pinterest</button>
+              <button type="button" class="seg-btn" data-channel="broadcast">Telegram / WA</button>
+              <button type="button" class="seg-btn" data-channel="community">Reddit / Quora</button>
+            </div>
+          </div>
+
+          <div class="toolbar" id="langRow" style="margin-bottom:0;">
+            <span style="font-size:0.8rem;color:var(--text-muted);">Voiceover Language:</span>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" data-lang="hinglish">Hinglish (Higher India CTR)</button>
+              <button type="button" class="seg-btn" data-lang="english">English</button>
+            </div>
+          </div>
+
+          <textarea id="copyOutput" class="copy-box" aria-label="Generated social media copy"></textarea>
+
+          <div class="share-actions">
+            <button type="button" id="copyScriptBtn" class="btn-primary">Copy Text</button>
+            <a id="waShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="text-decoration:none;">Share on WhatsApp</a>
+            <a id="tgShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="text-decoration:none;">Share on Telegram</a>
+            <a id="pinShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="text-decoration:none;">Create Pinterest Pin</a>
+            <a id="amzDirectBtn" href="#" target="_blank" rel="sponsored noopener" class="btn-ghost" style="text-decoration:none;">Test Amazon App Link</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span>BharatBazaro Track B Operator Studio · Affiliate Tag: <strong class="mono">dammaiprasad-21</strong></span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="/promote.html">Full Promote Desk</a>
+        <a href="/data/track_b_pack.json" target="_blank">Daily Track B JSON</a>
+        <a href="/">Live Homepage</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/track_b_studio.js" defer></script>
+</body>
+</html>

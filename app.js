@@ -245,6 +245,16 @@
     setupExitIntentListeners();
   }
 
+  // Expose read-only deal lookups for Shopper Visual Commerce Studio
+  window.__bbGetDealByAsin = function (asin) {
+    if (!asin) return null;
+    const norm = String(asin).trim().toUpperCase();
+    return (state.allDeals || []).find(d => d && String(d.asin || '').toUpperCase() === norm) || null;
+  };
+  window.__bbGetAllDeals = function () {
+    return state.allDeals || [];
+  };
+
   function initViewMode() {
     setViewMode(state.viewMode || 'grid');
   }
@@ -1447,6 +1457,121 @@
     }
   }
 
+  function hydrateStudioHeroAndCategories(dealsPool) {
+    const valid = (dealsPool || []).filter(d => {
+      if (!d || d.expired || d.price_spiked) return false;
+      const eff = Number(d.effective_price || d.list_price) || 0;
+      if (eff <= 0 || isPlaceholderTitle(d.title)) return false;
+      if (!d.image_url || String(d.image_url).includes('/images/P/')) return false;
+      return true;
+    });
+    if (!valid.length) return;
+
+    // 1. Update live Hero Featured Deal Card with #1 highest-value verified drop
+    const heroCard = document.getElementById('heroFeaturedDealCard');
+    if (heroCard) {
+      const ranked = [...valid].sort((a, b) => {
+        const scoreA = computeDynamicDealScore(a) + (a.brand_tier === 'tier1' ? 8 : 0);
+        const scoreB = computeDynamicDealScore(b) + (b.brand_tier === 'tier1' ? 8 : 0);
+        return scoreB - scoreA;
+      });
+      const best = ranked[0];
+      if (best) {
+        const effPrice = Number(best.effective_price || best.list_price) || 0;
+        const mrpVerified = best.mrp_verified !== false && best.mrp && best.mrp > effPrice;
+        const mrp = mrpVerified ? Number(best.mrp) : 0;
+        const disc = mrp > effPrice ? Math.round(best.effective_discount_pct || best.discount_pct || ((mrp - effPrice) / mrp) * 100) : 0;
+        const savings = mrp > effPrice ? Math.max(0, mrp - effPrice) : 0;
+        const cardNet = Math.round(effPrice * 0.95);
+        const affUrl = getAffiliateUrlWithSubtag(best, 'bb-hero-loot');
+
+        heroCard.setAttribute('data-asin', best.asin);
+        const imgLink = document.getElementById('heroDealImgLink');
+        const imgEl = document.getElementById('heroDealImg');
+        const brandEl = document.getElementById('heroDealBrand');
+        const titleEl = document.getElementById('heroDealTitle');
+        const priceEl = document.getElementById('heroDealPrice');
+        const mrpEl = document.getElementById('heroDealMrp');
+        const discEl = document.getElementById('heroDealDisc');
+        const savEl = document.getElementById('heroDealSavings');
+        const buyBtn = document.getElementById('heroDealBuyBtn');
+        const chartBtn = document.getElementById('heroDealChartBtn');
+
+        if (imgLink) imgLink.href = affUrl;
+        if (imgEl) {
+          imgEl.src = best.image_url;
+          imgEl.alt = best.title || 'Featured Amazon India Deal';
+          imgEl.onerror = function () { this.onerror = null; this.src = SVG_FALLBACK_DATA_URI; };
+        }
+        if (brandEl) {
+          const parts = [best.brand || 'Amazon India', best.category || 'Verified Drop'].filter(Boolean);
+          brandEl.textContent = parts.join(' · ');
+        }
+        if (titleEl) {
+          titleEl.textContent = String(best.title || '').split('|')[0].trim().slice(0, 96);
+          titleEl.href = affUrl;
+        }
+        if (priceEl) priceEl.textContent = `₹${formatNumber(effPrice)}`;
+        if (mrpEl) {
+          mrpEl.textContent = mrp > effPrice ? `₹${formatNumber(mrp)}` : '';
+          mrpEl.style.display = mrp > effPrice ? '' : 'none';
+        }
+        if (discEl) {
+          discEl.textContent = disc > 0 ? `${disc}% OFF` : 'VERIFIED LOW';
+        }
+        if (savEl) {
+          savEl.textContent = savings > 0
+            ? `Save ₹${formatNumber(savings)} · ₹${formatNumber(cardNet)} net w/ Amazon Pay ICICI`
+            : `₹${formatNumber(cardNet)} net w/ Amazon Pay ICICI 5% cashback`;
+        }
+        if (buyBtn) buyBtn.href = affUrl;
+        if (chartBtn) chartBtn.setAttribute('data-asin', best.asin);
+        const roomBtn = document.getElementById('heroDealRoomBtn');
+        if (roomBtn) roomBtn.setAttribute('data-asin', best.asin);
+      }
+    }
+
+    // 2. Update Curated Category Showcase metadata (live deal counts & top discount)
+    const catConfigs = [
+      { id: 'catMetaHome', category: 'Home & Kitchen', fallback: 'Appliances & Cookware' },
+      { id: 'catMetaElec', category: 'Electronics & Audio', fallback: 'Audio & Tech' },
+      { id: 'catMetaBeauty', category: 'Personal Care & Grocery', fallback: 'Beauty & Daily Steals' },
+    ];
+    catConfigs.forEach(({ id, category, fallback }) => {
+      const metaEl = document.getElementById(id);
+      if (!metaEl) return;
+      const matches = valid.filter(d => dealMatchesCategory(d, category));
+      if (matches.length > 0) {
+        const topDisc = Math.max(...matches.map(d => Number(d.effective_discount_pct || d.discount_pct || 0)));
+        metaEl.textContent = topDisc > 0
+          ? `${matches.length} live drops · Up to ${Math.round(topDisc)}% off`
+          : `${matches.length} verified drops live`;
+      } else {
+        metaEl.textContent = `${fallback} · Verified on Amazon`;
+      }
+    });
+
+    // Bind 1-click category jump cards once
+    const showcase = document.getElementById('editorialCategoryShowcase');
+    if (showcase && !showcase.dataset.bound) {
+      showcase.dataset.bound = '1';
+      showcase.querySelectorAll('[data-jump-category]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetCat = btn.getAttribute('data-jump-category') || 'all';
+          state.filters.category = targetCat;
+          if (el.catPills) {
+            el.catPills.forEach(p => {
+              p.classList.toggle('active', p.getAttribute('data-category') === targetCat);
+            });
+          }
+          renderDeals();
+          const grid = document.getElementById('dealsGrid') || document.getElementById('top3SpotlightStrip');
+          if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+  }
+
   function renderDeals() {
     updateCategoryPillsVisibility();
     if (!el.dealsGrid) return;
@@ -1455,6 +1580,7 @@
     const hasSearch = searchQuery.length >= 2;
 
     renderInstantSearchPanel(searchQuery, allFiltered);
+    hydrateStudioHeroAndCategories(state.allDeals);
     renderTop3Spotlight(state.allDeals);
 
     // Deduplicate ASINs shown in Top 3 Must-Buy Picks so they never repeat in the main grid
@@ -1542,6 +1668,9 @@
     }
 
     updateWatchlistBanner();
+    if (window.BBShopperStudio && typeof window.BBShopperStudio.syncButtons === 'function') {
+      window.BBShopperStudio.syncButtons();
+    }
   }
 
   function isStrictAllTimeLow(d) {
@@ -1818,8 +1947,21 @@
           <button type="button" class="${alertBtnClass}" data-asin="${escapeHtml(d.asin)}" title="Set Target-Price Drop Alert">
             <span>${escapeHtml(alertBtnLabel)}</span>
           </button>
-          <button type="button" class="btn-chart-deal btn-open-modal" data-asin="${escapeHtml(d.asin)}" title="View Price History & Keepa Chart">
+          <button type="button" class="btn-chart-deal btn-open-modal" data-asin="${escapeHtml(d.asin)}" title="View 90-Day Price History Chart">
             <span>📈 Chart</span>
+          </button>
+        </div>
+        <div class="card-studio-row">
+          <button type="button" class="card-studio-btn btn-open-studio" data-asin="${escapeHtml(d.asin)}" data-studio-mode="room" title="Preview this product in a room or your own photo">
+            Preview in Room
+          </button>
+          <span class="card-studio-sep" aria-hidden="true">·</span>
+          <button type="button" class="card-studio-btn btn-open-studio" data-asin="${escapeHtml(d.asin)}" data-studio-mode="card" title="Generate a branded 1:1 deal card image for WhatsApp or Instagram">
+            Share Card
+          </button>
+          <span class="card-studio-sep" aria-hidden="true">·</span>
+          <button type="button" class="card-studio-btn btn-toggle-compare" data-asin="${escapeHtml(d.asin)}" title="Compare side-by-side with another deal">
+            + Compare
           </button>
         </div>
       </article>

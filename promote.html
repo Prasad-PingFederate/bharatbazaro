@@ -7,7 +7,11 @@
   <title>Broadcast &amp; Revenue Desk — BharatBazaro</title>
   <meta name="description" content="BharatBazaro operator broadcast desk for Amazon India deals, 1-tap WhatsApp & Telegram sharing, and admin-only earnings progress.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="/decision_models/decision.js"></script>
+  <script src="/poster_studio.js"></script>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -603,6 +607,111 @@
       font-size: 0.81rem;
     }
     .seo-row-item:last-child { border-bottom: 0; }
+
+    /* 1-Click Layered Deal Poster & Editable SVG Studio */
+    .ps-box {
+      background: #171512;
+      border: 1px solid #3a342c;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 0 0 20px;
+    }
+    .ps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 14px;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .ps-grid { grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr); }
+    }
+    .ps-preview-stage {
+      background: #0e0d0b;
+      border: 1px solid #2b2620;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    #posterStudioCanvas {
+      width: 100%;
+      max-width: 400px;
+      max-height: 460px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #2b2620;
+      display: block;
+    }
+    .ps-controls {
+      display: grid;
+      gap: 12px;
+    }
+    .ps-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ps-seg-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid #3a342c;
+      background: #0e0d0b;
+      color: #a39888;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ps-seg-btn.active {
+      background: #059669;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .ps-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .ps-fields-grid label {
+      font-size: 0.78rem;
+    }
+    .ps-fields-grid input,
+    .ps-fields-grid select {
+      min-height: 38px;
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+    .ps-color-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 4px 10px;
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid #3a342c;
+      background: #0e0d0b;
+    }
+    .ps-color-wrap input[type="color"] {
+      width: 32px;
+      height: 26px;
+      min-height: auto;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .ps-layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -617,6 +726,7 @@
         </p>
         <div class="nav-links">
           <a href="/" class="nav-btn">← Live Storefront</a>
+          <a href="/track-b.html" class="nav-btn" style="border-color:#16a34a;color:#4ade80;font-weight:700;">🎬 Track B Cashflow &amp; Reels Studio →</a>
           <a href="/db-explorer" class="nav-btn">🗄️ SQLite &amp; Click Telemetry</a>
         </div>
       </div>
@@ -1067,6 +1177,101 @@
       </div>
     </section>
 
+    <!-- 1-Click Layered Deal Poster & Editable SVG Studio (Zero-API-Cost Brand Creative Generator) -->
+    <section class="ps-box" id="dealPosterStudioSection" aria-label="1-Click Deal Poster Studio">
+      <div class="pack-header">
+        <div>
+          <span class="kicker" style="color:#34d399;">Layered Creative Studio · Zero API Cost</span>
+          <h2 style="margin-top:2px;">1-Click Deal Poster &amp; Editable SVG Generator</h2>
+          <p class="note" style="font-size:0.83rem;">
+            Auto-builds branded <strong>WhatsApp, Telegram, Instagram Story &amp; X</strong> posters from your selected deal with live editable text layers, Hindi/English toggle, custom hex accent locking, transparent cutout upload, and vector SVG export.
+          </p>
+        </div>
+        <div class="ps-btn-row">
+          <button type="button" class="post-green" id="psDownloadPngBtn" style="min-height:38px;font-size:0.84rem;">Download HD PNG</button>
+          <button type="button" class="post" id="psDownloadSvgBtn" style="min-height:38px;font-size:0.84rem;">Download Editable SVG</button>
+        </div>
+      </div>
+
+      <div class="ps-grid">
+        <div class="ps-preview-stage">
+          <canvas id="posterStudioCanvas" width="1080" height="1080" aria-label="Live Deal Poster Preview"></canvas>
+          <div class="ps-btn-row" style="justify-content:center;">
+            <label class="nav-btn" style="cursor:pointer;padding:6px 12px;font-size:0.78rem;margin:0;">
+              Upload Transparent PNG Cutout
+              <input type="file" id="psCutoutUpload" accept="image/png,image/webp,image/jpeg" style="display:none;">
+            </label>
+            <button type="button" class="btn-mini ghost" id="psResetCutoutBtn" style="display:none;">Reset to Amazon Photo</button>
+          </div>
+          <p id="psStatusMsg" class="note" style="font-size:0.79rem;margin:0;display:none;text-align:center;"></p>
+        </div>
+
+        <div class="ps-controls">
+          <div>
+            <label style="margin-bottom:6px;">Export Format</label>
+            <div class="ps-btn-row">
+              <button type="button" class="ps-seg-btn active" data-ps-format="square">1:1 WhatsApp / Telegram</button>
+              <button type="button" class="ps-seg-btn" data-ps-format="story">9:16 IG / WA Status</button>
+              <button type="button" class="ps-seg-btn" data-ps-format="banner">16:9 X / OG Banner</button>
+            </div>
+          </div>
+
+          <div class="ps-fields-grid">
+            <div>
+              <label style="margin-bottom:6px;">Poster Language</label>
+              <div class="ps-btn-row">
+                <button type="button" class="ps-seg-btn active" data-ps-lang="en">English</button>
+                <button type="button" class="ps-seg-btn" data-ps-lang="hi">Hindi / Hinglish</button>
+              </div>
+            </div>
+            <label>Brand Theme Preset
+              <select id="psThemeSelect">
+                <option value="emerald">BharatBazaro Night Emerald</option>
+                <option value="festive">Festive Gold &amp; Crimson</option>
+                <option value="light">Porcelain Studio Light</option>
+              </select>
+            </label>
+            <label>Exact Brand Accent Hex
+              <div class="ps-color-wrap">
+                <input type="color" id="psAccentHexInput" value="#10b981" aria-label="Brand accent hex color">
+                <code id="psAccentHexLabel" style="font-size:0.8rem;color:#f4efe6;">#10B981</code>
+              </div>
+            </label>
+          </div>
+
+          <div class="ps-fields-grid">
+            <label>Top Badge Layer
+              <input type="text" id="psBadgeInput" maxlength="40" placeholder="VERIFIED PRICE DROP">
+            </label>
+            <label>Deal Price Layer
+              <input type="text" id="psPriceInput" maxlength="20" placeholder="₹999">
+            </label>
+            <label>MRP Layer (Strikethrough)
+              <input type="text" id="psMrpInput" maxlength="20" placeholder="₹2,499">
+            </label>
+          </div>
+
+          <label style="font-size:0.78rem;">Headline Layer (Live Editable)
+            <input type="text" id="psHeadlineInput" maxlength="120" style="min-height:38px;font-size:0.84rem;margin-top:4px;">
+          </label>
+
+          <label style="font-size:0.78rem;">Bottom CTA Layer
+            <input type="text" id="psCtaInput" maxlength="70" style="min-height:38px;font-size:0.84rem;margin-top:4px;">
+          </label>
+
+          <div>
+            <label style="margin-bottom:6px;font-size:0.78rem;">Toggle Layers</label>
+            <div class="ps-layer-toggles">
+              <label class="blast-check-pill"><input type="checkbox" id="psLayerGlow" checked> Ambient Glow</label>
+              <label class="blast-check-pill"><input type="checkbox" id="psLayerBadge" checked> % OFF Sticker</label>
+              <label class="blast-check-pill"><input type="checkbox" id="psLayerCardOffer" checked> Amazon Pay 5% Note</label>
+              <label class="blast-check-pill"><input type="checkbox" id="psLayerWatermark" checked> bharatbazaro.com Footer</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div id="doors"></div>
 
     <section class="card">
@@ -1158,7 +1363,7 @@
     function shortLink(d, ch) {
       const sub = ch || "bb-promote";
       const tag = getActiveAffiliateTag(d);
-      return "https://bharatbazaro.com/a/" + d.asin + "?subtag=" + encodeURIComponent(sub) + "&tag=" + encodeURIComponent(tag);
+      return "https://www.amazon.in/dp/" + encodeURIComponent(d.asin) + "?tag=" + encodeURIComponent(tag) + "&linkCode=ll1&ascsubtag=" + encodeURIComponent(sub);
     }
 
     function getPromoteLink(d, ch, net) {
@@ -1167,15 +1372,15 @@
       const sub = ch || "bb-promote";
       const tag = getActiveAffiliateTag(d);
       if (net === "Reddit") {
-        return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}?utm_source=reddit&utm_medium=${encodeURIComponent(sub)}`;
+        return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}.html?utm_source=reddit&utm_medium=${encodeURIComponent(sub)}`;
       }
       if (net === "Facebook") {
-        return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}?utm_source=facebook&utm_medium=${encodeURIComponent(sub)}`;
+        return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}.html?utm_source=facebook&utm_medium=${encodeURIComponent(sub)}`;
       }
-      if (useDirect && net === "WhatsApp") {
-        return `https://www.amazon.in/dp/${d.asin}?tag=${encodeURIComponent(tag)}&linkCode=ll1&ascsubtag=${encodeURIComponent(sub)}`;
+      if (useDirect) {
+        return `https://www.amazon.in/dp/${encodeURIComponent(d.asin)}?tag=${encodeURIComponent(tag)}&linkCode=ll1&ascsubtag=${encodeURIComponent(sub)}`;
       }
-      return shortLink(d, sub);
+      return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}.html?utm_source=${encodeURIComponent((net || "social").toLowerCase())}&utm_medium=${encodeURIComponent(sub)}`;
     }
 
     function buildTrendingHashtags(d, net) {
@@ -2627,6 +2832,9 @@
       }
       if (capPre) {
         capPre.textContent = buildAllCaptionsBundle(deal, ["WhatsApp", "X", "Facebook", "Instagram"]);
+      }
+      if (window.BBPosterStudio && typeof window.BBPosterStudio.setDeal === "function") {
+        window.BBPosterStudio.setDeal(deal);
       }
     }
 

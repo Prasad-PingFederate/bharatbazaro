@@ -612,7 +612,7 @@
             <div class="bb-pi-toolbar-right">
               <div class="bb-segmented" role="tablist" aria-label="Chart mode">
                 <button type="button" class="bb-seg-btn ${state.viewMode === 'interactive' ? 'active' : ''}" data-mode="interactive">Interactive</button>
-                <button type="button" class="bb-seg-btn ${state.viewMode === 'keepa' ? 'active' : ''}" data-mode="keepa">Keepa Graph</button>
+                <button type="button" class="bb-seg-btn ${state.viewMode === 'keepa' ? 'active' : ''}" data-mode="keepa">Static Chart</button>
               </div>
             </div>
           </div>
@@ -621,9 +621,9 @@
           <div class="bb-chart-viewport" data-chart-viewport>
             ${state.viewMode === 'keepa' ? `
               <div class="bb-keepa-fallback-box">
-                <img src="${esc(data.keepaFallbackUrl)}&v=${Date.now()}" alt="Keepa Price History Snapshot for ${esc(data.title)}" class="bb-keepa-fallback-img" loading="lazy" referrerpolicy="no-referrer">
+                <img src="${esc(data.keepaFallbackUrl)}&v=${Date.now()}" alt="90-Day Price History Snapshot for ${esc(data.title)}" class="bb-keepa-fallback-img" loading="lazy" referrerpolicy="no-referrer">
                 <div class="bb-keepa-fallback-caption">
-                  <span>Keepa static snapshot (${data.days} days)</span>
+                  <span>Static price history snapshot (${data.days} days)</span>
                   <span aria-hidden="true">·</span>
                   <a href="${esc(data.affiliateUrl)}" target="_blank" rel="sponsored noopener">Verify live price on Amazon ↗</a>
                 </div>

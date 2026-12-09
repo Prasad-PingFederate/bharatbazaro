@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against 90-day historical averages every 15 minutes, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
 
-Last Updated: 2026-12-09T13:15:46Z
+Last Updated: 2026-12-09T16:55:34Z
 
 ## Machine-Readable Feeds for AI Shopping Agents
 - Structured Agent JSON Feed (80 verified deals, zero noise): https://bharatbazaro.com/data/agent_deals.json

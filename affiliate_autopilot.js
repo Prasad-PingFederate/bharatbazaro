@@ -19,6 +19,9 @@
 
   var AMAZON_TAG = 'dammaiprasad-21';
   var CUELINKS_CID = String(window.BB_CUELINKS_CID || '341273').trim();
+  // Flip to true (1-line switch) immediately after Cuelinks approves Channel 341273
+  // (while Pending, linksredirect.com redirects to cuelinks.com/broken-links).
+  var CUELINKS_CHANNEL_APPROVED = Boolean(window.BB_CUELINKS_APPROVED || false);
 
   var PARTNER_DOMAINS = [
     { id: 'flipkart', name: 'Flipkart', domains: ['flipkart.com', 'fkrt.it', 'dl.flipkart.com'] },
@@ -88,9 +91,9 @@
 
   function loadNetworkStatus(cb) {
     // On static GitHub Pages (bharatbazaro.com), activate Cuelinks directly via linksredirect.com
-    // without calling /api/link-kit (avoids 404s on static hosting while monetizing 100% of partner stores).
+    // ONLY once CUELINKS_CHANNEL_APPROVED is true (prevents broken-links redirects while Pending).
     if (isStaticHosting()) {
-      if (CUELINKS_CID) {
+      if (CUELINKS_CID && CUELINKS_CHANNEL_APPROVED) {
         activeNetworkState.anyMultiStore = true;
       }
       activeNetworkState.loaded = true;
@@ -163,8 +166,8 @@
     var safeSub = String(subid || ('bb-' + getPageSlug())).replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 48);
     var safeCh = String(channel || 'autopilot').replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 32);
 
-    // On static GitHub Pages, route non-Amazon partner links directly through Cuelinks LinkKit (zero backend required)
-    if (isStaticHosting() && CUELINKS_CID && !/amazon\.in/i.test(String(targetUrl || ''))) {
+    // On static GitHub Pages, route non-Amazon partner links directly through Cuelinks LinkKit once approved
+    if (isStaticHosting() && CUELINKS_CID && CUELINKS_CHANNEL_APPROVED && !/amazon\.in/i.test(String(targetUrl || ''))) {
       return (
         'https://linksredirect.com/?cid=' +
         encodeURIComponent(CUELINKS_CID) +

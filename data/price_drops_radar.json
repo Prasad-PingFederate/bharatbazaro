@@ -1,24 +1,7 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-09T19:22:35.440570+00:00",
+  "updated_at": "2026-12-10T08:33:17.793371+00:00",
   "tracked_asins": 190,
-  "drops_detected": 1,
-  "drops": [
-    {
-      "asin": "B07HK7N4YR",
-      "title": "Amazon Brand - Solimo Plastic Kitchen Storage Container Set, 1 Litre, 3-Pieces, Transparen",
-      "category": "home",
-      "current_price": 128,
-      "previous_price": 151,
-      "tracked_median": 151,
-      "tracked_min": 128,
-      "mrp": 795,
-      "drop_vs_tracked_pct": 15,
-      "discount_pct": 84,
-      "is_all_time_low": true,
-      "tracked_days": 8,
-      "affiliate_url": "https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-09T19:22:35.440524+00:00"
-    }
-  ]
+  "drops_detected": 0,
+  "drops": []
 }

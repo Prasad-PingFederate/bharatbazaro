@@ -1,8 +1,8 @@
-# Daily Viral Social Media Promo Pack — 09 Dec 2026
+# Daily Viral Social Media Promo Pack — 10 Dec 2026
 
 ## 1. 📲 WhatsApp & Telegram Channel Broadcast
 ```text
-🚨 *TOP AMAZON INDIA LOOT DEALS (09 Dec 2026)* 🚨
+🚨 *TOP AMAZON INDIA LOOT DEALS (10 Dec 2026)* 🚨
 ⚡ *Verified Price Drops & Hidden Coupons by BharatBazaro Radar*
 
 1️⃣ *Hikvision Car Dash Camera K5|2K Dual Channel|3 Inch Touch Sc*
@@ -37,7 +37,7 @@
 
 ## 2. 🐦 X (Twitter) Deals Thread
 ```text
-⚡ 5 VERIFIED AMAZON INDIA PRICE DROPS TODAY (09 Dec 2026)
+⚡ 5 VERIFIED AMAZON INDIA PRICE DROPS TODAY (10 Dec 2026)
 
 Checked against 90-day price history (zero fake MRP hikes).
 
@@ -62,7 +62,7 @@ Explore all verified drops: https://bharatbazaro.com
 
 ## 3. 🤖 Reddit / DesiDime Markdown Post (/r/dealsindia, /r/IndianShoppingDeals)
 ```markdown
-### [Verified Deals] Top Amazon India Price Drops & Hidden Coupons for 09 Dec 2026
+### [Verified Deals] Top Amazon India Price Drops & Hidden Coupons for 10 Dec 2026
 
 Curated list of verified price drops on Amazon India today, cross-checked against 90-day price history:
 

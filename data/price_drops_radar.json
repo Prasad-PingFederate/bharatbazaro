@@ -1,7 +1,24 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-11T20:05:14.035366+00:00",
+  "updated_at": "2026-12-12T09:22:50.061371+00:00",
   "tracked_asins": 190,
-  "drops_detected": 0,
-  "drops": []
+  "drops_detected": 1,
+  "drops": [
+    {
+      "asin": "B0CFFBZ23F",
+      "title": "Lifelong Protein Shaker|100% Leakproof Stylish Protein Shaker Bottle|Sipper Bottle|Gym Bot",
+      "category": "home",
+      "current_price": 125,
+      "previous_price": 154,
+      "tracked_median": 154,
+      "tracked_min": 89,
+      "mrp": 811,
+      "drop_vs_tracked_pct": 19,
+      "discount_pct": 85,
+      "is_all_time_low": false,
+      "tracked_days": 12,
+      "affiliate_url": "https://www.amazon.in/dp/B0CFFBZ23F?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-12T09:22:50.061250+00:00"
+    }
+  ]
 }

@@ -1,24 +1,7 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-15T23:47:39.857050+00:00",
+  "updated_at": "2026-12-16T07:59:09.282933+00:00",
   "tracked_asins": 190,
-  "drops_detected": 1,
-  "drops": [
-    {
-      "asin": "B0G5Y7WSF4",
-      "title": "Dell Pro 20 Monitor - E2026H",
-      "category": "electronics",
-      "current_price": 3999,
-      "previous_price": 5104,
-      "tracked_median": 5104,
-      "tracked_min": 3999,
-      "mrp": 28249,
-      "drop_vs_tracked_pct": 22,
-      "discount_pct": 86,
-      "is_all_time_low": true,
-      "tracked_days": 12,
-      "affiliate_url": "https://www.amazon.in/dp/B0G5Y7WSF4?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-15T23:47:39.856985+00:00"
-    }
-  ]
+  "drops_detected": 0,
+  "drops": []
 }

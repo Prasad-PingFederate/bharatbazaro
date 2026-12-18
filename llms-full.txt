@@ -1,5 +1,5 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-18T08:24:42Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-18T11:59:24Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
@@ -40,7 +40,7 @@ Updated: 2026-12-18T08:24:42Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Product | Brand | Price | MRP | Discount | 90D Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Beardo Fire & Smoke Edition Perfume Combo for Men- Whiskey Smoke  | Beardo | ₹167 | ₹759 | 78% | ₹167 | ₹159 | Buy Now (90D Low) | [Inspect](https://bharatbazaro.com/deal/B0FLK6RVHS.html) |
-| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm | Cetaphil | ₹418 | ₹1,441 | 71% | ₹418 | ₹397 | Buy Now (90D Low) | [Inspect](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
+| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm | Cetaphil | ₹418 | ₹1,441 | 71% | ₹414 | ₹397 | Buy Now (90D Low) | [Inspect](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
 | Crompton Aeries Curved 75cm 1280m3/hr Kitchen Curved Chimney  Fil | Crompton | ₹8,800 | ₹25,143 | 65% | ₹8,800 | ₹8,360 | Buy Now (90D Low) | [Inspect](https://bharatbazaro.com/deal/B0FR9SKYXY.html) |
 | BEARDO Perfume Giftset For Men, 20ml x 4   Whisky Smoke, Godfathe | Beardo | ₹284 | ₹789 | 64% | ₹284 | ₹270 | Buy Now (90D Low) | [Inspect](https://bharatbazaro.com/deal/B0CMQMBNBC.html) |
 | Beardo The Hero Edit- LSD, Mariner & Legend Perfume for Men (20ml | Beardo | ₹229 | ₹636 | 64% | ₹229 | ₹218 | Buy Now (90D Low) | [Inspect](https://bharatbazaro.com/deal/B0FLK7K4RM.html) |

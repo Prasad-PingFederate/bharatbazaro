@@ -1,9 +1,25 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-18T20:48:04.353489+00:00",
+  "updated_at": "2026-12-18T23:31:49.377548+00:00",
   "tracked_asins": 190,
-  "drops_detected": 2,
+  "drops_detected": 3,
   "drops": [
+    {
+      "asin": "B0HCTZN41N",
+      "title": "DAHI LOVER'S DREAM: Yogurt Maker!",
+      "category": "Home & Kitchen",
+      "current_price": 284,
+      "previous_price": 762,
+      "tracked_median": 762,
+      "tracked_min": 284,
+      "mrp": 3003,
+      "drop_vs_tracked_pct": 63,
+      "discount_pct": 91,
+      "is_all_time_low": true,
+      "tracked_days": 17,
+      "affiliate_url": "https://www.amazon.in/dp/B0HCTZN41N?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-18T23:31:49.377537+00:00"
+    },
     {
       "asin": "B0HNLWCCKC",
       "title": "MAGIC CLEANING HACK: ZISTA Eraser Sponges!",
@@ -18,7 +34,7 @@
       "is_all_time_low": true,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0HNLWCCKC?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-18T20:48:04.353470+00:00"
+      "detected_at": "2026-12-18T23:31:49.377526+00:00"
     },
     {
       "asin": "B0F24RW9D2",
@@ -34,7 +50,7 @@
       "is_all_time_low": false,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0F24RW9D2?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-18T20:48:04.353351+00:00"
+      "detected_at": "2026-12-18T23:31:49.377417+00:00"
     }
   ]
 }

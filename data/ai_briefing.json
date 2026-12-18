@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2026-12-18 04:22 IST",
-  "generated_at_epoch": 1797547953,
+  "generated_at_ist": "2026-12-18 07:34 IST",
+  "generated_at_epoch": 1797559446,
   "top_loot_summary": [
     {
       "asin": "B0H5CT3NR9",
@@ -104,9 +104,9 @@
     "buy_confidence": 98,
     "price_context": "all_time_low",
     "historical_min": 99,
-    "historical_avg": 279,
+    "historical_avg": 280,
     "historical_max": 882,
-    "tracked_days": 16,
+    "tracked_days": 17,
     "is_loot": true,
     "is_diwali_steal": false,
     "is_cookie_magnet": true,
@@ -125,13 +125,13 @@
     "video_eligible": false,
     "posted_at_epoch": 1797526536,
     "last_verified_at_epoch": 1797526536,
-    "last_verified_at_ist": "2026-12-18 04:22 IST",
-    "age_hours": 5.9,
+    "last_verified_at_ist": "2026-12-18 07:34 IST",
+    "age_hours": 9.1,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-17T22:52:33Z",
+    "updated_at": "2026-12-18T02:04:05Z",
     "updated_at_epoch": 1797526536,
-    "updated_at_ist": "2026-12-18 04:22 IST"
+    "updated_at_ist": "2026-12-18 07:34 IST"
   },
   "best_tier1_deal": {
     "id": "amazon:B0H5CT3NR9",
@@ -168,9 +168,9 @@
     "buy_confidence": 98,
     "price_context": "all_time_low",
     "historical_min": 1424,
-    "historical_avg": 1494,
+    "historical_avg": 1495,
     "historical_max": 3486,
-    "tracked_days": 16,
+    "tracked_days": 17,
     "is_loot": true,
     "is_diwali_steal": false,
     "is_cookie_magnet": false,
@@ -189,13 +189,13 @@
     "video_eligible": false,
     "posted_at_epoch": 1797526536,
     "last_verified_at_epoch": 1797526536,
-    "last_verified_at_ist": "2026-12-18 04:22 IST",
-    "age_hours": 5.9,
+    "last_verified_at_ist": "2026-12-18 07:34 IST",
+    "age_hours": 9.1,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-17T22:52:33Z",
+    "updated_at": "2026-12-18T02:04:05Z",
     "updated_at_epoch": 1797526536,
-    "updated_at_ist": "2026-12-18 04:22 IST"
+    "updated_at_ist": "2026-12-18 07:34 IST"
   },
   "category_highlights": {
     "mobiles": {

@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-19T19:18:57.865018+00:00",
+  "updated_at": "2026-12-19T21:59:03.373804+00:00",
   "tracked_asins": 190,
-  "drops_detected": 7,
+  "drops_detected": 8,
   "drops": [
     {
       "asin": "B0D9YVTQH5",
@@ -18,7 +18,7 @@
       "is_all_time_low": true,
       "tracked_days": 16,
       "affiliate_url": "https://www.amazon.in/dp/B0D9YVTQH5?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T19:18:57.864964+00:00"
+      "detected_at": "2026-12-19T21:59:03.373738+00:00"
     },
     {
       "asin": "B07HK7N4YR",
@@ -34,7 +34,7 @@
       "is_all_time_low": true,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T19:18:57.864989+00:00"
+      "detected_at": "2026-12-19T21:59:03.373766+00:00"
     },
     {
       "asin": "B0DFYKMR8T",
@@ -50,7 +50,7 @@
       "is_all_time_low": true,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T19:18:57.864958+00:00"
+      "detected_at": "2026-12-19T21:59:03.373731+00:00"
     },
     {
       "asin": "B0B4WJMRSY",
@@ -66,7 +66,7 @@
       "is_all_time_low": true,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B0B4WJMRSY?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T19:18:57.864874+00:00"
+      "detected_at": "2026-12-19T21:59:03.373640+00:00"
     },
     {
       "asin": "B01N0U17R4",
@@ -82,7 +82,23 @@
       "is_all_time_low": true,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B01N0U17R4?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T19:18:57.864930+00:00"
+      "detected_at": "2026-12-19T21:59:03.373701+00:00"
+    },
+    {
+      "asin": "B0FTZ1LRDV",
+      "title": "Parachute Advansed 30 days Pro hair Growth Serum | Starts Working From Roots in 14 Days| W",
+      "category": "Personal Care & Grocery",
+      "current_price": 199,
+      "previous_price": 354,
+      "tracked_median": 354,
+      "tracked_min": 149,
+      "mrp": 525,
+      "drop_vs_tracked_pct": 44,
+      "discount_pct": 62,
+      "is_all_time_low": false,
+      "tracked_days": 18,
+      "affiliate_url": "https://www.amazon.in/dp/B0FTZ1LRDV?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-19T21:59:03.373784+00:00"
     },
     {
       "asin": "B01M0GS016",
@@ -98,7 +114,7 @@
       "is_all_time_low": false,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B01M0GS016?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T19:18:57.864890+00:00"
+      "detected_at": "2026-12-19T21:59:03.373659+00:00"
     },
     {
       "asin": "B0D8KX39QT",
@@ -114,7 +130,7 @@
       "is_all_time_low": false,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0D8KX39QT?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T19:18:57.864971+00:00"
+      "detected_at": "2026-12-19T21:59:03.373745+00:00"
     }
   ]
 }

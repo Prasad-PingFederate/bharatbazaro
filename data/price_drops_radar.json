@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-19T14:44:12.652912+00:00",
+  "updated_at": "2026-12-19T17:50:29.764716+00:00",
   "tracked_asins": 190,
-  "drops_detected": 4,
+  "drops_detected": 6,
   "drops": [
     {
       "asin": "B0D9YVTQH5",
@@ -18,7 +18,23 @@
       "is_all_time_low": true,
       "tracked_days": 16,
       "affiliate_url": "https://www.amazon.in/dp/B0D9YVTQH5?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T14:44:12.652853+00:00"
+      "detected_at": "2026-12-19T17:50:29.764656+00:00"
+    },
+    {
+      "asin": "B07HK7N4YR",
+      "title": "Amazon Brand - Solimo Plastic Kitchen Storage Container Set, 1 Litre, 3-Pieces, Transparen",
+      "category": "home",
+      "current_price": 122,
+      "previous_price": 151,
+      "tracked_median": 151,
+      "tracked_min": 122,
+      "mrp": 795,
+      "drop_vs_tracked_pct": 19,
+      "discount_pct": 85,
+      "is_all_time_low": true,
+      "tracked_days": 18,
+      "affiliate_url": "https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-19T17:50:29.764679+00:00"
     },
     {
       "asin": "B0DFYKMR8T",
@@ -34,7 +50,23 @@
       "is_all_time_low": true,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T14:44:12.652844+00:00"
+      "detected_at": "2026-12-19T17:50:29.764650+00:00"
+    },
+    {
+      "asin": "B01N0U17R4",
+      "title": "Prestige 1.8 Litres Electric Kettle (PKOSS 1.8)| 1500W| Silver - Black| Automatic Cut-off ",
+      "category": "home",
+      "current_price": 649,
+      "previous_price": 712,
+      "tracked_median": 712,
+      "tracked_min": 649,
+      "mrp": 2499,
+      "drop_vs_tracked_pct": 9,
+      "discount_pct": 74,
+      "is_all_time_low": true,
+      "tracked_days": 18,
+      "affiliate_url": "https://www.amazon.in/dp/B01N0U17R4?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-19T17:50:29.764614+00:00"
     },
     {
       "asin": "B01M0GS016",
@@ -50,7 +82,7 @@
       "is_all_time_low": false,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B01M0GS016?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T14:44:12.652737+00:00"
+      "detected_at": "2026-12-19T17:50:29.764559+00:00"
     },
     {
       "asin": "B0D8KX39QT",
@@ -66,7 +98,7 @@
       "is_all_time_low": false,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0D8KX39QT?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T14:44:12.652862+00:00"
+      "detected_at": "2026-12-19T17:50:29.764662+00:00"
     }
   ]
 }

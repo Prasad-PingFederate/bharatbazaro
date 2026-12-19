@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-19T08:41:08.109022+00:00",
+  "updated_at": "2026-12-19T11:48:59.903727+00:00",
   "tracked_asins": 190,
-  "drops_detected": 3,
+  "drops_detected": 4,
   "drops": [
     {
       "asin": "B0D9YVTQH5",
@@ -18,7 +18,7 @@
       "is_all_time_low": true,
       "tracked_days": 16,
       "affiliate_url": "https://www.amazon.in/dp/B0D9YVTQH5?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T08:41:08.108975+00:00"
+      "detected_at": "2026-12-19T11:48:59.903690+00:00"
     },
     {
       "asin": "B0DFYKMR8T",
@@ -34,7 +34,23 @@
       "is_all_time_low": true,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T08:41:08.108938+00:00"
+      "detected_at": "2026-12-19T11:48:59.903683+00:00"
+    },
+    {
+      "asin": "B01M0GS016",
+      "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite ",
+      "category": "other",
+      "current_price": 197,
+      "previous_price": 291,
+      "tracked_median": 291,
+      "tracked_min": 99,
+      "mrp": 882,
+      "drop_vs_tracked_pct": 32,
+      "discount_pct": 78,
+      "is_all_time_low": false,
+      "tracked_days": 18,
+      "affiliate_url": "https://www.amazon.in/dp/B01M0GS016?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-19T11:48:59.903627+00:00"
     },
     {
       "asin": "B0D8KX39QT",
@@ -50,7 +66,7 @@
       "is_all_time_low": false,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0D8KX39QT?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T08:41:08.108984+00:00"
+      "detected_at": "2026-12-19T11:48:59.903695+00:00"
     }
   ]
 }

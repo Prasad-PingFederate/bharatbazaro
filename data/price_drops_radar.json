@@ -1,6 +1,6 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-19T18:54:18.646035+00:00",
+  "updated_at": "2026-12-19T19:18:57.865018+00:00",
   "tracked_asins": 190,
   "drops_detected": 7,
   "drops": [
@@ -18,7 +18,7 @@
       "is_all_time_low": true,
       "tracked_days": 16,
       "affiliate_url": "https://www.amazon.in/dp/B0D9YVTQH5?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T18:54:18.645977+00:00"
+      "detected_at": "2026-12-19T19:18:57.864964+00:00"
     },
     {
       "asin": "B07HK7N4YR",
@@ -34,7 +34,7 @@
       "is_all_time_low": true,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T18:54:18.646008+00:00"
+      "detected_at": "2026-12-19T19:18:57.864989+00:00"
     },
     {
       "asin": "B0DFYKMR8T",
@@ -50,7 +50,7 @@
       "is_all_time_low": true,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T18:54:18.645971+00:00"
+      "detected_at": "2026-12-19T19:18:57.864958+00:00"
     },
     {
       "asin": "B0B4WJMRSY",
@@ -66,7 +66,7 @@
       "is_all_time_low": true,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B0B4WJMRSY?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T18:54:18.645888+00:00"
+      "detected_at": "2026-12-19T19:18:57.864874+00:00"
     },
     {
       "asin": "B01N0U17R4",
@@ -82,7 +82,7 @@
       "is_all_time_low": true,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B01N0U17R4?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T18:54:18.645943+00:00"
+      "detected_at": "2026-12-19T19:18:57.864930+00:00"
     },
     {
       "asin": "B01M0GS016",
@@ -98,7 +98,7 @@
       "is_all_time_low": false,
       "tracked_days": 18,
       "affiliate_url": "https://www.amazon.in/dp/B01M0GS016?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T18:54:18.645903+00:00"
+      "detected_at": "2026-12-19T19:18:57.864890+00:00"
     },
     {
       "asin": "B0D8KX39QT",
@@ -114,7 +114,7 @@
       "is_all_time_low": false,
       "tracked_days": 17,
       "affiliate_url": "https://www.amazon.in/dp/B0D8KX39QT?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-19T18:54:18.645983+00:00"
+      "detected_at": "2026-12-19T19:18:57.864971+00:00"
     }
   ]
 }

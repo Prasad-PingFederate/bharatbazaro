@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-20T16:55:24.087010+00:00",
+  "updated_at": "2026-12-20T20:08:38.146274+00:00",
   "tracked_asins": 190,
-  "drops_detected": 3,
+  "drops_detected": 4,
   "drops": [
     {
       "asin": "B0HCTZN41N",
@@ -18,7 +18,23 @@
       "is_all_time_low": true,
       "tracked_days": 19,
       "affiliate_url": "https://www.amazon.in/dp/B0HCTZN41N?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-20T16:55:24.086997+00:00"
+      "detected_at": "2026-12-20T20:08:38.146265+00:00"
+    },
+    {
+      "asin": "B0D9YVTQH5",
+      "title": "Redmi Pad Pro Cover",
+      "category": "other",
+      "current_price": 238,
+      "previous_price": 238,
+      "tracked_median": 307,
+      "tracked_min": 238,
+      "mrp": 2558,
+      "drop_vs_tracked_pct": 22,
+      "discount_pct": 91,
+      "is_all_time_low": true,
+      "tracked_days": 17,
+      "affiliate_url": "https://www.amazon.in/dp/B0D9YVTQH5?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-20T20:08:38.146237+00:00"
     },
     {
       "asin": "B07HK7N4YR",
@@ -34,7 +50,7 @@
       "is_all_time_low": true,
       "tracked_days": 19,
       "affiliate_url": "https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-20T16:55:24.086972+00:00"
+      "detected_at": "2026-12-20T20:08:38.146250+00:00"
     },
     {
       "asin": "B01M0GS016",
@@ -50,7 +66,7 @@
       "is_all_time_low": false,
       "tracked_days": 19,
       "affiliate_url": "https://www.amazon.in/dp/B01M0GS016?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-20T16:55:24.086855+00:00"
+      "detected_at": "2026-12-20T20:08:38.146185+00:00"
     }
   ]
 }

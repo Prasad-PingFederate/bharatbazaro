@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-20T11:14:00.530541+00:00",
+  "updated_at": "2026-12-20T11:56:03.182334+00:00",
   "tracked_asins": 190,
-  "drops_detected": 2,
+  "drops_detected": 3,
   "drops": [
     {
       "asin": "B0HCTZN41N",
@@ -18,7 +18,23 @@
       "is_all_time_low": true,
       "tracked_days": 19,
       "affiliate_url": "https://www.amazon.in/dp/B0HCTZN41N?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-20T11:14:00.530527+00:00"
+      "detected_at": "2026-12-20T11:56:03.182320+00:00"
+    },
+    {
+      "asin": "B07HK7N4YR",
+      "title": "Amazon Brand - Solimo Plastic Kitchen Storage Container Set, 1 Litre, 3-Pieces, Transparen",
+      "category": "home",
+      "current_price": 122,
+      "previous_price": 122,
+      "tracked_median": 151,
+      "tracked_min": 122,
+      "mrp": 795,
+      "drop_vs_tracked_pct": 19,
+      "discount_pct": 85,
+      "is_all_time_low": true,
+      "tracked_days": 19,
+      "affiliate_url": "https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-20T11:56:03.182291+00:00"
     },
     {
       "asin": "B01M0GS016",
@@ -34,7 +50,7 @@
       "is_all_time_low": false,
       "tracked_days": 19,
       "affiliate_url": "https://www.amazon.in/dp/B01M0GS016?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-20T11:14:00.530368+00:00"
+      "detected_at": "2026-12-20T11:56:03.182109+00:00"
     }
   ]
 }

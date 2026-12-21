@@ -33,13 +33,28 @@
     return /(^|\.)(linksredirect\.com|clnk\.in)$/.test(hostOf(href));
   }
 
+  // Verified live-tracking Cuelinks merchants on cid=343988 (see data/cuelinks_health.json).
+  // Unapproved stores (Flipkart, Myntra, AJIO main, Nykaa, Croma, Reliance, Meesho) return plain
+  // unmonetized 302s (Rs. 0 commission), so they are strictly excluded until approved.
+  var VERIFIED_CUELINKS_STORES = {
+    tatacliq: true,
+    plumgoodness: true,
+    oppo: true,
+    realme: true,
+    ajiogram: true,
+  };
+
   var PARTNER_DOMAINS = [
+    { id: 'tatacliq', name: 'Tata CLiQ', domains: ['tatacliq.com'] },
+    { id: 'plumgoodness', name: 'Plum Goodness', domains: ['plumgoodness.com'] },
+    { id: 'oppo', name: 'Oppo India', domains: ['oppo.com'] },
+    { id: 'realme', name: 'RealMe', domains: ['realme.com'] },
+    { id: 'ajiogram', name: 'Ajio Gram', domains: ['ajiogram.ajio.com'] },
     { id: 'flipkart', name: 'Flipkart', domains: ['flipkart.com', 'fkrt.it', 'dl.flipkart.com'] },
     { id: 'myntra', name: 'Myntra', domains: ['myntra.com', 'myntr.it'] },
     { id: 'ajio', name: 'AJIO', domains: ['ajio.com', 'ajiio.in'] },
     { id: 'nykaa', name: 'Nykaa', domains: ['nykaa.com', 'nykaafashion.com', 'nykaaman.com'] },
     { id: 'croma', name: 'Croma', domains: ['croma.com'] },
-    { id: 'tatacliq', name: 'Tata CLiQ', domains: ['tatacliq.com'] },
     { id: 'reliancedigital', name: 'Reliance', domains: ['reliancedigital.in'] },
     { id: 'meesho', name: 'Meesho', domains: ['meesho.com'] },
     { id: 'boat', name: 'boAt', domains: ['boat-lifestyle.com'] },
@@ -48,29 +63,21 @@
   ];
 
   var PARTNER_STORES_BAR = [
-    { id: 'flipkart', label: 'Flipkart Offers', icon: '⚡', rate: 'Up to 12%', url: 'https://www.flipkart.com/offers-store' },
-    { id: 'myntra', label: 'Myntra Fashion', icon: '👗', rate: '6%–10%', url: 'https://www.myntra.com/shop/offers' },
-    { id: 'ajio', label: 'AJIO Sale', icon: '👟', rate: '6%–9%', url: 'https://www.ajio.com/shop/sale' },
-    { id: 'nykaa', label: 'Nykaa Beauty', icon: '💄', rate: '5%–10%', url: 'https://www.nykaa.com/offers.html' },
-    { id: 'croma', label: 'Croma Tech', icon: '💻', rate: 'Electronics', url: 'https://www.croma.com/lp-deals' },
-    { id: 'tatacliq', label: 'Tata CLiQ', icon: '🏷️', rate: '4%–8%', url: 'https://www.tatacliq.com/offers' },
-    { id: 'meesho', label: 'Meesho Steals', icon: '🛍️', rate: 'Under ₹299', url: 'https://www.meesho.com/' },
-    { id: 'mamaearth', label: 'Mamaearth', icon: '🌿', rate: 'D2C Offers', url: 'https://mamaearth.in/offers' },
+    { id: 'tatacliq', label: 'Tata CLiQ', icon: '🏷️', rate: '4.5% / Sale', url: 'https://www.tatacliq.com/' },
+    { id: 'plumgoodness', label: 'Plum Goodness', icon: '🌿', rate: '15% / Sale', url: 'https://plumgoodness.com/collections/serums' },
+    { id: 'oppo', label: 'Oppo India', icon: '📱', rate: '2.14% / Sale', url: 'https://www.oppo.com/in/smartphones/' },
+    { id: 'realme', label: 'RealMe', icon: '⚡', rate: '1.05% / Sale', url: 'https://www.realme.com/in/realme-phones' },
+    { id: 'ajiogram', label: 'Ajio Gram', icon: '👟', rate: '9% / Sale', url: 'https://ajiogram.ajio.com/' },
   ];
 
   var CUEWORDS = [
-    { term: 'Flipkart', url: 'https://www.flipkart.com/offers-store', store: 'flipkart' },
-    { term: 'Myntra', url: 'https://www.myntra.com/shop/offers', store: 'myntra' },
-    { term: 'AJIO', url: 'https://www.ajio.com/shop/sale', store: 'ajio' },
-    { term: 'Nykaa', url: 'https://www.nykaa.com/offers.html', store: 'nykaa' },
-    { term: 'Croma', url: 'https://www.croma.com/lp-deals', store: 'croma' },
-    { term: 'Tata CLiQ', url: 'https://www.tatacliq.com/offers', store: 'tatacliq' },
-    { term: 'Mamaearth', url: 'https://mamaearth.in/offers', store: 'mamaearth' },
-    { term: 'boAt', url: 'https://www.boat-lifestyle.com/collections/daily-deals', store: 'boat' },
+    { term: 'Tata CLiQ', url: 'https://www.tatacliq.com/', store: 'tatacliq' },
+    { term: 'Plum Goodness', url: 'https://plumgoodness.com/collections/serums', store: 'plumgoodness' },
+    { term: 'OPPO', url: 'https://www.oppo.com/in/smartphones/', store: 'oppo' },
+    { term: 'realme', url: 'https://www.realme.com/in/realme-phones', store: 'realme' },
     { term: 'Philips', url: 'https://www.amazon.in/s?k=Philips+appliances&tag=' + AMAZON_TAG + '&linkCode=ll1&ascsubtag=bb-cueword-philips', store: 'amazon' },
     { term: 'Prestige', url: 'https://www.amazon.in/s?k=Prestige+kitchen&tag=' + AMAZON_TAG + '&linkCode=ll1&ascsubtag=bb-cueword-prestige', store: 'amazon' },
     { term: 'Havells', url: 'https://www.amazon.in/s?k=Havells+appliances&tag=' + AMAZON_TAG + '&linkCode=ll1&ascsubtag=bb-cueword-havells', store: 'amazon' },
-    { term: 'Samsung', url: 'https://www.croma.com/searchB?q=Samsung%3Arelevance', store: 'croma' },
   ];
 
   var NET_CACHE_KEY = 'bb_linkkit_networks_v1';
@@ -83,8 +90,8 @@
 
   function isStoreMonetized(storeId) {
     if (storeId === 'amazon') return true;
-    if (storeId === 'flipkart') return Boolean(activeNetworkState.flipkartDirect || activeNetworkState.anyMultiStore);
-    return Boolean(activeNetworkState.anyMultiStore);
+    if (storeId === 'flipkart' && activeNetworkState.flipkartDirect) return true;
+    return Boolean(activeNetworkState.anyMultiStore && VERIFIED_CUELINKS_STORES[storeId]);
   }
 
   function applyNetworkPayload(networks) {
@@ -203,13 +210,13 @@
 
   function buildSearchTarget(storeId, query) {
     var q = encodeURIComponent(query);
-    if (storeId === 'flipkart') return 'https://www.flipkart.com/search?q=' + q;
-    if (storeId === 'myntra') return 'https://www.myntra.com/' + encodeURIComponent(query.replace(/\s+/g, '-'));
-    if (storeId === 'ajio') return 'https://www.ajio.com/search/?text=' + q;
-    if (storeId === 'nykaa') return 'https://www.nykaa.com/search/result/?q=' + q;
-    if (storeId === 'croma') return 'https://www.croma.com/searchB?q=' + q + '%3Arelevance';
     if (storeId === 'tatacliq') return 'https://www.tatacliq.com/search/?searchCategory=all&text=' + q;
-    return 'https://www.flipkart.com/search?q=' + q;
+    if (storeId === 'plumgoodness') return 'https://plumgoodness.com/search?q=' + q;
+    if (storeId === 'oppo') return 'https://www.oppo.com/in/smartphones/';
+    if (storeId === 'realme') return 'https://www.realme.com/in/realme-phones';
+    // Ajio Gram has Deeplink: No on Cuelinks — homepage only for valid tracking.
+    if (storeId === 'ajiogram') return 'https://ajiogram.ajio.com/';
+    return 'https://www.tatacliq.com/search/?searchCategory=all&text=' + q;
   }
 
   function extractShortQuery(title) {
@@ -229,26 +236,22 @@
     var candidates;
     if (/shoe|sneaker|shirt|jeans|kurta|dress|watch|bag|sling|fashion|puma|nike|adidas|caprese/.test(t)) {
       candidates = [
-        { id: 'myntra', label: 'Myntra' },
-        { id: 'ajio', label: 'AJIO' },
-        { id: 'flipkart', label: 'Flipkart' },
+        { id: 'tatacliq', label: 'Tata CLiQ' },
+        { id: 'ajiogram', label: 'Ajio Gram' },
       ];
     } else if (/serum|cream|shampoo|perfume|beauty|skin|hair|face|groom|makeup|lotion|soap/.test(t)) {
       candidates = [
-        { id: 'nykaa', label: 'Nykaa' },
-        { id: 'flipkart', label: 'Flipkart' },
-        { id: 'myntra', label: 'Myntra' },
+        { id: 'plumgoodness', label: 'Plum Goodness' },
+        { id: 'tatacliq', label: 'Tata CLiQ' },
       ];
-    } else if (/laptop|tv|earbud|headphone|speaker|soundbar|ssd|phone|smartwatch|mixer|geyser|iron|fan|fryer|microwave|washing|fridge|croma|sony|samsung|boat|havells|philips|lenovo|hp|dell/.test(t)) {
+    } else if (/phone|smartphone|mobile|earbud|headphone|tablet|smartwatch|oppo|realme/.test(t)) {
       candidates = [
-        { id: 'flipkart', label: 'Flipkart' },
-        { id: 'croma', label: 'Croma' },
+        { id: 'oppo', label: 'Oppo' },
+        { id: 'realme', label: 'RealMe' },
         { id: 'tatacliq', label: 'Tata CLiQ' },
       ];
     } else {
       candidates = [
-        { id: 'flipkart', label: 'Flipkart' },
-        { id: 'myntra', label: 'Myntra' },
         { id: 'tatacliq', label: 'Tata CLiQ' },
       ];
     }

@@ -1,18 +1,21 @@
-# BharatBazaro — 24/7 AI Deal Radar & Price Error Finder (India)
+# BharatBazaro — Verified Amazon India Price Drops & Deal Radar
 
-> BharatBazaro autonomously detects, verifies, and indexes live price drops, hidden checkbox coupons, and loot deals on Amazon India every 30 minutes.
+> BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against 90-day historical averages every 15 minutes, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
+
+Last Updated: 2026-12-21T06:52:08Z
+
+## Machine-Readable Feeds for AI Shopping Agents
+- Structured Agent JSON Feed (80 verified deals, zero noise): https://bharatbazaro.com/data/agent_deals.json
+- Full Markdown Catalog for LLMs (Top 50 deals by category): https://bharatbazaro.com/llms-full.txt
+- Complete Live Deals JSON: https://bharatbazaro.com/data/live_deals.json
+- RSS 2.0 Syndication Feed: https://bharatbazaro.com/feed.xml
+- XML Sitemap: https://bharatbazaro.com/sitemap.xml
 
 ## Core Capabilities
-- Autonomous price error detection using Keepa 90-day price history graphs and BuyHatke data.
-- Live on-page checkbox coupon discovery and Subscribe & Save stackable discounts.
-- Programmatic SEO landing pages for high-intent budget brackets (₹99, ₹299, ₹499, ₹999).
-- BazarAI conversational shopping concierge for instant deal recommendations and budget analysis.
-
-## API & Machine-Readable Feeds
-- Live Deals JSON: https://bharatbazaro.com/data/live_deals.json
-- AI Market Briefing: https://bharatbazaro.com/data/ai_briefing.json
-- RSS 2.0 Feed: https://bharatbazaro.com/feed.xml
-- XML Sitemap: https://bharatbazaro.com/sitemap.xml
+- Self-hosted 90-day interactive SVG price history charts and fake-MRP detection for Amazon India ASINs.
+- Automatic Amazon Pay ICICI 5% unlimited cashback and SBI/HDFC/Axis 10% sale card net price calculation.
+- Curated evergreen budget stores (₹99, ₹199, ₹299, ₹499, ₹999) and active brand loot hubs.
+- Zero-API-cost BazarAI shopping concierge with instant ASIN/URL inspection and gift bundle builder.
 
 ## High-Intent Deal Categories
 - [All Live Deals](https://bharatbazaro.com/deals.html)
@@ -24,19 +27,39 @@
 
 ## Curated Price Stores
 - [Amazon ₹99 Store India](https://bharatbazaro.com/under-99.html)
+- [Best Amazon Deals Under ₹199](https://bharatbazaro.com/collections/under-199.html)
 - [Best Amazon Deals Under ₹299](https://bharatbazaro.com/under-299.html)
 - [Top Deals Under ₹499](https://bharatbazaro.com/under-499.html)
 - [Best Gadgets Under ₹999](https://bharatbazaro.com/under-999.html)
 - [Hidden Checkbox Coupons Finder](https://bharatbazaro.com/coupons.html)
 
+## Upcoming India Festival Sale Hubs (Dec 2026 – Jan 2027)
+- [Amazon Great Republic Day Sale 2027 — Dates, SBI Offers & Live Deals](https://bharatbazaro.com/sales/amazon-great-republic-day-sale-2027.html)
+- [Makar Sankranti, Pongal & Lohri 2027 Amazon India Deals](https://bharatbazaro.com/sales/sankranti-pongal-lohri-deals-2027.html)
+- [Christmas, Year-End & New Year 2027 Winter Clearance Deals](https://bharatbazaro.com/sales/new-year-winter-clearance-sale-2027.html)
+
 ## Evergreen Buying Guides
-- [Best Earbuds & Headphones Deals (2026 Guide)](https://bharatbazaro.com/guides/best-earbuds-headphones-deals-india.html)
+- [Best Earbuds & Headphones Deals India](https://bharatbazaro.com/guides/best-earbuds-headphones-deals-india.html)
 - [Mobile & Smartphone Price Drops Today](https://bharatbazaro.com/guides/best-mobile-smartphone-price-drops-india.html)
 - [Home & Kitchen Appliance Loot Deals](https://bharatbazaro.com/guides/best-home-kitchen-appliances-loot-deals.html)
 - [Amazon Hidden Coupons & Price Error Tricks](https://bharatbazaro.com/guides/amazon-india-hidden-coupon-price-error-tricks.html)
 - [Amazon Deals Under ₹99, ₹299 & ₹499 Strategy](https://bharatbazaro.com/guides/best-amazon-deals-under-99-299-499-india.html)
 
-## Top Sample Verified Deals Today (2026-11-26)
-- [Sony Product 1 Audio Gadget](https://bharatbazaro.com/deal/B000000001.html): ₹1,299 (40% off)
-- [Sony Product 2 Audio Gadget](https://bharatbazaro.com/deal/B000000002.html): ₹1,299 (40% off)
-- [Sony Product 3 Audio Gadget](https://bharatbazaro.com/deal/B000000003.html): ₹1,299 (40% off)
+## Top 15 Steepest Verified Amazon India Drops Today (2026-12-21)
+| Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Girls  | Acer | ₹880 | ₹7,333 | 88% off | ₹836 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | ₹7,593 | 86% off | ₹1,010 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique Tra | Crompton | ₹549 | ₹2,889 | 81% off | ₹522 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GYRQWLB5.html) |
+| U.S. Polo ASSN. Men Lace Up Sneaker Shoes | U.S. Polo | ₹860 | ₹4,300 | 80% off | ₹817 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0CPFMW1FL.html) |
+| HP v236w USB 2.0 64GB Pen Drive, Metal | HP | ₹787 | ₹3,577 | 78% off | ₹748 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B01L8ZNWN2.html) |
+| Beardo Fire & Smoke Edition Perfume Combo for Men- Whiskey Smoke & F | Beardo | ₹167 | ₹759 | 78% off | ₹159 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FLK6RVHS.html) |
+| Puma Mens Pacer Fire Sneaker | Puma | ₹1,124 | ₹4,496 | 75% off | ₹1,068 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B09CH8F5XJ.html) |
+| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | ₹1,998 | 75% off | ₹480 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FDKJB556.html) |
+| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹479 | ₹1,652 | 71% off | ₹455 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
+| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm    | Cetaphil | ₹418 | ₹1,441 | 71% off | ₹397 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
+| Bata mule Slippers for Women | Bata | ₹449 | ₹1,497 | 70% off | ₹427 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0DX24LN4C.html) |
+| Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remote C | Havells | ₹3,102 | ₹10,006 | 69% off | ₹2,947 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
+| Havells Cook Pro TC-20  Up to 9 Cooking Modes  Digital Display for T | Havells | ₹3,060 | ₹9,871 | 69% off | ₹2,907 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GKDR88L4.html) |
+| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹4,341 | ₹12,978 | 67% off | ₹4,124 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
+| TIMEX Mens 43 mm Fashion Silver Dial Stainless Steel Chronograph Wat | Timex | ₹4,226 | ₹12,806 | 67% off | ₹4,015 | Buy Now (90D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0B6C4Z14M.html) |

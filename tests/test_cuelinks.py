@@ -250,6 +250,39 @@ def test_monetizer_preserves_existing_cuelinks_links_and_unwraps_amazon_wrapper(
     assert "plumgoodness.com" in fixed_missing.monetized_url
 
 
+def test_enforce_cuelinks_cid_rewrites_foreign_and_is_idempotent(monkeypatch):
+    from urllib.parse import parse_qsl, urlparse
+    from dealbot.monetizer import enforce_cuelinks_cid
+
+    monkeypatch.delenv("CUELINKS_PUB_ID", raising=False)
+
+    def q(u):
+        return parse_qsl(urlparse(u).query, keep_blank_values=True)
+
+    # duplicate + case-variant foreign cids collapse to exactly one cid=343988
+    dup = "https://www.linksredirect.com/?CID=1&cid=2&subid=hp_hero&url=https%3A%2F%2Fwww.myntra.com%2F"
+    fixed = enforce_cuelinks_cid(dup)
+    cids = [v for k, v in q(fixed) if k.lower() == "cid"]
+    assert cids == ["343988"]
+    assert ("subid", "hp_hero") in q(fixed)
+    assert ("url", "https://www.myntra.com/") in q(fixed)
+    # idempotent
+    assert enforce_cuelinks_cid(fixed) == fixed
+    ok = "https://linksredirect.com/?cid=343988&subid=x&url=https%3A%2F%2Fa.com%2F"
+    assert enforce_cuelinks_cid(ok) == ok
+    # non-Cuelinks URLs and cid-less clnk.in short links are untouched
+    amz = "https://www.amazon.in/dp/B0BS1QCFHX?tag=dammaiprasad-21&cid=5"
+    assert enforce_cuelinks_cid(amz) == amz
+    assert enforce_cuelinks_cid("https://clnk.in/abc1") == "https://clnk.in/abc1"
+    # wrapper with no url= still gets our cid via monetize_url
+    res = monetize_url("https://linksredirect.com/?cid=777&subid=s1", allow_unshorten=False)
+    assert "cid=343988" in res.monetized_url and "cid=777" not in res.monetized_url
+    assert res.subid == "s1"
+    # env override wins
+    monkeypatch.setenv("CUELINKS_PUB_ID", "111")
+    assert "cid=111" in enforce_cuelinks_cid(ok)
+
+
 def test_sources_detects_non_amazon_retailers():
     cases = [
         ("https://www.ajio.com/sneakers/789", "Ajio"),
@@ -300,3 +333,32 @@ def test_verify_script_markers_keyless_mode_and_promotion(monkeypatch, tmp_path)
     assert len(saved) == 7
     assert all("amazon" not in c["name"].lower() for c in saved)
 
+
+
+def test_featured_amazon_probe_counts_placeholders_and_404s(monkeypatch, tmp_path):
+    deals = [
+        {"asin": "B0AAAAAAA1", "title": "Amazon Deal B0AAAAAAA1"},
+        {"asin": "B0BBBBBBB2", "title": "Real Phone", "trending_score": 9},
+        {"asin": "B0CCCCCCC3", "title": "Real Shoe", "trending_score": 5},
+        {"asin": "B0DDDDDDD4", "title": "Real Bag", "trending_score": 1},
+    ]
+    src = tmp_path / "live_deals.json"
+    src.write_text(json.dumps(deals), encoding="utf-8")
+    calls = []
+
+    def fake_get(url, **kw):
+        calls.append(url)
+        r = MagicMock()
+        if url.endswith("B0BBBBBBB2"):
+            r.status_code, r.text, r.content = 404, "Page Not Found", b"x" * 100
+        else:
+            r.status_code, r.text, r.content = 200, "ok", b"x" * 30000
+        return r
+
+    monkeypatch.setattr(verify_cuelinks_daily.requests, "get", fake_get)
+    res = verify_cuelinks_daily.check_featured_amazon_deals(src, sample_size=2, delay_seconds=0)
+    assert res["placeholder_titles_count"] == 1
+    assert res["probed_count"] == 2
+    assert len(calls) == 2  # limit respected, highest trending first
+    assert [r["asin"] for r in res["featured_amazon_404s"]] == ["B0BBBBBBB2"]
+    assert [r["asin"] for r in res["featured_amazon_live_ok"]] == ["B0CCCCCCC3"]

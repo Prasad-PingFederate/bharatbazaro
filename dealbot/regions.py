@@ -23,6 +23,11 @@ REGIONS: Dict[str, Dict[str, Any]] = {
             (449, 499),
             (899, 999),
         ],
+        "rss_feeds": [
+            "https://www.desidime.com/deals/popular.rss",
+            "https://www.desidime.com/deals.rss",
+            "https://freekaamaal.com/feed",
+        ],
         "reddit_feeds": [
             "https://www.reddit.com/r/dealsforindia/new.json?limit=25",
             "https://www.reddit.com/r/IndianGaming/new.json?limit=25",

@@ -24,9 +24,21 @@
   var CUELINKS_HOST_RE = /(^|\.)(linksredirect\.com|clnk\.in)$/i;
   var MERCHANT_HOST_RE = /(^|\.)(flipkart\.com|fkrt\.it|myntra\.com|ajio\.com|ajiogram\.ajio\.com|tatacliq\.com|nykaa\.com|croma\.com|reliancedigital\.in|vijaysales\.com|meesho\.com|snapdeal\.com|shopsy\.in|firstcry\.com|pepperfry\.com|lenskart\.com|jiomart\.com|bigbasket\.com|mamaearth\.in|plumgoodness\.com|oppo\.com|boat-lifestyle\.com|puma\.com|nike\.com|adidas\.co\.in|decathlon\.in|1mg\.com|pharmeasy\.in|netmeds\.com|healthkart\.com|urbanladder\.com|wakefit\.co|gonoise\.com|realme\.com|oneplus\.in|mi\.com|samsung\.com|ikea\.com)$/i;
 
+  // 343988 is the only approved channel; foreign window.cId / BB_CUELINKS_CID values are ignored.
   function getCid() {
-    var raw = window.BB_CUELINKS_CID || window.cId || DEFAULT_CID;
-    return String(raw).trim();
+    return DEFAULT_CID;
+  }
+
+  // Rewrite a foreign cid= on an existing Cuelinks wrapper to ours (idempotent; keeps subid/url).
+  function enforceCid(rawUrl) {
+    var u = safeParseUrl(rawUrl);
+    if (!u || !/(^|\.)linksredirect\.com$/i.test(u.hostname)) return rawUrl;
+    if (u.searchParams.getAll('cid').join(',') === DEFAULT_CID) return rawUrl;
+    var keys = [];
+    u.searchParams.forEach(function (_v, k) { if (k.toLowerCase() === 'cid') keys.push(k); });
+    keys.forEach(function (k) { u.searchParams.delete(k); });
+    u.searchParams.set('cid', DEFAULT_CID);
+    return u.toString();
   }
 
   function getChannelId() {
@@ -111,7 +123,14 @@
       return;
     }
     // Keep direct Amazon Associates links untouched (100% commission)
-    if (isAmazonUrl(href) || isCuelinksUrl(href)) {
+    if (isAmazonUrl(href)) {
+      return;
+    }
+    // Already wrapped: never wrap again, only fix a foreign cid.
+    if (isCuelinksUrl(href)) {
+      var fixed = enforceCid(href);
+      if (fixed !== href) anchor.setAttribute('href', fixed);
+      anchor.setAttribute('data-bb-cuelinks', '1');
       return;
     }
     if (!isCuelinksDomain(href)) return;

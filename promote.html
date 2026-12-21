@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Post a deal — BharatBazaro</title>
-  <meta name="description" content="Copy a live BharatBazaro deal and open WhatsApp, Telegram, X, Reddit or Facebook already logged in on this browser.">
+  <title>Broadcast &amp; Revenue Desk — BharatBazaro</title>
+  <meta name="description" content="BharatBazaro operator broadcast desk for Amazon India deals, 1-tap WhatsApp & Telegram sharing, and admin-only earnings progress.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="/decision_models/decision.js"></script>
+  <script src="/poster_studio.js"></script>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -15,35 +19,409 @@
       margin: 0;
       background: #0e0d0b;
       color: #f4efe6;
-      font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+      font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
     }
-    a { color: #ef6a1a; }
-    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
-    h1 { font-family: Georgia, "Iowan Old Style", serif; font-weight: 500; font-size: 2.4rem; line-height: 1.1; margin: 8px 0 12px; }
-    h2 { font-family: Georgia, "Iowan Old Style", serif; font-weight: 500; font-size: 1.4rem; margin: 0; }
-    .kicker { color: #ef6a1a; font-size: 0.85rem; margin: 0; }
-    .note { color: #a39888; max-width: 38rem; }
+    a { color: #ef6a1a; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    main { max-width: 1060px; margin: 0 auto; padding: 26px 20px 80px; }
+
+    /* Dashboard Header & Admin Earnings Progress Widget */
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #2b2620;
+      margin-bottom: 22px;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .topbar {
+        grid-template-columns: minmax(0, 1.15fr) minmax(350px, 0.95fr);
+        gap: 24px;
+      }
+    }
+    .kicker { color: #ef6a1a; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin: 0; }
+    h1 { font-family: Georgia, "Iowan Old Style", serif; font-weight: 500; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.12; margin: 6px 0 10px; }
+    h2 { font-family: Georgia, "Iowan Old Style", serif; font-weight: 500; font-size: 1.2rem; margin: 0; }
+    .note { color: #a39888; max-width: 46rem; margin: 4px 0; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #3a342c;
+      background: #171512;
+      color: #f4efe6;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .nav-btn:hover { border-color: #ef6a1a; text-decoration: none; }
+
+    /* Header Admin Gate & Visual Earnings Progress Widget */
+    .admin-header-card {
+      background: #171512;
+      border: 1px solid #3a342c;
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+    .admin-header-card.unlocked {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, rgba(21, 128, 61, 0.14) 0%, #171512 100%);
+    }
+    .ep-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ep-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ep-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #a39888;
+    }
+    .ep-admin-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .ep-status-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ep-status-day_one { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .ep-status-ahead, .ep-status-completed { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .ep-status-on_track { background: rgba(234, 179, 8, 0.16); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.38); }
+    .ep-status-behind { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.38); }
+
+    .ep-amounts {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 4px 0 8px;
+    }
+    .ep-earned {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #f4efe6;
+      line-height: 1.1;
+    }
+    .ep-target {
+      font-size: 0.88rem;
+      color: #a39888;
+      font-weight: 600;
+    }
+    .ep-pct {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #4ade80;
+    }
+    .ep-track {
+      position: relative;
+      width: 100%;
+      height: 11px;
+      border-radius: 6px;
+      background: #0e0d0b;
+      border: 1px solid #2b2620;
+      overflow: visible;
+      margin: 8px 0 10px;
+    }
+    .ep-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #ef6a1a 0%, #22c55e 100%);
+      transition: width 0.35s ease;
+      min-width: 0;
+    }
+    .ep-pace-marker {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: #fde047;
+      box-shadow: 0 0 6px rgba(253, 224, 71, 0.65);
+      pointer-events: none;
+    }
+    .ep-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #d6cfc2;
+      padding-top: 6px;
+      border-top: 1px solid #26221d;
+    }
+    .ep-meta-item span {
+      display: block;
+      color: #a39888;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ep-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .ep-mini-form {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #2b2620;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+    .ep-mini-form input, .ep-mini-form select, .ep-mini-form button {
+      min-height: 36px;
+      font-size: 0.82rem;
+      margin-top: 0;
+    }
+    .auth-form {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .auth-form input, .auth-form button {
+      min-height: 38px;
+      margin-top: 0;
+      font-size: 0.85rem;
+    }
+    .auth-row {
+      display: flex;
+      gap: 8px;
+    }
+    .auth-row input { flex: 1; }
+
+    /* Admin-Only Metrics Section */
+    .admin-locked-banner {
+      background: #171512;
+      border: 1px dashed #3a342c;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      color: #a39888;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .kpi-card {
+      background: #171512;
+      border: 1px solid #3a342c;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-card.highlight {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, rgba(21, 128, 61, 0.16) 0%, #171512 100%);
+    }
+    .kpi-label { color: #a39888; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 1.5rem; font-weight: 700; color: #f4efe6; margin: 4px 0 2px; }
+    .kpi-sub { font-size: 0.78rem; color: #4ade80; }
+
+    .admin-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 780px) {
+      .admin-two-col { grid-template-columns: 1fr 1fr; }
+    }
+    .admin-panel {
+      background: #171512;
+      border: 1px solid #3a342c;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .admin-panel h3 {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f4efe6;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .entry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #26221d;
+      font-size: 0.82rem;
+    }
+    .entry-row:last-child { border-bottom: 0; }
+    .chip {
+      display: inline-block;
+      background: #0e0d0b;
+      border: 1px solid #3a342c;
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin: 3px 4px 3px 0;
+      font-size: 0.78rem;
+      color: #d6cfc2;
+    }
+
+    /* Daily Broadcast Pack Card */
+    .pack-box {
+      background: #171512;
+      border: 1px solid #ef6a1a;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+    .pack-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pack-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pack-preview {
+      margin-top: 12px;
+      padding: 12px;
+      background: #0e0d0b;
+      border: 1px solid #2b2620;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: #d6cfc2;
+      white-space: pre-wrap;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    /* Strategy Filter Bar */
+    .strategy-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .strat-tab {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #3a342c;
+      background: #171512;
+      color: #a39888;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .strat-tab.active {
+      background: #ef6a1a;
+      color: #1a0d05;
+      border-color: #ef6a1a;
+    }
+
     select, input, button {
       font: inherit;
-      min-height: 44px;
+      min-height: 42px;
       border-radius: 8px;
       border: 1px solid #3a342c;
       background: #171512;
       color: #f4efe6;
     }
     button { cursor: pointer; }
-    .deal { display: grid; gap: 12px; margin: 24px 0; }
-    @media (min-width: 640px) { .deal { grid-template-columns: 1fr auto; align-items: end; } }
-    label { display: block; color: #a39888; font-size: 0.9rem; }
-    select, input { width: 100%; margin-top: 4px; padding: 0 12px; }
-    .price-wrap { display: flex; flex-direction: column; align-items: flex-end; }
-    .price { font-family: Georgia, serif; font-size: 2rem; margin: 0; }
+    .deal { display: grid; gap: 14px; margin: 16px 0 18px; padding: 16px; background: #171512; border: 1px solid #3a342c; border-radius: 10px; }
+    @media (min-width: 720px) { .deal { grid-template-columns: 1fr auto; align-items: center; } }
+    label { display: block; color: #a39888; font-size: 0.88rem; font-weight: 600; }
+    select, input { width: 100%; margin-top: 6px; padding: 0 12px; }
+    .price-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .price { font-family: Georgia, serif; font-size: 2rem; margin: 0; color: #4ade80; }
+    .payout-line { font-size: 0.85rem; color: #f4efe6; font-weight: 600; }
+    .payout-sub { font-size: 0.78rem; color: #a39888; }
     .badge-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
     .badge-frontpage { background: #b91c1c; color: #fff; }
     .badge-test { background: #0369a1; color: #fff; }
     .badge-wa { background: #15803d; color: #fff; }
     .badge-atl { background: #7c2d12; color: #ffedd5; }
+    .badge-anchor { background: #854d0e; color: #fef08a; }
+    .badge-magnet { background: #1e3a8a; color: #dbeafe; }
+
+    /* Top High-Payout Quick Table */
+    .quick-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #3a342c;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      background: #171512;
+    }
+    table.quick-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+    table.quick-table th {
+      padding: 10px 12px;
+      border-bottom: 1px solid #3a342c;
+      color: #a39888;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    table.quick-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #26221d;
+      vertical-align: middle;
+    }
+    table.quick-table tr:hover td {
+      background: rgba(239, 106, 26, 0.07);
+    }
+    .btn-mini {
+      min-height: 30px;
+      padding: 0 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+    .btn-mini-wa {
+      background: #22c55e;
+      color: #052e16;
+      border: 0;
+    }
+
     .card { border: 1px solid #3a342c; background: #171512; border-radius: 10px; padding: 16px; margin: 0 0 10px; transition: border-color 0.2s; }
     .card.whatsapp-card {
       border: 1.5px solid #22c55e;
@@ -66,30 +444,687 @@
       padding: 0 14px;
       font-weight: 650;
     }
+    .post-green {
+      background: #22c55e;
+      color: #052e16;
+      border: 0;
+      padding: 0 16px;
+      font-weight: 700;
+    }
     .ghost { background: transparent; color: #a39888; padding: 0 12px; }
     .ghost.on { background: #ef6a1a; color: #1a0d05; border-color: #ef6a1a; }
     .add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .add input, .add select { width: auto; flex: 1; min-width: 140px; }
-    .err { color: #e7b3a2; }
+    .err { color: #fca5a5; font-size: 0.82rem; margin: 4px 0 0; }
+    .admin-only-col { display: none; }
+    body.admin-unlocked .admin-only-col { display: table-cell; }
+
+    /* 1-Click Multi-Channel Social Blast Card */
+    .blast-box {
+      background: linear-gradient(180deg, rgba(239, 106, 26, 0.1) 0%, #171512 100%);
+      border: 1.5px solid #ef6a1a;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 0 0 18px;
+    }
+    .blast-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .blast-deal-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+    .blast-thumb {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px;
+      flex-shrink: 0;
+      border: 1px solid #3a342c;
+    }
+    .blast-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .blast-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #3a342c;
+      background: #0e0d0b;
+      color: #f4efe6;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 0;
+    }
+    .blast-check-pill input {
+      width: 16px;
+      height: 16px;
+      min-height: auto;
+      margin: 0;
+      accent-color: #ef6a1a;
+    }
+    .blast-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .blast-fallback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #0e0d0b;
+      border: 1px solid #2b2620;
+      display: none;
+    }
+    .blast-link-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* OpenSEO & EveryApp Organic Growth Panel */
+    .seo-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #a39888;
+      margin: 4px 0 12px;
+    }
+    .seo-meta-strip strong { color: #f4efe6; font-weight: 600; }
+    .seo-meta-ok { color: #4ade80; font-weight: 600; }
+    .seo-meta-warn { color: #fbbf24; font-weight: 600; }
+    .seo-stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 0 0 14px;
+      padding: 12px 0;
+      border-top: 1px solid #26221d;
+      border-bottom: 1px solid #26221d;
+    }
+    .seo-stat-cell span {
+      display: block;
+      font-size: 0.73rem;
+      color: #a39888;
+    }
+    .seo-stat-cell strong {
+      font-size: 1.12rem;
+      color: #f4efe6;
+      font-variant-numeric: tabular-nums;
+    }
+    .seo-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .seo-split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (min-width: 780px) {
+      .seo-split-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .seo-sub-block {
+      border-top: 1px solid #26221d;
+      padding-top: 10px;
+    }
+    .seo-sub-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d6cfc2;
+      margin: 0 0 8px;
+    }
+    .seo-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #26221d;
+      font-size: 0.81rem;
+    }
+    .seo-row-item:last-child { border-bottom: 0; }
+
+    /* 1-Click Layered Deal Poster & Editable SVG Studio */
+    .ps-box {
+      background: #171512;
+      border: 1px solid #3a342c;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 0 0 20px;
+    }
+    .ps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 14px;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .ps-grid { grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr); }
+    }
+    .ps-preview-stage {
+      background: #0e0d0b;
+      border: 1px solid #2b2620;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    #posterStudioCanvas {
+      width: 100%;
+      max-width: 400px;
+      max-height: 460px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #2b2620;
+      display: block;
+    }
+    .ps-controls {
+      display: grid;
+      gap: 12px;
+    }
+    .ps-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ps-seg-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid #3a342c;
+      background: #0e0d0b;
+      color: #a39888;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ps-seg-btn.active {
+      background: #059669;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .ps-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+    }
+    .ps-fields-grid label {
+      font-size: 0.78rem;
+    }
+    .ps-fields-grid input,
+    .ps-fields-grid select {
+      min-height: 38px;
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+    .ps-color-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 4px 10px;
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid #3a342c;
+      background: #0e0d0b;
+    }
+    .ps-color-wrap input[type="color"] {
+      width: 32px;
+      height: 26px;
+      min-height: auto;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .ps-layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
   <main>
-    <p class="kicker">BharatBazaro</p>
-    <h1>Post this deal where you are already logged in.</h1>
-    <p class="note">
-      One click copies the text and opens WhatsApp Web, Telegram, X, Reddit or Facebook in this browser.
-      If that account is logged in, the box is filled. You still press Send.
-      Those sites do not let another website press Send for you.
-    </p>
+    <!-- Dashboard Header with Admin-Only Earnings Progress Widget -->
+    <header class="topbar">
+      <div>
+        <p class="kicker" id="headerKicker">BharatBazaro · Broadcast &amp; Distribution Desk</p>
+        <h1>Post verified deals where you are already logged in.</h1>
+        <p class="note" id="headerNote">
+          Share verified Amazon India deals across WhatsApp, Telegram, X, and Reddit with 1-tap tracking links.
+        </p>
+        <div class="nav-links">
+          <a href="/" class="nav-btn">← Live Storefront</a>
+          <a href="/track-b.html" class="nav-btn" style="border-color:#16a34a;color:#4ade80;font-weight:700;">🎬 Track B Cashflow &amp; Reels Studio →</a>
+          <a href="/db-explorer" class="nav-btn">🗄️ SQLite &amp; Click Telemetry</a>
+        </div>
+      </div>
+
+      <!-- Header Right Slot: Admin Access Gate (Locked) OR Visual Earnings Progress Widget (Unlocked) -->
+      <aside id="headerAdminSlot">
+        <!-- Locked State -->
+        <section id="adminGateCard" class="admin-header-card" aria-label="Admin Access">
+          <div class="ep-head">
+            <span class="ep-label">🔒 Admin Earnings &amp; Metrics</span>
+            <span class="ep-status-badge ep-status-day_one" id="authModeBadge">Checking…</span>
+          </div>
+          <p class="note" style="font-size:0.82rem;margin:0;" id="authPromptText">
+            Sign in with your admin passcode to view your 90-day goal progress, revenue target, and private metrics.
+          </p>
+          <form id="adminAuthForm" class="auth-form">
+            <input type="email" id="adminEmailInput" placeholder="Admin email" value="prasadpc2512@gmail.com" autocomplete="email" style="display:none;">
+            <div class="auth-row">
+              <input type="password" id="adminPasswordInput" placeholder="Enter admin passcode" autocomplete="current-password" required>
+              <button type="submit" class="post" id="adminAuthSubmitBtn" style="white-space:nowrap;">Unlock</button>
+            </div>
+            <p id="adminAuthError" class="err" style="display:none;"></p>
+          </form>
+          <div id="apiBackendBox" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #2b2620;">
+            <div style="font-size:0.76rem;color:#fbbf24;margin-bottom:6px;" id="apiBackendHint">
+              Static hosting detected (GitHub Pages does not run <code>/api/*</code>). Paste your live Vercel or Cloud Run backend URL to sign in:
+            </div>
+            <div class="auth-row">
+              <input type="url" id="apiBackendInput" placeholder="https://your-app.vercel.app" autocomplete="url" style="font-size:0.8rem;">
+              <button type="button" class="btn-mini ghost" id="btnSaveApiBackend" style="white-space:nowrap;">Connect</button>
+            </div>
+          </div>
+          <div id="apiConnectedRow" style="display:none;margin-top:6px;font-size:0.74rem;color:#a39888;">
+            API: <span id="apiConnectedLabel" style="color:#4ade80;"></span>
+            · <button type="button" id="btnEditApiBackend" style="background:none;border:none;color:#ef6a1a;cursor:pointer;padding:0;font-size:0.74rem;text-decoration:underline;">Change</button>
+          </div>
+        </section>
+
+        <!-- Unlocked State: Visual 'Earnings Progress' Header Widget -->
+        <section id="earningsProgressWidget" class="admin-header-card unlocked" style="display:none;" aria-label="Earnings Progress">
+          <div class="ep-head">
+            <div class="ep-title-wrap">
+              <span class="ep-label">📈 Earnings Progress</span>
+              <span class="ep-admin-pill" id="epAdminEmail">Admin</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="ep-status-badge ep-status-day_one" id="epStatusBadge">Day 1 · Launch</span>
+              <button type="button" class="btn-mini ghost" id="btnLockAdmin" title="Lock admin metrics">🔒 Lock</button>
+            </div>
+          </div>
+
+          <div class="ep-amounts">
+            <div>
+              <span class="ep-earned" id="epEarnedVal">₹0</span>
+              <span class="ep-target" id="epTargetVal">/ ₹10,00,000</span>
+            </div>
+            <span class="ep-pct" id="epPctVal">0.00%</span>
+          </div>
+
+          <div class="ep-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="epProgressBar">
+            <div class="ep-fill" id="epProgressFill" style="width:0%;"></div>
+            <div class="ep-pace-marker" id="epPaceMarker" style="left:1.11%;" title="Today's linear target pace"></div>
+          </div>
+
+          <div class="ep-meta-grid">
+            <div class="ep-meta-item">
+              <span>Days Remaining</span>
+              <strong id="epDaysRemaining">90 days left</strong>
+            </div>
+            <div class="ep-meta-item">
+              <span>Timeline</span>
+              <strong id="epTimeline">Day 1 of 90</strong>
+            </div>
+            <div class="ep-meta-item">
+              <span>Required Pace</span>
+              <strong id="epRequiredPace">₹11,111/day</strong>
+            </div>
+          </div>
+
+          <div class="ep-actions">
+            <button type="button" class="btn-mini btn-mini-wa" id="btnToggleLogForm">+ Log Earnings</button>
+            <button type="button" class="btn-mini ghost" id="btnToggleGoalForm">Edit Target / Days</button>
+          </div>
+
+          <!-- Inline Log Earnings Form -->
+          <form id="logEarningsForm" class="ep-mini-form" style="display:none;">
+            <input type="number" id="earnAmountInput" placeholder="₹ Amount" min="1" step="1" required>
+            <select id="earnSourceInput">
+              <option value="Amazon Associates">Amazon Associates</option>
+              <option value="Cuelinks (Multi-Store)">Cuelinks (Multi-Store)</option>
+              <option value="Flipkart / Direct">Flipkart / Direct</option>
+              <option value="Myntra / AJIO / Nykaa">Myntra / AJIO / Nykaa</option>
+              <option value="EarnKaro">EarnKaro</option>
+              <option value="Sponsored / Bonus">Sponsored / Bonus</option>
+            </select>
+            <input type="date" id="earnDateInput">
+            <input type="text" id="earnNoteInput" placeholder="Note (e.g. Chimneys / Day 1)" maxlength="120">
+            <button type="submit" class="post-green" style="min-height:36px;">Save ₹</button>
+          </form>
+
+          <!-- Inline Update Goal Form -->
+          <form id="updateGoalForm" class="ep-mini-form" style="display:none;">
+            <input type="number" id="goalTargetInput" placeholder="Target ₹ (1000000)" min="1000" step="1000" required>
+            <input type="number" id="goalDaysInput" placeholder="Days (90)" min="7" max="365" required>
+            <input type="date" id="goalStartInput" required>
+            <button type="submit" class="post" style="min-height:36px;">Update Goal</button>
+          </form>
+        </section>
+      </aside>
+    </header>
+
+    <!-- Locked Notice (Hidden once Admin unlocks) -->
+    <div id="adminLockedNotice" class="admin-locked-banner">
+      <span>🔐 <strong>Admin Metrics Locked:</strong> Target benchmarks, live payout analytics, and click telemetry are hidden until you sign in as admin in the header.</span>
+    </div>
+
+    <!-- Admin-Only Metrics & Telemetry Section (Populated Strictly From /api/admin?action=metrics) -->
+    <section id="adminMetricsSection" style="display:none;" aria-label="Admin Revenue Metrics">
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-label">Active Goal Target</div>
+          <div class="kpi-val" id="kpiTargetVal">--</div>
+          <div class="kpi-sub" id="kpiTargetSub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">High-Payout Anchors Live</div>
+          <div class="kpi-val" id="kpiAnchorCount">--</div>
+          <div class="kpi-sub" id="kpiAnchorSub">Catalog commission audit</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">24h Cookie Magnets (≤₹499)</div>
+          <div class="kpi-val" id="kpiMagnetCount">--</div>
+          <div class="kpi-sub">High-CVR cart-cookie planters</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Daily Orders Needed</div>
+          <div class="kpi-val" id="kpiDailyFormula">--</div>
+          <div class="kpi-sub" id="kpiClicksFormula">--</div>
+        </div>
+      </div>
+
+      <div class="admin-two-col">
+        <div class="admin-panel">
+          <h3>📊 Click &amp; Distribution Telemetry</h3>
+          <div id="adminTelemetryBody" style="font-size:0.84rem;color:#a39888;">Loading telemetry…</div>
+        </div>
+        <div class="admin-panel">
+          <h3>💰 Logged Earnings Entries</h3>
+          <div id="adminEarningsEntries" style="font-size:0.84rem;color:#a39888;">No earnings logged yet.</div>
+        </div>
+      </div>
+
+      <!-- Automated Sales Stack Dispatcher (Dub + Twenty CRM + Postiz + Telegram) -->
+      <div class="admin-panel" style="margin-bottom:22px;border-color:#ef6a1a;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <h3 style="margin:0;">⚡ Automated Sales Stack Dispatcher (/api/promote/dispatch)</h3>
+          <div id="dispatchStackBadges" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <p class="note" style="font-size:0.82rem;margin:0 0 12px;">
+          Generates a tracked Dub attribution link (or <code>/go/:asin</code> fallback), syncs an Opportunity to Twenty CRM, schedules via Postiz Public API v1, broadcasts to Telegram, and logs to <code>/db</code>.
+        </p>
+        <form id="stackDispatchForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;">
+          <label>Amazon ASIN
+            <input type="text" id="dispatchAsinInput" placeholder="e.g. B09K7RLCPL" maxlength="10" required>
+          </label>
+          <label>Tracking ID
+            <select id="dispatchTagSelect">
+              <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
+            </select>
+          </label>
+          <label>Schedule Time (Optional)
+            <input type="datetime-local" id="dispatchScheduleInput">
+          </label>
+          <button type="submit" id="btnRunStackDispatch" class="post" style="min-height:42px;">
+            🚀 Dub + Twenty + Postiz
+          </button>
+        </form>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
+          <label class="blast-check-pill"><input type="checkbox" class="dispatch-ch" value="postiz" checked> Postiz API</label>
+          <label class="blast-check-pill"><input type="checkbox" class="dispatch-ch" value="telegram" checked> Telegram Bot</label>
+          <label class="blast-check-pill"><input type="checkbox" class="dispatch-ch" value="twenty" checked> Twenty CRM Sync</label>
+          <button type="button" class="btn-mini ghost" id="btnCopyDispatchedCopy" style="display:none;">📋 Copy #ad Promo Text</button>
+        </div>
+        <pre id="stackDispatchOutput" class="pack-preview" style="display:none;margin-top:12px;"></pre>
+      </div>
+
+      <!-- Multi-Affiliate Network Connectors (Cuelinks / EarnKaro / Flipkart Direct / Admitad) -->
+      <div class="admin-panel" id="multiAffiliateNetworksPanel" style="margin-bottom:22px;border-color:#22c55e;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <h3 style="margin:0;">🌐 Multi-Affiliate Networks (Amazon Direct 100% + Cuelinks / EarnKaro / Flipkart / Admitad)</h3>
+          <div id="multiAffiliateStatusBadges" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <p class="note" style="font-size:0.82rem;margin:0 0 12px;">
+          Amazon India always stays <strong>100% direct</strong> (zero revenue split). Add your <strong>Cuelinks Publisher ID</strong> (<code>CUELINKS_PUB_ID</code>) to instantly monetize Flipkart, Myntra, AJIO, Nykaa, Croma, Tata CLiQ, Meesho, Mamaearth &amp; 1,000+ Indian stores across the entire site.
+        </p>
+        <form id="multiAffiliateConfigForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;">
+          <label>Cuelinks Publisher ID (CID)
+            <input type="text" id="cfgCuelinksId" placeholder="e.g. 123456" autocomplete="off">
+          </label>
+          <label>Flipkart Direct Affiliate ID
+            <input type="text" id="cfgFlipkartId" placeholder="Optional direct affid" autocomplete="off">
+          </label>
+          <label>EarnKaro Partner ID
+            <input type="text" id="cfgEarnkaroId" placeholder="Optional fallback PID" autocomplete="off">
+          </label>
+          <label>Admitad Campaign ID
+            <input type="text" id="cfgAdmitadId" placeholder="Optional fallback ID" autocomplete="off">
+          </label>
+          <button type="submit" id="btnSaveAffiliateNetworks" class="post-green" style="min-height:42px;">
+            💾 Save Network IDs
+          </button>
+        </form>
+        <p id="multiAffiliateSaveFeedback" class="note" style="font-size:0.81rem;margin:8px 0 0;display:none;"></p>
+      </div>
+
+      <!-- OpenSEO & EveryApp Organic Growth Engine (/api/seo/growth) -->
+      <div class="admin-panel" id="openSeoGrowthPanel" style="margin-bottom:22px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h3 style="margin:0;text-transform:none;letter-spacing:0;font-size:1.02rem;">OpenSEO &amp; EveryApp Organic Traffic Engine</h3>
+            <div class="seo-meta-strip" id="promoteSeoStatusLine">Loading OpenSEO status…</div>
+          </div>
+          <a href="/db#openseo-section" class="nav-btn" style="padding:6px 12px;font-size:0.8rem;white-space:nowrap;">Open Full SEO DB →</a>
+        </div>
+
+        <div class="seo-stat-row">
+          <div class="seo-stat-cell">
+            <span>Pages Audited / Passing</span>
+            <strong id="pSeoPagesVal">--</strong>
+          </div>
+          <div class="seo-stat-cell">
+            <span>Sitemap URLs</span>
+            <strong id="pSeoSitemapVal">--</strong>
+          </div>
+          <div class="seo-stat-cell">
+            <span>AI Search Crawlers</span>
+            <strong id="pSeoAiBotsVal">--</strong>
+          </div>
+          <div class="seo-stat-cell">
+            <span>Tracked Keywords &amp; Gaps</span>
+            <strong id="pSeoKwGapVal">--</strong>
+          </div>
+        </div>
+
+        <div class="seo-action-row">
+          <button type="button" class="post-green" id="btnPingSelectedDealIndexNow" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Ping Selected Deal to IndexNow</button>
+          <button type="button" class="post" id="btnPingSitemapIndexNow" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Index Top 50 Sitemap URLs</button>
+          <button type="button" class="ghost" id="btnPromoteRunAudit" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Run Site Audit</button>
+          <button type="button" class="ghost" id="btnCopyDealSeoSnippet" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Copy Deal SEO Snippet</button>
+          <button type="button" class="ghost" id="btnDownloadPromoteSeoMd" style="min-height:36px;font-size:0.82rem;white-space:nowrap;">Download OpenSEO Report (.md)</button>
+        </div>
+
+        <p id="promoteSeoFeedback" class="note" style="font-size:0.81rem;margin:0 0 8px;display:none;"></p>
+        <pre id="promoteSeoSnippetBox" class="pack-preview" style="display:none;margin:0 0 12px;"></pre>
+
+        <div class="seo-split-grid">
+          <div class="seo-sub-block">
+            <p class="seo-sub-title">High-Intent Catalog Keywords (1-Click Track)</p>
+            <div id="promoteSeoKeywordsList" style="font-size:0.81rem;color:#a39888;">Loading catalog keyword opportunities…</div>
+          </div>
+          <div class="seo-sub-block">
+            <p class="seo-sub-title">Content Gaps &amp; Quick-Win Organic Pages</p>
+            <div id="promoteSeoGapsList" style="font-size:0.81rem;color:#a39888;">Scanning catalog brands &amp; guides…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Universal Multi-Store Link Kit (Cuelinks-Class Deep-Link & Sub-ID Generator) -->
+    <section class="pack-box" id="universalLinkKitSection" style="border-color:rgba(56,189,248,0.45);margin-bottom:20px;" aria-label="Universal Multi-Store Link Kit">
+      <div class="pack-header" style="margin-bottom:12px;">
+        <div>
+          <span class="kicker" style="color:#38bdf8;">🔗 UNIVERSAL MULTI-STORE LINK KIT</span>
+          <h2 style="margin-top:2px;">Convert Any Indian Store URL into a Monetized Affiliate Link</h2>
+          <p class="note" style="font-size:0.84rem;">
+            Paste any product link from <strong>Amazon, Flipkart, Myntra, AJIO, Nykaa, Croma, Tata CLiQ, Meesho, boAt, Mamaearth</strong>. Amazon stays 100% direct; all other stores auto-route via Cuelinks / EarnKaro / Direct with Sub-ID tracking.
+          </p>
+        </div>
+        <div id="linkKitNetworkSummary" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+
+      <form id="linkKitForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;">
+        <label style="grid-column:1 / -1;">Product or Offer URL (Amazon / Flipkart / Myntra / AJIO / Nykaa / Croma / Tata CLiQ)
+          <input type="url" id="lkUrlInput" placeholder="https://www.myntra.com/... or https://www.flipkart.com/... or https://www.amazon.in/dp/..." required>
+        </label>
+        <label>Channel (SubID 1)
+          <select id="lkChannelInput">
+            <option value="whatsapp">WhatsApp</option>
+            <option value="telegram">Telegram</option>
+            <option value="instagram">Instagram / Reels</option>
+            <option value="youtube">YouTube</option>
+            <option value="x">X / Twitter</option>
+            <option value="web">Website / Guide</option>
+          </select>
+        </label>
+        <label>Campaign SubID (Optional)
+          <input type="text" id="lkSubidInput" placeholder="e.g. festive-shoes" maxlength="40">
+        </label>
+        <label>Deal Title (Optional)
+          <input type="text" id="lkTitleInput" placeholder="e.g. Puma Running Shoes" maxlength="120">
+        </label>
+        <label>Deal Price ₹ (Optional)
+          <input type="number" id="lkPriceInput" placeholder="1499" min="1">
+        </label>
+        <label>MRP ₹ (Optional)
+          <input type="number" id="lkMrpInput" placeholder="4999" min="1">
+        </label>
+        <button type="submit" id="btnGenerateLinkKit" class="post" style="min-height:42px;">
+          ⚡ Generate Affiliate Link
+        </button>
+      </form>
+
+      <p id="lkFeedback" class="note" style="font-size:0.82rem;margin:10px 0 0;display:none;"></p>
+
+      <div id="lkResultBox" style="display:none;margin-top:14px;padding:14px;border-radius:10px;background:#0e0d0b;border:1px solid #3a342c;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <div id="lkDetectedStore" style="font-weight:700;color:#f4efe6;"></div>
+          <div id="lkNetworkBadge"></div>
+        </div>
+        <div style="display:grid;gap:8px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <strong style="font-size:0.78rem;color:#a39888;min-width:130px;">Tracked Short Link:</strong>
+            <code id="lkShortUrlOut" style="flex:1;word-break:break-all;font-size:0.8rem;color:#38bdf8;"></code>
+            <button type="button" class="btn-mini btn-mini-wa" id="btnCopyLkShort">📋 Copy Tracked</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <strong style="font-size:0.78rem;color:#a39888;min-width:130px;">Direct Affiliate URL:</strong>
+            <code id="lkDirectUrlOut" style="flex:1;word-break:break-all;font-size:0.76rem;color:#4ade80;"></code>
+            <button type="button" class="btn-mini ghost" id="btnCopyLkDirect">📋 Copy Direct</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <button type="button" class="post-green" id="btnCopyLkWa" style="min-height:36px;font-size:0.82rem;">📋 Copy WhatsApp Post</button>
+          <a id="btnOpenLkWa" href="#" target="_blank" rel="noopener noreferrer" class="nav-btn" style="padding:7px 12px;font-size:0.82rem;">💬 Open WhatsApp ↗</a>
+          <button type="button" class="post" id="btnCopyLkTg" style="min-height:36px;font-size:0.82rem;">📋 Copy Telegram Post</button>
+        </div>
+        <pre id="lkSnippetPreview" class="pack-preview" style="margin:0;"></pre>
+      </div>
+    </section>
+
+    <!-- 1-Click Broadcast Pack Card -->
+    <section class="pack-box" aria-label="Daily Broadcast Pack">
+      <div class="pack-header">
+        <div>
+          <span class="kicker">⚡ 1-Click Broadcast Playbook</span>
+          <h2 id="packHeading" style="margin-top:2px;">Daily Top 5 Broadcast Bundle (3 Top Deals + 2 Under-₹499 Steals)</h2>
+          <p class="note" id="packSubtext" style="font-size:0.84rem;">
+            Bundles 2 under-₹499 impulse steals + 3 top verified brand deals formatted for WhatsApp and Telegram.
+          </p>
+        </div>
+        <div class="pack-actions">
+          <button type="button" class="post-green" id="btnCopyWhatsAppOnly">📋 Copy WhatsApp Bundle</button>
+          <button type="button" class="ghost" id="btnCopyWhatsAppPack">💬 Copy &amp; Open WhatsApp</button>
+          <button type="button" class="post" id="btnCopyTelegramPack">📋 Copy Telegram Bundle</button>
+          <button type="button" class="ghost" id="btnOpenTelegramPack">✈️ Open Telegram</button>
+          <button type="button" class="ghost" id="btnTogglePackPreview">Preview Bundle ▾</button>
+        </div>
+      </div>
+      <pre id="packPreviewBox" class="pack-preview" style="display:none;"></pre>
+    </section>
+
     <p class="note" id="status">Loading today's deals…</p>
 
+    <!-- Strategy Portfolio Filter Tabs -->
+    <div class="strategy-tabs" role="tablist" aria-label="Filter deals by category">
+      <button type="button" class="strat-tab active" data-role="all">All Ranked Deals (<span id="countRoleAll">0</span>)</button>
+      <button type="button" class="strat-tab" data-role="high_payout_anchor">🏆 Featured Brand Drops (<span id="countRoleAnchor">0</span>)</button>
+      <button type="button" class="strat-tab" data-role="cookie_magnet">⚡ Impulse Steals ≤₹499 (<span id="countRoleMagnet">0</span>)</button>
+      <button type="button" class="strat-tab" data-role="atl_coupon">🏷️ All-Time Lows &amp; Coupons (<span id="countRoleAtl">0</span>)</button>
+    </div>
+
+    <!-- Quick Pick Table (Commission / Target columns only visible when Admin is unlocked) -->
+    <div class="quick-table-wrap">
+      <table class="quick-table">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Deal Title</th>
+            <th>Deal Price</th>
+            <th class="admin-only-col">Est. Commission / Sale</th>
+            <th class="admin-only-col">Daily Goal Orders</th>
+            <th>1-Tap Action</th>
+          </tr>
+        </thead>
+        <tbody id="topRevenueTableBody">
+          <tr><td colspan="6" style="color:#a39888;">Loading live deals...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <div class="deal">
-      <label>Deal
+      <label>Select Deal to Post Across Channels
         <select id="deal"></select>
       </label>
       <div class="price-wrap">
         <p class="price" id="price"></p>
+        <div class="payout-line" id="payoutLine" style="display:none;"></div>
+        <div class="payout-sub" id="payoutSub" style="display:none;"></div>
         <div class="badge-bar" id="badges"></div>
       </div>
     </div>
@@ -105,6 +1140,137 @@
         Direct Amazon Link (Best for WhatsApp)
       </label>
     </div>
+
+    <!-- 1-Click Promote All Channels (WhatsApp, X.com, Facebook, Instagram) -->
+    <section class="blast-box" id="blastAllSection" aria-label="1-Click All-Platform Promotion">
+      <div class="blast-top">
+        <div class="blast-deal-info">
+          <img id="blastDealThumb" class="blast-thumb" src="/icon-192.png" alt="Selected deal preview" style="display:none;">
+          <div>
+            <span class="kicker">🚀 Free Multi-Platform Promotion</span>
+            <h2 style="margin-top:2px;">1-Click Promote Across All Channels</h2>
+            <p class="note" id="blastDealLabel" style="font-size:0.82rem;margin:2px 0 0;">Select a deal above to prepare captions for WhatsApp, X.com, Facebook &amp; Instagram.</p>
+          </div>
+        </div>
+        <a id="btnOpenDealImage" href="#" target="_blank" rel="noopener noreferrer" class="nav-btn" style="display:none;">🖼️ Open Deal Photo (for IG/FB)</a>
+      </div>
+
+      <div class="blast-checks" aria-label="Select platforms to promote">
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="WhatsApp" checked> 💬 WhatsApp</label>
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="X" checked> 𝕏 X.com</label>
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="Facebook" checked> 📘 Facebook</label>
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="Instagram" checked> 📸 Instagram</label>
+        <label class="blast-check-pill"><input type="checkbox" class="blast-plat" value="Telegram"> ✈️ Telegram</label>
+      </div>
+
+      <div class="blast-actions">
+        <button type="button" class="post" id="btnBlastAllChannels">🚀 Promote to All Selected (1-Click)</button>
+        <button type="button" class="post-green" id="btnCopyAllCaptions">📋 Copy All Captions (WA + X + FB + IG)</button>
+        <button type="button" class="ghost" id="btnToggleBlastCaptions">Show Platform Captions ▾</button>
+      </div>
+      <p id="blastStatusMsg" class="note" style="font-size:0.82rem;margin-top:8px;display:none;"></p>
+
+      <div id="blastFallbackBox" class="blast-fallback">
+        <div style="font-size:0.8rem;color:#a39888;font-weight:600;">1-Tap Platform Launchers &amp; Individual Caption Copy:</div>
+        <div id="blastLinkGrid" class="blast-link-grid"></div>
+        <pre id="blastCaptionsPreview" class="pack-preview" style="display:none;margin-top:10px;"></pre>
+      </div>
+    </section>
+
+    <!-- 1-Click Layered Deal Poster & Editable SVG Studio (Zero-API-Cost Brand Creative Generator) -->
+    <section class="ps-box" id="dealPosterStudioSection" aria-label="1-Click Deal Poster Studio">
+      <div class="pack-header">
+        <div>
+          <span class="kicker" style="color:#34d399;">Layered Creative Studio · Zero API Cost</span>
+          <h2 style="margin-top:2px;">1-Click Deal Poster &amp; Editable SVG Generator</h2>
+          <p class="note" style="font-size:0.83rem;">
+            Auto-builds branded <strong>WhatsApp, Telegram, Instagram Story &amp; X</strong> posters from your selected deal with live editable text layers, Hindi/English toggle, custom hex accent locking, transparent cutout upload, and vector SVG export.
+          </p>
+        </div>
+        <div class="ps-btn-row">
+          <button type="button" class="post-green" id="psDownloadPngBtn" style="min-height:38px;font-size:0.84rem;">Download HD PNG</button>
+          <button type="button" class="post" id="psDownloadSvgBtn" style="min-height:38px;font-size:0.84rem;">Download Editable SVG</button>
+        </div>
+      </div>
+
+      <div class="ps-grid">
+        <div class="ps-preview-stage">
+          <canvas id="posterStudioCanvas" width="1080" height="1080" aria-label="Live Deal Poster Preview"></canvas>
+          <div class="ps-btn-row" style="justify-content:center;">
+            <label class="nav-btn" style="cursor:pointer;padding:6px 12px;font-size:0.78rem;margin:0;">
+              Upload Transparent PNG Cutout
+              <input type="file" id="psCutoutUpload" accept="image/png,image/webp,image/jpeg" style="display:none;">
+            </label>
+            <button type="button" class="btn-mini ghost" id="psResetCutoutBtn" style="display:none;">Reset to Amazon Photo</button>
+          </div>
+          <p id="psStatusMsg" class="note" style="font-size:0.79rem;margin:0;display:none;text-align:center;"></p>
+        </div>
+
+        <div class="ps-controls">
+          <div>
+            <label style="margin-bottom:6px;">Export Format</label>
+            <div class="ps-btn-row">
+              <button type="button" class="ps-seg-btn active" data-ps-format="square">1:1 WhatsApp / Telegram</button>
+              <button type="button" class="ps-seg-btn" data-ps-format="story">9:16 IG / WA Status</button>
+              <button type="button" class="ps-seg-btn" data-ps-format="banner">16:9 X / OG Banner</button>
+            </div>
+          </div>
+
+          <div class="ps-fields-grid">
+            <div>
+              <label style="margin-bottom:6px;">Poster Language</label>
+              <div class="ps-btn-row">
+                <button type="button" class="ps-seg-btn active" data-ps-lang="en">English</button>
+                <button type="button" class="ps-seg-btn" data-ps-lang="hi">Hindi / Hinglish</button>
+              </div>
+            </div>
+            <label>Brand Theme Preset
+              <select id="psThemeSelect">
+                <option value="emerald">BharatBazaro Night Emerald</option>
+                <option value="festive">Festive Gold &amp; Crimson</option>
+                <option value="light">Porcelain Studio Light</option>
+              </select>
+            </label>
+            <label>Exact Brand Accent Hex
+              <div class="ps-color-wrap">
+                <input type="color" id="psAccentHexInput" value="#10b981" aria-label="Brand accent hex color">
+                <code id="psAccentHexLabel" style="font-size:0.8rem;color:#f4efe6;">#10B981</code>
+              </div>
+            </label>
+          </div>
+
+          <div class="ps-fields-grid">
+            <label>Top Badge Layer
+              <input type="text" id="psBadgeInput" maxlength="40" placeholder="VERIFIED PRICE DROP">
+            </label>
+            <label>Deal Price Layer
+              <input type="text" id="psPriceInput" maxlength="20" placeholder="₹999">
+            </label>
+            <label>MRP Layer (Strikethrough)
+              <input type="text" id="psMrpInput" maxlength="20" placeholder="₹2,499">
+            </label>
+          </div>
+
+          <label style="font-size:0.78rem;">Headline Layer (Live Editable)
+            <input type="text" id="psHeadlineInput" maxlength="120" style="min-height:38px;font-size:0.84rem;margin-top:4px;">
+          </label>
+
+          <label style="font-size:0.78rem;">Bottom CTA Layer
+            <input type="text" id="psCtaInput" maxlength="70" style="min-height:38px;font-size:0.84rem;margin-top:4px;">
+          </label>
+
+          <div>
+            <label style="margin-bottom:6px;font-size:0.78rem;">Toggle Layers</label>
+            <div class="ps-layer-toggles">
+              <label class="blast-check-pill"><input type="checkbox" id="psLayerGlow" checked> Ambient Glow</label>
+              <label class="blast-check-pill"><input type="checkbox" id="psLayerBadge" checked> % OFF Sticker</label>
+              <label class="blast-check-pill"><input type="checkbox" id="psLayerCardOffer" checked> Amazon Pay 5% Note</label>
+              <label class="blast-check-pill"><input type="checkbox" id="psLayerWatermark" checked> bharatbazaro.com Footer</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div id="doors"></div>
 
@@ -127,6 +1293,7 @@
     </section>
     <p class="note"><a href="/">Back to deals</a></p>
   </main>
+
   <script>
     const CHANNELS = {
       "WhatsApp (Highest Conversion)": {
@@ -151,23 +1318,23 @@
       },
       "r/Indiashopping": {
         net: "Reddit",
-        href: (t, u) => "https://www.reddit.com/r/Indiashopping/submit?title=" + q(t.split("\n")[0]) + "&url=" + q(u),
-        note: "Title and tracked short link filled when logged in."
+        href: (t, u, rawTitle) => "https://www.reddit.com/r/Indiashopping/submit?type=TEXT&title=" + q(rawTitle || t.split("\n")[0]) + "&text=" + q(t),
+        note: "Policy-safe Text Post linking to your bharatbazaro.com/deal page (never a bare 302 redirect). Pick the 'Deals / Offers' flair and space posts 2–4 hrs apart."
       },
       "r/dealsforindia": {
         net: "Reddit",
-        href: (t, u) => "https://www.reddit.com/r/dealsforindia/submit?title=" + q(t.split("\n")[0]) + "&url=" + q(u),
-        note: "Second Indian deals sub. Do not cross-post within the same hour."
+        href: (t, u, rawTitle) => "https://www.reddit.com/r/dealsforindia/submit?type=TEXT&title=" + q(rawTitle || t.split("\n")[0]) + "&text=" + q(t),
+        note: "Policy-safe Text Post with price breakdown & bharatbazaro.com/deal link. Use a Deals flair and avoid cross-posting within the same hour."
       },
       "Facebook": {
         net: "Facebook",
-        href: (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + q(u),
-        note: "Share dialog with direct short link."
+        href: (t, u) => "https://www.facebook.com/sharer/sharer.php?u=" + q(u) + "&quote=" + q(t),
+        note: "Opens Facebook Share with rich Product Photo & Deal Preview (bharatbazaro.com/deal) and copies the full #Trending caption — press Ctrl+V in Facebook's box."
       },
       "Instagram": {
         net: "Instagram",
         href: () => "https://www.instagram.com/",
-        note: "Caption is copied. Paste into Instagram Story, Broadcast Channel or DM."
+        note: "Copies Instagram Story/Post caption with hashtags & tracking link. Paste in IG."
       },
       "DesiDime": {
         net: "Forum",
@@ -178,21 +1345,95 @@
 
     function q(s) { return encodeURIComponent(s); }
     function phone() { return /Android|iPhone|iPad/i.test(navigator.userAgent); }
-    function inr(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
-    function page(d) { return "https://bharatbazaro.com/deal/" + d.asin + ".html"; }
+    function inr(n) { return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"); }
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    const PRIMARY_TAG = "dammaiprasad-21";
+
+    function getActiveAffiliateTag() {
+      return PRIMARY_TAG;
+    }
+
     function shortLink(d, ch) {
       const sub = ch || "bb-promote";
-      return "https://bharatbazaro.com/a/" + d.asin + "?subtag=" + encodeURIComponent(sub);
+      const tag = getActiveAffiliateTag(d);
+      return "https://www.amazon.in/dp/" + encodeURIComponent(d.asin) + "?tag=" + encodeURIComponent(tag) + "&linkCode=ll1&ascsubtag=" + encodeURIComponent(sub);
     }
 
     function getPromoteLink(d, ch, net) {
       const directToggle = document.getElementById("directAmazonLinkToggle");
       const useDirect = directToggle ? directToggle.checked : true;
       const sub = ch || "bb-promote";
-      if (useDirect && net === "WhatsApp") {
-        return `https://www.amazon.in/dp/${d.asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=${encodeURIComponent(sub)}`;
+      const tag = getActiveAffiliateTag(d);
+      if (net === "Reddit") {
+        return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}.html?utm_source=reddit&utm_medium=${encodeURIComponent(sub)}`;
       }
-      return shortLink(d, sub);
+      if (net === "Facebook") {
+        return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}.html?utm_source=facebook&utm_medium=${encodeURIComponent(sub)}`;
+      }
+      if (useDirect) {
+        return `https://www.amazon.in/dp/${encodeURIComponent(d.asin)}?tag=${encodeURIComponent(tag)}&linkCode=ll1&ascsubtag=${encodeURIComponent(sub)}`;
+      }
+      return `https://bharatbazaro.com/deal/${encodeURIComponent(d.asin)}.html?utm_source=${encodeURIComponent((net || "social").toLowerCase())}&utm_medium=${encodeURIComponent(sub)}`;
+    }
+
+    function buildTrendingHashtags(d, net) {
+      const rawBrand = String(d.brand || "").replace(/[^A-Za-z0-9]/g, "");
+      const brandTag = rawBrand.length >= 2 && rawBrand.length <= 18 ? "#" + rawBrand : "";
+      const cat = String(d.category || "").toLowerCase();
+      let catTags = ["#SmartShopping", "#PriceDrop"];
+      if (/appliance|kitchen|home/.test(cat)) catTags = ["#HomeAppliances", "#KitchenDeals"];
+      else if (/electron|audio|computer|laptop|camera|headphone/.test(cat)) catTags = ["#TechDeals", "#GadgetsIndia"];
+      else if (/fashion|apparel|shoe|watch|cloth/.test(cat)) catTags = ["#FashionDeals", "#StyleSteals"];
+      else if (/beauty|health|personal|baby|skin/.test(cat)) catTags = ["#BeautyDeals", "#DailyEssentials"];
+
+      const priceNum = Number(d.effective_price) || 0;
+      const specialTag = priceNum > 0 && priceNum <= 499
+        ? "#Under499"
+        : d.price_context === "all_time_low"
+          ? "#AllTimeLow"
+          : "#FlashSale";
+
+      let tags;
+      if (net === "X") {
+        tags = ["#Trending", "#TrendingNow", brandTag, "#AmazonIndia", "#LootDeal", "#DealsOfTheDay"];
+      } else if (net === "Facebook") {
+        tags = [
+          "#Trending", "#TrendingDeals", "#TrendingNow", "#ViralDeals",
+          brandTag, ...catTags, specialTag,
+          "#AmazonIndia", "#LootDeal", "#DealsOfTheDay", "#IndiaDeals", "#OnlineShopping", "#BharatBazaro"
+        ];
+      } else if (net === "Instagram") {
+        tags = [
+          "#Trending", "#TrendingNow", "#TrendingReels", "#ViralDeals",
+          brandTag, ...catTags, specialTag,
+          "#AmazonIndia", "#LootDeal", "#DealsOfTheDay", "#BudgetFinds", "#StealDeal", "#IndianShopping", "#OnlineShoppingIndia", "#BharatBazaro"
+        ];
+      } else {
+        tags = ["#Trending", "#TrendingDeals", brandTag, "#AmazonDeals", "#Loot", "#PriceDrop", "#AmazonIndia"];
+      }
+      return [...new Set(tags.filter(Boolean))].join(" ");
+    }
+
+    function cleanRedditTitle(d) {
+      const price = inr(d.effective_price);
+      const mrp = inr(d.mrp);
+      const disc = (d.effective_discount_pct || d.discount_pct || 0) + "%";
+      let raw = String(d.title || "Amazon India Deal").replace(/\s+/g, " ").trim();
+      // Trim keyword-stuffed Amazon SEO tails after pipes or excessive commas
+      raw = raw.split("|")[0].trim();
+      if (raw.length > 95) {
+        const cut = raw.slice(0, 95);
+        const lastSpace = cut.lastIndexOf(" ");
+        raw = (lastSpace > 45 ? cut.slice(0, lastSpace) : cut).replace(/[,\-\s]+$/, "") + "…";
+      }
+      return `${raw} at ${price} (${disc} off, MRP ${mrp})`;
     }
 
     function blurb(d, net) {
@@ -242,39 +1483,87 @@
         lines.push(`🛒 **Buy on Amazon ↗:**`);
         lines.push(tgLink);
         lines.push(``);
-        lines.push(`#AmazonDeals #Loot #PriceDrop #AmazonIndia`);
+        lines.push(buildTrendingHashtags(d, "Telegram"));
         return lines.join("\n");
       }
 
       if (net === "X") {
         const xLink = shortLink(d, "bb-x");
-        const lines = [
-          `🚨 Amazon Price Drop: ${price} (${disc} off, MRP ${mrp})`,
-          `${name.slice(0, 95)}...`,
-          ``,
+        const badgeLine = isATL ? "⚡ All-Time Low!" : isLoot ? "🚨 Loot Drop!" : "🔥 Price Drop!";
+        const couponTag = coupon ? ` | 🎟️ ${String(coupon).slice(0, 24)}` : "";
+        const maxTitleLen = 72;
+        const shortTitle = name.length > maxTitleLen ? name.slice(0, maxTitleLen - 1) + "…" : name;
+        let xTags = buildTrendingHashtags(d, "X");
+        const base = [
+          `${badgeLine} ${price} (${disc} off, MRP ${mrp})${couponTag}`,
+          shortTitle,
+          `🛒 ${xLink}`
         ];
-        if (coupon) lines.push(`🎟️ ${coupon}`);
-        if (isATL) lines.push(`⚡ Lowest price recorded!`);
-        lines.push(`🛒 Buy on Amazon: ${xLink}`);
-        lines.push(``);
-        lines.push(`#AmazonIndia #LootDeal #OnlineShopping #AmazonDeals #PriceDrop #DealsOfTheDay`);
+        if ((base.join("\n") + "\n" + xTags).length > 275) {
+          xTags = "#Trending #AmazonIndia #LootDeal #DealsOfTheDay";
+        }
+        return [...base, xTags].join("\n");
+      }
+
+      if (net === "Facebook") {
+        const fbLink = getPromoteLink(d, "bb-fb", "Facebook");
+        const lines = [
+          `🔥 TRENDING DEAL: ${disc} OFF — ${name}`,
+          ``,
+          `💰 Offer Price: ${price} (MRP ${mrp})`,
+          coupon ? `🎟️ Coupon: ${coupon} (Apply before checkout)` : ``,
+          bank ? `💳 Bank Offer: ${bank}` : ``,
+          isATL ? `⚡ All-Time Lowest Price recorded on Amazon India!` : ``,
+          ``,
+          `🛒 Check 90-Day Price History & Grab Deal:`,
+          fbLink,
+          ``,
+          buildTrendingHashtags(d, "Facebook")
+        ].filter(Boolean);
+        return lines.join("\n");
+      }
+
+      if (net === "Instagram") {
+        const igLink = shortLink(d, "bb-ig");
+        const lines = [
+          `🚨 TRENDING ${disc} OFF AMAZON STEAL! 🚨`,
+          `${name}`,
+          ``,
+          `💰 Now at ${price} (MRP ${mrp})`,
+          coupon ? `🎟️ Extra Coupon: ${coupon}` : ``,
+          bank ? `💳 Bank Offer: ${bank}` : ``,
+          isATL ? `⚡ ALL-TIME LOWEST PRICE!` : ``,
+          ``,
+          `🔗 Buy Link (Copy or add to Story Link Sticker):`,
+          igLink,
+          ``,
+          buildTrendingHashtags(d, "Instagram")
+        ].filter(Boolean);
         return lines.join("\n");
       }
 
       if (net === "Reddit" || net === "Forum") {
-        const rLink = shortLink(d, "bb-reddit");
-        return [
-          `${price} — ${name} (${disc} off, MRP ${mrp})`,
+        const rLink = net === "Reddit" ? getPromoteLink(d, "bb-reddit", "Reddit") : shortLink(d, "bb-forum");
+        const savings = d.mrp && d.mrp > d.effective_price ? inr(d.mrp - d.effective_price) : "";
+        const category = d.category ? `Category: ${d.category}` : "";
+        const lines = [
+          `Spotted a solid price drop on Amazon India for anyone looking in this category:`,
           ``,
-          bank ? `Bank: ${bank}` : ``,
-          coupon ? `Coupon: ${coupon}` : ``,
-          isATL ? `All-time lowest price recorded on tracker.` : ``,
-          d.rating ? `Rating: ${d.rating} stars.` : ``,
-          ``,
-          `Direct Amazon Deal Link: ${rLink}`,
-          ``,
-          `#AmazonIndia #LootDeal #OnlineShopping`
-        ].filter(Boolean).join("\n");
+          `**Product:** ${name}`,
+          `**Deal Price:** ${price}${d.mrp ? ` (MRP ${mrp}, ${disc} off${savings ? ` — saves ${savings}` : ""})` : ""}`,
+        ];
+        if (category) lines.push(`**${category.split(":")[0]}:** ${d.category}`);
+        if (bank) lines.push(`**Bank Offer:** ${bank}`);
+        if (coupon) lines.push(`**Coupon:** ${coupon} (check the coupon box on the product page before adding to cart)`);
+        if (isATL) lines.push(`**Price Check:** Currently at its lowest tracked price over the 90-day history.`);
+        if (d.rating) lines.push(`**Customer Rating:** ${d.rating}/5${d.reviews || d.review_count ? ` (${d.reviews || d.review_count}+ reviews)` : ""}`);
+        lines.push(``);
+        lines.push(`**90-Day Price History & Deal Breakdown:** ${rLink}`);
+        lines.push(``);
+        lines.push(`Has anyone here used this model recently or found a better bank discount stack on it?`);
+        lines.push(``);
+        lines.push(`*Disclosure: The breakdown page includes an affiliate link; I may earn a small commission at no extra cost to you.*`);
+        return lines.filter((l) => l !== null && l !== undefined).join("\n");
       }
 
       const defaultLink = shortLink(d, "bb-promote");
@@ -286,45 +1575,864 @@
       ].filter(Boolean).join("\n");
     }
 
+    function buildDailyBroadcastPack(allRanked, channel = "WhatsApp") {
+      const anchors = allRanked.filter(d => d._dec.strategy_role === "high_payout_anchor").slice(0, 3);
+      const magnets = allRanked.filter(d => d._dec.strategy_role === "cookie_magnet").slice(0, 2);
+      const bundle = [...magnets, ...anchors];
+      if (bundle.length < 3) {
+        bundle.push(...allRanked.slice(0, 5 - bundle.length));
+      }
+
+      const sub = channel === "WhatsApp" ? "bb-wa-pack" : "bb-tg-pack";
+      const header = channel === "WhatsApp"
+        ? `🚨 *TODAY'S TOP 5 VERIFIED AMAZON INDIA LOOT DROPS!* 🚨\n_Checked live against 90-day price history_\n`
+        : `🚨 **TODAY'S TOP 5 VERIFIED AMAZON INDIA LOOT DROPS!** 🚨\n`;
+
+      const itemsText = bundle.map((d, idx) => {
+        const p = inr(d.effective_price);
+        const mrp = d.mrp && d.mrp > d.effective_price ? ` (MRP ~${inr(d.mrp)}~)` : "";
+        const disc = (d.effective_discount_pct || d.discount_pct || 0) + "% OFF";
+        const link = channel === "WhatsApp"
+          ? getPromoteLink(d, `${sub}-${idx + 1}`, "WhatsApp")
+          : shortLink(d, `${sub}-${idx + 1}`);
+        const tag = d._dec.strategy_role === "cookie_magnet" ? "⚡ UNDER ₹499 STEAL" : "🏆 TOP BRAND DROP";
+        return `${idx + 1}️⃣ *[${tag}] ${d.title.slice(0, 68)}*\n💰 *${p}*${mrp} — *${disc}*\n🛒 Buy: ${link}`;
+      }).join("\n\n");
+
+      const footer = `\n\n⚡ _Prices & coupons verified live. Grab before stock runs out!_`;
+      return header + "\n" + itemsText + footer;
+    }
+
+    // ── Admin Session State (Kept strictly in JS memory, never localStorage/sessionStorage) ──
+    let adminToken = null;
+    let adminClaimMode = false;
+    let adminMetricsData = null;
+
+    // Public API origin override (non-sensitive URL only, used when frontend is on static GitHub Pages)
+    function sanitizeApiBase(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+        return u.origin;
+      } catch (_) {
+        return "";
+      }
+    }
+
+    let apiBase = "";
+    (function initApiBase() {
+      const paramApi = sanitizeApiBase(new URLSearchParams(location.search).get("api"));
+      if (paramApi) {
+        apiBase = paramApi;
+        try { localStorage.setItem("bb_api_base", paramApi); } catch (_) {}
+      } else {
+        try { apiBase = sanitizeApiBase(localStorage.getItem("bb_api_base")); } catch (_) {}
+      }
+    })();
+
+    function apiUrl(path) {
+      return apiBase ? `${apiBase}${path}` : path;
+    }
+
+    async function parseJsonSafe(res) {
+      const ct = (res.headers.get("content-type") || "").toLowerCase();
+      if (!ct.includes("application/json")) {
+        return { __nonJson: true, status: res.status };
+      }
+      try {
+        return await res.json();
+      } catch (_) {
+        return { __nonJson: true, status: res.status };
+      }
+    }
+
+    function updateApiUi(showBox, hintText) {
+      const box = document.getElementById("apiBackendBox");
+      const input = document.getElementById("apiBackendInput");
+      const hint = document.getElementById("apiBackendHint");
+      const connRow = document.getElementById("apiConnectedRow");
+      const connLabel = document.getElementById("apiConnectedLabel");
+      if (input && apiBase) input.value = apiBase;
+      if (hint && hintText) hint.textContent = hintText;
+      if (box) box.style.display = showBox ? "block" : "none";
+      if (connRow && connLabel) {
+        if (apiBase && !showBox) {
+          connLabel.textContent = apiBase.replace(/^https?:\/\//, "");
+          connRow.style.display = "block";
+        } else {
+          connRow.style.display = "none";
+        }
+      }
+    }
+
     const postedKey = "bb-promote-posted";
     const groupsKey = "bb-promote-groups";
     const posted = new Set(JSON.parse(localStorage.getItem(postedKey) || "[]"));
     let groups = JSON.parse(localStorage.getItem(groupsKey) || "[]");
+    let allDeals = [];
     let deals = [];
+    let activeRoleFilter = "all";
 
     function savePosted() { localStorage.setItem(postedKey, JSON.stringify([...posted])); }
     function saveGroups() { localStorage.setItem(groupsKey, JSON.stringify(groups)); }
+
+    async function checkAdminStatus() {
+      const modeBadge = document.getElementById("authModeBadge");
+      const promptText = document.getElementById("authPromptText");
+      const emailInput = document.getElementById("adminEmailInput");
+      const passInput = document.getElementById("adminPasswordInput");
+      const submitBtn = document.getElementById("adminAuthSubmitBtn");
+
+      try {
+        const res = await fetch(apiUrl("/api/admin?action=status"));
+        const data = await parseJsonSafe(res);
+        if (!res.ok || data.__nonJson || typeof data.ok !== "boolean") {
+          modeBadge.textContent = "Static Host";
+          promptText.textContent = "This domain is currently hosted on static GitHub Pages and cannot run /api/admin. Connect your live Vercel or Cloud Run backend URL below to unlock.";
+          updateApiUi(true, "Static hosting detected (HTTP " + res.status + "). Paste your Vercel or Cloud Run URL below (or open /promote there directly):");
+          return;
+        }
+        updateApiUi(false);
+        if (!data.envPasscodeConfigured && !data.adminClaimed) {
+          adminClaimMode = true;
+          modeBadge.textContent = "First-Run Setup";
+          promptText.textContent = "Claim admin access to unlock your private 90-day Earnings Progress tracker and revenue metrics.";
+          emailInput.style.display = "block";
+          passInput.placeholder = "Choose admin password (min 8 chars)";
+          passInput.autocomplete = "new-password";
+          submitBtn.textContent = "Claim & Unlock";
+        } else {
+          adminClaimMode = false;
+          modeBadge.textContent = "Admin Only";
+          promptText.textContent = "Sign in with your admin passcode to unlock the Earnings Progress widget, target, and telemetry.";
+          emailInput.style.display = "none";
+          passInput.placeholder = "Enter admin passcode";
+          passInput.autocomplete = "current-password";
+          submitBtn.textContent = "Unlock";
+        }
+      } catch (_) {
+        modeBadge.textContent = "API Offline";
+        promptText.textContent = "Could not reach /api/admin" + (apiBase ? " at " + apiBase : "") + ". Connect a live backend URL below to unlock.";
+        updateApiUi(true, "Backend unreachable. Paste your live Vercel or Cloud Run URL below:");
+      }
+    }
+
+    document.getElementById("btnSaveApiBackend").addEventListener("click", () => {
+      const errEl = document.getElementById("adminAuthError");
+      const raw = document.getElementById("apiBackendInput").value.trim();
+      if (!raw) {
+        apiBase = "";
+        try { localStorage.removeItem("bb_api_base"); } catch (_) {}
+        errEl.style.display = "none";
+        checkAdminStatus();
+        return;
+      }
+      const clean = sanitizeApiBase(raw);
+      if (!clean) {
+        errEl.textContent = "Enter a valid https:// or http:// backend URL.";
+        errEl.style.display = "block";
+        return;
+      }
+      apiBase = clean;
+      try { localStorage.setItem("bb_api_base", clean); } catch (_) {}
+      errEl.style.display = "none";
+      checkAdminStatus();
+    });
+
+    document.getElementById("btnEditApiBackend").addEventListener("click", () => {
+      updateApiUi(true, "Update or clear your live Vercel / Cloud Run backend URL:");
+    });
+
+    function renderAdminGoalWidget(goal, adminEmail) {
+      if (!goal) return;
+      document.getElementById("epAdminEmail").textContent = adminEmail || "Admin";
+      const badge = document.getElementById("epStatusBadge");
+      badge.textContent = goal.status_label || "Active";
+      badge.className = "ep-status-badge ep-status-" + (goal.status || "day_one");
+
+      document.getElementById("epEarnedVal").textContent = inr(goal.earned_inr);
+      document.getElementById("epTargetVal").textContent = "/ " + inr(goal.target_inr);
+      document.getElementById("epPctVal").textContent = Number(goal.progress_pct || 0).toFixed(2) + "%";
+
+      const bar = document.getElementById("epProgressBar");
+      bar.setAttribute("aria-valuenow", String(goal.progress_pct || 0));
+      document.getElementById("epProgressFill").style.width = Math.min(100, Math.max(0, Number(goal.progress_pct) || 0)) + "%";
+      const paceMarker = document.getElementById("epPaceMarker");
+      paceMarker.style.left = Math.min(99, Math.max(1, Number(goal.expected_pct) || 1.11)) + "%";
+      paceMarker.title = `Expected pace by Day ${goal.current_day}: ${inr(goal.expected_by_today_inr)}`;
+
+      document.getElementById("epDaysRemaining").textContent = `${goal.days_remaining} days left`;
+      document.getElementById("epTimeline").textContent = `Day ${goal.current_day} of ${goal.duration_days} · Ends ${goal.end_date}`;
+      document.getElementById("epRequiredPace").textContent = `${inr(goal.required_daily_inr)}/day`;
+
+      document.getElementById("goalTargetInput").value = goal.target_inr;
+      document.getElementById("goalDaysInput").value = goal.duration_days;
+      document.getElementById("goalStartInput").value = goal.start_date;
+      if (!document.getElementById("earnDateInput").value) {
+        document.getElementById("earnDateInput").value = goal.today_ist || "";
+      }
+    }
+
+    function renderAdminMetricsSection(data) {
+      adminMetricsData = data;
+      const { goal, catalog, telemetry } = data;
+
+      renderAdminGoalWidget(goal, data.adminEmail);
+
+      // Update Header Kicker & Pack Title for authenticated admin
+      document.getElementById("headerKicker").textContent = `BharatBazaro · ${goal.duration_days}-Day ${inr(goal.target_inr)} Admin Engine`;
+      document.getElementById("headerNote").textContent = `Admin-only view active. Target pace: ${inr(goal.daily_target_inr)}/day (${inr(goal.required_daily_inr)}/day remaining).`;
+      document.getElementById("packHeading").textContent = `Daily ${inr(goal.daily_target_inr)} Broadcast Bundle (3 High-Payout Anchors + 2 Cookie Magnets)`;
+      document.getElementById("packSubtext").textContent = `Pairs 2 under-₹499 24h Amazon cookie magnets with 3 high-commission anchor deals (₹150–₹1,500/sale).`;
+
+      // KPI Cards
+      document.getElementById("kpiTargetVal").textContent = inr(goal.target_inr);
+      document.getElementById("kpiTargetSub").textContent = `${inr(goal.daily_target_inr)}/day base · ${inr(goal.projected_total_inr)} projected`;
+      document.getElementById("kpiAnchorCount").textContent = `${catalog.high_payout_anchors} deals`;
+      document.getElementById("kpiAnchorSub").textContent = `Avg ${inr(catalog.avg_anchor_payout_inr)}/sale (6%–8% categories)`;
+      document.getElementById("kpiMagnetCount").textContent = `${catalog.cookie_magnets} deals`;
+      document.getElementById("kpiDailyFormula").textContent = `~${catalog.daily_anchor_orders_needed} anchor sales/day`;
+      document.getElementById("kpiClicksFormula").textContent = `${telemetry.total_clicks} total clicks (${telemetry.clicks_24h} in 24h)`;
+
+      // Telemetry Panel (safe escaping)
+      const telBody = document.getElementById("adminTelemetryBody");
+      const channelChips = (telemetry.by_channel || []).map(c =>
+        `<span class="chip">${esc(c.channel)}: <strong style="color:#4ade80;">${Number(c.count) || 0}</strong></span>`
+      ).join("") || '<span class="note">No channel clicks logged yet.</span>';
+      const subtagChips = (telemetry.by_subtag || []).map(s =>
+        `<span class="chip">${esc(s.subtag)}: <strong style="color:#ef6a1a;">${Number(s.count) || 0}</strong></span>`
+      ).join("") || '<span class="note">No subtag clicks yet.</span>';
+
+      telBody.innerHTML = `
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;color:#f4efe6;">
+          <span>Total Clicks: <strong>${Number(telemetry.total_clicks) || 0}</strong></span>
+          <span>24h Clicks: <strong style="color:#4ade80;">${Number(telemetry.clicks_24h) || 0}</strong></span>
+          <span>Posted DB Deals: <strong>${Number(telemetry.posted_deals_count) || 0}</strong></span>
+        </div>
+        <div style="margin-bottom:8px;"><div style="font-size:0.74rem;color:#a39888;margin-bottom:4px;">BY CHANNEL</div>${channelChips}</div>
+        <div><div style="font-size:0.74rem;color:#a39888;margin-bottom:4px;">BY SUBTAG</div>${subtagChips}</div>
+      `;
+
+      // Logged Earnings Entries
+      const entriesBox = document.getElementById("adminEarningsEntries");
+      const entries = goal.entries || [];
+      if (!entries.length) {
+        entriesBox.innerHTML = '<span style="color:#a39888;">No earnings logged yet. Click <strong>+ Log Earnings</strong> in the header widget to record Amazon Associates payouts.</span>';
+      } else {
+        entriesBox.innerHTML = entries.slice(0, 12).map(e => `
+          <div class="entry-row">
+            <div>
+              <strong style="color:#4ade80;">${inr(e.amount_inr)}</strong>
+              <span style="color:#f4efe6;"> · ${esc(e.source)}</span>
+              ${e.note ? `<span style="color:#a39888;"> — ${esc(e.note)}</span>` : ""}
+              <div style="font-size:0.74rem;color:#a39888;">${esc(e.date)}</div>
+            </div>
+            <button type="button" class="btn-mini ghost" data-del-entry="${esc(e.id)}" style="color:#fca5a5;">Delete</button>
+          </div>
+        `).join("");
+
+        entriesBox.querySelectorAll("[data-del-entry]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-del-entry");
+            if (!id || !adminToken) return;
+            const resp = await fetch(apiUrl(`/api/admin?action=delete_entry&id=${encodeURIComponent(id)}`), {
+              method: "DELETE",
+              headers: { Authorization: "Bearer " + adminToken }
+            });
+            if (resp.status === 401) return lockAdminSession();
+            if (resp.ok) {
+              await loadAdminMetrics();
+            }
+          });
+        });
+      }
+    }
+
+    async function loadAdminMetrics() {
+      if (!adminToken) return;
+      const res = await fetch(apiUrl("/api/admin?action=metrics"), {
+        headers: { Authorization: "Bearer " + adminToken }
+      });
+      if (res.status === 401) {
+        lockAdminSession();
+        return;
+      }
+      const data = await parseJsonSafe(res);
+      if (!data.ok) return;
+
+      document.body.classList.add("admin-unlocked");
+      document.getElementById("adminGateCard").style.display = "none";
+      document.getElementById("earningsProgressWidget").style.display = "block";
+      document.getElementById("adminLockedNotice").style.display = "none";
+      document.getElementById("adminMetricsSection").style.display = "block";
+
+      renderAdminMetricsSection(data);
+      loadDispatchStackStatus();
+      loadPromoteSeoGrowth();
+      loadAdminAffiliateNetworks();
+      if (allDeals.length) {
+        populateDealSelectAndTable();
+      }
+    }
+
+    let lastDispatchedCopyText = "";
+
+    async function loadDispatchStackStatus() {
+      if (!adminToken) return;
+      try {
+        const res = await fetch(apiUrl("/api/promote/dispatch"), {
+          headers: { Authorization: "Bearer " + adminToken }
+        });
+        if (!res.ok) return;
+        const data = await parseJsonSafe(res);
+        const st = data.stackStatus || {};
+        const box = document.getElementById("dispatchStackBadges");
+        if (box) {
+          const pill = (name, ok, offLabel) =>
+            `<span class="ep-status-badge ${ok ? "ep-status-ahead" : "ep-status-day_one"}">${esc(name)}: ${ok ? "Live" : esc(offLabel)}</span>`;
+          box.innerHTML = [
+            pill("Dub", Boolean(st.dub?.configured), "/go Fallback"),
+            pill("Twenty", Boolean(st.twenty?.configured), "Env Pending"),
+            pill("Postiz", Boolean(st.postiz?.configured), "Env Pending"),
+            pill("Telegram", Boolean(st.telegram?.configured), "Env Pending"),
+          ].join("");
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("stackDispatchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!adminToken) return;
+      const asin = document.getElementById("dispatchAsinInput").value.trim().toUpperCase();
+      const overrideTag = document.getElementById("dispatchTagSelect").value || undefined;
+      const rawSched = document.getElementById("dispatchScheduleInput").value;
+      const scheduleDateIso = rawSched ? new Date(rawSched).toISOString() : undefined;
+      const channels = [...document.querySelectorAll(".dispatch-ch:checked")].map((el) => el.value);
+
+      const outEl = document.getElementById("stackDispatchOutput");
+      const btn = document.getElementById("btnRunStackDispatch");
+      const copyBtn = document.getElementById("btnCopyDispatchedCopy");
+      btn.disabled = true;
+      btn.textContent = "Dispatching…";
+      outEl.style.display = "block";
+      outEl.textContent = `Dispatching ${asin} through Dub → Twenty CRM → Postiz → Telegram…`;
+
+      try {
+        const res = await fetch(apiUrl("/api/promote/dispatch"), {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + adminToken
+          },
+          body: JSON.stringify({ asin, overrideTag, scheduleDateIso, channels })
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        outEl.textContent = data.__nonJson
+          ? `Backend returned HTTP ${res.status} (non-JSON). Ensure your Vercel or Cloud Run API backend is connected.`
+          : JSON.stringify(data, null, 2);
+        if (data.ok && data.copy) {
+          lastDispatchedCopyText = data.copy;
+          copyBtn.style.display = "inline-flex";
+        }
+      } catch (err) {
+        outEl.textContent = "Dispatch failed: " + (err?.message || "network error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Dub + Twenty + Postiz";
+      }
+    });
+
+    document.getElementById("btnCopyDispatchedCopy").addEventListener("click", async () => {
+      if (!lastDispatchedCopyText) return;
+      const btn = document.getElementById("btnCopyDispatchedCopy");
+      const ok = await copyTextToClipboard(lastDispatchedCopyText);
+      btn.textContent = ok ? "✅ Copied #ad Promo Text" : "Copy failed";
+      setTimeout(() => { btn.textContent = "📋 Copy #ad Promo Text"; }, 2200);
+    });
+
+    // ── OpenSEO & EveryApp Organic Growth Integration (/api/seo/growth) ──────
+    function showPromoteSeoFeedback(msg, isErr = false) {
+      const el = document.getElementById("promoteSeoFeedback");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = isErr ? "#fca5a5" : "#4ade80";
+      el.style.display = "block";
+    }
+
+    function renderPromoteSeoOverview(data) {
+      if (!data) return;
+      const st = data.stackStatus || {};
+      const audit = data.latestAudit || {};
+      const ai = audit.aiReadiness || {};
+      const gaps = audit.contentGaps || {};
+      const keywords = Array.isArray(data.keywords) ? data.keywords : [];
+      const catKws = Array.isArray(data.catalogKeywords) ? data.catalogKeywords : [];
+
+      const statusEl = document.getElementById("promoteSeoStatusLine");
+      if (statusEl) {
+        const parts = [
+          `IndexNow: <span class="${st.indexNow?.configured ? "seo-meta-ok" : "seo-meta-warn"}">${st.indexNow?.configured ? "Ready" : "Key Missing"}</span>`,
+          `DataForSEO India: <span class="${st.dataForSeo?.configured ? "seo-meta-ok" : "seo-meta-warn"}">${st.dataForSeo?.configured ? "Connected" : "Catalog Mode"}</span>`,
+          `OpenSEO / EveryApp: <span class="${(st.openSeo?.configured || st.everyApp?.configured) ? "seo-meta-ok" : "seo-meta-warn"}">${st.openSeo?.configured ? esc(st.openSeo.endpointHost || "Connected") : st.everyApp?.configured ? esc(st.everyApp.gatewayHost || "Gateway Live") : "Local Engine"}</span>`,
+          `llms.txt: <span class="${ai.llmsTxtPresent ? "seo-meta-ok" : "seo-meta-warn"}">${ai.llmsTxtPresent ? `${Number(ai.llmsTxtLinks) || 0} links` : "Missing"}</span>`
+        ];
+        statusEl.innerHTML = parts.join(' <span aria-hidden="true">·</span> ');
+      }
+
+      document.getElementById("pSeoPagesVal").textContent = `${Number(audit.pagesPassing) || 0} / ${Number(audit.pagesAudited) || 0}`;
+      document.getElementById("pSeoSitemapVal").textContent = String(Number(audit.sitemapUrlCount) || 0);
+      document.getElementById("pSeoAiBotsVal").textContent = `${Number(ai.aiBotsAllowedCount) || 0} / ${(ai.aiBots || []).length || 7}`;
+      const gapCount = (gaps.missingBrandPages || []).length + (gaps.guideOpportunities || []).length;
+      document.getElementById("pSeoKwGapVal").textContent = `${keywords.length} kw · ${gapCount} gaps`;
+
+      const trackedSet = new Set(keywords.map((k) => String(k.keyword || "").toLowerCase()));
+      const kwListEl = document.getElementById("promoteSeoKeywordsList");
+      if (kwListEl) {
+        if (!catKws.length) {
+          kwListEl.textContent = "No catalog keywords mined yet.";
+        } else {
+          kwListEl.innerHTML = catKws.slice(0, 6).map((item) => {
+            const tracked = trackedSet.has(item.keyword.toLowerCase());
+            return `
+              <div class="seo-row-item">
+                <div style="min-width:0;">
+                  <div style="color:#f4efe6;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.keyword)}</div>
+                  <div style="font-size:0.74rem;color:#a39888;">${esc(item.targetPath)} · ${inr(item.price)} (${Number(item.discountPct) || 0}% off) · ${esc(item.intent)}</div>
+                </div>
+                <button type="button" class="btn-mini ${tracked ? "ghost" : "btn-mini-wa"}" data-track-kw="${esc(item.keyword)}" data-track-path="${esc(item.targetPath)}" data-track-intent="${esc(item.intent)}" ${tracked ? "disabled" : ""} style="white-space:nowrap;flex-shrink:0;">
+                  ${tracked ? "Tracked" : "Track"}
+                </button>
+              </div>
+            `;
+          }).join("");
+
+          kwListEl.querySelectorAll("[data-track-kw]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!adminToken) return;
+              btn.disabled = true;
+              btn.textContent = "Saving…";
+              const resp = await fetch(apiUrl("/api/seo/growth?action=keyword"), {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+                body: JSON.stringify({
+                  keyword: btn.getAttribute("data-track-kw"),
+                  targetPath: btn.getAttribute("data-track-path"),
+                  intent: btn.getAttribute("data-track-intent") || "Transactional"
+                })
+              });
+              if (resp.status === 401) return lockAdminSession();
+              const out = await parseJsonSafe(resp);
+              if (out.ok) {
+                btn.textContent = "Tracked";
+                showPromoteSeoFeedback(`Added "${out.keyword.keyword}" to OpenSEO keyword tracker in /db.`);
+                loadPromoteSeoGrowth();
+              } else {
+                btn.disabled = false;
+                btn.textContent = "Track";
+                showPromoteSeoFeedback(out.error || "Could not save keyword.", true);
+              }
+            });
+          });
+        }
+      }
+
+      const gapsListEl = document.getElementById("promoteSeoGapsList");
+      if (gapsListEl) {
+        const mergedGaps = [
+          ...(gaps.missingBrandPages || []).slice(0, 4).map((g) => ({
+            title: `${g.brand} Brand Hub`,
+            path: g.suggestedPath,
+            keyword: g.suggestedKeyword,
+            meta: `${g.activeDeals} live deals · up to ${g.maxDiscountPct}% off`
+          })),
+          ...(gaps.guideOpportunities || []).slice(0, 2).map((g) => ({
+            title: `${g.category} Guide`,
+            path: g.suggestedPath,
+            keyword: g.suggestedKeyword,
+            meta: `${g.activeDeals} live deals · evergreen buying guide`
+          }))
+        ];
+        if (!mergedGaps.length) {
+          gapsListEl.textContent = "All active brands and categories are covered by dedicated SEO pages.";
+        } else {
+          gapsListEl.innerHTML = mergedGaps.map((g) => {
+            const tracked = trackedSet.has(g.keyword.toLowerCase());
+            return `
+              <div class="seo-row-item">
+                <div style="min-width:0;">
+                  <div style="color:#f4efe6;font-weight:600;">${esc(g.title)} <span style="color:#a39888;font-weight:400;">(${esc(g.path)})</span></div>
+                  <div style="font-size:0.74rem;color:#a39888;">${esc(g.meta)} · Target: ${esc(g.keyword)}</div>
+                </div>
+                <button type="button" class="btn-mini ghost" data-gap-kw="${esc(g.keyword)}" data-gap-path="${esc(g.path)}" ${tracked ? "disabled" : ""} style="white-space:nowrap;flex-shrink:0;">
+                  ${tracked ? "Tracked" : "+ Queue"}
+                </button>
+              </div>
+            `;
+          }).join("");
+
+          gapsListEl.querySelectorAll("[data-gap-kw]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!adminToken) return;
+              btn.disabled = true;
+              const resp = await fetch(apiUrl("/api/seo/growth?action=keyword"), {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+                body: JSON.stringify({
+                  keyword: btn.getAttribute("data-gap-kw"),
+                  targetPath: btn.getAttribute("data-gap-path"),
+                  intent: "Commercial",
+                  notes: "Queued from OpenSEO Content Gap detector"
+                })
+              });
+              if (resp.status === 401) return lockAdminSession();
+              const out = await parseJsonSafe(resp);
+              if (out.ok) {
+                btn.textContent = "Tracked";
+                showPromoteSeoFeedback(`Queued content-gap target "${out.keyword.keyword}" in /db.`);
+                loadPromoteSeoGrowth();
+              } else {
+                btn.disabled = false;
+                showPromoteSeoFeedback(out.error || "Failed to queue target.", true);
+              }
+            });
+          });
+        }
+      }
+    }
+
+    async function loadPromoteSeoGrowth() {
+      if (!adminToken) return;
+      try {
+        const res = await fetch(apiUrl("/api/seo/growth?action=overview"), {
+          headers: { Authorization: "Bearer " + adminToken }
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        if (data.ok) renderPromoteSeoOverview(data);
+      } catch (_) {}
+    }
+
+    function buildDealSeoSnippet(deal) {
+      if (!deal) return "";
+      const price = inr(deal.effective_price);
+      const mrp = inr(deal.mrp || deal.effective_price);
+      const disc = Number(deal.effective_discount_pct || deal.discount_pct || 0);
+      const cleanTitle = String(deal.title || "Amazon India Deal").split("|")[0].trim();
+      const shortTitle = cleanTitle.length > 52 ? cleanTitle.slice(0, 51) + "…" : cleanTitle;
+      const brand = deal.brand || "Amazon India";
+      const pageUrl = `https://bharatbazaro.com/deal/${deal.asin}.html`;
+      const primaryKw = `${brand.toLowerCase()} ${shortTitle.split(" ").slice(0, 3).join(" ").toLowerCase()} amazon deal india`;
+      return [
+        `Target Keyword: ${primaryKw}`,
+        `SEO Page URL: ${pageUrl}`,
+        `Meta Title (${shortTitle.length + 18} chars): ${shortTitle} at ${price} (${disc}% Off)`,
+        `Meta Description: Verified Amazon India price drop on ${cleanTitle}. Now ${price} (MRP ${mrp}, ${disc}% off) with 90-day price history on BharatBazaro.`,
+        ``,
+        `Search-Friendly Answer / Community Post:`,
+        `Looking for the lowest verified price on ${cleanTitle} in India? It is currently listed at ${price} on Amazon India (${disc}% off MRP ${mrp}). Full 90-day price history and coupon check: ${pageUrl}`
+      ].join("\n");
+    }
+
+    document.getElementById("btnPingSelectedDealIndexNow").addEventListener("click", async () => {
+      if (!adminToken) return;
+      const deal = current();
+      if (!deal) return showPromoteSeoFeedback("Select a deal below first.", true);
+      const btn = document.getElementById("btnPingSelectedDealIndexNow");
+      btn.disabled = true;
+      btn.textContent = "Pinging IndexNow…";
+      try {
+        const paths = [`/deal/${deal.asin}.html`, `/deals.html`, `/`];
+        if (deal.brand) {
+          const slug = String(deal.brand).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          if (slug) paths.push(`/brand/${slug}.html`);
+        }
+        const res = await fetch(apiUrl("/api/seo/growth?action=indexnow"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+          body: JSON.stringify({ paths })
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        if (data.ok && data.log) {
+          showPromoteSeoFeedback(`IndexNow submitted ${data.log.submittedCount} URL(s) for ${deal.asin}: ${data.log.detail}`);
+        } else {
+          showPromoteSeoFeedback(data.error || "IndexNow ping failed.", true);
+        }
+      } catch (err) {
+        showPromoteSeoFeedback("IndexNow ping failed: " + (err?.message || "network error"), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ping Selected Deal to IndexNow";
+      }
+    });
+
+    document.getElementById("btnPingSitemapIndexNow").addEventListener("click", async () => {
+      if (!adminToken) return;
+      const btn = document.getElementById("btnPingSitemapIndexNow");
+      btn.disabled = true;
+      btn.textContent = "Submitting Sitemap…";
+      try {
+        const res = await fetch(apiUrl("/api/seo/growth?action=indexnow"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+          body: JSON.stringify({ paths: [] })
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        if (data.ok && data.log) {
+          showPromoteSeoFeedback(`Submitted ${data.log.submittedCount} sitemap URLs to IndexNow (${data.log.endpointsOk}/3 engines OK): ${data.log.detail}`);
+        } else {
+          showPromoteSeoFeedback(data.error || "Sitemap ping failed.", true);
+        }
+      } catch (err) {
+        showPromoteSeoFeedback("Sitemap ping error: " + (err?.message || "network error"), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Index Top 50 Sitemap URLs";
+      }
+    });
+
+    document.getElementById("btnPromoteRunAudit").addEventListener("click", async () => {
+      if (!adminToken) return;
+      const btn = document.getElementById("btnPromoteRunAudit");
+      btn.disabled = true;
+      btn.textContent = "Auditing…";
+      try {
+        const res = await fetch(apiUrl("/api/seo/growth?action=audit"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+          body: JSON.stringify({})
+        });
+        if (res.status === 401) return lockAdminSession();
+        const data = await parseJsonSafe(res);
+        if (data.ok && data.audit) {
+          showPromoteSeoFeedback(`Audited ${data.audit.pagesAudited} pages: ${data.audit.pagesPassing} passing, ${data.audit.totalIssues} issue(s) logged to /db.`);
+          await loadPromoteSeoGrowth();
+        } else {
+          showPromoteSeoFeedback(data.error || "Site audit failed.", true);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Site Audit";
+      }
+    });
+
+    document.getElementById("btnCopyDealSeoSnippet").addEventListener("click", async () => {
+      const deal = current();
+      if (!deal) return showPromoteSeoFeedback("Select a deal below first.", true);
+      const snippet = buildDealSeoSnippet(deal);
+      const box = document.getElementById("promoteSeoSnippetBox");
+      if (box) {
+        box.textContent = snippet;
+        box.style.display = "block";
+      }
+      const ok = await copyTextToClipboard(snippet);
+      showPromoteSeoFeedback(ok ? `Copied SEO metadata & answer snippet for ${deal.asin}.` : "SEO snippet generated below.");
+    });
+
+    document.getElementById("btnDownloadPromoteSeoMd").addEventListener("click", async () => {
+      if (!adminToken) return;
+      const res = await fetch(apiUrl("/api/seo/growth?action=report"), {
+        headers: { Authorization: "Bearer " + adminToken }
+      });
+      if (res.status === 401) return lockAdminSession();
+      if (!res.ok) return showPromoteSeoFeedback("Failed to export OpenSEO report.", true);
+      const blob = await res.blob();
+      const urlObj = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = urlObj;
+      a.download = "bharatbazaro-openseo-report.md";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(urlObj);
+      showPromoteSeoFeedback("Downloaded OpenSEO Markdown report (bharatbazaro-openseo-report.md).");
+    });
+
+    function lockAdminSession() {
+      adminToken = null;
+      adminMetricsData = null;
+      document.body.classList.remove("admin-unlocked");
+      document.getElementById("earningsProgressWidget").style.display = "none";
+      document.getElementById("adminGateCard").style.display = "block";
+      document.getElementById("adminLockedNotice").style.display = "flex";
+      document.getElementById("adminMetricsSection").style.display = "none";
+      document.getElementById("adminPasswordInput").value = "";
+      document.getElementById("logEarningsForm").style.display = "none";
+      document.getElementById("updateGoalForm").style.display = "none";
+      document.getElementById("headerKicker").textContent = "BharatBazaro · Broadcast & Distribution Desk";
+      document.getElementById("headerNote").textContent = "Share verified Amazon India deals across WhatsApp, Telegram, X, and Reddit with 1-tap tracking links.";
+      document.getElementById("packHeading").textContent = "Daily Top 5 Broadcast Bundle (3 Top Deals + 2 Under-₹499 Steals)";
+      document.getElementById("packSubtext").textContent = "Bundles 2 under-₹499 impulse steals + 3 top verified brand deals formatted for WhatsApp and Telegram.";
+      checkAdminStatus();
+      if (allDeals.length) {
+        populateDealSelectAndTable();
+      }
+    }
+
+    document.getElementById("adminAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("adminAuthError");
+      errEl.style.display = "none";
+      const password = document.getElementById("adminPasswordInput").value;
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const action = adminClaimMode ? "claim" : "login";
+
+      try {
+        const res = await fetch(apiUrl(`/api/admin?action=${action}`), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(adminClaimMode ? { email, password } : { password })
+        });
+        const data = await parseJsonSafe(res);
+        if (data.__nonJson || res.status === 404 || res.status === 405) {
+          updateApiUi(true, "This host returned HTTP " + res.status + " (static GitHub Pages cannot run /api/admin). Connect your Vercel or Cloud Run URL below:");
+          errEl.textContent = "Backend API unavailable on this domain (HTTP " + res.status + "). Enter your Vercel or Cloud Run backend URL below to sign in.";
+          errEl.style.display = "block";
+          return;
+        }
+        if (!res.ok || !data.ok || !data.token) {
+          errEl.textContent = data.error || ("Authentication failed (HTTP " + res.status + ").");
+          errEl.style.display = "block";
+          return;
+        }
+        adminToken = data.token;
+        await loadAdminMetrics();
+      } catch (err) {
+        updateApiUi(true, "Could not reach backend API. Verify your Vercel or Cloud Run URL below:");
+        errEl.textContent = "Could not reach /api/admin" + (apiBase ? " (" + apiBase + ")" : "") + ". Check that your backend server is live.";
+        errEl.style.display = "block";
+      }
+    });
+
+    document.getElementById("btnLockAdmin").addEventListener("click", lockAdminSession);
+
+    document.getElementById("btnToggleLogForm").addEventListener("click", () => {
+      const f = document.getElementById("logEarningsForm");
+      const g = document.getElementById("updateGoalForm");
+      g.style.display = "none";
+      f.style.display = f.style.display === "none" ? "grid" : "none";
+    });
+
+    document.getElementById("btnToggleGoalForm").addEventListener("click", () => {
+      const f = document.getElementById("updateGoalForm");
+      const l = document.getElementById("logEarningsForm");
+      l.style.display = "none";
+      f.style.display = f.style.display === "none" ? "grid" : "none";
+    });
+
+    document.getElementById("logEarningsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!adminToken) return;
+      const amount_inr = Number(document.getElementById("earnAmountInput").value);
+      const source = document.getElementById("earnSourceInput").value;
+      const date = document.getElementById("earnDateInput").value;
+      const note = document.getElementById("earnNoteInput").value.trim();
+
+      const res = await fetch(apiUrl("/api/admin?action=log_earnings"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + adminToken
+        },
+        body: JSON.stringify({ amount_inr, source, date, note })
+      });
+      if (res.status === 401) return lockAdminSession();
+      if (res.ok) {
+        document.getElementById("earnAmountInput").value = "";
+        document.getElementById("earnNoteInput").value = "";
+        document.getElementById("logEarningsForm").style.display = "none";
+        await loadAdminMetrics();
+      }
+    });
+
+    document.getElementById("updateGoalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!adminToken) return;
+      const target_inr = Number(document.getElementById("goalTargetInput").value);
+      const duration_days = Number(document.getElementById("goalDaysInput").value);
+      const start_date = document.getElementById("goalStartInput").value;
+
+      const res = await fetch(apiUrl("/api/admin?action=update_goal"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + adminToken
+        },
+        body: JSON.stringify({ target_inr, duration_days, start_date })
+      });
+      if (res.status === 401) return lockAdminSession();
+      if (res.ok) {
+        document.getElementById("updateGoalForm").style.display = "none";
+        await loadAdminMetrics();
+      }
+    });
 
     function groupDoor(g) {
       return {
         net: g.net,
         custom: true,
         note: g.link ? "Opens your link and copies the text." : "Copies the text. Paste it into that app.",
-        href: function (t, u) {
+        href: function (t, u, rawTitle) {
           if (g.link) return g.link;
           if (g.net === "WhatsApp") return phone() ? "https://api.whatsapp.com/send?text=" + q(t) : "https://web.whatsapp.com/send?text=" + q(t);
           if (g.net === "X") return "https://x.com/intent/post?text=" + q(t);
           if (g.net === "Telegram") return "https://t.me/share/url?url=" + q(u) + "&text=" + q(t);
           if (g.net === "Facebook") return "https://www.facebook.com/sharer/sharer.php?u=" + q(u);
           if (g.net === "Instagram") return "https://www.instagram.com/";
-          return "https://www.reddit.com/submit?title=" + q(firstLine(t)) + "&url=" + q(u);
+          return "https://www.reddit.com/submit?type=TEXT&title=" + q(rawTitle || firstLine(t)) + "&text=" + q(t);
         }
       };
     }
 
     function firstLine(t) { return t.split("\n")[0]; }
 
+    async function copyTextToClipboard(text) {
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {}
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          ta.remove();
+        } catch (_) {}
+      }
+      return copied;
+    }
+
     async function post(name, spec, deal) {
       const net = spec.net;
       const text = blurb(deal, net);
-      const subtag = "bb-" + (net === "WhatsApp" ? "wa" : net === "Telegram" ? "tg" : net === "X" ? "x" : "promote").toLowerCase();
+      const subtag = "bb-" + (
+        net === "WhatsApp" ? "wa" :
+        net === "Telegram" ? "tg" :
+        net === "X" ? "x" :
+        net === "Facebook" ? "fb" :
+        net === "Instagram" ? "ig" :
+        net === "Reddit" ? "reddit" : "promote"
+      ).toLowerCase();
       const url = getPromoteLink(deal, subtag, net);
+      const redditTitle = net === "Reddit" ? cleanRedditTitle(deal) : "";
 
-      try { await navigator.clipboard.writeText(text); } catch (e) {}
+      await copyTextToClipboard(text);
 
       if (navigator.sendBeacon) {
         try {
-          navigator.sendBeacon('/api/track-click', JSON.stringify({
+          navigator.sendBeacon(apiUrl('/api/track-click'), JSON.stringify({
             asin: deal.asin,
             subtag: subtag,
             channel: net.toLowerCase(),
@@ -347,13 +2455,15 @@
         } catch (_) {}
       }
 
-      const href = spec.href(text, url);
+      const href = spec.href(text, url, redditTitle);
       if (href) window.open(href, "_blank", "noopener,noreferrer");
       const btn = [...document.querySelectorAll("[data-post]")].find((el) => el.dataset.post === name);
       if (btn) btn.textContent = "Copied, opened";
     }
 
     function render(deal) {
+      if (!deal) return;
+      const isAdmin = Boolean(adminToken);
       const box = document.getElementById("doors");
       box.innerHTML = "";
       const doors = Object.entries(CHANNELS).concat(groups.map((g) => [g.name, groupDoor(g)]));
@@ -397,11 +2507,39 @@
         box.append(card);
       }
       document.getElementById("price").textContent = inr(deal.effective_price);
+      updateBlastPanel(deal);
+
+      const dec = deal._dec || getDecision(deal);
+      const payoutLine = document.getElementById("payoutLine");
+      const payoutSub = document.getElementById("payoutSub");
+      if (isAdmin && payoutLine && payoutSub) {
+        const pctRate = Math.round((dec.commission_rate || 0.04) * 100);
+        const dailyTarget = adminMetricsData?.goal?.daily_target_inr || 11111;
+        const ordersNeeded = Math.ceil(dailyTarget / Math.max(dec.est_payout_inr || 25, 1));
+        payoutLine.textContent = `Est. Commission: ${inr(dec.est_payout_inr || 25)}/sale (${pctRate}% · EPC ₹${dec.epc_inr || 4})`;
+        payoutSub.textContent = `${ordersNeeded} sales of this deal = ${inr(dailyTarget)}/day pace`;
+        payoutLine.style.display = "block";
+        payoutSub.style.display = "block";
+      } else if (payoutLine && payoutSub) {
+        payoutLine.style.display = "none";
+        payoutSub.style.display = "none";
+      }
+
+      const dispatchAsinIn = document.getElementById("dispatchAsinInput");
+      if (dispatchAsinIn && deal.asin) {
+        dispatchAsinIn.value = deal.asin;
+      }
 
       const badgesEl = document.getElementById("badges");
       if (badgesEl) {
         badgesEl.innerHTML = "";
-        const dec = deal._dec || (window.BBDecision && window.BBDecision.heuristic ? window.BBDecision.heuristic(deal) : { verdict: "frontpage" });
+        const activeTag = getActiveAffiliateTag(deal);
+        badgesEl.innerHTML += `<span class="badge badge-wa">🏷️ Tag: ${activeTag}</span>`;
+        if (dec.strategy_role === "high_payout_anchor") {
+          badgesEl.innerHTML += '<span class="badge badge-anchor">🏆 Featured Drop</span>';
+        } else if (dec.strategy_role === "cookie_magnet") {
+          badgesEl.innerHTML += '<span class="badge badge-magnet">⚡ Impulse Steal</span>';
+        }
         if (dec.verdict === "frontpage") {
           badgesEl.innerHTML += '<span class="badge badge-frontpage">🔥 Frontpage Pick</span>';
         } else if (dec.verdict === "test") {
@@ -418,7 +2556,92 @@
 
     function current() {
       const asin = document.getElementById("deal").value;
-      return deals.find((d) => d.asin === asin) || deals[0];
+      return deals.find((d) => d.asin === asin) || deals[0] || allDeals[0];
+    }
+
+    function populateDealSelectAndTable() {
+      const isAdmin = Boolean(adminToken);
+      if (activeRoleFilter === "high_payout_anchor") {
+        deals = allDeals.filter(d => d._dec.strategy_role === "high_payout_anchor");
+      } else if (activeRoleFilter === "cookie_magnet") {
+        deals = allDeals.filter(d => d._dec.strategy_role === "cookie_magnet");
+      } else if (activeRoleFilter === "atl_coupon") {
+        deals = allDeals.filter(d => d.price_context === "all_time_low" || d.coupon_text || d.promo_code || d.coupon_discount);
+      } else {
+        deals = [...allDeals];
+      }
+      if (!deals.length) deals = [...allDeals];
+
+      const sel = document.getElementById("deal");
+      sel.innerHTML = "";
+      for (const d of deals.slice(0, 80)) {
+        const opt = document.createElement("option");
+        opt.value = d.asin;
+        let roleTag = "⚡";
+        if (isAdmin) {
+          roleTag = d._dec.strategy_role === "high_payout_anchor"
+            ? `💰 [Est. ${inr(d._dec.est_payout_inr)}/sale]`
+            : d._dec.strategy_role === "cookie_magnet"
+              ? `🧲 [Cookie Magnet]`
+              : `⚡ [Est. ${inr(d._dec.est_payout_inr)}/sale]`;
+        } else {
+          roleTag = d._dec.strategy_role === "high_payout_anchor"
+            ? "🏆 [Featured]"
+            : d._dec.strategy_role === "cookie_magnet"
+              ? "⚡ [Under ₹499]"
+              : "✨ [Verified]";
+        }
+        opt.textContent = `${roleTag} ${inr(d.effective_price)} (${d.effective_discount_pct || d.discount_pct}% OFF) · ${d.title.slice(0, 56)}`;
+        sel.append(opt);
+      }
+
+      const tbody = document.getElementById("topRevenueTableBody");
+      if (tbody) {
+        const topRows = deals.slice(0, 6);
+        const dailyTarget = adminMetricsData?.goal?.daily_target_inr || 11111;
+        tbody.innerHTML = topRows.map(d => {
+          const dec = d._dec;
+          const roleBadge = dec.strategy_role === "high_payout_anchor"
+            ? `<span class="badge badge-anchor">${isAdmin ? `💰 Anchor (${Math.round((dec.commission_rate || 0.06) * 100)}%)` : "🏆 Featured"}</span>`
+            : dec.strategy_role === "cookie_magnet"
+              ? `<span class="badge badge-magnet">⚡ Under ₹499</span>`
+              : `<span class="badge badge-test">✨ Verified</span>`;
+          const ordersNeeded = Math.ceil(dailyTarget / Math.max(dec.est_payout_inr || 25, 1));
+          return `
+            <tr>
+              <td>${roleBadge}</td>
+              <td><a href="#" data-pick-asin="${esc(d.asin)}" style="color:#f4efe6;font-weight:600;">${esc(String(d.title || "").slice(0, 58))}...</a></td>
+              <td style="color:#4ade80;font-weight:700;">${inr(d.effective_price)} <span style="color:#a39888;font-weight:400;font-size:0.76rem;">(${Number(d.effective_discount_pct || d.discount_pct || 0)}% off)</span></td>
+              <td class="admin-only-col" style="font-weight:700;color:#fef08a;">${isAdmin ? `${inr(dec.est_payout_inr)} / sale` : "--"}</td>
+              <td class="admin-only-col">${isAdmin ? `${ordersNeeded} sales` : "--"}</td>
+              <td><button type="button" class="btn-mini btn-mini-wa" data-wa-asin="${esc(d.asin)}">💬 Post WA</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("[data-pick-asin]").forEach(a => {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            const asin = a.getAttribute("data-pick-asin");
+            sel.value = asin;
+            render(current());
+          });
+        });
+
+        tbody.querySelectorAll("[data-wa-asin]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const asin = btn.getAttribute("data-wa-asin");
+            const d = allDeals.find(x => x.asin === asin);
+            if (d) {
+              sel.value = asin;
+              render(d);
+              post("WhatsApp (Highest Conversion)", CHANNELS["WhatsApp (Highest Conversion)"], d);
+            }
+          });
+        });
+      }
+
+      render(deals[0]);
     }
 
     document.getElementById("deal").addEventListener("change", () => render(current()));
@@ -438,19 +2661,461 @@
       render(current());
     });
 
+    document.querySelectorAll(".strat-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".strat-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeRoleFilter = tab.getAttribute("data-role") || "all";
+        populateDealSelectAndTable();
+      });
+    });
+
+    function showPackPreview(text) {
+      const preview = document.getElementById("packPreviewBox");
+      if (preview) {
+        preview.textContent = text;
+        preview.style.display = "block";
+      }
+    }
+
+    document.getElementById("btnCopyWhatsAppOnly").addEventListener("click", async () => {
+      if (!allDeals.length) return;
+      const btn = document.getElementById("btnCopyWhatsAppOnly");
+      const packText = buildDailyBroadcastPack(allDeals, "WhatsApp");
+      const ok = await copyTextToClipboard(packText);
+      showPackPreview(packText);
+      btn.textContent = ok ? "✅ Copied! Paste in WhatsApp" : "⬇️ Copy from Preview Box below";
+      setTimeout(() => { btn.textContent = "📋 Copy WhatsApp Bundle"; }, 3000);
+    });
+
+    document.getElementById("btnCopyWhatsAppPack").addEventListener("click", async () => {
+      if (!allDeals.length) return;
+      const btn = document.getElementById("btnCopyWhatsAppPack");
+      const packText = buildDailyBroadcastPack(allDeals, "WhatsApp");
+      await copyTextToClipboard(packText);
+      showPackPreview(packText);
+      btn.textContent = "✅ Copied! Opening WhatsApp…";
+      setTimeout(() => { btn.textContent = "💬 Copy & Open WhatsApp"; }, 3000);
+      // Desktop WhatsApp Web hangs or skips Channels when given >1000 char ?text= query URLs,
+      // so open clean WhatsApp Web on desktop (ready to Ctrl+V) and deep-link on mobile.
+      const href = phone()
+        ? "https://api.whatsapp.com/send?text=" + q(packText)
+        : "https://web.whatsapp.com/";
+      window.open(href, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("btnCopyTelegramPack").addEventListener("click", async () => {
+      if (!allDeals.length) return;
+      const btn = document.getElementById("btnCopyTelegramPack");
+      const packText = buildDailyBroadcastPack(allDeals, "Telegram");
+      const ok = await copyTextToClipboard(packText);
+      showPackPreview(packText);
+      btn.textContent = ok ? "✅ Copied! Paste in Telegram" : "⬇️ Copy from Preview Box below";
+      setTimeout(() => { btn.textContent = "📋 Copy Telegram Bundle"; }, 3000);
+    });
+
+    document.getElementById("btnOpenTelegramPack").addEventListener("click", async () => {
+      if (!allDeals.length) return;
+      const packText = buildDailyBroadcastPack(allDeals, "Telegram");
+      await copyTextToClipboard(packText);
+      showPackPreview(packText);
+      window.open("https://t.me/Flash_Deals_Flipkart_Amazon", "_blank", "noopener,noreferrer");
+    });
+
+    function getPlatformLaunchSpec(deal, plat) {
+      if (plat === "WhatsApp") {
+        const txt = blurb(deal, "WhatsApp");
+        return {
+          plat: "WhatsApp",
+          subtag: "bb-wa",
+          text: txt,
+          url: phone() ? "https://api.whatsapp.com/send?text=" + q(txt) : "https://web.whatsapp.com/",
+          channelKey: "WhatsApp (Highest Conversion)"
+        };
+      }
+      if (plat === "X") {
+        const txt = blurb(deal, "X");
+        return {
+          plat: "X",
+          subtag: "bb-x",
+          text: txt,
+          url: "https://x.com/intent/post?text=" + q(txt),
+          channelKey: "X (Twitter)"
+        };
+      }
+      if (plat === "Facebook") {
+        const txt = blurb(deal, "Facebook");
+        const u = getPromoteLink(deal, "bb-fb", "Facebook");
+        return {
+          plat: "Facebook",
+          subtag: "bb-fb",
+          text: txt,
+          url: "https://www.facebook.com/sharer/sharer.php?u=" + q(u) + "&quote=" + q(txt),
+          channelKey: "Facebook"
+        };
+      }
+      if (plat === "Instagram") {
+        const txt = blurb(deal, "Instagram");
+        return {
+          plat: "Instagram",
+          subtag: "bb-ig",
+          text: txt,
+          url: "https://www.instagram.com/",
+          channelKey: "Instagram"
+        };
+      }
+      const txt = blurb(deal, "Telegram");
+      return {
+        plat: "Telegram",
+        subtag: "bb-tg",
+        text: txt,
+        url: "https://t.me/Flash_Deals_Flipkart_Amazon",
+        channelKey: "Flash Deals channel"
+      };
+    }
+
+    function buildAllCaptionsBundle(deal, platforms) {
+      return platforms.map((p) => {
+        const spec = getPlatformLaunchSpec(deal, p);
+        return `=== ${p.toUpperCase()} ===\n${spec.text}`;
+      }).join("\n\n--------------------------------\n\n");
+    }
+
+    function updateBlastPanel(deal) {
+      if (!deal) return;
+      const lbl = document.getElementById("blastDealLabel");
+      if (lbl) {
+        lbl.textContent = `${inr(deal.effective_price)} (${deal.effective_discount_pct || deal.discount_pct || 0}% OFF) · ${String(deal.title || "").slice(0, 74)}`;
+      }
+      const thumb = document.getElementById("blastDealThumb");
+      const imgBtn = document.getElementById("btnOpenDealImage");
+      if (deal.image_url && !String(deal.image_url).includes("/images/P/")) {
+        if (thumb) { thumb.src = deal.image_url; thumb.style.display = "block"; }
+        if (imgBtn) { imgBtn.href = deal.image_url; imgBtn.style.display = "inline-flex"; }
+      } else {
+        if (thumb) thumb.style.display = "none";
+        if (imgBtn) imgBtn.style.display = "none";
+      }
+
+      const grid = document.getElementById("blastLinkGrid");
+      const capPre = document.getElementById("blastCaptionsPreview");
+      const plats = ["WhatsApp", "X", "Facebook", "Instagram", "Telegram"];
+      if (grid) {
+        grid.innerHTML = "";
+        for (const p of plats) {
+          const spec = getPlatformLaunchSpec(deal, p);
+          const wrap = document.createElement("div");
+          wrap.style.cssText = "display:inline-flex;gap:4px;align-items:center;";
+          const openA = document.createElement("a");
+          openA.href = spec.url;
+          openA.target = "_blank";
+          openA.rel = "noopener noreferrer";
+          openA.className = "nav-btn";
+          openA.style.padding = "6px 10px";
+          openA.style.fontSize = "0.78rem";
+          openA.textContent = `${p} ↗`;
+          openA.addEventListener("click", () => {
+            copyTextToClipboard(spec.text);
+          });
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn-mini ghost";
+          copyBtn.textContent = "📋 Copy";
+          copyBtn.addEventListener("click", async () => {
+            const ok = await copyTextToClipboard(spec.text);
+            copyBtn.textContent = ok ? "✅" : "⚠️";
+            setTimeout(() => { copyBtn.textContent = "📋 Copy"; }, 1800);
+          });
+          wrap.append(openA, copyBtn);
+          grid.append(wrap);
+        }
+      }
+      if (capPre) {
+        capPre.textContent = buildAllCaptionsBundle(deal, ["WhatsApp", "X", "Facebook", "Instagram"]);
+      }
+      if (window.BBPosterStudio && typeof window.BBPosterStudio.setDeal === "function") {
+        window.BBPosterStudio.setDeal(deal);
+      }
+    }
+
+    document.getElementById("btnToggleBlastCaptions").addEventListener("click", () => {
+      const box = document.getElementById("blastFallbackBox");
+      const pre = document.getElementById("blastCaptionsPreview");
+      const deal = current();
+      if (!box || !pre || !deal) return;
+      updateBlastPanel(deal);
+      const isHidden = box.style.display === "none" || !box.style.display;
+      box.style.display = isHidden ? "block" : "none";
+      pre.style.display = isHidden ? "block" : "none";
+    });
+
+    document.getElementById("btnCopyAllCaptions").addEventListener("click", async () => {
+      const deal = current();
+      if (!deal) return;
+      const checked = [...document.querySelectorAll(".blast-plat:checked")].map((el) => el.value);
+      const plats = checked.length ? checked : ["WhatsApp", "X", "Facebook", "Instagram"];
+      const bundle = buildAllCaptionsBundle(deal, plats);
+      const ok = await copyTextToClipboard(bundle);
+      updateBlastPanel(deal);
+      document.getElementById("blastFallbackBox").style.display = "block";
+      document.getElementById("blastCaptionsPreview").style.display = "block";
+      const msg = document.getElementById("blastStatusMsg");
+      msg.textContent = ok
+        ? `✅ Copied captions for ${plats.join(", ")}! Use the 1-tap links below to post on each app.`
+        : "⬇️ Captions shown below — copy from the preview box.";
+      msg.style.color = "#4ade80";
+      msg.style.display = "block";
+    });
+
+    document.getElementById("btnBlastAllChannels").addEventListener("click", () => {
+      const deal = current();
+      if (!deal) return;
+      const checked = [...document.querySelectorAll(".blast-plat:checked")].map((el) => el.value);
+      if (!checked.length) return;
+
+      const specs = checked.map((p) => getPlatformLaunchSpec(deal, p));
+      // Copy Facebook first if selected (since FB sharer.php doesn't auto-fill caption), then Instagram/WhatsApp
+      const primarySpec = specs.length === 1
+        ? specs[0]
+        : (specs.find((s) => s.plat === "Facebook") || specs.find((s) => s.plat === "Instagram") || specs.find((s) => s.plat === "WhatsApp") || specs[0]);
+      copyTextToClipboard(primarySpec.text);
+
+      let blockedCount = 0;
+      for (const spec of specs) {
+        const win = window.open(spec.url, "_blank", "noopener,noreferrer");
+        if (!win) blockedCount++;
+        posted.add(deal.asin + ":" + spec.channelKey);
+        if (navigator.sendBeacon) {
+          try {
+            navigator.sendBeacon('/api/track-click', JSON.stringify({
+              asin: deal.asin,
+              subtag: spec.subtag,
+              channel: spec.plat.toLowerCase(),
+              action: 'promote_blast_all',
+              price: deal.effective_price || 0,
+              timestamp: new Date().toISOString()
+            }));
+          } catch (_) {}
+        }
+      }
+      savePosted();
+      updateBlastPanel(deal);
+      document.getElementById("blastFallbackBox").style.display = "block";
+      document.getElementById("blastCaptionsPreview").style.display = "block";
+      render(deal);
+
+      const msg = document.getElementById("blastStatusMsg");
+      if (blockedCount > 0) {
+        msg.textContent = `⚠️ Browser blocked ${blockedCount} popup tab(s). Allow popups for admin.bharatbazaro.com or click the individual links below (captions are ready to copy!).`;
+        msg.style.color = "#fde047";
+      } else {
+        msg.textContent = `🚀 Launched ${specs.map((s) => s.plat).join(", ")}! Social caption copied to clipboard for instant Ctrl+V paste.`;
+        msg.style.color = "#4ade80";
+      }
+      msg.style.display = "block";
+    });
+
+    document.getElementById("btnTogglePackPreview").addEventListener("click", () => {
+      const preview = document.getElementById("packPreviewBox");
+      if (!preview) return;
+      if (preview.style.display === "none") {
+        preview.textContent = buildDailyBroadcastPack(allDeals, "WhatsApp");
+        preview.style.display = "block";
+      } else {
+        preview.style.display = "none";
+      }
+    });
+
     function getDecision(deal) {
       if (window.BBDecision && typeof window.BBDecision.heuristic === "function") {
         try { return window.BBDecision.heuristic(deal); } catch (_) {}
       }
-      return { verdict: "test", confidence: 0.7, best_channel: "whatsapp" };
+      return { verdict: "test", confidence: 0.7, best_channel: "whatsapp", est_payout_inr: 45, commission_rate: 0.06, epc_inr: 4.5, strategy_role: "volume_mover", orders_for_daily_goal: 247 };
     }
 
     const verdictWeight = { frontpage: 4, test: 3, hold: 2, kill: 1 };
 
+    // ── Universal Multi-Store Link Kit & Multi-Affiliate Network Manager ──
+    let lastLinkKitResult = null;
+
+    function renderNetworkStatusPills(containerId, networks) {
+      const box = document.getElementById(containerId);
+      if (!box || !networks) return;
+      const pill = (label, active, clsActive, clsOff) =>
+        `<span class="ep-status-badge ${active ? clsActive : clsOff}">${esc(label)}</span>`;
+      box.innerHTML = [
+        pill("Amazon Direct · 100%", true, "ep-status-ahead", "ep-status-day_one"),
+        pill(networks.cuelinks?.active ? "Cuelinks · Live" : "Cuelinks · Add ID", Boolean(networks.cuelinks?.active), "ep-status-ahead", "ep-status-on_track"),
+        pill(networks.flipkart_direct?.active ? "Flipkart Direct" : "Flipkart · Aggregator", Boolean(networks.flipkart_direct?.active), "ep-status-ahead", "ep-status-day_one"),
+        pill(networks.earnkaro?.active ? "EarnKaro · Live" : "EarnKaro · Optional", Boolean(networks.earnkaro?.active), "ep-status-ahead", "ep-status-day_one"),
+      ].join("");
+    }
+
+    async function loadPublicLinkKitStatus() {
+      try {
+        const res = await fetch(apiUrl("/api/link-kit"));
+        if (!res.ok) return;
+        const data = await parseJsonSafe(res);
+        if (data.ok && data.networks) {
+          renderNetworkStatusPills("linkKitNetworkSummary", data.networks);
+        }
+      } catch (_) {}
+    }
+
+    async function loadAdminAffiliateNetworks() {
+      if (!adminToken) return;
+      try {
+        const res = await fetch(apiUrl("/api/link-kit?action=admin_networks"), {
+          headers: { Authorization: "Bearer " + adminToken }
+        });
+        if (!res.ok) return;
+        const data = await parseJsonSafe(res);
+        if (!data.ok) return;
+        renderNetworkStatusPills("multiAffiliateStatusBadges", data.networks);
+        renderNetworkStatusPills("linkKitNetworkSummary", data.networks);
+        const cfg = data.configured || {};
+        const setInput = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && val && !String(val).startsWith("(from ")) el.value = val;
+          else if (el && val && String(val).startsWith("(from ")) el.placeholder = val;
+        };
+        setInput("cfgCuelinksId", cfg.cuelinksPubId);
+        setInput("cfgFlipkartId", cfg.flipkartAffId);
+        setInput("cfgEarnkaroId", cfg.earnkaroId);
+        setInput("cfgAdmitadId", cfg.admitadId);
+      } catch (_) {}
+    }
+
+    const multiAffForm = document.getElementById("multiAffiliateConfigForm");
+    if (multiAffForm) {
+      multiAffForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!adminToken) return;
+        const fb = document.getElementById("multiAffiliateSaveFeedback");
+        const btn = document.getElementById("btnSaveAffiliateNetworks");
+        btn.disabled = true;
+        btn.textContent = "Saving…";
+        try {
+          const res = await fetch(apiUrl("/api/link-kit"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + adminToken },
+            body: JSON.stringify({
+              action: "save_networks",
+              cuelinksPubId: document.getElementById("cfgCuelinksId").value.trim(),
+              flipkartAffId: document.getElementById("cfgFlipkartId").value.trim(),
+              earnkaroId: document.getElementById("cfgEarnkaroId").value.trim(),
+              admitadId: document.getElementById("cfgAdmitadId").value.trim(),
+            }),
+          });
+          if (res.status === 401) return lockAdminSession();
+          const data = await parseJsonSafe(res);
+          if (data.ok) {
+            renderNetworkStatusPills("multiAffiliateStatusBadges", data.networks);
+            renderNetworkStatusPills("linkKitNetworkSummary", data.networks);
+            fb.textContent = "✅ " + (data.message || "Saved!");
+            fb.style.color = "#4ade80";
+            fb.style.display = "block";
+          } else {
+            fb.textContent = "⚠️ " + (data.error || "Could not save network IDs.");
+            fb.style.color = "#fca5a5";
+            fb.style.display = "block";
+          }
+        } catch (err) {
+          fb.textContent = "⚠️ Network error saving IDs: " + err.message;
+          fb.style.color = "#fca5a5";
+          fb.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "💾 Save Network IDs";
+        }
+      });
+    }
+
+    const linkKitForm = document.getElementById("linkKitForm");
+    if (linkKitForm) {
+      linkKitForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const urlVal = document.getElementById("lkUrlInput").value.trim();
+        const fb = document.getElementById("lkFeedback");
+        const box = document.getElementById("lkResultBox");
+        const btn = document.getElementById("btnGenerateLinkKit");
+        if (!urlVal) return;
+
+        btn.disabled = true;
+        btn.textContent = "Generating…";
+        fb.style.display = "none";
+        try {
+          const res = await fetch(apiUrl("/api/link-kit"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "generate",
+              url: urlVal,
+              channel: document.getElementById("lkChannelInput").value,
+              subid: document.getElementById("lkSubidInput").value.trim(),
+              title: document.getElementById("lkTitleInput").value.trim(),
+              price: document.getElementById("lkPriceInput").value.trim(),
+              mrp: document.getElementById("lkMrpInput").value.trim(),
+            }),
+          });
+          const data = await parseJsonSafe(res);
+          if (!res.ok || !data.ok) {
+            box.style.display = "none";
+            fb.textContent = "⚠️ " + (data.error || "Could not generate link for this URL.");
+            fb.style.color = "#fca5a5";
+            fb.style.display = "block";
+            return;
+          }
+          lastLinkKitResult = data;
+          const m = data.merchant || {};
+          document.getElementById("lkDetectedStore").textContent =
+            `${m.icon || "🛒"} ${m.name || "Store"} · Est. Commission: ${m.commissionRange || "Standard"}`;
+          document.getElementById("lkNetworkBadge").innerHTML =
+            `<span class="ep-status-badge ${data.monetized ? "ep-status-ahead" : "ep-status-on_track"}">${esc(data.networkLabel || data.network)}</span>`;
+          document.getElementById("lkShortUrlOut").textContent = data.shortTrackUrl;
+          document.getElementById("lkDirectUrlOut").textContent = data.monetizedUrl;
+          document.getElementById("lkSnippetPreview").textContent = data.snippets?.whatsapp || "";
+          document.getElementById("btnOpenLkWa").href =
+            "https://api.whatsapp.com/send?text=" + encodeURIComponent(data.snippets?.whatsapp || data.shortTrackUrl);
+          box.style.display = "block";
+          if (!data.monetized) {
+            fb.textContent = "ℹ️ Store detected & tracked! Sign in as Admin above and add your CUELINKS_PUB_ID (or EARNKARO_ID) so this store earns commission automatically.";
+            fb.style.color = "#fde047";
+            fb.style.display = "block";
+          }
+        } catch (err) {
+          fb.textContent = "⚠️ Error reaching /api/link-kit: " + err.message;
+          fb.style.color = "#fca5a5";
+          fb.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "⚡ Generate Affiliate Link";
+        }
+      });
+
+      const wireCopy = (btnId, getter, label) => {
+        const el = document.getElementById(btnId);
+        if (!el) return;
+        el.addEventListener("click", async () => {
+          if (!lastLinkKitResult) return;
+          const ok = await copyTextToClipboard(getter(lastLinkKitResult));
+          el.textContent = ok ? "✅ Copied!" : "⚠️ Copy failed";
+          setTimeout(() => { el.textContent = label; }, 1800);
+        });
+      };
+      wireCopy("btnCopyLkShort", (r) => r.shortTrackUrl, "📋 Copy Tracked");
+      wireCopy("btnCopyLkDirect", (r) => r.monetizedUrl, "📋 Copy Direct");
+      wireCopy("btnCopyLkWa", (r) => r.snippets?.whatsapp || r.shortTrackUrl, "📋 Copy WhatsApp Post");
+      wireCopy("btnCopyLkTg", (r) => r.snippets?.telegram || r.shortTrackUrl, "📋 Copy Telegram Post");
+    }
+
+    checkAdminStatus();
+    loadPublicLinkKitStatus();
+
     fetch("/data/live_deals.json")
       .then((r) => { if (!r.ok) throw new Error("deals file missing"); return r.json(); })
       .then((rows) => {
-        deals = rows.filter((d) => d && !d.expired && !d.price_spiked && d.effective_price > 0 && d.asin)
+        allDeals = rows.filter((d) => d && !d.expired && !d.price_spiked && d.effective_price > 0 && d.asin)
           .map((d) => {
             d._dec = getDecision(d);
             return d;
@@ -458,24 +3123,26 @@
           .sort((a, b) => {
             const vDiff = (verdictWeight[b._dec.verdict] || 0) - (verdictWeight[a._dec.verdict] || 0);
             if (vDiff !== 0) return vDiff;
-            if (b._dec.best_channel === "whatsapp" && a._dec.best_channel !== "whatsapp") return 1;
-            if (a._dec.best_channel === "whatsapp" && b._dec.best_channel !== "whatsapp") return -1;
-            return (b._dec.confidence || 0) - (a._dec.confidence || 0);
-          })
-          .slice(0, 60);
+            const epcDiff = (b._dec.epc_inr || 0) - (a._dec.epc_inr || 0);
+            if (Math.abs(epcDiff) > 1.5) return epcDiff;
+            return (b._dec.est_payout_inr || 0) - (a._dec.est_payout_inr || 0);
+          });
 
-        if (!deals.length) throw new Error("no live deals");
-        const sel = document.getElementById("deal");
-        for (const d of deals) {
-          const opt = document.createElement("option");
-          opt.value = d.asin;
-          const vBadge = d._dec.verdict === "frontpage" ? "🔥 [Frontpage]" : d._dec.verdict === "test" ? "✨ [Test]" : "⏳ [Hold]";
-          const chBadge = d._dec.best_channel === "whatsapp" ? "🟢 WA" : "🔵 TG";
-          opt.textContent = `${vBadge} ${chBadge} ${inr(d.effective_price)} (${d.effective_discount_pct || d.discount_pct}% OFF) · ${d.title.slice(0, 60)}`;
-          sel.append(opt);
-        }
-        document.getElementById("status").textContent = deals.length + " high-conversion deals ranked by Decision Model. Direct 1-tap Amazon short links with tag=dammaiprasad-21 & channel subtag attribution.";
-        render(deals[0]);
+        if (!allDeals.length) throw new Error("no live deals");
+
+        const anchors = allDeals.filter(d => d._dec.strategy_role === "high_payout_anchor");
+        const magnets = allDeals.filter(d => d._dec.strategy_role === "cookie_magnet");
+        const atlCoupons = allDeals.filter(d => d.price_context === "all_time_low" || d.coupon_text || d.promo_code || d.coupon_discount);
+
+        document.getElementById("countRoleAll").textContent = allDeals.length;
+        document.getElementById("countRoleAnchor").textContent = anchors.length;
+        document.getElementById("countRoleMagnet").textContent = magnets.length;
+        document.getElementById("countRoleAtl").textContent = atlCoupons.length;
+
+        document.getElementById("status").textContent =
+          `${allDeals.length} verified Amazon India deals ready for broadcast (${anchors.length} featured brand drops + ${magnets.length} under-₹499 impulse steals).`;
+
+        populateDealSelectAndTable();
       })
       .catch((err) => {
         document.getElementById("status").className = "err";

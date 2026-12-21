@@ -26,6 +26,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -160,8 +161,9 @@ def check_synthetic_asins_on_root(root_dir: Optional[Path] = None) -> Dict[str, 
 
 def check_featured_amazon_deals(
     live_deals_path: Optional[Path] = None,
-    sample_size: int = 8,
+    sample_size: int = 20,
     probe_live: bool = True,
+    delay_seconds: float = 1.0,
 ) -> Dict[str, Any]:
     """Count placeholder titles in live_deals.json and live-probe top featured real-title ASINs.
 
@@ -203,7 +205,9 @@ def check_featured_amazon_deals(
     warns: List[Dict[str, Any]] = []
 
     if probe_live:
-        for d in sampled:
+        for i, d in enumerate(sampled):
+            if i and delay_seconds > 0:
+                time.sleep(delay_seconds)  # polite pacing between Amazon requests
             asin = str(d.get("asin") or "").strip().upper()
             title = str(d.get("title") or "")[:70]
             url = f"https://www.amazon.in/dp/{asin}"
@@ -224,6 +228,7 @@ def check_featured_amazon_deals(
     return {
         "total_deals": len(deals),
         "placeholder_titles_count": placeholder_count,
+        "probed_count": len(sampled) if probe_live else 0,
         "featured_amazon_live_ok": live_ok,
         "featured_amazon_404s": dead_404,
         "featured_amazon_warn": warns,
@@ -397,6 +402,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Daily Cuelinks + Amazon verification")
     parser.add_argument("--strict-active", action="store_true", help="Exit 1 if active checks fail")
     parser.add_argument("--notify-admin", action="store_true", help="Send Telegram alert on failures or newly approved merchants")
+    parser.add_argument("--probe-limit", type=int, default=20, help="Max featured Amazon ASINs to live-probe for HTTP 404 (0 disables)")
     parser.add_argument("--summary-file", default="", help="Optional path (e.g. $GITHUB_STEP_SUMMARY) to append Markdown summary")
     args = parser.parse_args()
 
@@ -412,7 +418,9 @@ def main() -> int:
 
     html_res = check_html_pages(DEFAULT_CID)
     synthetic_res = check_synthetic_asins_on_root()
-    featured_res = check_featured_amazon_deals(LIVE_DEALS_PATH, sample_size=8, probe_live=True)
+    featured_res = check_featured_amazon_deals(
+        LIVE_DEALS_PATH, sample_size=max(0, args.probe_limit), probe_live=args.probe_limit > 0
+    )
     js_res = check_cuelinks_js()
     api_res = check_api_v3()
 
@@ -459,6 +467,7 @@ def main() -> int:
         "html_pages": html_res,
         "synthetic_asins_on_root": synthetic_res,
         "placeholder_titles_count": featured_res["placeholder_titles_count"],
+        "featured_amazon_probed": featured_res.get("probed_count", 0),
         "featured_amazon_live_ok": featured_res["featured_amazon_live_ok"],
         "featured_amazon_404s": featured_res["featured_amazon_404s"],
         "featured_amazon_warn": featured_res["featured_amazon_warn"],
@@ -485,7 +494,7 @@ def main() -> int:
         f"- **Non-Root HTML Pages:** `{html_res['non_root_ok_count']}/{html_res['non_root_total']}` OK (bad: `{html_res['non_root_bad_count']}`, by dir: `{html_res['by_dir']}`)",
         f"- **Synthetic ASINs on Root HTML:** `{synthetic_res['count']}` page(s) `{synthetic_res['found']}`",
         f"- **Placeholder Titles in `live_deals.json`:** `{featured_res['placeholder_titles_count']}/{featured_res['total_deals']}`",
-        f"- **Featured Amazon Live Check (top 8 real-title):** `{len(featured_res['featured_amazon_live_ok'])}` live 200, `{len(featured_res['featured_amazon_404s'])}` confirmed 404, `{len(featured_res['featured_amazon_warn'])}` warn/throttled",
+        f"- **Featured Amazon Live Check (top {featured_res.get('probed_count', 0)} real-title):** `{len(featured_res['featured_amazon_live_ok'])}` live 200, `{len(featured_res['featured_amazon_404s'])}` confirmed 404, `{len(featured_res['featured_amazon_warn'])}` warn/throttled",
         f"- **cuelinksv2.js:** {'HTTP 200' if js_res.get('ok') else 'FAIL'}",
         f"- **API v3:** {api_line}",
         f"- **Amazon Direct Tag Safe:** {'YES (`dammaiprasad-21`)' if amazon_safe else 'FAIL'}",
@@ -519,6 +528,7 @@ def main() -> int:
                 f"Active failures: {active_failures or 'none'}\n"
                 f"Bad root HTML: {html_res['root_bad_pages'] or 'none'} | Bad non-root count: {html_res['non_root_bad_count']}\n"
                 f"Synthetic ASINs on root: {synthetic_res['found'] or 'none'}\n"
+                f"Featured Amazon 404s: {[r['asin'] for r in featured_res['featured_amazon_404s']] or 'none'}\n"
                 f"JS OK: {js_res.get('ok')} | API mode: {api_res.get('mode')} | Amazon safe: {amazon_safe}"
             )
         elif newly_approved:

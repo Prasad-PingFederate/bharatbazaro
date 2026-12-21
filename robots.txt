@@ -1,8 +1,13 @@
 # BharatBazaro.com 24/7 AI Deal Radar Robots.txt
-# Welcome Googlebot, AI Search Engines, and Verified Crawlers
+# Welcome Googlebot, AI Search Engines, and Autonomous Shopping Agents
 
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /data/agent_deals.json
+Allow: /data/live_deals.json
+Allow: /feed.xml
 Disallow: /api/
 Disallow: /data/*.sqlite3*
 Disallow: /data/*.db*
@@ -23,6 +28,9 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 User-agent: Amazonbot

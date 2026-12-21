@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin SQLite &amp; Earnings Console | BharatBazaro</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --db-bg: #0b1120;
+      --db-surface: #131c31;
+      --db-surface-2: #1e293b;
+      --db-border: #334155;
+      --db-text: #f8fafc;
+      --db-muted: #94a3b8;
+      --db-accent: #f97316;
+      --db-green: #10b981;
+      --db-blue: #38bdf8;
+    }
+    body {
+      background: var(--db-bg);
+      color: var(--db-text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+      padding: 0;
+    }
+    .db-topbar {
+      background: var(--db-surface);
+      border-bottom: 1px solid var(--db-border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .db-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--db-text);
+    }
+    .db-brand-badge {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .db-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .db-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--db-border);
+      background: var(--db-surface-2);
+      color: var(--db-text);
+      transition: all 0.15s ease;
+    }
+    .db-btn:hover {
+      border-color: var(--db-blue);
+      transform: translateY(-1px);
+    }
+    .db-btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-color: #f97316;
+      color: #fff;
+    }
+    .db-btn-green {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #10b981;
+      color: #fff;
+    }
+
+    /* Visual Earnings Progress Widget inside Header */
+    .db-header-ep {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, #0f172a 100%);
+      border: 1px solid #10b981;
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 310px;
+      max-width: 420px;
+      flex: 1 1 330px;
+    }
+    .db-ep-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+    .db-ep-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+    .db-ep-status-day_one { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .db-ep-status-ahead, .db-ep-status-completed { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+    .db-ep-status-on_track { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+    .db-ep-status-behind { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .db-ep-nums {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .db-ep-track {
+      position: relative;
+      height: 8px;
+      border-radius: 4px;
+      background: #0b1120;
+      border: 1px solid #334155;
+      margin-bottom: 6px;
+    }
+    .db-ep-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #f97316 0%, #10b981 100%);
+      transition: width 0.3s ease;
+    }
+    .db-ep-pace {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: #fde047;
+    }
+    .db-ep-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--db-muted);
+      flex-wrap: wrap;
+    }
+
+    .db-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .db-auth-card {
+      max-width: 480px;
+      margin: 48px auto;
+      background: var(--db-surface);
+      border: 1px solid var(--db-border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .db-auth-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .db-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .db-kpi-card {
+      background: var(--db-surface);
+      border: 1px solid var(--db-border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .db-kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--db-muted);
+      font-weight: 700;
+    }
+    .db-kpi-val {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin-top: 6px;
+      color: var(--db-text);
+    }
+    .db-kpi-sub {
+      font-size: 0.78rem;
+      color: var(--db-green);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .db-panel {
+      background: var(--db-surface);
+      border: 1px solid var(--db-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .db-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--db-border);
+    }
+    .db-panel-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .db-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .db-select, .db-input {
+      background: var(--db-bg);
+      color: var(--db-text);
+      border: 1px solid var(--db-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .db-input {
+      min-width: 240px;
+      flex: 1;
+    }
+    .db-table-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .db-tab-btn {
+      background: var(--db-bg);
+      color: var(--db-muted);
+      border: 1px solid var(--db-border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .db-tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--db-blue);
+      border-color: var(--db-blue);
+    }
+    .db-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--db-border);
+      border-radius: 10px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    table.db-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+    table.db-table th {
+      background: var(--db-surface-2);
+      color: var(--db-blue);
+      padding: 10px 12px;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid var(--db-border);
+      white-space: nowrap;
+      font-weight: 800;
+    }
+    table.db-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #e2e8f0;
+    }
+    table.db-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .asin-link {
+      color: #fbbf24;
+      font-weight: 800;
+      text-decoration: none;
+      font-family: monospace;
+    }
+    .asin-link:hover {
+      text-decoration: underline;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .seo-inline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--db-muted);
+      margin-bottom: 14px;
+    }
+    .seo-ok { color: #34d399; font-weight: 700; }
+    .seo-warn { color: #fbbf24; font-weight: 700; }
+    .seo-err { color: #fca5a5; font-weight: 700; }
+    .seo-segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--db-bg);
+      border: 1px solid var(--db-border);
+      border-radius: 9px;
+      margin-bottom: 16px;
+    }
+    .seo-seg-btn {
+      background: transparent;
+      color: var(--db-muted);
+      border: 0;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seo-seg-btn.active {
+      background: var(--db-surface-2);
+      color: var(--db-text);
+    }
+    .seo-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--db-bg);
+      border: 1px solid var(--db-border);
+      border-radius: 10px;
+    }
+    .seo-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--db-bg);
+      border: 1px solid var(--db-border);
+      border-radius: 10px;
+    }
+    .seo-summary-cell span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--db-muted);
+    }
+    .seo-summary-cell strong {
+      font-size: 1.15rem;
+      color: var(--db-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .seo-code-box {
+      background: var(--db-bg);
+      border: 1px solid var(--db-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 8px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="db-topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="/" class="db-brand">
+        <span class="db-brand-badge">⚡ BharatBazaro</span>
+        <div>
+          <div style="font-weight:900;font-size:1.05rem;">Admin SQLite &amp; Conversion Console</div>
+          <div style="font-size:0.76rem;color:var(--db-muted);">Protected Operator Telemetry, Earnings Progress &amp; Database Inspector</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Header Visual 'Earnings Progress' Widget (Shown only when Admin authenticated) -->
+    <div id="headerEarningsWidget" class="db-header-ep" style="display:none;">
+      <div class="db-ep-top">
+        <span style="font-weight:800;color:#cbd5e1;">📈 Earnings Progress (<span id="dbEpAdminEmail">Admin</span>)</span>
+        <span id="dbEpStatusBadge" class="db-ep-badge db-ep-status-day_one">Day 1</span>
+      </div>
+      <div class="db-ep-nums">
+        <span><strong id="dbEpEarned" style="font-size:1.15rem;color:#fff;">₹0</strong> <span id="dbEpTarget" style="font-size:0.8rem;color:var(--db-muted);">/ ₹10,00,000</span></span>
+        <strong id="dbEpPct" style="color:#34d399;font-size:0.88rem;">0.00%</strong>
+      </div>
+      <div class="db-ep-track">
+        <div id="dbEpFill" class="db-ep-fill" style="width:0%;"></div>
+        <div id="dbEpPace" class="db-ep-pace" style="left:1.11%;"></div>
+      </div>
+      <div class="db-ep-foot">
+        <span id="dbEpDaysLeft">90 days left</span>
+        <span id="dbEpPaceText">Need ₹11,111/day</span>
+      </div>
+    </div>
+
+    <div class="db-actions">
+      <div id="adminDownloadActions" style="display:none;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="btnDlStateDb" class="db-btn db-btn-primary">⬇️ state.sqlite3</button>
+        <button type="button" id="btnDlDealsDb" class="db-btn db-btn-green">⬇️ deals.db</button>
+        <button type="button" id="btnLockDb" class="db-btn">🔒 Lock</button>
+      </div>
+      <a href="/promote" class="db-btn">📣 Broadcast Desk</a>
+      <a href="/" class="db-btn">← Live Store</a>
+    </div>
+  </header>
+
+  <main class="db-container">
+    <!-- Admin Login / Claim Gate -->
+    <section id="dbAdminGate" class="db-auth-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <h2>🔒 Admin Access Required</h2>
+        <span id="dbAuthModeBadge" class="db-ep-badge db-ep-status-day_one">Checking…</span>
+      </div>
+      <p id="dbAuthPrompt" style="font-size:0.86rem;color:var(--db-muted);margin:0 0 16px;">
+        Sign in with your admin passcode to inspect SQLite tables, click telemetry, and your 90-day Earnings Progress.
+      </p>
+      <form id="dbAuthForm" style="display:grid;gap:10px;">
+        <input type="email" id="dbEmailInput" class="db-input" style="min-width:0;display:none;" value="prasadpc2512@gmail.com" placeholder="Admin email" autocomplete="email">
+        <input type="password" id="dbPasswordInput" class="db-input" style="min-width:0;" placeholder="Enter admin passcode" autocomplete="current-password" required>
+        <button type="submit" id="dbAuthSubmitBtn" class="db-btn db-btn-primary" style="justify-content:center;">Unlock Admin Console</button>
+        <div id="dbAuthError" style="color:#fca5a5;font-size:0.84rem;display:none;"></div>
+      </form>
+      <div id="dbApiBackendBox" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--db-border);">
+        <div id="dbApiBackendHint" style="font-size:0.78rem;color:#fbbf24;margin-bottom:8px;">
+          Static hosting detected (GitHub Pages cannot run /api/*). Paste your live Vercel or Cloud Run backend URL to sign in:
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="url" id="dbApiBackendInput" class="db-input" style="min-width:0;flex:1;" placeholder="https://your-app.vercel.app" autocomplete="url">
+          <button type="button" id="btnDbSaveApi" class="db-btn">Connect</button>
+        </div>
+      </div>
+      <div id="dbApiConnectedRow" style="display:none;margin-top:10px;font-size:0.76rem;color:var(--db-muted);">
+        API: <span id="dbApiConnectedLabel" style="color:#34d399;"></span>
+        · <button type="button" id="btnDbEditApi" style="background:none;border:none;color:#f97316;cursor:pointer;padding:0;font-size:0.76rem;text-decoration:underline;">Change</button>
+      </div>
+    </section>
+
+    <!-- Protected Admin Content (Hidden & Empty Until Authenticated) -->
+    <div id="adminProtectedContent" style="display:none;">
+      <!-- KPI Row -->
+      <div class="db-kpi-grid" id="kpiGrid">
+        <div class="db-kpi-card">
+          <div class="db-kpi-label">Verified Live Deals</div>
+          <div class="db-kpi-val" id="kpiLiveDeals">--</div>
+          <div class="db-kpi-sub">100% HTTP 200 OK on Amazon.in</div>
+        </div>
+        <div class="db-kpi-card">
+          <div class="db-kpi-label">Verified ASIN Image Cache</div>
+          <div class="db-kpi-val" id="kpiImageCache">--</div>
+          <div class="db-kpi-sub">0 Fake / 0 /images/P/ Placeholders</div>
+        </div>
+        <div class="db-kpi-card">
+          <div class="db-kpi-label">state.sqlite3 Posted Deals</div>
+          <div class="db-kpi-val" id="kpiStateDeals">--</div>
+          <div class="db-kpi-sub" id="kpiStateSize">Loading…</div>
+        </div>
+        <div class="db-kpi-card">
+          <div class="db-kpi-label">Tracked Affiliate Clicks</div>
+          <div class="db-kpi-val" id="kpiTotalClicks">--</div>
+          <div class="db-kpi-sub">Logged in SQLite click_telemetry</div>
+        </div>
+        <div class="db-kpi-card" style="border-color:#10b981;">
+          <div class="db-kpi-label">Active Daily Target</div>
+          <div class="db-kpi-val" id="kpiDailyTarget" style="color:#10b981;">--</div>
+          <div class="db-kpi-sub" id="kpiAnchorSummary">Loading payout mix...</div>
+        </div>
+      </div>
+
+      <!-- Sales & Attribution DB (Dub + Twenty CRM + Postiz + Dual Tracking ID Monitor) -->
+      <section class="db-panel" style="border-color:#38bdf8;">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">🚀 BharatBazaro Sales &amp; Attribution DB (Dub · Twenty CRM · Postiz)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span id="stackStatusBadges" style="display:inline-flex;gap:6px;flex-wrap:wrap;font-size:0.75rem;"></span>
+            <button type="button" id="btnToggleUpsertDeal" class="db-btn db-btn-primary">+ Upsert Deal</button>
+            <button type="button" id="btnRefreshSalesDb" class="db-btn">🔄 Refresh</button>
+          </div>
+        </div>
+
+        <!-- Dual Amazon Tracking ID A/B Verification Strip -->
+        <div id="trackingIdSummaryStrip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:16px;"></div>
+
+        <!-- Quick Upsert Deal Form -->
+        <form id="upsertDealForm" style="display:none;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:14px;background:var(--db-bg);border:1px solid var(--db-border);border-radius:10px;margin-bottom:16px;">
+          <input type="text" id="upsertAsin" class="db-input" style="min-width:0;" placeholder="ASIN (e.g. B09K7RLCPL)" maxlength="10" required>
+          <input type="text" id="upsertTitle" class="db-input" style="min-width:0;" placeholder="Deal title" required>
+          <input type="text" id="upsertCategory" class="db-input" style="min-width:0;" placeholder="Category (e.g. Home & Kitchen)" value="Electronics & Audio" required>
+          <input type="number" id="upsertOrigPrice" class="db-input" style="min-width:0;" placeholder="MRP ₹" min="1" required>
+          <input type="number" id="upsertDealPrice" class="db-input" style="min-width:0;" placeholder="Deal Price ₹" min="1" required>
+          <select id="upsertTag" class="db-select">
+            <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
+          </select>
+          <button type="submit" class="db-btn db-btn-green" style="justify-content:center;">Save to /db</button>
+        </form>
+        <div id="salesDbFeedback" style="display:none;font-size:0.82rem;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:var(--db-bg);border:1px solid var(--db-border);"></div>
+
+        <div class="db-controls-bar">
+          <input type="search" id="salesSearchInput" class="db-input" placeholder="Search Sales DB by ASIN, title, category, or tracking ID...">
+          <select id="salesTagFilter" class="db-select">
+            <option value="">All Tracking IDs</option>
+            <option value="dammaiprasad-21">dammaiprasad-21 (Primary)</option>
+          </select>
+          <span id="salesDbCountLabel" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">Loading…</span>
+        </div>
+
+        <div class="db-table-wrap">
+          <table class="db-table" id="salesAttributionTable">
+            <thead>
+              <tr>
+                <th>ASIN</th>
+                <th>Deal</th>
+                <th>Price / Disc.</th>
+                <th>Amazon Tracking ID</th>
+                <th>Tracked Link (Dub / Go)</th>
+                <th>Twenty CRM</th>
+                <th>Clicks / Conv.</th>
+                <th>Promos</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="salesAttributionBody">
+              <tr><td colspan="9" style="padding:18px;color:#94a3b8;">Unlock admin console to load Sales &amp; Attribution DB…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- OpenSEO & EveryApp Organic Growth DB -->
+      <section class="db-panel" id="openseo-section">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">OpenSEO &amp; EveryApp Organic Growth DB</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="btnDbRunSeoAudit" class="db-btn db-btn-primary">Run Site Audit</button>
+            <button type="button" id="btnDbPingIndexNow" class="db-btn db-btn-green">Ping IndexNow</button>
+            <button type="button" id="btnDbEnrichDataForSeo" class="db-btn">Enrich via DataForSEO</button>
+            <button type="button" id="btnDbDownloadSeoMd" class="db-btn">Export Report (.md)</button>
+          </div>
+        </div>
+
+        <div id="dbSeoStatusStrip" class="seo-inline-meta">Loading OpenSEO engine status…</div>
+        <div id="dbSeoFeedback" style="display:none;font-size:0.82rem;margin-bottom:12px;padding:8px 12px;border-radius:8px;background:var(--db-bg);border:1px solid var(--db-border);"></div>
+
+        <div class="seo-summary-strip">
+          <div class="seo-summary-cell">
+            <span>Pages Passing Audit</span>
+            <strong id="dbSeoPagesPassing">--</strong>
+          </div>
+          <div class="seo-summary-cell">
+            <span>On-Page SEO Issues</span>
+            <strong id="dbSeoTotalIssues">--</strong>
+          </div>
+          <div class="seo-summary-cell">
+            <span>Sitemap URLs</span>
+            <strong id="dbSeoSitemapCount">--</strong>
+          </div>
+          <div class="seo-summary-cell">
+            <span>Tracked Keywords</span>
+            <strong id="dbSeoKeywordCount">--</strong>
+          </div>
+          <div class="seo-summary-cell">
+            <span>AI Search Crawlers</span>
+            <strong id="dbSeoAiBots">--</strong>
+          </div>
+        </div>
+
+        <div class="seo-segmented" role="tablist" aria-label="OpenSEO sections">
+          <button type="button" class="seo-seg-btn active" data-seo-tab="keywords">Keywords &amp; Ranks</button>
+          <button type="button" class="seo-seg-btn" data-seo-tab="audit">Technical Site Audit &amp; PageSpeed</button>
+          <button type="button" class="seo-seg-btn" data-seo-tab="ai">AI Visibility &amp; Prompts</button>
+          <button type="button" class="seo-seg-btn" data-seo-tab="indexnow">IndexNow &amp; EveryApp Setup</button>
+        </div>
+
+        <!-- Tab 1: Keywords & Ranks -->
+        <div id="seoTabKeywords">
+          <form id="dbSeoKeywordForm" class="seo-form-grid">
+            <input type="text" id="seoKwInput" class="db-input" style="min-width:0;" placeholder="Keyword (e.g. amazon deals under 499)" required>
+            <input type="text" id="seoKwPathInput" class="db-input" style="min-width:0;" placeholder="Target path (e.g. /under-499.html)" value="/">
+            <select id="seoKwIntentInput" class="db-select">
+              <option value="Transactional">Transactional</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Informational">Informational</option>
+              <option value="Navigational">Navigational</option>
+            </select>
+            <input type="number" id="seoKwRankInput" class="db-input" style="min-width:0;" placeholder="Google Rank (1-100)" min="1" max="100">
+            <input type="text" id="seoKwNotesInput" class="db-input" style="min-width:0;" placeholder="Notes (optional)">
+            <button type="submit" class="db-btn db-btn-green" style="justify-content:center;">Save Keyword</button>
+          </form>
+
+          <div class="db-controls-bar">
+            <input type="search" id="seoKwSearchInput" class="db-input" placeholder="Filter tracked keywords, target pages, or intent…">
+            <span id="seoKwTableCount" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">--</span>
+          </div>
+
+          <div class="db-table-wrap">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Target Page</th>
+                  <th>Intent</th>
+                  <th>India Vol.</th>
+                  <th>Difficulty</th>
+                  <th>Rank</th>
+                  <th>Source</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dbSeoKeywordsBody">
+                <tr><td colspan="8" style="padding:16px;color:#94a3b8;">Loading tracked keywords…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Technical Site Audit & PageSpeed -->
+        <div id="seoTabAudit" style="display:none;">
+          <div class="db-controls-bar">
+            <select id="seoAuditFilter" class="db-select">
+              <option value="issues">Pages With Issues Only</option>
+              <option value="all">All Audited Pages</option>
+            </select>
+            <select id="seoPsiPathSelect" class="db-select">
+              <option value="/">/ (Homepage)</option>
+              <option value="/deals.html">/deals.html</option>
+              <option value="/under-499.html">/under-499.html</option>
+              <option value="/coupons.html">/coupons.html</option>
+              <option value="/home.html">/home.html</option>
+              <option value="/electronics.html">/electronics.html</option>
+            </select>
+            <button type="button" id="btnDbRunPageSpeed" class="db-btn">Run Mobile PageSpeed Insights</button>
+          </div>
+
+          <div id="dbSeoPsiBox" style="display:none;margin-bottom:14px;padding:12px 14px;background:var(--db-bg);border:1px solid var(--db-border);border-radius:10px;font-size:0.82rem;"></div>
+
+          <div class="db-table-wrap" style="margin-bottom:16px;">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Page Path</th>
+                  <th>Section</th>
+                  <th>Title Chars</th>
+                  <th>Desc Chars</th>
+                  <th>Schema.org</th>
+                  <th>Words</th>
+                  <th>Sitemap</th>
+                  <th>Issues</th>
+                </tr>
+              </thead>
+              <tbody id="dbSeoAuditBody">
+                <tr><td colspan="8" style="padding:16px;color:#94a3b8;">Run site audit to inspect HTML pages…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">Catalog Content Gaps (Missing Brand Hubs &amp; Buying Guides)</div>
+          <div id="dbSeoGapsContainer" style="font-size:0.82rem;color:var(--db-muted);">Scanning catalog gaps…</div>
+        </div>
+
+        <!-- Tab 3: AI Visibility & Prompt Explorer -->
+        <div id="seoTabAi" style="display:none;">
+          <div id="dbSeoAiCrawlersBox" class="seo-inline-meta" style="padding:10px 12px;background:var(--db-bg);border:1px solid var(--db-border);border-radius:8px;">
+            Checking robots.txt and llms.txt crawler readiness…
+          </div>
+
+          <form id="dbSeoPromptForm" class="seo-form-grid">
+            <input type="text" id="seoPromptText" class="db-input" style="min-width:0;grid-column:span 2;" placeholder="Buyer prompt (e.g. Best Amazon India deals under 499 today)" required>
+            <select id="seoPromptEngine" class="db-select">
+              <option value="ChatGPT">ChatGPT</option>
+              <option value="Perplexity">Perplexity</option>
+              <option value="Gemini">Gemini</option>
+              <option value="Claude">Claude</option>
+            </select>
+            <input type="text" id="seoPromptPath" class="db-input" style="min-width:0;" placeholder="Target page (e.g. /under-499.html)" value="/">
+            <select id="seoPromptStatus" class="db-select">
+              <option value="Not Checked">Not Checked</option>
+              <option value="Cited">Cited</option>
+              <option value="Mentioned">Mentioned</option>
+              <option value="Not Cited">Not Cited</option>
+            </select>
+            <button type="submit" class="db-btn db-btn-green" style="justify-content:center;">Track Prompt</button>
+          </form>
+
+          <div class="db-table-wrap">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Engine</th>
+                  <th>Prompt</th>
+                  <th>Target Page</th>
+                  <th>Citation Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dbSeoPromptsBody">
+                <tr><td colspan="5" style="padding:16px;color:#94a3b8;">Loading AI visibility prompts…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: IndexNow Logs & EveryApp / OpenSEO Setup -->
+        <div id="seoTabIndexNow" style="display:none;">
+          <div class="two-col-grid">
+            <div>
+              <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">Recent IndexNow Submissions</div>
+              <div class="db-table-wrap">
+                <table class="db-table">
+                  <thead>
+                    <tr>
+                      <th>Time (IST)</th>
+                      <th>URLs</th>
+                      <th>Engines OK</th>
+                      <th>Detail</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dbSeoIndexLogsBody">
+                    <tr><td colspan="4" style="padding:14px;color:#94a3b8;">No IndexNow pings logged yet. Click Ping IndexNow above.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px;color:#e2e8f0;">Self-Hosted EveryApp &amp; OpenSEO Bridge</div>
+              <p style="font-size:0.8rem;color:var(--db-muted);margin:0 0 8px;">
+                Connect pay-as-you-go DataForSEO credentials or a self-hosted <code>every-app/open-seo</code> MCP gateway via server environment variables:
+              </p>
+              <pre class="seo-code-box" id="everyAppSetupSnippet"># 1. Optional: Self-host OpenSEO via EveryApp Gateway (Cloudflare)
+npm install -g everyapp
+everyapp setup
+everyapp install https://github.com/every-app/open-seo
+
+# 2. Set server-side environment variables in Vercel / Cloud Run
+DATAFORSEO_LOGIN=&lt;your-dataforseo-email&gt;
+DATAFORSEO_PASSWORD=&lt;your-dataforseo-api-password&gt;
+OPENSEO_API_URL=&lt;https://your-openseo-host&gt;
+OPENSEO_API_KEY=&lt;your-openseo-key&gt;
+EVERYAPP_GATEWAY_URL=&lt;https://apps.bharatbazaro.com&gt;
+EVERYAPP_API_KEY=&lt;your-gateway-key&gt;
+PAGESPEED_API_KEY=&lt;optional-google-psi-key&gt;</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin 90-Day Revenue Readiness Panel -->
+      <section class="db-panel" style="border-color:#10b981;">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">💰 Admin Goal Readiness &amp; Catalog Payout Audit</h2>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <a href="/promote" class="db-btn db-btn-green">🚀 Open Broadcast Desk (/promote)</a>
+          </div>
+        </div>
+        <div id="revenue10LBox" style="font-size:0.86rem;color:var(--db-muted);">Calculating live catalog commission potential...</div>
+      </section>
+
+      <!-- Interactive SQLite Table Explorer -->
+      <section class="db-panel">
+        <div class="db-panel-header">
+          <h2 class="db-panel-title">🗄️ Interactive SQLite Table Browser</h2>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span id="tableRowCounter" style="font-size:0.82rem;color:var(--db-muted);font-weight:700;">Loading...</span>
+            <button type="button" id="exportCsvBtn" class="db-btn">📊 Export Table CSV</button>
+          </div>
+        </div>
+
+        <div class="db-controls-bar">
+          <label style="font-size:0.84rem;font-weight:700;color:var(--db-muted);">Database:</label>
+          <select id="dbSelect" class="db-select">
+            <option value="state.sqlite3">data/state.sqlite3 (Primary DealDash &amp; Click Telemetry DB)</option>
+            <option value="deals.db">data/deals.db (Bot Posted Deals &amp; Price Sightings DB)</option>
+          </select>
+
+          <input type="search" id="tableSearchInput" class="db-input" placeholder="Filter rows by ASIN, title, category, subtag, or price...">
+
+          <select id="limitSelect" class="db-select">
+            <option value="50">Show 50 rows</option>
+            <option value="100" selected>Show 100 rows</option>
+            <option value="250">Show 250 rows</option>
+            <option value="500">Show 500 rows</option>
+          </select>
+
+          <button type="button" id="refreshTableBtn" class="db-btn db-btn-primary">🔄 Query SQLite</button>
+        </div>
+
+        <div class="db-table-tabs" id="tableTabs"></div>
+
+        <div class="db-table-wrap">
+          <table class="db-table" id="sqliteDataTable">
+            <thead id="sqliteTableHead"></thead>
+            <tbody id="sqliteTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Conversion & Affiliate Link Guard Diagnostics -->
+      <div class="two-col-grid">
+        <section class="db-panel">
+          <div class="db-panel-header">
+            <h2 class="db-panel-title">📈 Affiliate Clicks by Placement (ascsubtag)</h2>
+          </div>
+          <div id="subtagStatsBox" style="font-size:0.86rem;color:var(--db-muted);">Loading click telemetry...</div>
+        </section>
+
+        <section class="db-panel">
+          <div class="db-panel-header">
+            <h2 class="db-panel-title">🛡️ Zero-404 &amp; Tracking ID Redirect Tester</h2>
+          </div>
+          <p style="font-size:0.84rem;color:var(--db-muted);margin-top:0;">
+            Test live redirects using the unified Amazon Associates tracking ID <code>dammaiprasad-21</code> (with <code>linkCode=ll1</code>).
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <a href="https://www.amazon.in/dp/B09K7RLCPL?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-db-primary-test" target="_blank" class="db-btn db-btn-green" rel="sponsored nofollow noopener">✓ Test dammaiprasad-21 (Philips Air Fryer) ↗</a>
+            <a href="https://www.amazon.in/dp/B0G12SRPB9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-db-primary-test" target="_blank" class="db-btn db-btn-green" rel="sponsored nofollow noopener">✓ Test dammaiprasad-21 (Yoga Mat ₹299) ↗</a>
+            <a href="https://www.amazon.in/dp/B0F8QC2Z7C?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-db-primary-test" target="_blank" class="db-btn db-btn-green" rel="sponsored nofollow noopener">✓ Test dammaiprasad-21 (Havells Purifier) ↗</a>
+            <a href="https://www.amazon.in/dp/B0BN8H1L7K?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-db-test" target="_blank" class="db-btn" rel="sponsored nofollow noopener">🛡️ Test Legacy Recovery (B0BN8H1L7K) ↗</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // Strictly in-memory token (never stored in localStorage or sessionStorage)
+      let adminToken = null;
+      let adminClaimMode = false;
+      let summaryData = null;
+      let currentDb = 'state.sqlite3';
+      let currentTable = 'posted_deals';
+
+      const dbSelect = document.getElementById('dbSelect');
+      const tableSearchInput = document.getElementById('tableSearchInput');
+      const limitSelect = document.getElementById('limitSelect');
+      const refreshTableBtn = document.getElementById('refreshTableBtn');
+      const tableTabs = document.getElementById('tableTabs');
+      const sqliteTableHead = document.getElementById('sqliteTableHead');
+      const sqliteTableBody = document.getElementById('sqliteTableBody');
+      const tableRowCounter = document.getElementById('tableRowCounter');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+      function inr(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeApiBase(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        try {
+          const u = new URL(s);
+          if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+          return u.origin;
+        } catch (_) {
+          return '';
+        }
+      }
+
+      let apiBase = '';
+      (function initApiBase() {
+        const paramApi = sanitizeApiBase(new URLSearchParams(location.search).get('api'));
+        if (paramApi) {
+          apiBase = paramApi;
+          try { localStorage.setItem('bb_api_base', paramApi); } catch (_) {}
+        } else {
+          try { apiBase = sanitizeApiBase(localStorage.getItem('bb_api_base')); } catch (_) {}
+        }
+      })();
+
+      function apiUrl(path) {
+        return apiBase ? `${apiBase}${path}` : path;
+      }
+
+      async function parseJsonSafe(res) {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!ct.includes('application/json')) {
+          return { __nonJson: true, status: res.status };
+        }
+        try {
+          return await res.json();
+        } catch (_) {
+          return { __nonJson: true, status: res.status };
+        }
+      }
+
+      function updateDbApiUi(showBox, hintText) {
+        const box = document.getElementById('dbApiBackendBox');
+        const input = document.getElementById('dbApiBackendInput');
+        const hint = document.getElementById('dbApiBackendHint');
+        const connRow = document.getElementById('dbApiConnectedRow');
+        const connLabel = document.getElementById('dbApiConnectedLabel');
+        if (input && apiBase) input.value = apiBase;
+        if (hint && hintText) hint.textContent = hintText;
+        if (box) box.style.display = showBox ? 'block' : 'none';
+        if (connRow && connLabel) {
+          if (apiBase && !showBox) {
+            connLabel.textContent = apiBase.replace(/^https?:\/\//, '');
+            connRow.style.display = 'block';
+          } else {
+            connRow.style.display = 'none';
+          }
+        }
+      }
+
+      function authHeaders() {
+        return adminToken ? { Authorization: 'Bearer ' + adminToken } : {};
+      }
+
+      function formatCell(col, val) {
+        if (val === null || val === undefined) return '<span style="color:#64748b;">NULL</span>';
+        const str = String(val);
+        const asinMatch = str.match(/\b(B0[A-Z0-9]{8})\b/i);
+        if (asinMatch && (col.includes('asin') || col.includes('deal_id') || col.includes('product_id') || col.includes('canonical'))) {
+          const asin = asinMatch[1].toUpperCase();
+          return `<a class="asin-link" href="https://www.amazon.in/dp/${asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-db-explorer" target="_blank" rel="sponsored nofollow noopener">${escapeHtml(str)} ↗</a>`;
+        }
+        if ((col.includes('_at') || col === 'timestamp') && /^\d{10}(\.\d+)?$/.test(str)) {
+          const d = new Date(Number(str) * 1000);
+          return `<span title="${escapeHtml(str)}">${d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</span>`;
+        }
+        return `<span title="${escapeHtml(str)}">${escapeHtml(str.length > 110 ? str.slice(0, 110) + '…' : str)}</span>`;
+      }
+
+      async function checkStatus() {
+        const badge = document.getElementById('dbAuthModeBadge');
+        const prompt = document.getElementById('dbAuthPrompt');
+        const emailIn = document.getElementById('dbEmailInput');
+        const passIn = document.getElementById('dbPasswordInput');
+        const btn = document.getElementById('dbAuthSubmitBtn');
+        try {
+          const res = await fetch(apiUrl('/api/admin?action=status'));
+          const data = await parseJsonSafe(res);
+          if (!res.ok || data.__nonJson || typeof data.ok !== 'boolean') {
+            badge.textContent = 'Static Host';
+            prompt.textContent = 'This domain is currently hosted on static GitHub Pages and cannot run /api/admin. Connect your live Vercel or Cloud Run backend URL below to unlock.';
+            updateDbApiUi(true, 'Static hosting detected (HTTP ' + res.status + '). Paste your live Vercel or Cloud Run URL below:');
+            return;
+          }
+          updateDbApiUi(false);
+          if (!data.envPasscodeConfigured && !data.adminClaimed) {
+            adminClaimMode = true;
+            badge.textContent = 'First-Run Setup';
+            prompt.textContent = 'Claim admin access to unlock SQLite telemetry, click logs, and your 90-day Earnings Progress.';
+            emailIn.style.display = 'block';
+            passIn.placeholder = 'Choose admin password (min 8 chars)';
+            passIn.autocomplete = 'new-password';
+            btn.textContent = 'Claim & Unlock Console';
+          } else {
+            adminClaimMode = false;
+            badge.textContent = 'Admin Only';
+            prompt.textContent = 'Sign in with your admin passcode to inspect SQLite tables, click telemetry, and your 90-day Earnings Progress.';
+            emailIn.style.display = 'none';
+            passIn.placeholder = 'Enter admin passcode';
+            passIn.autocomplete = 'current-password';
+            btn.textContent = 'Unlock Admin Console';
+          }
+        } catch (_) {
+          badge.textContent = 'API Offline';
+          prompt.textContent = 'Could not reach /api/admin' + (apiBase ? ' at ' + apiBase : '') + '. Connect a live backend URL below to unlock.';
+          updateDbApiUi(true, 'Backend unreachable. Paste your live Vercel or Cloud Run URL below:');
+        }
+      }
+
+      document.getElementById('btnDbSaveApi').addEventListener('click', () => {
+        const errEl = document.getElementById('dbAuthError');
+        const raw = document.getElementById('dbApiBackendInput').value.trim();
+        if (!raw) {
+          apiBase = '';
+          try { localStorage.removeItem('bb_api_base'); } catch (_) {}
+          errEl.style.display = 'none';
+          checkStatus();
+          return;
+        }
+        const clean = sanitizeApiBase(raw);
+        if (!clean) {
+          errEl.textContent = 'Enter a valid https:// or http:// backend URL.';
+          errEl.style.display = 'block';
+          return;
+        }
+        apiBase = clean;
+        try { localStorage.setItem('bb_api_base', clean); } catch (_) {}
+        errEl.style.display = 'none';
+        checkStatus();
+      });
+
+      document.getElementById('btnDbEditApi').addEventListener('click', () => {
+        updateDbApiUi(true, 'Update or clear your live Vercel / Cloud Run backend URL:');
+      });
+
+      function lockConsole() {
+        adminToken = null;
+        summaryData = null;
+        seoOverviewData = null;
+        document.getElementById('headerEarningsWidget').style.display = 'none';
+        document.getElementById('adminDownloadActions').style.display = 'none';
+        document.getElementById('adminProtectedContent').style.display = 'none';
+        document.getElementById('dbAdminGate').style.display = 'block';
+        document.getElementById('dbPasswordInput').value = '';
+        sqliteTableHead.innerHTML = '';
+        sqliteTableBody.innerHTML = '';
+        ['dbSeoKeywordsBody', 'dbSeoAuditBody', 'dbSeoPromptsBody', 'dbSeoIndexLogsBody'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = '';
+        });
+        checkStatus();
+      }
+
+      async function loadHeaderGoal() {
+        if (!adminToken) return;
+        const res = await fetch(apiUrl('/api/admin?action=metrics'), { headers: authHeaders() });
+        if (res.status === 401) return lockConsole();
+        const data = await parseJsonSafe(res);
+        if (!data.ok || !data.goal) return;
+        const g = data.goal;
+
+        document.getElementById('dbEpAdminEmail').textContent = data.adminEmail || 'Admin';
+        const statusEl = document.getElementById('dbEpStatusBadge');
+        statusEl.textContent = g.status_label || 'Active';
+        statusEl.className = 'db-ep-badge db-ep-status-' + (g.status || 'day_one');
+
+        document.getElementById('dbEpEarned').textContent = inr(g.earned_inr);
+        document.getElementById('dbEpTarget').textContent = '/ ' + inr(g.target_inr);
+        document.getElementById('dbEpPct').textContent = Number(g.progress_pct || 0).toFixed(2) + '%';
+        document.getElementById('dbEpFill').style.width = Math.min(100, Math.max(0, Number(g.progress_pct) || 0)) + '%';
+        document.getElementById('dbEpPace').style.left = Math.min(99, Math.max(1, Number(g.expected_pct) || 1.11)) + '%';
+        document.getElementById('dbEpDaysLeft').textContent = `${g.days_remaining} days left (Day ${g.current_day}/${g.duration_days})`;
+        document.getElementById('dbEpPaceText').textContent = `Need ${inr(g.required_daily_inr)}/day`;
+        document.getElementById('kpiDailyTarget').textContent = `${inr(g.daily_target_inr)}/day`;
+      }
+
+      async function loadSummary() {
+        if (!adminToken) return;
+        const res = await fetch(apiUrl('/api/db-explorer?action=summary'), { headers: authHeaders() });
+        if (res.status === 401) return lockConsole();
+        summaryData = await parseJsonSafe(res);
+
+        if (summaryData.json_feeds?.['live_deals.json']) {
+          document.getElementById('kpiLiveDeals').textContent = summaryData.json_feeds['live_deals.json'].count;
+        }
+        if (summaryData.json_feeds?.['image_cache.json']) {
+          document.getElementById('kpiImageCache').textContent = summaryData.json_feeds['image_cache.json'].count;
+        }
+        const stateDb = summaryData.databases?.['state.sqlite3'];
+        if (stateDb) {
+          const pd = stateDb.tables.find(t => t.name === 'posted_deals');
+          if (pd) document.getElementById('kpiStateDeals').textContent = pd.row_count;
+          document.getElementById('kpiStateSize').textContent = `${stateDb.size_kb} KB · ${stateDb.tables.length} tables`;
+        }
+        if (summaryData.clicks_summary) {
+          document.getElementById('kpiTotalClicks').textContent = summaryData.clicks_summary.total_clicks || 0;
+          const bySub = summaryData.clicks_summary.by_subtag || [];
+          const topAsins = summaryData.clicks_summary.top_asins || [];
+          const box = document.getElementById('subtagStatsBox');
+          if (bySub.length === 0) {
+            box.textContent = 'No clicks recorded yet. Click any deal or test button to see real-time telemetry.';
+          } else {
+            const subHtml = bySub.map(s => `<span style="display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:5px 10px;margin:4px;color:#f8fafc;"><b>${escapeHtml(s.subtag)}</b>: <span style="color:#10b981;font-weight:800;">${Number(s.count) || 0}</span></span>`).join('');
+            const asinHtml = topAsins.slice(0, 6).map(a => `<a href="https://www.amazon.in/dp/${escapeHtml(a.asin)}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-db-top" target="_blank" style="display:inline-block;background:#0f172a;border:1px solid #f59e0b;border-radius:6px;padding:4px 9px;margin:4px;color:#fbbf24;text-decoration:none;font-family:monospace;" rel="sponsored nofollow noopener">${escapeHtml(a.asin)} (${Number(a.count) || 0}) ↗</a>`).join('');
+            box.innerHTML = `<div style="margin-bottom:10px;"><b style="color:#cbd5e1;">By Placement Subtag:</b><br>${subHtml}</div><div><b style="color:#cbd5e1;">Top Clicked ASINs:</b><br>${asinHtml}</div>`;
+          }
+        }
+        if (summaryData.revenue_10l_plan) {
+          const p = summaryData.revenue_10l_plan;
+          const kpiSub = document.getElementById('kpiAnchorSummary');
+          if (kpiSub) {
+            kpiSub.textContent = `${p.high_payout_anchors} High-Payout Anchors · ~${p.daily_anchor_orders_needed} sales/day`;
+          }
+          const revBox = document.getElementById('revenue10LBox');
+          if (revBox) {
+            const topHtml = (p.top_payout_deals || []).map(d =>
+              `<a href="https://www.amazon.in/dp/${escapeHtml(d.asin)}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-db-10l" target="_blank" style="display:inline-block;background:#0f172a;border:1px solid #10b981;border-radius:8px;padding:6px 10px;margin:4px;color:#f8fafc;text-decoration:none;font-size:0.8rem;" rel="sponsored nofollow noopener"><b>₹${Number(d.payout_inr) || 0}/sale</b> (${Number(d.rate_pct) || 0}%) · ₹${Number(d.price).toLocaleString('en-IN')} · ${escapeHtml(String(d.title || '').slice(0, 38))}… ↗</a>`
+            ).join('');
+            revBox.innerHTML = `
+              <div style="display:flex;flex-wrap:wrap;gap:18px;margin-bottom:10px;color:#e2e8f0;">
+                <div><b>90-Day Target:</b> ${inr(p.target_90d_inr)} (${inr(p.target_daily_inr)}/day)</div>
+                <div><b>High-Payout Anchors (≥₹150/sale):</b> <span style="color:#10b981;font-weight:800;">${Number(p.high_payout_anchors) || 0} live deals</span> (Avg ₹${Number(p.avg_anchor_payout_inr) || 0}/sale)</div>
+                <div><b>24h Cookie Magnets (≤₹499):</b> <span style="color:#38bdf8;font-weight:800;">${Number(p.cookie_magnets) || 0} live deals</span></div>
+                <div><b>Daily Orders Needed:</b> <span style="color:#fbbf24;font-weight:800;">~${Number(p.daily_anchor_orders_needed) || 0} anchor orders/day</span></div>
+              </div>
+              <div><b style="color:#cbd5e1;">Highest Commission Deals Live Right Now:</b><br>${topHtml}</div>
+            `;
+          }
+        }
+        renderTableTabs();
+      }
+
+      function renderTableTabs() {
+        const dbs = summaryData?.databases || {};
+        if (Object.keys(dbs).length === 0) {
+          tableTabs.innerHTML = '';
+          return;
+        }
+        const dbInfo = dbs[currentDb];
+        if (!dbInfo) return;
+        if (!dbInfo.tables.some(t => t.name === currentTable)) {
+          currentTable = dbInfo.tables[0]?.name || 'posted_deals';
+        }
+        tableTabs.innerHTML = dbInfo.tables.map(t => {
+          const active = t.name === currentTable ? 'active' : '';
+          return `<button type="button" class="db-tab-btn ${active}" data-table="${escapeHtml(t.name)}">${escapeHtml(t.name)} <span style="opacity:0.75;">(${Number(t.row_count) || 0})</span></button>`;
+        }).join('');
+
+        tableTabs.querySelectorAll('.db-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentTable = btn.getAttribute('data-table');
+            renderTableTabs();
+            loadTableData();
+          });
+        });
+      }
+
+      async function loadTableData() {
+        if (!adminToken) return;
+        if (summaryData && Object.keys(summaryData.databases || {}).length === 0) {
+          tableRowCounter.textContent = 'SQLite binary DBs are stored on the Node/GitHub server (JSON feeds & telemetry active above)';
+          sqliteTableHead.innerHTML = '';
+          sqliteTableBody.innerHTML = '<tr><td style="padding:18px;color:#94a3b8;">SQLite .sqlite3/.db files are excluded from serverless static builds; live deals, earnings progress, and click telemetry are shown above.</td></tr>';
+          return;
+        }
+        const q = tableSearchInput.value.trim();
+        const lim = limitSelect.value;
+        tableRowCounter.textContent = 'Querying SQLite...';
+
+        try {
+          const res = await fetch(apiUrl(`/api/db-explorer?action=table&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=${encodeURIComponent(lim)}`), {
+            headers: authHeaders()
+          });
+          if (res.status === 401) return lockConsole();
+          const data = await parseJsonSafe(res);
+          if (data.error) {
+            sqliteTableHead.innerHTML = '';
+            sqliteTableBody.innerHTML = `<tr><td style="padding:16px;color:#ef4444;">${escapeHtml(data.error)}</td></tr>`;
+            return;
+          }
+          tableRowCounter.textContent = `Showing ${data.returned_rows} of ${data.total_rows} total rows in ${data.db} → ${data.table}`;
+          const cols = data.columns || [];
+          sqliteTableHead.innerHTML = `<tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr>`;
+          if (!data.rows || data.rows.length === 0) {
+            sqliteTableBody.innerHTML = `<tr><td colspan="${cols.length || 1}" style="padding:20px;text-align:center;color:#94a3b8;">No matching rows in ${escapeHtml(data.table)}</td></tr>`;
+            return;
+          }
+          sqliteTableBody.innerHTML = data.rows.map(row => {
+            return `<tr>${cols.map(c => `<td>${formatCell(c, row[c])}</td>`).join('')}</tr>`;
+          }).join('');
+        } catch (err) {
+          tableRowCounter.textContent = 'Error loading table';
+        }
+      }
+
+      async function authenticatedDownload(url, filename) {
+        if (!adminToken) return;
+        const res = await fetch(apiUrl(url), { headers: authHeaders() });
+        if (res.status === 401) return lockConsole();
+        if (!res.ok) return;
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      }
+
+      function safeExternalHref(url) {
+        const s = String(url || '').trim();
+        return /^https?:\/\//i.test(s) ? s : '#';
+      }
+
+      function showSalesFeedback(msg, isError = false) {
+        const box = document.getElementById('salesDbFeedback');
+        if (!box) return;
+        box.textContent = msg;
+        box.style.color = isError ? '#fca5a5' : '#34d399';
+        box.style.borderColor = isError ? '#ef4444' : '#10b981';
+        box.style.display = 'block';
+      }
+
+      async function loadSalesDb() {
+        if (!adminToken) return;
+        const q = (document.getElementById('salesSearchInput')?.value || '').trim();
+        const tagFilter = document.getElementById('salesTagFilter')?.value || '';
+        const tbody = document.getElementById('salesAttributionBody');
+        const countEl = document.getElementById('salesDbCountLabel');
+
+        try {
+          const res = await fetch(
+            apiUrl(`/api/db/deals?search=${encodeURIComponent(q)}&tag=${encodeURIComponent(tagFilter)}&limit=60`),
+            { headers: authHeaders() }
+          );
+          if (res.status === 401) return lockConsole();
+          const data = await parseJsonSafe(res);
+          if (!data.ok) {
+            if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="color:#fca5a5;">${escapeHtml(data.error || 'Failed to load Sales DB')}</td></tr>`;
+            return;
+          }
+
+          // Render Stack Status Badges
+          const st = data.stackStatus || {};
+          const badgesEl = document.getElementById('stackStatusBadges');
+          if (badgesEl) {
+            const mkBadge = (label, ok, fallbackLabel) =>
+              `<span class="db-ep-badge ${ok ? 'db-ep-status-ahead' : 'db-ep-status-day_one'}">${escapeHtml(label)}: ${ok ? 'Live' : escapeHtml(fallbackLabel)}</span>`;
+            badgesEl.innerHTML = [
+              mkBadge('Dub', Boolean(st.dub?.configured), '/go Fallback'),
+              mkBadge('Twenty CRM', Boolean(st.twenty?.configured), 'Env Pending'),
+              mkBadge('Postiz', Boolean(st.postiz?.configured), 'Env Pending'),
+              mkBadge('Telegram', Boolean(st.telegram?.configured), 'Env Pending'),
+            ].join('');
+          }
+
+          // Render Unified Amazon Tracking ID Summary Strip
+          const stripEl = document.getElementById('trackingIdSummaryStrip');
+          if (stripEl && Array.isArray(data.trackingIdSummary)) {
+            stripEl.innerHTML = data.trackingIdSummary.map((row) => {
+              const border = '#10b981';
+              const label = '🏷️ Primary Tracking ID';
+              return `
+                <div style="background:var(--db-bg);border:1px solid ${border};border-radius:10px;padding:12px 14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                    <strong style="color:#fff;font-family:monospace;font-size:0.9rem;">${escapeHtml(row.tag)}</strong>
+                    <span class="db-ep-badge db-ep-status-ahead">${label}</span>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.8rem;color:#cbd5e1;">
+                    <span>Deals: <strong style="color:#fff;">${Number(row.deals) || 0}</strong></span>
+                    <span>Tracked Clicks: <strong style="color:#38bdf8;">${Number(row.clicks) || 0}</strong></span>
+                    <span>Conversions: <strong style="color:#34d399;">${Number(row.conversions) || 0}</strong></span>
+                    <span>Dispatched: <strong style="color:#fbbf24;">${Number(row.promoted) || 0}</strong></span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+
+          const deals = data.deals || [];
+          if (countEl) countEl.textContent = `Showing ${deals.length} of ${data.totalCount || deals.length} tracked deals`;
+
+          if (!tbody) return;
+          if (!deals.length) {
+            tbody.innerHTML = '<tr><td colspan="9" style="padding:18px;text-align:center;color:#94a3b8;">No matching deals in /db.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = deals.map((d) => {
+            const linkHtml = d.shortUrl
+              ? `<a href="${escapeHtml(safeExternalHref(d.shortUrl))}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">${escapeHtml(d.shortUrl.replace(/^https?:\/\//, '').slice(0, 34))} ↗</a>`
+              : `<span style="color:#94a3b8;">Pending</span>`;
+            const twentyHtml = d.twentyRecordId
+              ? `<span style="color:#34d399;font-family:monospace;">${escapeHtml(d.twentyRecordId.slice(0, 14))}</span>`
+              : `<span style="color:#64748b;">—</span>`;
+            return `
+              <tr>
+                <td><a class="asin-link" href="https://www.amazon.in/dp/${escapeHtml(d.asin)}?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-sales-db" target="_blank" rel="sponsored nofollow noopener">${escapeHtml(d.asin)} ↗</a></td>
+                <td title="${escapeHtml(d.title)}">${escapeHtml(String(d.title || '').slice(0, 52))}</td>
+                <td><strong style="color:#34d399;">${inr(d.dealPrice)}</strong> <span style="color:#94a3b8;">(${Number(d.discountPct) || 0}% OFF)</span></td>
+                <td>
+                  <span class="db-ep-badge db-ep-status-ahead" style="font-family:monospace;text-transform:none;">${escapeHtml(d.affiliateTag || 'dammaiprasad-21')}</span>
+                </td>
+                <td>${linkHtml}</td>
+                <td>${twentyHtml}</td>
+                <td><strong>${Number(d.clicks) || 0}</strong> / <span style="color:#34d399;">${Number(d.conversions) || 0}</span></td>
+                <td>${Array.isArray(d.promotions) ? d.promotions.length : 0}</td>
+                <td>
+                  <button type="button" class="db-btn db-btn-primary" style="padding:4px 9px;font-size:0.74rem;" data-dispatch-asin="${escapeHtml(d.asin)}">🚀 Dispatch</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          tbody.querySelectorAll('[data-switch-asin]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const asin = btn.getAttribute('data-switch-asin');
+              const nextTag = btn.getAttribute('data-next-tag');
+              btn.disabled = true;
+              const resp = await fetch(apiUrl('/api/db/deals'), {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                body: JSON.stringify({ asin, affiliateTag: nextTag }),
+              });
+              if (resp.status === 401) return lockConsole();
+              const out = await parseJsonSafe(resp);
+              if (out.ok) {
+                showSalesFeedback(`Switched ${asin} tracking ID to ${nextTag}. Redirects on /go/${asin} and /a/${asin} now use ${nextTag}.`);
+                await loadSalesDb();
+              } else {
+                showSalesFeedback(out.error || 'Failed to update tracking ID', true);
+                btn.disabled = false;
+              }
+            });
+          });
+
+          tbody.querySelectorAll('[data-dispatch-asin]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const asin = btn.getAttribute('data-dispatch-asin');
+              btn.disabled = true;
+              btn.textContent = '…';
+              const resp = await fetch(apiUrl('/api/promote/dispatch'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                body: JSON.stringify({ asin }),
+              });
+              if (resp.status === 401) return lockConsole();
+              const out = await parseJsonSafe(resp);
+              if (out.ok) {
+                showSalesFeedback(`Dispatched ${asin} (${out.affiliateTag}) → ${out.shortUrl}`);
+                await loadSalesDb();
+              } else {
+                showSalesFeedback(out.error || 'Dispatch failed', true);
+                btn.disabled = false;
+                btn.textContent = '🚀 Dispatch';
+              }
+            });
+          });
+        } catch (err) {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="9" style="color:#fca5a5;">Failed to query /api/db/deals</td></tr>';
+        }
+      }
+
+      document.getElementById('btnToggleUpsertDeal').addEventListener('click', () => {
+        const f = document.getElementById('upsertDealForm');
+        f.style.display = f.style.display === 'none' ? 'grid' : 'none';
+      });
+
+      document.getElementById('btnRefreshSalesDb').addEventListener('click', loadSalesDb);
+      document.getElementById('salesTagFilter').addEventListener('change', loadSalesDb);
+      let salesSearchTimer = null;
+      document.getElementById('salesSearchInput').addEventListener('input', () => {
+        clearTimeout(salesSearchTimer);
+        salesSearchTimer = setTimeout(loadSalesDb, 220);
+      });
+
+      document.getElementById('upsertDealForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!adminToken) return;
+        const payload = {
+          asin: document.getElementById('upsertAsin').value.trim().toUpperCase(),
+          title: document.getElementById('upsertTitle').value.trim(),
+          category: document.getElementById('upsertCategory').value.trim(),
+          originalPrice: Number(document.getElementById('upsertOrigPrice').value),
+          dealPrice: Number(document.getElementById('upsertDealPrice').value),
+          affiliateTag: document.getElementById('upsertTag').value,
+        };
+        const resp = await fetch(apiUrl('/api/db/deals'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload),
+        });
+        if (resp.status === 401) return lockConsole();
+        const out = await parseJsonSafe(resp);
+        if (out.ok) {
+          showSalesFeedback(`Saved ${out.deal.asin} to /db with tracking ID ${out.deal.affiliateTag}.`);
+          document.getElementById('upsertDealForm').reset();
+          document.getElementById('upsertDealForm').style.display = 'none';
+          await loadSalesDb();
+        } else {
+          showSalesFeedback(out.error || 'Upsert failed', true);
+        }
+      });
+
+      // ── OpenSEO & EveryApp Growth Console (/api/seo/growth) ──────────────────
+      let seoOverviewData = null;
+
+      function showDbSeoFeedback(msg, isErr = false) {
+        const box = document.getElementById('dbSeoFeedback');
+        if (!box) return;
+        box.textContent = msg;
+        box.style.color = isErr ? '#fca5a5' : '#34d399';
+        box.style.borderColor = isErr ? '#ef4444' : '#10b981';
+        box.style.display = 'block';
+      }
+
+      function renderDbSeoKeywords() {
+        const tbody = document.getElementById('dbSeoKeywordsBody');
+        const countEl = document.getElementById('seoKwTableCount');
+        if (!tbody) return;
+        const q = (document.getElementById('seoKwSearchInput')?.value || '').trim().toLowerCase();
+        const all = seoOverviewData?.keywords || [];
+        const filtered = q
+          ? all.filter((k) =>
+              String(k.keyword || '').toLowerCase().includes(q) ||
+              String(k.targetPath || '').toLowerCase().includes(q) ||
+              String(k.intent || '').toLowerCase().includes(q)
+            )
+          : all;
+        if (countEl) countEl.textContent = `${filtered.length} of ${all.length} tracked keywords`;
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="padding:16px;text-align:center;color:#94a3b8;">No tracked keywords match your filter. Add one above.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map((k) => {
+          const rankVal = k.currentRank != null ? `#${Number(k.currentRank)}` : '—';
+          let deltaHtml = '';
+          if (k.currentRank != null && k.previousRank != null && k.currentRank !== k.previousRank) {
+            const diff = k.previousRank - k.currentRank;
+            deltaHtml = diff > 0
+              ? ` <span class="seo-ok">(+${diff})</span>`
+              : ` <span class="seo-err">(${diff})</span>`;
+          }
+          const vol = k.searchVolume != null ? Number(k.searchVolume).toLocaleString('en-IN') : '—';
+          const kd = k.difficulty != null ? `${Number(k.difficulty)}/100` : '—';
+          return `
+            <tr>
+              <td title="${escapeHtml(k.notes || k.keyword)}"><strong style="color:#f8fafc;">${escapeHtml(k.keyword)}</strong></td>
+              <td><a href="${escapeHtml(k.targetPath)}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;font-family:monospace;">${escapeHtml(k.targetPath)} ↗</a></td>
+              <td>${escapeHtml(k.intent || 'Transactional')}</td>
+              <td>${vol}</td>
+              <td>${kd}</td>
+              <td>${rankVal}${deltaHtml}</td>
+              <td style="color:#94a3b8;">${escapeHtml(k.source || 'manual')}</td>
+              <td>
+                <button type="button" class="db-tab-btn" style="padding:3px 8px;font-size:0.74rem;color:#fca5a5;" data-del-kw="${escapeHtml(k.id)}">Remove</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-del-kw]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!adminToken) return;
+            const id = btn.getAttribute('data-del-kw');
+            const resp = await fetch(apiUrl(`/api/seo/growth?action=keyword&id=${encodeURIComponent(id)}`), {
+              method: 'DELETE',
+              headers: authHeaders(),
+            });
+            if (resp.status === 401) return lockConsole();
+            if (resp.ok) {
+              showDbSeoFeedback('Removed tracked keyword.');
+              await loadSeoGrowthDb();
+            }
+          });
+        });
+      }
+
+      function renderDbSeoAudit() {
+        const tbody = document.getElementById('dbSeoAuditBody');
+        const gapsEl = document.getElementById('dbSeoGapsContainer');
+        const audit = seoOverviewData?.latestAudit;
+        if (!tbody || !audit) return;
+
+        const filterMode = document.getElementById('seoAuditFilter')?.value || 'issues';
+        const pages = (audit.pages || []).filter((p) => (filterMode === 'issues' ? p.issueCount > 0 : true));
+        if (!pages.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="padding:16px;text-align:center;color:#34d399;">All audited pages passed technical on-page SEO checks.</td></tr>';
+        } else {
+          tbody.innerHTML = pages.map((p) => {
+            const issueText = p.issues?.length ? p.issues.join(' · ') : 'Pass';
+            return `
+              <tr>
+                <td><a href="${escapeHtml(p.path)}" target="_blank" rel="noopener" style="color:#38bdf8;font-family:monospace;text-decoration:none;">${escapeHtml(p.path)} ↗</a></td>
+                <td>${escapeHtml(p.section)}</td>
+                <td>${Number(p.titleLength) || 0}</td>
+                <td>${Number(p.metaDescLength) || 0}</td>
+                <td>${escapeHtml((p.schemaTypes || []).join(', ') || 'None')}</td>
+                <td>${Number(p.wordCount) || 0}</td>
+                <td class="${p.inSitemap ? 'seo-ok' : 'seo-warn'}">${p.inSitemap ? 'Yes' : 'Missing'}</td>
+                <td title="${escapeHtml(issueText)}" class="${p.issueCount > 0 ? 'seo-warn' : 'seo-ok'}">${escapeHtml(issueText)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        if (gapsEl) {
+          const gaps = audit.contentGaps || {};
+          const brandRows = (gaps.missingBrandPages || []).map((g) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(51,65,85,0.5);">
+              <div>
+                <strong style="color:#f8fafc;">${escapeHtml(g.brand)}</strong> · Create <code>${escapeHtml(g.suggestedPath)}</code>
+                <span style="color:#94a3b8;"> (${Number(g.activeDeals) || 0} live deals · up to ${Number(g.maxDiscountPct) || 0}% off)</span>
+              </div>
+              <button type="button" class="db-tab-btn" style="padding:3px 9px;font-size:0.74rem;" data-db-gap-kw="${escapeHtml(g.suggestedKeyword)}" data-db-gap-path="${escapeHtml(g.suggestedPath)}">Track Target</button>
+            </div>
+          `);
+          const guideRows = (gaps.guideOpportunities || []).map((g) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(51,65,85,0.5);">
+              <div>
+                <strong style="color:#f8fafc;">${escapeHtml(g.category)} Guide</strong> · Create <code>${escapeHtml(g.suggestedPath)}</code>
+                <span style="color:#94a3b8;"> (${Number(g.activeDeals) || 0} live deals)</span>
+              </div>
+              <button type="button" class="db-tab-btn" style="padding:3px 9px;font-size:0.74rem;" data-db-gap-kw="${escapeHtml(g.suggestedKeyword)}" data-db-gap-path="${escapeHtml(g.suggestedPath)}">Track Target</button>
+            </div>
+          `);
+          const combined = [...brandRows, ...guideRows];
+          gapsEl.innerHTML = combined.length
+            ? combined.join('')
+            : '<span class="seo-ok">All active brands and categories have dedicated landing pages.</span>';
+
+          gapsEl.querySelectorAll('[data-db-gap-kw]').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              if (!adminToken) return;
+              btn.disabled = true;
+              const resp = await fetch(apiUrl('/api/seo/growth?action=keyword'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', ...authHeaders() },
+                body: JSON.stringify({
+                  keyword: btn.getAttribute('data-db-gap-kw'),
+                  targetPath: btn.getAttribute('data-db-gap-path'),
+                  intent: 'Commercial',
+                  notes: 'Content gap landing page target',
+                }),
+              });
+              if (resp.status === 401) return lockConsole();
+              if (resp.ok) {
+                showDbSeoFeedback(`Added content-gap keyword "${btn.getAttribute('data-db-gap-kw')}" to tracker.`);
+                await loadSeoGrowthDb();
+              } else {
+                btn.disabled = false;
+              }
+            });
+          });
+        }
+      }
+
+      function renderDbSeoAiPrompts() {
+        const crawlersBox = document.getElementById('dbSeoAiCrawlersBox');
+        const tbody = document.getElementById('dbSeoPromptsBody');
+        const ai = seoOverviewData?.latestAudit?.aiReadiness || {};
+
+        if (crawlersBox) {
+          const botText = (ai.aiBots || [])
+            .map((b) => `${escapeHtml(b.agent)}: <span class="${b.allowed ? 'seo-ok' : 'seo-err'}">${b.allowed ? 'Allowed' : 'Blocked'}</span>`)
+            .join(' · ');
+          crawlersBox.innerHTML = `llms.txt: <span class="${ai.llmsTxtPresent ? 'seo-ok' : 'seo-err'}">${ai.llmsTxtPresent ? `${Number(ai.llmsTxtLinks) || 0} links (${escapeHtml(ai.llmsTxtDate || 'active')})` : 'Missing'}</span> · ${botText}`;
+        }
+
+        if (!tbody) return;
+        const prompts = seoOverviewData?.aiPrompts || [];
+        if (!prompts.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="padding:16px;text-align:center;color:#94a3b8;">No AI visibility prompts tracked yet.</td></tr>';
+          return;
+        }
+        const statusOrder = ['Not Checked', 'Cited', 'Mentioned', 'Not Cited'];
+        tbody.innerHTML = prompts.map((p) => {
+          const nextIdx = (statusOrder.indexOf(p.status) + 1) % statusOrder.length;
+          const nextStatus = statusOrder[nextIdx];
+          const cls = p.status === 'Cited' ? 'seo-ok' : p.status === 'Mentioned' ? 'seo-warn' : p.status === 'Not Cited' ? 'seo-err' : '';
+          return `
+            <tr>
+              <td><strong style="color:#f8fafc;">${escapeHtml(p.engine)}</strong></td>
+              <td title="${escapeHtml(p.prompt)}">${escapeHtml(p.prompt)}</td>
+              <td style="font-family:monospace;color:#38bdf8;">${escapeHtml(p.targetPath)}</td>
+              <td class="${cls}">${escapeHtml(p.status)}</td>
+              <td>
+                <button type="button" class="db-tab-btn" style="padding:3px 8px;font-size:0.74rem;" data-cycle-prompt="${escapeHtml(p.id)}" data-next-status="${escapeHtml(nextStatus)}">Mark ${escapeHtml(nextStatus)}</button>
+                <button type="button" class="db-tab-btn" style="padding:3px 8px;font-size:0.74rem;color:#fca5a5;margin-left:4px;" data-del-prompt="${escapeHtml(p.id)}">Remove</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-cycle-prompt]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!adminToken) return;
+            const id = btn.getAttribute('data-cycle-prompt');
+            const nextStatus = btn.getAttribute('data-next-status');
+            const rec = (seoOverviewData?.aiPrompts || []).find((x) => x.id === id);
+            if (!rec) return;
+            const resp = await fetch(apiUrl('/api/seo/growth?action=ai_prompt'), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', ...authHeaders() },
+              body: JSON.stringify({ ...rec, status: nextStatus }),
+            });
+            if (resp.status === 401) return lockConsole();
+            if (resp.ok) await loadSeoGrowthDb();
+          });
+        });
+
+        tbody.querySelectorAll('[data-del-prompt]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!adminToken) return;
+            const id = btn.getAttribute('data-del-prompt');
+            const resp = await fetch(apiUrl(`/api/seo/growth?action=ai_prompt&id=${encodeURIComponent(id)}`), {
+              method: 'DELETE',
+              headers: authHeaders(),
+            });
+            if (resp.status === 401) return lockConsole();
+            if (resp.ok) await loadSeoGrowthDb();
+          });
+        });
+      }
+
+      function renderDbSeoIndexLogs() {
+        const tbody = document.getElementById('dbSeoIndexLogsBody');
+        if (!tbody) return;
+        const logs = seoOverviewData?.indexLogs || [];
+        if (!logs.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="padding:14px;color:#94a3b8;">No IndexNow submissions recorded yet. Click Ping IndexNow above.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = logs.map((l) => {
+          const ts = l.createdAt ? new Date(l.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—';
+          return `
+            <tr>
+              <td>${escapeHtml(ts)}</td>
+              <td><strong>${Number(l.submittedCount) || 0}</strong></td>
+              <td class="${(Number(l.endpointsOk) || 0) > 0 ? 'seo-ok' : 'seo-warn'}">${Number(l.endpointsOk) || 0} / 3</td>
+              <td title="${escapeHtml(l.detail || '')}">${escapeHtml(l.detail || '')}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function loadSeoGrowthDb() {
+        if (!adminToken) return;
+        try {
+          const res = await fetch(apiUrl('/api/seo/growth?action=overview'), { headers: authHeaders() });
+          if (res.status === 401) return lockConsole();
+          const data = await parseJsonSafe(res);
+          if (!data.ok) return;
+          seoOverviewData = data;
+
+          const st = data.stackStatus || {};
+          const audit = data.latestAudit || {};
+          const ai = audit.aiReadiness || {};
+
+          const strip = document.getElementById('dbSeoStatusStrip');
+          if (strip) {
+            strip.innerHTML = [
+              `IndexNow: <span class="${st.indexNow?.configured ? 'seo-ok' : 'seo-warn'}">${st.indexNow?.configured ? 'Key Active' : 'Missing Key'}</span>`,
+              `DataForSEO India: <span class="${st.dataForSeo?.configured ? 'seo-ok' : 'seo-warn'}">${st.dataForSeo?.configured ? 'Live API' : 'Catalog Mode (Env Pending)'}</span>`,
+              `OpenSEO: <span class="${st.openSeo?.configured ? 'seo-ok' : 'seo-warn'}">${st.openSeo?.configured ? escapeHtml(st.openSeo.endpointHost || 'Live') : 'Local Engine'}</span>`,
+              `EveryApp Gateway: <span class="${st.everyApp?.configured ? 'seo-ok' : 'seo-warn'}">${st.everyApp?.configured ? escapeHtml(st.everyApp.gatewayHost || 'Connected') : 'Optional'}</span>`,
+            ].join(' <span aria-hidden="true">·</span> ');
+          }
+
+          document.getElementById('dbSeoPagesPassing').textContent = `${Number(audit.pagesPassing) || 0} / ${Number(audit.pagesAudited) || 0}`;
+          document.getElementById('dbSeoTotalIssues').textContent = String(Number(audit.totalIssues) || 0);
+          document.getElementById('dbSeoSitemapCount').textContent = String(Number(audit.sitemapUrlCount) || 0);
+          document.getElementById('dbSeoKeywordCount').textContent = String((data.keywords || []).length);
+          document.getElementById('dbSeoAiBots').textContent = `${Number(ai.aiBotsAllowedCount) || 0} / ${(ai.aiBots || []).length || 7}`;
+
+          renderDbSeoKeywords();
+          renderDbSeoAudit();
+          renderDbSeoAiPrompts();
+          renderDbSeoIndexLogs();
+        } catch (_) {}
+      }
+
+      document.querySelectorAll('[data-seo-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-seo-tab]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.getAttribute('data-seo-tab');
+          document.getElementById('seoTabKeywords').style.display = tab === 'keywords' ? 'block' : 'none';
+          document.getElementById('seoTabAudit').style.display = tab === 'audit' ? 'block' : 'none';
+          document.getElementById('seoTabAi').style.display = tab === 'ai' ? 'block' : 'none';
+          document.getElementById('seoTabIndexNow').style.display = tab === 'indexnow' ? 'block' : 'none';
+        });
+      });
+
+      document.getElementById('seoKwSearchInput').addEventListener('input', renderDbSeoKeywords);
+      document.getElementById('seoAuditFilter').addEventListener('change', renderDbSeoAudit);
+
+      document.getElementById('dbSeoKeywordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!adminToken) return;
+        const rankRaw = document.getElementById('seoKwRankInput').value.trim();
+        const payload = {
+          keyword: document.getElementById('seoKwInput').value.trim(),
+          targetPath: document.getElementById('seoKwPathInput').value.trim() || '/',
+          intent: document.getElementById('seoKwIntentInput').value,
+          currentRank: rankRaw ? Number(rankRaw) : null,
+          notes: document.getElementById('seoKwNotesInput').value.trim(),
+        };
+        const resp = await fetch(apiUrl('/api/seo/growth?action=keyword'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload),
+        });
+        if (resp.status === 401) return lockConsole();
+        const out = await parseJsonSafe(resp);
+        if (out.ok) {
+          showDbSeoFeedback(`Saved keyword "${out.keyword.keyword}" to OpenSEO DB & SQLite mirror.`);
+          document.getElementById('dbSeoKeywordForm').reset();
+          document.getElementById('seoKwPathInput').value = '/';
+          await loadSeoGrowthDb();
+        } else {
+          showDbSeoFeedback(out.error || 'Could not save keyword.', true);
+        }
+      });
+
+      document.getElementById('dbSeoPromptForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!adminToken) return;
+        const payload = {
+          prompt: document.getElementById('seoPromptText').value.trim(),
+          engine: document.getElementById('seoPromptEngine').value,
+          targetPath: document.getElementById('seoPromptPath').value.trim() || '/',
+          status: document.getElementById('seoPromptStatus').value,
+        };
+        const resp = await fetch(apiUrl('/api/seo/growth?action=ai_prompt'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload),
+        });
+        if (resp.status === 401) return lockConsole();
+        const out = await parseJsonSafe(resp);
+        if (out.ok) {
+          showDbSeoFeedback(`Tracked AI visibility prompt for ${out.prompt.engine}.`);
+          document.getElementById('dbSeoPromptForm').reset();
+          document.getElementById('seoPromptPath').value = '/';
+          await loadSeoGrowthDb();
+        } else {
+          showDbSeoFeedback(out.error || 'Could not save AI prompt.', true);
+        }
+      });
+
+      document.getElementById('btnDbRunSeoAudit').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const btn = document.getElementById('btnDbRunSeoAudit');
+        btn.disabled = true;
+        btn.textContent = 'Auditing…';
+        try {
+          const resp = await fetch(apiUrl('/api/seo/growth?action=audit'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({}),
+          });
+          if (resp.status === 401) return lockConsole();
+          const out = await parseJsonSafe(resp);
+          if (out.ok && out.audit) {
+            showDbSeoFeedback(`Technical audit finished: ${out.audit.pagesPassing}/${out.audit.pagesAudited} pages passing (${out.audit.totalIssues} issues).`);
+            await loadSeoGrowthDb();
+          } else {
+            showDbSeoFeedback(out.error || 'Audit failed.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Run Site Audit';
+        }
+      });
+
+      document.getElementById('btnDbPingIndexNow').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const btn = document.getElementById('btnDbPingIndexNow');
+        btn.disabled = true;
+        btn.textContent = 'Pinging…';
+        try {
+          const resp = await fetch(apiUrl('/api/seo/growth?action=indexnow'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({ paths: [] }),
+          });
+          if (resp.status === 401) return lockConsole();
+          const out = await parseJsonSafe(resp);
+          if (out.ok && out.log) {
+            showDbSeoFeedback(`Submitted ${out.log.submittedCount} URLs to IndexNow (${out.log.endpointsOk}/3 engines OK): ${out.log.detail}`);
+            await loadSeoGrowthDb();
+          } else {
+            showDbSeoFeedback(out.error || 'IndexNow ping failed.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Ping IndexNow';
+        }
+      });
+
+      document.getElementById('btnDbEnrichDataForSeo').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const kws = (seoOverviewData?.keywords || []).slice(0, 15).map((k) => k.keyword);
+        if (!kws.length) return showDbSeoFeedback('Add at least one keyword first.', true);
+        const btn = document.getElementById('btnDbEnrichDataForSeo');
+        btn.disabled = true;
+        btn.textContent = 'Querying DataForSEO…';
+        try {
+          const resp = await fetch(apiUrl('/api/seo/growth?action=dataforseo'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({ keywords: kws }),
+          });
+          if (resp.status === 401) return lockConsole();
+          const out = await parseJsonSafe(resp);
+          if (out.ok) {
+            showDbSeoFeedback(`Enriched ${out.enrichedCount} keyword(s) with live DataForSEO India volume & competition.`);
+            await loadSeoGrowthDb();
+          } else {
+            showDbSeoFeedback(out.error || 'DataForSEO lookup unavailable.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Enrich via DataForSEO';
+        }
+      });
+
+      document.getElementById('btnDbRunPageSpeed').addEventListener('click', async () => {
+        if (!adminToken) return;
+        const targetPath = document.getElementById('seoPsiPathSelect').value || '/';
+        const btn = document.getElementById('btnDbRunPageSpeed');
+        const psiBox = document.getElementById('dbSeoPsiBox');
+        btn.disabled = true;
+        btn.textContent = 'Testing Mobile CWV…';
+        try {
+          const resp = await fetch(apiUrl('/api/seo/growth?action=pagespeed'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', ...authHeaders() },
+            body: JSON.stringify({ path: targetPath }),
+          });
+          if (resp.status === 401) return lockConsole();
+          const out = await parseJsonSafe(resp);
+          if (out.ok && out.run) {
+            psiBox.style.display = 'block';
+            psiBox.innerHTML = `
+              <strong style="color:#f8fafc;">PageSpeed Mobile (${escapeHtml(out.run.path)})</strong> ·
+              Performance: <strong class="seo-ok">${out.run.performanceScore ?? '--'}/100</strong> ·
+              SEO: <strong class="seo-ok">${out.run.seoScore ?? '--'}/100</strong> ·
+              Best Practices: <strong>${out.run.bestPracticesScore ?? '--'}/100</strong> ·
+              LCP: <strong>${escapeHtml(out.run.lcp)}</strong> ·
+              CLS: <strong>${escapeHtml(out.run.cls)}</strong> ·
+              TBT: <strong>${escapeHtml(out.run.tbt)}</strong>
+            `;
+            showDbSeoFeedback(`Mobile PageSpeed audit completed for ${out.run.url}.`);
+          } else {
+            showDbSeoFeedback(out.error || 'PageSpeed Insights request failed.', true);
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Run Mobile PageSpeed Insights';
+        }
+      });
+
+      document.getElementById('btnDbDownloadSeoMd').addEventListener('click', () => {
+        authenticatedDownload('/api/seo/growth?action=report', 'bharatbazaro-openseo-report.md');
+      });
+
+      document.getElementById('dbAuthForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('dbAuthError');
+        errEl.style.display = 'none';
+        const password = document.getElementById('dbPasswordInput').value;
+        const email = document.getElementById('dbEmailInput').value.trim();
+        const action = adminClaimMode ? 'claim' : 'login';
+
+        try {
+          const res = await fetch(apiUrl(`/api/admin?action=${action}`), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(adminClaimMode ? { email, password } : { password })
+          });
+          const data = await parseJsonSafe(res);
+          if (data.__nonJson || res.status === 404 || res.status === 405) {
+            updateDbApiUi(true, 'This host returned HTTP ' + res.status + ' (static GitHub Pages cannot run /api/admin). Connect your Vercel or Cloud Run URL below:');
+            errEl.textContent = 'Backend API unavailable on this domain (HTTP ' + res.status + '). Enter your Vercel or Cloud Run backend URL below to sign in.';
+            errEl.style.display = 'block';
+            return;
+          }
+          if (!res.ok || !data.ok || !data.token) {
+            errEl.textContent = data.error || ('Authentication failed (HTTP ' + res.status + ').');
+            errEl.style.display = 'block';
+            return;
+          }
+          adminToken = data.token;
+          document.getElementById('dbAdminGate').style.display = 'none';
+          document.getElementById('headerEarningsWidget').style.display = 'block';
+          document.getElementById('adminDownloadActions').style.display = 'flex';
+          document.getElementById('adminProtectedContent').style.display = 'block';
+
+          await Promise.all([loadHeaderGoal(), loadSummary(), loadSalesDb(), loadSeoGrowthDb()]);
+          await loadTableData();
+        } catch (_) {
+          updateDbApiUi(true, 'Could not reach backend API. Verify your Vercel or Cloud Run URL below:');
+          errEl.textContent = 'Could not reach /api/admin' + (apiBase ? ' (' + apiBase + ')' : '') + '. Check that your backend server is live.';
+          errEl.style.display = 'block';
+        }
+      });
+
+      document.getElementById('btnLockDb').addEventListener('click', lockConsole);
+      document.getElementById('btnDlStateDb').addEventListener('click', () => {
+        authenticatedDownload('/api/db-explorer?action=download&db=state.sqlite3', 'bharatbazaro-state.sqlite3');
+      });
+      document.getElementById('btnDlDealsDb').addEventListener('click', () => {
+        authenticatedDownload('/api/db-explorer?action=download&db=deals.db', 'bharatbazaro-deals.db');
+      });
+      exportCsvBtn.addEventListener('click', () => {
+        const q = tableSearchInput.value.trim();
+        authenticatedDownload(
+          `/api/db-explorer?action=export_csv&db=${encodeURIComponent(currentDb)}&table=${encodeURIComponent(currentTable)}&search=${encodeURIComponent(q)}&limit=500`,
+          `${currentDb}-${currentTable}.csv`
+        );
+      });
+
+      dbSelect.addEventListener('change', () => {
+        currentDb = dbSelect.value;
+        renderTableTabs();
+        loadTableData();
+      });
+
+      refreshTableBtn.addEventListener('click', () => {
+        loadHeaderGoal();
+        loadSummary();
+        loadSalesDb();
+        loadSeoGrowthDb();
+        loadTableData();
+      });
+
+      let debounceTimer = null;
+      tableSearchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(loadTableData, 220);
+      });
+
+      limitSelect.addEventListener('change', loadTableData);
+
+      checkStatus();
+    })();
+  </script>
+</body>
+</html>

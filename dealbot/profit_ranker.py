@@ -77,11 +77,17 @@ _DEFAULT_CONFIG: Dict[str, Any] = {
         "voucher",
     ],
     "price_tier_cvr_weights": {
-        "under_500": 1.4,
-        "500_to_1500": 1.2,
-        "1500_to_5000": 1.0,
-        "5000_to_15000": 0.85,
-        "above_15000": 0.65,
+        "under_500": 2.6,
+        "500_to_1500": 2.1,
+        "1500_to_5000": 1.35,
+        "5000_to_15000": 0.55,
+        "above_15000": 0.18,
+    },
+    "cookie_halo_inr": {
+        "under_500": 28,
+        "500_to_1500": 22,
+        "1500_to_5000": 14,
+        "above_5000": 5,
     },
 }
 
@@ -242,6 +248,76 @@ def compute_profit_score(
     return round(comm * v_mult, 2)
 
 
+def get_cookie_halo_inr(price: float) -> float:
+    """Expected 24-hour Amazon cross-cart cookie commission halo in INR."""
+    p = float(price or 0.0)
+    cfg = load_commission_config()
+    halo = cfg.get("cookie_halo_inr", _DEFAULT_CONFIG["cookie_halo_inr"])
+    if p < 500:
+        return float(halo.get("under_500", 28.0))
+    if p < 1500:
+        return float(halo.get("500_to_1500", 22.0))
+    if p < 5000:
+        return float(halo.get("1500_to_5000", 14.0))
+    return float(halo.get("above_5000", 5.0))
+
+
+def get_discount_velocity_mult(discount_pct: float, is_loot: bool = False) -> float:
+    """Conversion-velocity multiplier rewarding genuine deep drops and demoting weak <25% discounts."""
+    d = float(discount_pct or 0.0)
+    if d >= 65:
+        return 1.75
+    if d >= 50 or is_loot:
+        return 1.50
+    if d >= 35:
+        return 1.20
+    if d >= 25:
+        return 0.95
+    if d >= 15:
+        return 0.45
+    return 0.20
+
+
+def compute_conversion_epc(
+    deal_price: float,
+    category: Optional[str] = "default",
+    title: Optional[str] = None,
+    discount_pct: float = 0.0,
+    brand_tier: str = "unbranded",
+    has_coupon_or_bank: bool = False,
+    is_loot: bool = False,
+    is_fresh: bool = True,
+    verdict: Union[str, Dict[str, Any], None] = None,
+) -> float:
+    """Conversion-First Expected Revenue Score for Indian affiliate deals.
+
+    Balances direct category payout (capped) + 24h Amazon cross-cart cookie halo,
+    multiplied by realistic Indian price-tier CVR, discount velocity, and brand trust.
+    Prevents high-ticket low-CVR appliances (>₹15k) or weak 10%-off deals from burying
+    high-converting ₹149-₹2,999 recognizable-brand steals.
+    """
+    payout = compute_effective_payout(deal_price, category, title=title)
+    if payout <= 0.0:
+        return 0.0
+
+    v_mult = get_verdict_multiplier(verdict)
+    if v_mult <= 0.0:
+        return 0.0
+
+    # Cap raw payout dominance in ranking so ₹27k appliances don't drown out ₹399-₹1,999 impulse winners
+    effective_value = min(payout, 220.0) + get_cookie_halo_inr(deal_price)
+    cvr_weight = get_price_tier_cvr_weight(deal_price)
+    disc_mult = get_discount_velocity_mult(discount_pct, is_loot=is_loot)
+
+    bt = str(brand_tier or "").lower()
+    brand_mult = 1.28 if bt in ("tier1", "1") else (1.10 if bt in ("tier2", "2") else 0.78)
+    coupon_mult = 1.18 if has_coupon_or_bank else 1.0
+    fresh_mult = 1.15 if is_loot else (1.06 if is_fresh else 0.92)
+
+    score = effective_value * cvr_weight * disc_mult * brand_mult * coupon_mult * fresh_mult * v_mult
+    return round(score, 2)
+
+
 def compute_expected_profit(
     deal_price: float,
     category: Optional[str] = "default",
@@ -250,25 +326,31 @@ def compute_expected_profit(
     is_loot: bool = False,
     is_fresh: bool = True,
     custom_rate: Optional[float] = None,
+    discount_pct: float = 35.0,
+    brand_tier: str = "tier2",
 ) -> float:
-    """Compute overall expected profit score for deal ranking.
+    """Compute overall expected profit score for deal ranking."""
+    if custom_rate is not None:
+        payout = compute_effective_payout(deal_price, category, title=title, custom_rate=custom_rate)
+        if payout <= 0.0:
+            return 0.0
+        v_mult = get_verdict_multiplier(verdict)
+        if v_mult <= 0.0:
+            return 0.0
+        cvr_weight = get_price_tier_cvr_weight(deal_price)
+        freshness_weight = 1.2 if is_loot else (1.1 if is_fresh else 1.0)
+        return round(payout * v_mult * cvr_weight * freshness_weight, 2)
 
-    Formula:
-        effective_payout * verdict_multiplier * price_tier_cvr_weight * freshness_weight
-    """
-    payout = compute_effective_payout(deal_price, category, title=title, custom_rate=custom_rate)
-    if payout <= 0.0:
-        return 0.0
-
-    v_mult = get_verdict_multiplier(verdict)
-    if v_mult <= 0.0:
-        return 0.0
-
-    cvr_weight = get_price_tier_cvr_weight(deal_price)
-    freshness_weight = 1.2 if is_loot else (1.1 if is_fresh else 1.0)
-
-    score = payout * v_mult * cvr_weight * freshness_weight
-    return round(score, 2)
+    return compute_conversion_epc(
+        deal_price=deal_price,
+        category=category,
+        title=title,
+        discount_pct=discount_pct,
+        brand_tier=brand_tier,
+        is_loot=is_loot,
+        is_fresh=is_fresh,
+        verdict=verdict,
+    )
 
 
 def check_deal_cooldown(

@@ -47,8 +47,8 @@
     }
   }
 
-  // 1. Toast Notification Manager
-  function showToast(message, type = 'success') {
+  // 1. Toast Notification Manager (safe DOM text construction)
+  function showToast(message, codeHighlight = '', type = 'success') {
     let container = document.getElementById('bbToastContainer');
     if (!container) {
       container = document.createElement('div');
@@ -60,7 +60,20 @@
     const toast = document.createElement('div');
     toast.className = `bb-toast bb-toast-${type}`;
     toast.style.cssText = 'background:linear-gradient(135deg,#064e3b,#065f46);color:#f0fdf4;border:1px solid #10b981;border-radius:10px;padding:12px 18px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.5);display:flex;align-items:center;gap:8px;pointer-events:auto;animation:bbToastSlideIn 0.25s ease-out;';
-    toast.innerHTML = `<span>✂️</span> <span>${message}</span>`;
+    const iconSpan = document.createElement('span');
+    iconSpan.textContent = '✂️';
+    const textSpan = document.createElement('span');
+    if (codeHighlight) {
+      textSpan.appendChild(document.createTextNode('Code '));
+      const b = document.createElement('b');
+      b.textContent = codeHighlight;
+      textSpan.appendChild(b);
+      textSpan.appendChild(document.createTextNode(' copied! Opening store...'));
+    } else {
+      textSpan.textContent = String(message || '');
+    }
+    toast.appendChild(iconSpan);
+    toast.appendChild(textSpan);
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -83,9 +96,9 @@
     const cleanCode = String(code).trim();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(cleanCode).then(() => {
-        showToast(`Code <b>${cleanCode}</b> copied! Opening store...`);
+        showToast('', cleanCode);
       }).catch(() => {
-        showToast(`Opening store with coupon...`);
+        showToast('Opening store with coupon...');
       });
     } else {
       // Fallback execCommand
@@ -98,9 +111,9 @@
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        showToast(`Code <b>${cleanCode}</b> copied! Opening store...`);
+        showToast('', cleanCode);
       } catch (e) {
-        showToast(`Opening store...`);
+        showToast('Opening store...');
       }
     }
 

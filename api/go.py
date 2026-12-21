@@ -15,7 +15,10 @@ import re
 import sqlite3
 import time
 
-AFFILIATE_TAG = "dammaiprasad-21"
+AFFILIATE_TAG = os.getenv("AMAZON_TAG") or os.getenv("AMAZON_AFFILIATE_TAG") or "dammaiprasad-21"
+AMAZON_OFFERS_TAG = AFFILIATE_TAG
+AMAZON_OFFERS_ASINS = set()
+ALLOWED_TAGS = {AFFILIATE_TAG, "dammaiprasad-21"}
 ASIN_REGEX = re.compile(r"^(?=.*\d)[A-Z0-9]{10}$", re.I)
 
 
@@ -40,6 +43,10 @@ def _lookup_broken_deal_fallback(asin: str):
 def _build_search_fallback(query_text: str, subtag: str) -> str:
     q = (query_text or "").strip() or "Amazon India Deals"
     return f"https://www.amazon.in/s?k={quote_plus(q)}&tag={AFFILIATE_TAG}&linkCode=ll1&ascsubtag={subtag}"
+
+
+def _resolve_affiliate_tag(asin: str, requested_tag: str = "") -> str:
+    return AFFILIATE_TAG
 
 # Channel normalization mapping
 CHANNEL_MAP = {
@@ -171,13 +178,16 @@ class handler(BaseHTTPRequestHandler):
         except Exception:
             pass
 
-        # 5. Build Canonical Amazon App & Web Affiliate URL (or search fallback if ASIN flagged broken)
+        # 5. Redirect valid ASINs to Amazon India product page with affiliate tag & linkCode=ll1
+        #    (or a tagged search fallback if the ASIN is flagged broken in live_deals.json)
+        requested_tag = (query.get("tag", [""])[0]).strip()
+        active_tag = _resolve_affiliate_tag(asin, requested_tag)
         broken_title = _lookup_broken_deal_fallback(asin)
         if broken_title is not None:
             q_override = (query.get("k", [""])[0] or query.get("title", [""])[0]).strip()
             dest_url = _build_search_fallback(q_override or broken_title, subtag)
         else:
-            dest_url = f"https://www.amazon.in/dp/{asin}?tag={AFFILIATE_TAG}&linkCode=ll1&ascsubtag={subtag}"
+            dest_url = f"https://www.amazon.in/dp/{asin}?tag={active_tag}&linkCode=ll1&ascsubtag={subtag}"
 
         self.send_response(302)
         self.send_header("Location", dest_url)

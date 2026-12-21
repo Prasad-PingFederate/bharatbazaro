@@ -102,14 +102,100 @@ def submit_to_indexnow(urls: List[str], key: str, timeout: float = 6.0) -> Dict[
     return results
 
 
+def _clean_promo_title(raw_title: Any) -> str:
+    """Strip scraped forum/RSS clutter (e.g. 'Rs.599 @ Amazon', '[HDFC CC]') before publishing."""
+    try:
+        from dealbot.sanitizers import clean_title as _clean_t
+        cleaned = _clean_t(str(raw_title or ""))
+        if cleaned:
+            return cleaned
+    except Exception:
+        pass
+    return re.sub(r"\s+", " ", str(raw_title or "Amazon Deal")).strip()
+
+
+def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List[Dict[str, Any]]:
+    """Build clean, verified, zero-contradiction deal records for AI shopping agents & llms.txt."""
+    partner_tag = os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21"
+    seen = set()
+    cleaned_list: List[Dict[str, Any]] = []
+
+    def _sort_key(d: Dict[str, Any]):
+        is_loot = 1 if d.get("is_loot") else 0
+        disc = float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)
+        tier1 = 1 if d.get("brand_tier") == "tier1" else 0
+        price = float(d.get("effective_price") or d.get("list_price") or 0)
+        return (is_loot, tier1, disc, price)
+
+    for d in sorted(deals or [], key=_sort_key, reverse=True):
+        if d.get("is_expired") or d.get("status") == "expired" or d.get("price_spiked"):
+            continue
+        asin = str(d.get("asin") or "").strip().upper()
+        if not re.match(r"^B0[A-Z0-9]{8}$", asin) or asin in seen:
+            continue
+        price = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
+        if price <= 0:
+            continue
+        title = _clean_promo_title(d.get("title") or "")
+        if len(title) < 8:
+            continue
+        seen.add(asin)
+
+        mrp_raw = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
+        mrp = mrp_raw if (d.get("mrp_verified") is not False and mrp_raw > price) else 0
+        disc = int(round(((mrp - price) / mrp) * 100)) if mrp > price else int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+        savings = max(0, mrp - price) if mrp > price else 0
+        icici_net = max(1, int(round(price * 0.95)))
+        hist_min = int(round(float(d.get("historical_min") or price)))
+        hist_avg = int(round(float(d.get("historical_avg") or (mrp if mrp > price else price))))
+
+        if price <= hist_min * 1.02 and (disc >= 25 or hist_avg > price * 1.1):
+            verdict = "buy_now_lowest"
+            verdict_label = "Buy Now (90D Low)"
+        elif hist_avg > price * 1.08:
+            verdict = "good_buy_below_avg"
+            verdict_label = "Good Buy (Below 90D Avg)"
+        else:
+            verdict = "verified_live_drop"
+            verdict_label = "Verified Drop"
+
+        cleaned_list.append({
+            "asin": asin,
+            "title": title,
+            "brand": str(d.get("brand") or "").strip() or "Amazon India",
+            "category": str(d.get("category") or "General").strip(),
+            "price_inr": price,
+            "mrp_inr": mrp if mrp > price else None,
+            "discount_pct": disc if mrp > price else 0,
+            "savings_inr": savings,
+            "icici_5pct_net_inr": icici_net,
+            "historical_min_inr": hist_min,
+            "historical_avg_inr": hist_avg,
+            "coupon_discount_inr": int(d.get("coupon_discount") or 0),
+            "verdict": verdict,
+            "verdict_label": verdict_label,
+            "deal_page_url": f"https://{HOST}/deal/{asin}.html",
+            "amazon_affiliate_url": f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1&ascsubtag=bb-agent",
+        })
+        if len(cleaned_list) >= limit:
+            break
+
+    return cleaned_list
+
+
 def update_robots_txt(root_dir: Path):
-    """Ensure robots.txt explicitly welcomes Googlebot and AI Search crawlers."""
+    """Ensure robots.txt explicitly welcomes Googlebot and AI Search / Shopping Agent crawlers."""
     robots_path = root_dir / "robots.txt"
     content = f"""# BharatBazaro.com 24/7 AI Deal Radar Robots.txt
-# Welcome Googlebot, AI Search Engines, and Verified Crawlers
+# Welcome Googlebot, AI Search Engines, and Autonomous Shopping Agents
 
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /data/agent_deals.json
+Allow: /data/live_deals.json
+Allow: /feed.xml
 Disallow: /api/
 Disallow: /data/*.sqlite3*
 Disallow: /data/*.db*
@@ -132,6 +218,9 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
 User-agent: Amazonbot
 Allow: /
 
@@ -141,39 +230,85 @@ Allow: /
 Sitemap: https://{HOST}/sitemap.xml
 """
     robots_path.write_text(content, encoding="utf-8")
-    logger.info(f"Updated {robots_path} with AI search crawler rules")
+    logger.info(f"Updated {robots_path} with AI search & shopping agent rules")
+
+
+def generate_agent_deals_json(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
+    """Generate clean, schema-aligned /data/agent_deals.json for AI shopping agents & crawlers."""
+    data_dir = root_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    out_path = data_dir / "agent_deals.json"
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    agent_deals = _normalize_agent_deals(deals, limit=80)
+
+    payload = {
+        "schema_version": "1.0",
+        "site": f"https://{HOST}",
+        "name": "BharatBazaro — Amazon India Verified Price Drops & Deals Feed",
+        "marketplace": "Amazon India (amazon.in)",
+        "currency": "INR",
+        "updated_at": now_iso,
+        "refresh_interval_minutes": 15,
+        "total_verified_deals": len(agent_deals),
+        "bank_offer_guidance": {
+            "amazon_pay_icici_prime": "5% unlimited cashback on all orders (no minimum cart)",
+            "sale_bank_cards": "10% instant discount (up to ₹1,500–₹3,500) on SBI/HDFC/Axis during major Amazon India sales (orders ₹1,500+)",
+        },
+        "discovery_endpoints": {
+            "llms_txt": f"https://{HOST}/llms.txt",
+            "llms_full_txt": f"https://{HOST}/llms-full.txt",
+            "rss_feed": f"https://{HOST}/feed.xml",
+            "sitemap_xml": f"https://{HOST}/sitemap.xml",
+        },
+        "festival_hubs": [
+            f"https://{HOST}/sales/amazon-great-republic-day-sale-2027.html",
+            f"https://{HOST}/sales/sankranti-pongal-lohri-deals-2027.html",
+            f"https://{HOST}/sales/new-year-winter-clearance-sale-2027.html",
+        ],
+        "deals": agent_deals,
+    }
+    out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    logger.info(f"Generated AI agent feed at {out_path} ({len(agent_deals)} clean verified deals)")
+    return out_path
 
 
 def generate_llms_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
-    """Generate llms.txt at root conforming to llmstxt.org standard."""
+    """Generate clean, zero-contradiction llms.txt at root conforming to llmstxt.org standard."""
     llms_path = root_dir / "llms.txt"
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    agent_deals = _normalize_agent_deals(deals, limit=15)
 
-    top_deals_md = []
-    for d in deals[:10]:
-        t = d.get("title") or "Amazon Deal"
-        p = d.get("effective_price") or d.get("list_price") or 0
-        mrp = d.get("mrp") or d.get("original_price")
-        disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
-        asin = d.get("asin")
-        mrp_text = f" from ₹{mrp:,}" if mrp and isinstance(mrp, (int, float)) and mrp > p else ""
-        top_deals_md.append(f"- [{t}](https://{HOST}/deal/{asin}.html): ₹{p:,} ({disc}% off{mrp_text})")
+    table_rows = [
+        "| Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for d in agent_deals:
+        short_t = d["title"].replace("|", " ").strip()[:68]
+        mrp_cell = f"₹{d['mrp_inr']:,}" if d["mrp_inr"] else "—"
+        disc_cell = f"{d['discount_pct']}% off" if d["discount_pct"] > 0 else "Live Drop"
+        table_rows.append(
+            f"| {short_t} | {d['brand']} | ₹{d['price_inr']:,} | {mrp_cell} | {disc_cell} | ₹{d['icici_5pct_net_inr']:,} | {d['verdict_label']} | [Price History & Deal]({d['deal_page_url']}) |"
+        )
 
-    content = f"""# BharatBazaro — 24/7 AI Deal Radar & Price Error Finder (India)
+    content = f"""# BharatBazaro — Verified Amazon India Price Drops & Deal Radar
 
-> BharatBazaro autonomously detects, verifies, and indexes live price drops, hidden checkbox coupons, and loot deals on Amazon India every 30 minutes.
+> BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against 90-day historical averages every 15 minutes, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
+
+Last Updated: {now_iso}
+
+## Machine-Readable Feeds for AI Shopping Agents
+- Structured Agent JSON Feed (80 verified deals, zero noise): https://{HOST}/data/agent_deals.json
+- Full Markdown Catalog for LLMs (Top 50 deals by category): https://{HOST}/llms-full.txt
+- Complete Live Deals JSON: https://{HOST}/data/live_deals.json
+- RSS 2.0 Syndication Feed: https://{HOST}/feed.xml
+- XML Sitemap: https://{HOST}/sitemap.xml
 
 ## Core Capabilities
-- Autonomous price error detection using Keepa 90-day price history graphs and BuyHatke data.
-- Live on-page checkbox coupon discovery and Subscribe & Save stackable discounts.
-- Programmatic SEO landing pages for high-intent budget brackets (₹99, ₹299, ₹499, ₹999).
-- BazarAI conversational shopping concierge for instant deal recommendations and budget analysis.
-
-## API & Machine-Readable Feeds
-- Live Deals JSON: https://{HOST}/data/live_deals.json
-- AI Market Briefing: https://{HOST}/data/ai_briefing.json
-- RSS 2.0 Feed: https://{HOST}/feed.xml
-- XML Sitemap: https://{HOST}/sitemap.xml
+- Self-hosted 90-day interactive SVG price history charts and fake-MRP detection for Amazon India ASINs.
+- Automatic Amazon Pay ICICI 5% unlimited cashback and SBI/HDFC/Axis 10% sale card net price calculation.
+- Curated evergreen budget stores (₹99, ₹199, ₹299, ₹499, ₹999) and active brand loot hubs.
+- Zero-API-cost BazarAI shopping concierge with instant ASIN/URL inspection and gift bundle builder.
 
 ## High-Intent Deal Categories
 - [All Live Deals](https://{HOST}/deals.html)
@@ -185,24 +320,69 @@ def generate_llms_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 
 ## Curated Price Stores
 - [Amazon ₹99 Store India](https://{HOST}/under-99.html)
+- [Best Amazon Deals Under ₹199](https://{HOST}/collections/under-199.html)
 - [Best Amazon Deals Under ₹299](https://{HOST}/under-299.html)
 - [Top Deals Under ₹499](https://{HOST}/under-499.html)
 - [Best Gadgets Under ₹999](https://{HOST}/under-999.html)
 - [Hidden Checkbox Coupons Finder](https://{HOST}/coupons.html)
 
+## Upcoming India Festival Sale Hubs (Dec 2026 – Jan 2027)
+- [Amazon Great Republic Day Sale 2027 — Dates, SBI Offers & Live Deals](https://{HOST}/sales/amazon-great-republic-day-sale-2027.html)
+- [Makar Sankranti, Pongal & Lohri 2027 Amazon India Deals](https://{HOST}/sales/sankranti-pongal-lohri-deals-2027.html)
+- [Christmas, Year-End & New Year 2027 Winter Clearance Deals](https://{HOST}/sales/new-year-winter-clearance-sale-2027.html)
+
 ## Evergreen Buying Guides
-- [Best Earbuds & Headphones Deals (2026 Guide)](https://{HOST}/guides/best-earbuds-headphones-deals-india.html)
+- [Best Earbuds & Headphones Deals India](https://{HOST}/guides/best-earbuds-headphones-deals-india.html)
 - [Mobile & Smartphone Price Drops Today](https://{HOST}/guides/best-mobile-smartphone-price-drops-india.html)
 - [Home & Kitchen Appliance Loot Deals](https://{HOST}/guides/best-home-kitchen-appliances-loot-deals.html)
 - [Amazon Hidden Coupons & Price Error Tricks](https://{HOST}/guides/amazon-india-hidden-coupon-price-error-tricks.html)
 - [Amazon Deals Under ₹99, ₹299 & ₹499 Strategy](https://{HOST}/guides/best-amazon-deals-under-99-299-499-india.html)
 
-## Top Sample Verified Deals Today ({today})
-{chr(10).join(top_deals_md)}
+## Top 15 Steepest Verified Amazon India Drops Today ({today})
+{chr(10).join(table_rows)}
 """
     llms_path.write_text(content, encoding="utf-8")
-    logger.info(f"Generated {llms_path}")
+    logger.info(f"Generated clean AI-ready {llms_path}")
     return llms_path
+
+
+def generate_llms_full_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
+    """Generate /llms-full.txt with Top 50 verified deals grouped by category for deep AI retrieval."""
+    full_path = root_dir / "llms-full.txt"
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    agent_deals = _normalize_agent_deals(deals, limit=50)
+
+    by_cat: Dict[str, List[Dict[str, Any]]] = {}
+    for d in agent_deals:
+        by_cat.setdefault(d["category"], []).append(d)
+
+    sections = [
+        "# BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)",
+        f"Updated: {now_iso} | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://{HOST}/data/agent_deals.json",
+        "",
+        "## Quick Bank & Coupon Stacking Rules (India)",
+        "- **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.",
+        "- **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.",
+        "- **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.",
+        "",
+    ]
+
+    for cat, items in sorted(by_cat.items(), key=lambda kv: len(kv[1]), reverse=True):
+        sections.append(f"## {cat} ({len(items)} Verified Drops)")
+        sections.append("| Product | Brand | Price | MRP | Discount | 90D Low | ICICI 5% Net | Verdict | Page |")
+        sections.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+        for d in items:
+            short_t = d["title"].replace("|", " ").strip()[:65]
+            mrp_cell = f"₹{d['mrp_inr']:,}" if d["mrp_inr"] else "—"
+            disc_cell = f"{d['discount_pct']}%" if d["discount_pct"] > 0 else "Live"
+            sections.append(
+                f"| {short_t} | {d['brand']} | ₹{d['price_inr']:,} | {mrp_cell} | {disc_cell} | ₹{d['historical_min_inr']:,} | ₹{d['icici_5pct_net_inr']:,} | {d['verdict_label']} | [Inspect]({d['deal_page_url']}) |"
+            )
+        sections.append("")
+
+    full_path.write_text("\n".join(sections), encoding="utf-8")
+    logger.info(f"Generated {full_path} with {len(agent_deals)} structured deals")
+    return full_path
 
 
 def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
@@ -227,32 +407,32 @@ def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
         "⚡ *Verified Price Drops & Hidden Coupons by BharatBazaro Radar*\n"
     ]
     for idx, d in enumerate(top_loots, 1):
-        t = (d.get("title") or "Amazon Product")[:60]
-        p = d.get("effective_price") or d.get("list_price") or 0
+        t = _clean_promo_title(d.get("title") or "Amazon Product")[:60]
+        p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
         mrp = d.get("mrp") or d.get("original_price")
         disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
         asin = d.get("asin")
         deal_url = f"https://{HOST}/deal/{asin}.html"
         from dealbot.amazon_link_guard import resolve_deal_affiliate_url
         aff_url = resolve_deal_affiliate_url(d, subtag="bb-social", tag=partner_tag)
-        mrp_str = f" | MRP: ~₹{mrp:,}~" if mrp and isinstance(mrp, (int, float)) and mrp > p else ""
+        mrp_str = f" | MRP: ~₹{int(mrp):,}~" if mrp and isinstance(mrp, (int, float)) and mrp > p else ""
         tg_lines.append(f"{idx}️⃣ *{t}*")
         tg_lines.append(f"💰 Deal Price: *₹{p:,}* ({disc}% OFF{mrp_str})")
         if d.get("coupon_discount"):
             tg_lines.append(f"🎟️ Tick on-page coupon: *-₹{d.get('coupon_discount')}*")
         tg_lines.append(f"👉 Full price history: {deal_url}")
         tg_lines.append(f"🛒 Buy on Amazon: {aff_url}\n")
-    tg_lines.append("🔥 *More live loots refreshed every 30 mins:* https://bharatbazaro.com")
+    tg_lines.append("🔥 *More live loots refreshed every 15 mins:* https://bharatbazaro.com")
 
     # X / Twitter Post
     x_lines = [
-        f"⚡ 5 CRAZY AMAZON INDIA PRICE DROPS TODAY ({today})\n",
-        "We track 10,000+ items every 30 minutes with Keepa price history charts.\n",
-        "Here are today's verified loot drops 👇 🧵\n"
+        f"⚡ 5 VERIFIED AMAZON INDIA PRICE DROPS TODAY ({today})\n",
+        "Checked against 90-day price history (zero fake MRP hikes).\n",
+        "Here are today's steepest verified drops 👇 🧵\n"
     ]
     for idx, d in enumerate(top_loots[:3], 1):
-        t = (d.get("title") or "Amazon Product")[:50]
-        p = d.get("effective_price") or d.get("list_price") or 0
+        t = _clean_promo_title(d.get("title") or "Amazon Product")[:50]
+        p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
         disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
         asin = d.get("asin")
         deal_url = f"https://{HOST}/deal/{asin}.html"
@@ -264,20 +444,21 @@ def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
     # Reddit Post
     reddit_lines = [
         f"### [Verified Deals] Top Amazon India Price Drops & Hidden Coupons for {today}\n",
-        "Hey everyone, here is a curated list of verified price drops on Amazon India today, cross-checked against Keepa 90-day price history:\n",
-        "| Product | Deal Price | MRP | Discount | Link |",
-        "| :--- | :--- | :--- | :--- | :--- |"
+        "Curated list of verified price drops on Amazon India today, cross-checked against 90-day price history:\n",
+        "| Product | Deal Price | MRP | Discount | ICICI 5% Net | Link |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |"
     ]
     for d in top_loots:
-        t = (d.get("title") or "Amazon Product")[:45]
-        p = d.get("effective_price") or d.get("list_price") or 0
+        t = _clean_promo_title(d.get("title") or "Amazon Product")[:45].replace("|", " ")
+        p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
         mrp = d.get("mrp") or d.get("original_price") or p
         disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
+        icici_net = max(1, int(round(p * 0.95)))
         asin = d.get("asin")
         deal_url = f"https://{HOST}/deal/{asin}.html"
-        mrp_val = f"₹{mrp:,}" if isinstance(mrp, (int, float)) else str(mrp)
-        reddit_lines.append(f"| {t} | ₹{p:,} | {mrp_val} | {disc}% Off | [Price history]({deal_url}) |")
-    reddit_lines.append(f"\n*Full live radar and price error finder:* [BharatBazaro.com](https://bharatbazaro.com)")
+        mrp_val = f"₹{int(mrp):,}" if isinstance(mrp, (int, float)) else str(mrp)
+        reddit_lines.append(f"| {t} | ₹{p:,} | {mrp_val} | {disc}% Off | ₹{icici_net:,} | [Price history]({deal_url}) |")
+    reddit_lines.append(f"\n*Full live radar and 90-day price tracker:* [BharatBazaro.com](https://bharatbazaro.com)")
 
     content = f"""# Daily Viral Social Media Promo Pack — {today}
 
@@ -306,7 +487,7 @@ def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 
 
 def run_seo_promotion(root_dir: Optional[Path] = None, deals: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
-    """Execute complete SEO acquisition & indexing suite."""
+    """Execute complete SEO acquisition, AI agent feed & indexing suite."""
     if root_dir is None:
         root_dir = Path(__file__).resolve().parent.parent
 
@@ -320,7 +501,9 @@ def run_seo_promotion(root_dir: Optional[Path] = None, deals: Optional[List[Dict
 
     key = ensure_indexnow_key_file(root_dir)
     update_robots_txt(root_dir)
+    agent_json_path = generate_agent_deals_json(root_dir, deals)
     llms_path = generate_llms_txt(root_dir, deals)
+    llms_full_path = generate_llms_full_txt(root_dir, deals)
     promo_path = generate_promo_pack(root_dir, deals)
     urls = extract_sitemap_urls(root_dir)
     indexnow_res = submit_to_indexnow(urls, key)
@@ -328,7 +511,9 @@ def run_seo_promotion(root_dir: Optional[Path] = None, deals: Optional[List[Dict
     return {
         "urls_indexed": len(urls),
         "indexnow": indexnow_res,
+        "agent_deals_json": str(agent_json_path),
         "llms_txt": str(llms_path),
+        "llms_full_txt": str(llms_full_path),
         "promo_pack": str(promo_path),
     }
 

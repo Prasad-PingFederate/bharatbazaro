@@ -1038,7 +1038,8 @@ def format_caption(deal: Deal, copywriter: Optional[AICopywriter] = None) -> str
     wa_link = os.getenv("WHATSAPP_CHANNEL_LINK", "https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2")
     x_link = os.getenv("X_ACCOUNT_LINK", "https://x.com/PrasadDammai")
     rd_link = os.getenv("REDDIT_COMMUNITY_LINK", "https://www.reddit.com/r/Indiashopping/")
-    lines.append(f'👉 <b>Follow DealDash AI:</b> <a href="{tg_link}">Telegram</a> · <a href="{wa_link}">WhatsApp</a> · <a href="{x_link}">X</a> · <a href="{rd_link}">Reddit</a>')
+    lines.append(f'👉 <b>Follow BharatBazaro:</b> <a href="{tg_link}">Telegram</a> · <a href="{wa_link}">WhatsApp</a> · <a href="{x_link}">X</a> · <a href="{rd_link}">Reddit</a>')
+    lines.append('🎄 <a href="https://bharatbazaro.com/sales/christmas-secret-santa-gifts-india-2026.html">Christmas Gift Hub</a> · ⚖️ <a href="https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html">Buyer Comparisons</a> · ⚡ <a href="https://bharatbazaro.com">Live Deals</a>')
     lines.append("")
     if "amazon" in (deal.retailer or "").lower():
         lines.append("<i>#ad Affiliate link. As an Amazon Associate I earn from qualifying purchases.</i>")
@@ -1118,7 +1119,12 @@ def send_telegram_deal(deal: Deal, dry_run: bool = True, copywriter: Optional[AI
     if "amazon.in/s?" in tg_url.lower():
         from dealbot.amazon_link_guard import build_amazon_search_url
         tg_url = build_amazon_search_url(deal.title, subtag="bb-telegram")
-    elif (not tg_url or tg_url == "#" or "tag=" not in tg_url) and asin and len(asin) == 10:
+    elif asin and len(asin) == 10 and (
+        not tg_url or tg_url == "#" or "tag=" not in tg_url
+        or "amzn." in tg_url.lower() or "amazon." in tg_url.lower()
+    ):
+        # Always rebuild Amazon buttons from the ASIN so the store tag + subtag are ours
+        # (feed URLs can carry amzn.to shortlinks or a different tag).
         tg_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-telegram"
     elif (not tg_url or tg_url == "#") and "amazon" in (deal.retailer or "").lower():
         from dealbot.amazon_link_guard import build_amazon_search_url
@@ -1128,7 +1134,7 @@ def send_telegram_deal(deal: Deal, dry_run: bool = True, copywriter: Optional[AI
     row2 = []
     row3 = []
     if asin and len(asin) == 10:
-        row2.append({"text": "📈 Keepa Chart", "url": get_keepa_url(asin)})
+        row2.append({"text": "📈 90-Day Price Chart", "url": get_keepa_url(asin)})
         row2.append({"text": "🌐 BharatBazaro.com", "url": "https://bharatbazaro.com"})
         ph_url = get_price_history_url(asin)
         if ph_url:
@@ -1193,7 +1199,7 @@ def send_telegram_deal(deal: Deal, dry_run: bool = True, copywriter: Optional[AI
             "chat_id": chat_id,
             "text": caption,
             "parse_mode": "HTML",
-            "disable_web_page_preview": False,
+            "disable_web_page_preview": True,
             "reply_markup": reply_markup,
         }
         resp = safe_telegram_post(endpoint, payload=payload, timeout=20)
@@ -1262,7 +1268,7 @@ def send_top_live_deals_digest(
             asin = d["canonical_product_id"].replace("amazon:", "")
 
         if asin:
-            aff_url = f"https://www.{cfg.get('domain', 'amazon.in')}/dp/{asin}?tag={partner_tag}&linkCode=ll1"
+            aff_url = f"https://www.{cfg.get('domain', 'amazon.in')}/dp/{asin}?tag={partner_tag}&linkCode=ll1&ascsubtag=bb-tg-digest"
         else:
             href_m = re.search(r'href="([^"]+)"', caption)
             aff_url = href_m.group(1) if href_m else "#"
@@ -1276,9 +1282,10 @@ def send_top_live_deals_digest(
     wa_link = os.getenv("WHATSAPP_CHANNEL_LINK", "https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2")
     x_link = os.getenv("X_ACCOUNT_LINK", "https://x.com/PrasadDammai")
     rd_link = os.getenv("REDDIT_COMMUNITY_LINK", "https://www.reddit.com/r/Indiashopping/")
-    lines.append("👉 <b>Follow DealDash AI Everywhere:</b>")
+    lines.append("👉 <b>Follow BharatBazaro Everywhere:</b>")
     lines.append(f'📲 <a href="{tg_link}">Telegram Channel</a> | 💬 <a href="{wa_link}">WhatsApp Group</a>')
-    lines.append(f'🐦 <a href="{x_link}">X (Twitter) Profile</a> | 🌐 <a href="{rd_link}">Reddit Community</a> | ⚡ <a href="https://bharatbazaro.com">Live 24x7 Radar</a>')
+    lines.append(f'🐦 <a href="{x_link}">X (Twitter)</a> | 🌐 <a href="{rd_link}">Reddit</a> | ⚡ <a href="https://bharatbazaro.com">Live 24x7 Radar</a>')
+    lines.append('🎄 <a href="https://bharatbazaro.com/sales/christmas-secret-santa-gifts-india-2026.html">Christmas &amp; Secret Santa Gifts Hub</a> | ⚖️ <a href="https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html">Top Buyer Comparisons</a>')
     lines.append("")
     lines.append("<i>⚡ Prices and coupons fluctuate rapidly. Forward to friends before these deals expire!</i>")
     lines.append("")

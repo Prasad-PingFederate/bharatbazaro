@@ -517,6 +517,43 @@ def validate_amazon_cloaking(url: str) -> Tuple[bool, str]:
     return True, ""
 
 
+DEFAULT_CUELINKS_CID = "343988"
+_CUELINKS_WRAP_HOSTS = ("linksredirect.com", "www.linksredirect.com", "clnk.in", "www.clnk.in")
+
+
+def cuelinks_cid() -> str:
+    """Our Cuelinks publisher id (env override, else the site default)."""
+    return os.getenv("CUELINKS_PUB_ID", "").strip() or DEFAULT_CUELINKS_CID
+
+
+def enforce_cuelinks_cid(url: str) -> str:
+    """Rewrite any foreign ``cid=`` on a Cuelinks wrapper URL to our publisher id.
+
+    Keeps subid/url and all other params, drops duplicate or case-variant cid keys,
+    and returns the URL unchanged when it is not a Cuelinks wrapper or already
+    carries exactly our cid (idempotent).
+    """
+    if not url:
+        return url
+    parsed = urllib.parse.urlparse(url)
+    host = parsed.netloc.lower().split(":")[0]
+    if host not in _CUELINKS_WRAP_HOSTS:
+        return url
+    pairs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+    cids = [v.strip() for k, v in pairs if k.lower() == "cid"]
+    target = cuelinks_cid()
+    # clnk.in short links usually carry no cid; leave them alone in that case.
+    if not cids and host.endswith("clnk.in"):
+        return url
+    if cids == [target] and any(k == "cid" for k, _ in pairs):
+        return url
+    new_pairs = [("cid", target)] + [(k, v) for k, v in pairs if k.lower() != "cid"]
+    return urllib.parse.urlunparse((
+        parsed.scheme, parsed.netloc, parsed.path, parsed.params,
+        urllib.parse.urlencode(new_pairs), parsed.fragment,
+    ))
+
+
 def monetize_url(
     url: str,
     channel: str = "tg",
@@ -563,21 +600,7 @@ def monetize_url(
             if any(h in inner_host for h in ("amazon.", "amzn.")):
                 expanded_url = inner_url
             else:
-                if exp_host in ("linksredirect.com", "www.linksredirect.com"):
-                    target_cid = os.getenv("CUELINKS_PUB_ID", "").strip() or "343988"
-                    existing_cid = (exp_qs.get("cid") or [""])[0].strip()
-                    if existing_cid != target_cid:
-                        q_pairs = urllib.parse.parse_qsl(exp_parsed.query, keep_blank_values=True)
-                        new_pairs = [(k, v) for k, v in q_pairs if k.lower() != "cid"]
-                        new_pairs.insert(0, ("cid", target_cid))
-                        expanded_url = urllib.parse.urlunparse((
-                            exp_parsed.scheme,
-                            exp_parsed.netloc,
-                            exp_parsed.path,
-                            exp_parsed.params,
-                            urllib.parse.urlencode(new_pairs),
-                            exp_parsed.fragment,
-                        ))
+                expanded_url = enforce_cuelinks_cid(expanded_url)
                 inner_store = detect_store(inner_url)
                 existing_subid = (exp_qs.get("subid") or [None])[0]
                 return MonetizationResult(
@@ -590,7 +613,7 @@ def monetize_url(
                 )
         else:
             return MonetizationResult(
-                monetized_url=expanded_url,
+                monetized_url=enforce_cuelinks_cid(expanded_url),
                 store="cuelinks",
                 is_monetized=True,
                 error_reason=None,
@@ -630,12 +653,16 @@ def monetize_url(
             logger.warning("[Compliance Guard] %s", cloak_reason)
 
         subid = custom_subid or build_subid(channel=channel, category=category, deal_id=deal_id or asin, network="amazon")
-        amazon_tag = (
-            os.getenv("AMAZON_TAG")
-            or os.getenv("AMAZON_AFFILIATE_TAG")
-            or os.getenv("AMAZON_PARTNER_TAG")
-            or "dammaiprasad-21"
-        ).strip()
+        try:
+            from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+            amazon_tag = get_affiliate_tag_for_asin(asin)
+        except Exception:
+            amazon_tag = (
+                os.getenv("AMAZON_TAG")
+                or os.getenv("AMAZON_AFFILIATE_TAG")
+                or os.getenv("AMAZON_PARTNER_TAG")
+                or "dammaiprasad-21"
+            ).strip()
 
         # Preserve product variant parameters: th, psc, smid
         extra_parts = []
@@ -714,7 +741,7 @@ def monetize_url(
     encoded_target = urllib.parse.quote(clean_url, safe="")
 
     # 7a. Cuelinks
-    cuelinks_pub_id = os.getenv("CUELINKS_PUB_ID", "").strip()
+    cuelinks_pub_id = cuelinks_cid()  # env CUELINKS_PUB_ID, else approved 343988
     if cuelinks_pub_id:
         cuelinks_url = (
             f"https://linksredirect.com/?cid={cuelinks_pub_id}&subid={subid_agg}&url={encoded_target}"

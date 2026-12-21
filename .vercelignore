@@ -17,4 +17,10 @@ data/*.sqlite3*
 data/*.db*
 data/*.flag
 reports/
-api/go.js
+api/go.py
+api/resolve.py
+public/
+
+# Old handlers superseded by api/index.js + api_handlers/ (kept, not deployed)
+api/a.js
+api/chat.js

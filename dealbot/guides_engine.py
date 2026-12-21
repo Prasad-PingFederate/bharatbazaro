@@ -7,6 +7,7 @@ comparison tables, pre-rendered live deal widgets, and embedded BazarAI shopping
 import json
 import logging
 import os
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -15,13 +16,13 @@ logger = logging.getLogger(__name__)
 GUIDES_SPEC = [
     {
         "slug": "best-earbuds-headphones-deals-india",
-        "title": "Best Earbuds & Headphones Deals on Amazon India (2026 Price Drop Radar & Buyer's Guide) | BharatBazaro",
+        "title": "Best Earbuds & Headphones Deals on Amazon India | BharatBazaro",
         "h1": "Best Earbuds & Headphones Deals on Amazon India (2026 Price Drop Radar)",
         "meta_desc": "Find verified discounts on boAt, Sony, JBL & Noise TWS earbuds, neckbands and ANC headphones on Amazon India. Live price comparison and historical lows.",
         "keywords": "best earbuds under 1000, boat airdopes deals, amazon headphones sale, sony anc discounts",
         "category_filter": ["audio", "headphone", "earbud", "soundbar", "speaker", "electronics"],
         "icon": "🎧",
-        "intro": "Looking for the highest-discount TWS earbuds, bass-heavy neckbands, or noise-cancelling headphones on Amazon India? BharatBazaro's 24/7 Deal Radar monitors price cuts across boAt, Sony, JBL, Noise, OnePlus, and Boult to surface genuine all-time low deals verified by Keepa historical charts.",
+        "intro": "Looking for the highest-discount TWS earbuds, bass-heavy neckbands, or noise-cancelling headphones on Amazon India? BharatBazaro's 24/7 Deal Radar monitors price cuts across boAt, Sony, JBL, Noise, OnePlus, and Boult to surface genuine all-time low deals verified by 90-day price history charts.",
         "comparison_headers": ["Model / Category", "Best Known For", "Typical Price Range", "Ideal Target Discount"],
         "comparison_rows": [
             ["boAt Airdopes Series", "Deep bass & workout battery life", "₹899 – ₹1,499", "60% – 75% Off"],
@@ -37,7 +38,7 @@ GUIDES_SPEC = [
             },
             {
                 "q": "How can I verify if an earbud discount on Amazon is real?",
-                "a": "Always cross-check the price with Keepa 90-day price history charts. BharatBazaro displays 90-day price history graphs and BuyHatke-inspired confidence ratings on every deal page."
+                "a": "Always cross-check the price with 90-day price history charts. BharatBazaro displays 90-day price history graphs and verified deal confidence scores on every deal page."
             },
             {
                 "q": "Which brand offers the best TWS earbuds under ₹1,000?",
@@ -51,7 +52,7 @@ GUIDES_SPEC = [
     },
     {
         "slug": "best-mobile-smartphone-price-drops-india",
-        "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+        "title": "Best 5G Mobile & Smartphone Price Drops India | BharatBazaro",
         "h1": "Amazon India Mobile & Smartphone Price Drops Today",
         "meta_desc": "Track real-time smartphone price drops, exchange bonuses, and SBI/HDFC bank discounts on OnePlus, Samsung, iQOO, Realme, and Redmi.",
         "keywords": "amazon smartphone deals, 5g phone under 15000, oneplus discount amazon, samsung galaxy price drop",
@@ -82,9 +83,9 @@ GUIDES_SPEC = [
     },
     {
         "slug": "best-home-kitchen-appliances-loot-deals",
-        "title": "Best Home & Kitchen Appliance Loot Deals on Amazon India (Air Fryers, Blenders & Geysers) | BharatBazaro",
+        "title": "Best Home & Kitchen Appliance Deals India | BharatBazaro",
         "h1": "Best Home & Kitchen Appliance Loot Deals on Amazon India",
-        "meta_desc": "Top discounts on Philips, Prestige, Wonderchef, and Havells home appliances. Verified 50% to 75% price drops with Keepa chart confirmation.",
+        "meta_desc": "Top discounts on Philips, Prestige, Wonderchef, and Havells home appliances. Verified 50% to 75% price drops with 90-day price history confirmation.",
         "keywords": "amazon kitchen loots, air fryer deal amazon, wonderchef nutri-blend discount, prestige cooker sale",
         "category_filter": ["home", "kitchen", "appliance"],
         "icon": "🏠",
@@ -107,13 +108,13 @@ GUIDES_SPEC = [
             },
             {
                 "q": "How does BharatBazaro verify appliance deals?",
-                "a": "Our automated radar compares the current Amazon.in price against historical pricing from Keepa and BuyHatke databases to ensure the advertised discount is not an inflated MRP gimmick."
+                "a": "Our automated radar compares the current Amazon.in price against 90-day historical pricing records to ensure the advertised discount is not an inflated MRP gimmick."
             }
         ]
     },
     {
         "slug": "amazon-india-hidden-coupon-price-error-tricks",
-        "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+        "title": "Amazon India Hidden Coupons & Price Error Tricks | BharatBazaro",
         "h1": "Amazon India Hidden Coupons & Price Error Tricks (70%–90% Off Guide)",
         "meta_desc": "Comprehensive guide to claiming Amazon India hidden checkbox coupons, Subscribe & Save stacking, Lightning Deals alerts, and price drops.",
         "keywords": "amazon coupons tricks, amazon price error deals, amazon coupon finder india, how to get 90% off amazon",
@@ -145,7 +146,7 @@ GUIDES_SPEC = [
     },
     {
         "slug": "best-amazon-deals-under-99-299-499-india",
-        "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+        "title": "Best Amazon India Deals Under ₹99, ₹299 & ₹499 | BharatBazaro",
         "h1": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today in India",
         "meta_desc": "Curated Amazon India pocket stores: discover high-rating cables, daily personal care, stationery, and kitchen gadgets priced under ₹99, ₹299, and ₹499.",
         "keywords": "amazon 99 store, deals under 299 amazon, budget gadgets under 500, amazon loot under 99",
@@ -204,28 +205,31 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
 
     # Render deal cards
     deal_cards_html = []
-    svg_placeholder = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='45%' font-size='48' text-anchor='middle' dominant-baseline='middle'>⚡</text><text x='50%' y='72%' font-size='13' font-weight='bold' fill='%2364748b' text-anchor='middle' font-family='sans-serif'>Amazon Verified Deal</text></svg>"
+    svg_placeholder = "/fallback-deal.svg"
+
+    import html as html_lib
+    from dealbot.ssg_engine import _ssg_clean_title
 
     for idx, d in enumerate(display_deals):
-        asin = d.get("asin")
-        title = d.get("title")
-        img = d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"
-        eff_p = d.get("effective_price") or d.get("list_price") or 0
-        mrp = d.get("mrp") or d.get("original_price")
-        disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
+        asin = html_lib.escape(str(d.get("asin") or ""))
+        title = html_lib.escape(_ssg_clean_title(d.get("title") or "Amazon Deal"))
+        img = html_lib.escape(str(d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"))
+        eff_p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
+        mrp = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
+        disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
         from dealbot.amazon_link_guard import resolve_deal_affiliate_url
-        aff_url = resolve_deal_affiliate_url(d, subtag="bb-seo", tag=partner_tag)
+        aff_url = html_lib.escape(resolve_deal_affiliate_url(d, subtag="bb-seo", tag=partner_tag))
         img_attr = 'fetchpriority="high" decoding="async" width="220" height="220"' if idx < 3 else 'loading="lazy" decoding="async" width="220" height="220"'
 
         deal_cards_html.append(f"""
         <article class="deal-card" style="border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 14px; background: var(--bg-card); display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="height: 180px; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden;">
-              <a href="{aff_url}" target="_blank" rel="sponsored noopener" title="{title}">
+              <a href="{aff_url}" target="_blank" rel="sponsored nofollow noopener" title="{title}">
                 <img src="{img}" alt="{title}" style="max-height: 160px; max-width: 100%; object-fit: contain;" {img_attr} onload="if(this.naturalWidth<=1||this.naturalHeight<=1){{this.src='{svg_placeholder}';}}" onerror="this.src='{svg_placeholder}';">
               </a>
             </div>
-            <a href="{aff_url}" target="_blank" rel="sponsored noopener" style="font-size: 0.92rem; font-weight: 700; color: var(--text-main); text-decoration: none; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px;">
+            <a href="{aff_url}" target="_blank" rel="sponsored nofollow noopener" style="font-size: 0.92rem; font-weight: 700; color: var(--text-main); text-decoration: none; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px;">
               {title}
             </a>
             <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px;">
@@ -235,7 +239,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
             </div>
           </div>
           <div style="display: flex; gap: 8px; margin-top: 10px;">
-            <a href="{aff_url}" target="_blank" rel="sponsored noopener" style="flex: 1; text-align: center; background: #f59e0b; color: #090d16; padding: 8px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.85rem; text-decoration: none;">🛒 Grab on Amazon</a>
+            <a href="{aff_url}" target="_blank" rel="sponsored nofollow noopener" style="flex: 1; text-align: center; background: #f59e0b; color: #090d16; padding: 8px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.85rem; text-decoration: none;">🛒 Grab on Amazon</a>
             <a href="/deal/{asin}.html" style="padding: 8px 12px; background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-card); border-radius: var(--radius-full); font-size: 0.85rem; text-decoration: none; font-weight: 600;">Chart</a>
           </div>
         </article>
@@ -310,11 +314,18 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
     }
 
     # Render comparison table
-    table_head = "".join(f"<th style='padding: 10px 14px; text-align: left; background: var(--bg-input); border: 1px solid var(--border-card); font-size: 0.85rem;'>{h}</th>" for h in spec["comparison_headers"])
-    table_rows = "".join(
-        f"<tr>{''.join(f'<td style=\"padding: 10px 14px; border: 1px solid var(--border-card); font-size: 0.85rem;\">{col}</td>' for col in row)}</tr>"
-        for row in spec["comparison_rows"]
+    table_head = "".join(
+        f"<th style='padding: 10px 14px; text-align: left; background: var(--bg-input); border: 1px solid var(--border-card); font-size: 0.85rem;'>{h}</th>"
+        for h in spec["comparison_headers"]
     )
+    row_html_list = []
+    for row in spec["comparison_rows"]:
+        cols_html = "".join(
+            f"<td style='padding: 10px 14px; border: 1px solid var(--border-card); font-size: 0.85rem;'>{col}</td>"
+            for col in row
+        )
+        row_html_list.append(f"<tr>{cols_html}</tr>")
+    table_rows = "".join(row_html_list)
 
     faqs_html = "".join(
         f"""
@@ -376,7 +387,6 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
       </a>
       <div class="header-actions">
         <a href="/" class="btn btn-secondary" style="font-size: 0.85rem; padding: 6px 14px; text-decoration: none; border-radius: var(--radius-full);">← Back to Live Deals</a>
-        <a href="/promote" class="btn btn-promote" title="Post a live deal"><span>Promote</span></a>
         <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" class="btn btn-telegram"><span>Join Telegram</span></a>
         <a href="https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><span>Join WhatsApp</span></a>
       </div>
@@ -395,7 +405,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
       <header style="margin-bottom: 24px;">
         <span style="font-size: 2.2rem;">{spec['icon']}</span>
         <h1 style="font-size: 1.85rem; font-weight: 800; line-height: 1.3; margin: 12px 0; color: var(--text-main);">{spec['h1']}</h1>
-        <p style="font-size: 0.95rem; color: var(--text-secondary);">By <b>BharatBazaro Deal Intelligence Team</b> • Updated October 2026 • 24/7 Price Drop Radar</p>
+        <p style="font-size: 0.95rem; color: var(--text-secondary);">By <b>BharatBazaro Deal Intelligence Team</b> • Updated {datetime.now().strftime('%B %Y')} • 24/7 Price Drop Radar</p>
       </header>
 
       <div style="background: var(--bg-card); border-left: 4px solid #10b981; padding: 16px 20px; border-radius: 4px; margin-bottom: 28px;">
@@ -427,9 +437,20 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
         {faqs_html}
       </section>
 
+      <!-- 24-Hour Amazon Cart Cookie Capture Strip -->
+      <section aria-label="More Amazon India offers" style="margin: 0 0 28px; padding: 18px 20px; border-radius: 14px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.1)); border: 1px solid rgba(16, 185, 129, 0.3);">
+        <div style="font-size: 0.96rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">🛍️ Browse Today’s Live Amazon India Deals &amp; Coupons</div>
+        <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.55;">Unlock Amazon’s live Lightning Deals, hidden clip-box coupons, and curated Christmas gifting picks directly on Amazon India.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="https://www.amazon.in/gp/goldbox?tag={partner_tag}&amp;linkCode=ll1&amp;ascsubtag=bb-guide-goldbox" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: #10b981; color: #052e16; font-weight: 800; font-size: 0.82rem; padding: 9px 14px; border-radius: 9px; text-decoration: none;">⚡ Amazon Today’s Lightning Deals ↗</a>
+          <a href="https://www.amazon.in/gp/coupons?tag={partner_tag}&amp;linkCode=ll1&amp;ascsubtag=bb-guide-coupons" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(15, 23, 42, 0.75); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); font-weight: 700; font-size: 0.82rem; padding: 9px 14px; border-radius: 9px; text-decoration: none;">🎟️ Clip Free Amazon Coupons ↗</a>
+          <a href="https://www.amazon.in/s?k=christmas+gifts+india&amp;tag={partner_tag}&amp;linkCode=ll1&amp;ascsubtag=bb-guide-xmas" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); font-weight: 700; font-size: 0.82rem; padding: 9px 14px; border-radius: 9px; text-decoration: none;">🎄 Christmas Gifts on Amazon ↗</a>
+        </div>
+      </section>
+
       <!-- Affiliate Disclaimer -->
       <div style="padding: 14px 18px; background: var(--bg-input); border: 1px solid var(--border-card); border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 30px;">
-        <b>Affiliate Disclosure:</b> BharatBazaro participates in the Amazon Associates Programme. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. All prices, coupon checkmarks, and stock levels are verified autonomously by our 24/7 radar.
+        <b>Affiliate Disclosure:</b> As an Amazon Associate I earn from qualifying purchases. BharatBazaro participates in the Amazon Associates Programme. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. All prices, coupon checkmarks, and stock levels are verified autonomously by our 24/7 radar.
       </div>
     </article>
   </main>
@@ -439,16 +460,18 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
       <div class="footer-top">
         <div class="footer-brand">
           <span class="brand-logo-small">⚡ Bharat<span class="brand-accent">Bazaro</span></span>
-          <p class="footer-tagline">24/7 AI-Powered Deal Radar & Amazon Price Error Discovery Engine.</p>
+          <p class="footer-tagline">24/7 AI-Powered Deal Radar &amp; Amazon Price Error Discovery Engine.</p>
         </div>
         <div class="footer-links">
           <a href="/" class="footer-link">🏠 Home</a>
           <a href="/deals.html" class="footer-link">🔥 Deals</a>
           <a href="/coupons.html" class="footer-link">🎟️ Coupons</a>
-          <a href="/under-99.html" class="footer-link">🪙 ₹99 Store</a>
-          <a href="/under-499.html" class="footer-link">Under ₹499</a>
+          <a href="/sales/christmas-secret-santa-gifts-india-2026.html" class="footer-link">🎄 Christmas Gifts</a>
+          <a href="/compare/best-water-heaters-geysers-india-2026.html" class="footer-link">⚖️ Comparisons</a>
+          <a href="/about.html" class="footer-link">About</a>
+          <a href="/editorial-policy.html" class="footer-link">Editorial Policy</a>
+          <a href="/affiliate-disclosure.html" class="footer-link">Disclosure</a>
           <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" class="footer-link">📲 Telegram</a>
-          <a href="https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" class="footer-link">💬 WhatsApp</a>
         </div>
       </div>
     </div>
@@ -467,7 +490,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
         <span class="bazaro-avatar">⚡</span>
         <div>
           <div class="bazaro-title-text">⚡ BazarAI — AI Discounts & Coupon Finder</div>
-          <div class="bazaro-status-text">🟢 Online 24/7 • Finds Lowest Prices, Hidden Coupons & Keepa Charts</div>
+          <div class="bazaro-status-text">🟢 Online 24/7 • Finds Lowest Prices, Hidden Coupons &amp; 90-Day Price Charts</div>
         </div>
       </div>
       <div class="bazaro-header-actions">
@@ -484,6 +507,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
   <script src="/decision_models/decision.js" defer></script>
   <script src="/bazaro_ai.js" defer></script>
   {cuelinks_tags()}
+  <script src="/affiliate_autopilot.js" defer></script>
 </body>
 </html>
 """

@@ -360,10 +360,11 @@ def _deal_from_fields(
     bank: str = "",
     image_url: str = "",
     source_platform: str = "feed",
+    summary: str = "",
 ) -> Optional[Deal]:
     if not title or not raw_url:
         return None
-    feed_offers = extract_feed_coupon_and_offers(title)
+    feed_offers = extract_feed_coupon_and_offers(title, summary)
     f_coupon_disc = feed_offers.get("coupon_discount")
     f_coupon_txt = feed_offers.get("coupon_text")
     f_promo = feed_offers.get("promo_code") or _clean_code(coupon)
@@ -505,15 +506,18 @@ def parse_offer_feed(content: bytes, min_discount: int = 25, source_platform: st
         if not product_url or not title:
             continue
         current, original, percent = _prices_from_text(blob)
+        asin_match = AMAZON_ASIN_REGEX.search(product_url)
+        rss_asin = asin_match.group(1).upper() if asin_match else ""
         deal = _deal_from_fields(
             title=title,
             raw_url=product_url,
             org_price=str(original or ""),
             disc_price=str(current or ""),
             disc_per=percent or 0,
-            asin="",
+            asin=rss_asin,
             min_discount=min_discount,
             source_platform=source_platform,
+            summary=blob,
         )
         if deal:
             deals.append(deal)
@@ -626,6 +630,7 @@ def fetch_reddit_deals(min_discount: int = 25) -> List[Deal]:
                     asin=asin,
                     min_discount=min_discount,
                     source_platform="reddit",
+                    summary=selftext,
                 )
                 if not deal and (asin or "amazon." in target_url.lower() or "amzn.to" in target_url.lower()):
                     clean_url, deal_id, retailer = expand_and_convert_url(target_url)
@@ -740,6 +745,19 @@ def fetch_amazon_movers_and_shakers(min_discount: int = 20) -> List[Deal]:
 
     return deals
 
+
+def fetch_keepa_deals(min_discount: int = 35, max_items: int = 30) -> List[Deal]:
+    """
+    Zero-cost Self-Hosted Keepa Radar (₹0/month — no paid Keepa API subscription required).
+    Delegates to `dealbot.self_hosted_keepa.fetch_self_hosted_keepa_deals()`.
+    """
+    try:
+        from dealbot.self_hosted_keepa import fetch_self_hosted_keepa_deals
+        return fetch_self_hosted_keepa_deals(min_discount=min_discount)[:max_items]
+    except Exception as exc:
+        logger.debug(f"Self-hosted Keepa radar fetch skipped: {exc}")
+        return []
+
 def get_amazon_creators_token(client_id: str, client_secret: str) -> Optional[str]:
     """Retrieve and cache OAuth2 Bearer token for Amazon Creators API."""
     now = time.time()
@@ -821,7 +839,7 @@ def fetch_amazon_creators_deals() -> List[Deal]:
                     item_title = it.get("itemInfo", {}).get("title", {}).get("displayValue")
                     img_url = it.get("images", {}).get("primary", {}).get("large", {}).get("url")
                     if asin and item_title:
-                        aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}"
+                        aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1"
                         deals.append(Deal(
                             id=f"amz-{asin}",
                             retailer="Amazon",
@@ -890,6 +908,7 @@ def collect_all_deals() -> List[Deal]:
             lambda: fetch_extra_feeds(min_discount=min_disc),
             lambda: fetch_reddit_deals(min_discount=min_disc),
             lambda: fetch_amazon_movers_and_shakers(min_discount=min_disc),
+            lambda: fetch_keepa_deals(min_discount=max(25, min_disc)),
         ]
         if os.getenv("AI_WEB_SEARCH_ENABLED", "true").lower() == "true":
             try:
@@ -899,7 +918,7 @@ def collect_all_deals() -> List[Deal]:
                 logger.debug(f"Could not load AI Web Search engine: {e}")
         for rf in cfg.get("rss_feeds", []):
             tasks.append(lambda u=rf: _download_feed(u, min_discount=min_disc))
-        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
             future_to_fn = {executor.submit(fn): fn for fn in tasks}
             for future in concurrent.futures.as_completed(future_to_fn):
                 try:

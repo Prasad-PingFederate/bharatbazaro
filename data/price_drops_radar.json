@@ -1,0 +1,40 @@
+{
+  "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
+  "updated_at": "2026-12-21T02:43:49.294815+00:00",
+  "tracked_asins": 190,
+  "drops_detected": 2,
+  "drops": [
+    {
+      "asin": "B0DZGZ472K",
+      "title": "Crystal Marbo Plus Induction Bottom 4 Pc Nonstick cookware Set | Tawa 250 mm + Fry Pan 225",
+      "category": "home",
+      "current_price": 1329,
+      "previous_price": 1981,
+      "tracked_median": 1981,
+      "tracked_min": 1060,
+      "mrp": 4000,
+      "drop_vs_tracked_pct": 33,
+      "discount_pct": 67,
+      "is_all_time_low": false,
+      "tracked_days": 21,
+      "affiliate_url": "https://www.amazon.in/dp/B0DZGZ472K?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-21T02:43:49.294711+00:00"
+    },
+    {
+      "asin": "B0F24RW9D2",
+      "title": "Caprese Maree Sling Small Bag for Women|Adjustable Strap for Comfortable Wear|Versatile Ha",
+      "category": "fashion",
+      "current_price": 485,
+      "previous_price": 696,
+      "tracked_median": 696,
+      "tracked_min": 299,
+      "mrp": 6960,
+      "drop_vs_tracked_pct": 30,
+      "discount_pct": 93,
+      "is_all_time_low": false,
+      "tracked_days": 20,
+      "affiliate_url": "https://www.amazon.in/dp/B0F24RW9D2?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-21T02:43:49.294691+00:00"
+    }
+  ]
+}

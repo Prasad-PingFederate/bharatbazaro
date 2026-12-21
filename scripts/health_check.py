@@ -42,7 +42,7 @@ logger = logging.getLogger("health_check")
 
 def run_check_gemini() -> Dict[str, Any]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    model = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview").strip()
     if not api_key or api_key == "replace_me":
         return {
             "name": "Gemini API",
@@ -58,7 +58,6 @@ def run_check_gemini() -> Dict[str, Any]:
         "generationConfig": {
             "temperature": 0.1,
             "maxOutputTokens": 256,
-            "thinkingConfig": {"thinkingBudget": 0},
             "responseMimeType": "application/json",
         },
     }

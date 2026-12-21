@@ -105,6 +105,10 @@ def check_html_pages(cid: str, root_dir: Optional[Path] = None) -> Dict[str, Any
     root_bad: List[str] = []
     for f in sorted(base.glob("*.html")):
         txt = f.read_text(encoding="utf-8", errors="replace")
+        # Internal tools (db-explorer, track-b) and redirect stubs (mobiles) carry
+        # robots noindex; they get no shopper traffic, so no loader is needed.
+        if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', txt, re.I):
+            continue
         if _page_has_valid_cuelinks_snippet(txt, cid):
             root_ok.append(f.name)
         else:

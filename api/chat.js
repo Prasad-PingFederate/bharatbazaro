@@ -70,7 +70,8 @@ Be concise, friendly, and enthusiastic with emojis!`;
 
     // 2. Try Gemini
     if (geminiKey) {
-      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiKey}`, {
+      const geminiModel = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${geminiKey}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

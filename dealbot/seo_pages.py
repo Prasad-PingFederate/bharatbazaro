@@ -278,6 +278,7 @@ def _shell(
     <a href="/" style="color:#f97316;font-size:22px;font-weight:900;text-decoration:none;">BharatBazaro</a>
     <nav style="display:flex;flex-wrap:wrap;gap:14px;font-size:14px;">{nav}</nav>
   </header>
+  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
   <main style="max-width:1200px;margin:0 auto;padding:24px;">
     <nav aria-label="Breadcrumb" style="font-size:13px;color:#94a3b8;margin-bottom:14px;">
       <a href="/" style="color:#38bdf8;text-decoration:none;">Home</a> &gt; <span>{html_lib.escape(h1)}</span>
@@ -297,8 +298,8 @@ def _shell(
     </section>
   </main>
   <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
-    <p>As an Amazon Associate I earn from qualifying purchases. Prices and availability are subject to change.</p>
-    <p style="margin-top:8px;"><a href="/" style="color:#38bdf8;">Home</a> | <a href="/deals.html" style="color:#38bdf8;">All Deals</a> | <a href="/sales/christmas-secret-santa-gifts-india-2026.html" style="color:#fbbf24;">Christmas Gifts</a> | <a href="/compare/best-water-heaters-geysers-india-2026.html" style="color:#38bdf8;">Comparisons</a> | <a href="/about.html" style="color:#38bdf8;">About</a> | <a href="/editorial-policy.html" style="color:#38bdf8;">Editorial Policy</a> | <a href="/affiliate-disclosure.html" style="color:#38bdf8;">Disclosure</a></p>
+    <p>As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you. Prices and availability are subject to change.</p>
+    <p style="margin-top:8px;"><a href="/" style="color:#38bdf8;">Home</a> | <a href="/deals.html" style="color:#38bdf8;">All Deals</a> | <a href="/compare/best-water-heaters-geysers-india-2026.html" style="color:#38bdf8;">Comparisons</a> | <a href="/about.html" style="color:#38bdf8;">About</a> | <a href="/editorial-policy.html" style="color:#38bdf8;">Editorial Policy</a> | <a href="/affiliate-disclosure.html" style="color:#38bdf8;">Disclosure</a> | <a href="/privacy-policy.html" style="color:#38bdf8;">Privacy</a> | <a href="/terms-of-service.html" style="color:#38bdf8;">Terms</a> | <a href="/contact.html" style="color:#38bdf8;">Contact</a></p>
     {f'<p style="margin-top:8px;">{footer_brands}</p>' if footer_brands else ''}
   </footer>
   {cuelinks_tags()}
@@ -332,8 +333,8 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     brand_dir.mkdir(parents=True, exist_ok=True)
     for slug, name, tokens, desc in BRAND_PAGES:
         matched = [d for d in ranked if _brand_hit(d, tokens)][:24]
-        amz_brand_url = f"https://www.amazon.in/s?k={slug}&rh=p_72%3A1318476031&s=review-rank&tag=dammaiprasad-21&linkCode=ll2&ascsubtag=bb-brand-{slug}"
-        amz_50_url = f"https://www.amazon.in/s?k={slug}&rh=p_72%3A1318476031%2Cp_8%3A50-95&tag=dammaiprasad-21&linkCode=ll2&ascsubtag=bb-brand-{slug}-50"
+        amz_brand_url = f"https://www.amazon.in/s?k={slug}&rh=p_72%3A1318476031&s=review-rank&tag={AMAZON_TAG}&linkCode=ll2&ascsubtag=bb-brand-{slug}"
+        amz_50_url = f"https://www.amazon.in/s?k={slug}&rh=p_72%3A1318476031%2Cp_8%3A50-95&tag={AMAZON_TAG}&linkCode=ll2&ascsubtag=bb-brand-{slug}-50"
         brand_cta_box = (
             f'<div style="grid-column:1/-1;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #f59e0b;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">'
             f'<div><div style="font-size:16px;font-weight:800;color:#fbbf24;">🛒 Looking for more {name} deals on Amazon India?</div>'

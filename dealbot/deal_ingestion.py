@@ -308,10 +308,14 @@ class DealIngestionEngine:
             web_affiliate_url = monetize_res.monetized_url
             if not monetize_res.is_monetized and merchant == "amazon":
                 web_affiliate_url = build_amazon_search_url(clean["title"], subtag=web_subid)
-        elif is_valid_asin(clean_id):
-            web_affiliate_url = f"https://www.amazon.in/dp/{clean_id}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag={web_subid}"
-        else:
+        elif is_valid_asin(clean_id) and merchant == "amazon":
+            from dealbot.affiliate_tags import get_primary_affiliate_tag
+            _tag = get_primary_affiliate_tag()
+            web_affiliate_url = f"https://www.amazon.in/dp/{clean_id}?tag={_tag}&linkCode=ll1&ascsubtag={web_subid}"
+        elif merchant == "amazon":
             web_affiliate_url = build_amazon_search_url(clean["title"], subtag=web_subid)
+        else:
+            web_affiliate_url = ""
 
         # 2. Canonical Web URL for BharatBazaro storefront
         base_domain = os.getenv("BHARATBAZARO_BASE_URL", "https://bharatbazaro.com").rstrip("/")

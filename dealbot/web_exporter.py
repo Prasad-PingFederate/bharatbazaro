@@ -348,7 +348,14 @@ def append_ascsubtag(base_url: Optional[str], asin: Optional[str], subtag: str =
         from dealbot.affiliate_tags import get_affiliate_tag_for_asin
         tag = get_affiliate_tag_for_asin(asin)
     except Exception:
-        tag = (os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21").strip()
+        tag = (os.getenv("AMAZON_TAG") or os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21").strip()
+    if base_url:
+        try:
+            _host_low = (urllib.parse.urlsplit(str(base_url)).hostname or "").lower().removeprefix("www.")
+        except Exception:
+            _host_low = ""
+        if _host_low in ("amzn.to", "amzn.in", "amzn.eu", "a.co"):
+            return str(base_url)
     if base_url and ("amazon." in base_url or "amzn." in base_url):
         try:
             parsed = urllib.parse.urlsplit(str(base_url))
@@ -365,7 +372,7 @@ def append_ascsubtag(base_url: Optional[str], asin: Optional[str], subtag: str =
             new_query = urllib.parse.urlencode(flat_qs, doseq=True)
             return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, parsed.fragment))
         except Exception:
-            clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_url)).rstrip("?&")
+            clean = re.sub(r"[?&]ascsubtag=[^&]*", "", str(base_url)).rstrip("?&")
             sep = "&" if "?" in clean else "?"
             lc = "" if "linkCode=" in clean else "linkCode=ll1&"
             return f"{clean}{sep}{lc}ascsubtag={subtag}"
@@ -576,9 +583,6 @@ def process_remote_deals_feed(
         if not asin or len(asin) != 10 or asin in seen_asins or asin in BLOCKED_ASINS:
             continue
 
-        if verified_meta and asin not in verified_meta:
-            continue
-
         meta = verified_meta.get(asin, {})
 
         raw_title = str(meta.get("title") or item.get("title") or "").strip()
@@ -588,13 +592,14 @@ def process_remote_deals_feed(
 
         title = html.unescape(raw_title).strip()
 
-        # Resolve verified high-res /images/I/ image URL from verified_meta first
+        # Resolve high-res /images/I/ or valid merchant image URL from verified_meta first,
+        # allowing valid NEW DealDash ASINs without requiring pre-seeding in image_cache.json.
         raw_img = str(meta.get("image_url") or item.get("image_url") or "").strip()
-        if not raw_img or "/images/P/" in raw_img:
+        if not raw_img or "/images/P/" in raw_img or not raw_img.startswith(("http://", "https://")):
             raw_img = str(meta.get("image_url") or "").strip()
 
-        # Block deals that only have an unverified /images/P/ 1x1 GIF pixel
-        if not raw_img or "/images/P/" in raw_img:
+        # Block deals that only have an unverified /images/P/ 1x1 GIF pixel or missing image
+        if not raw_img or "/images/P/" in raw_img or not raw_img.startswith(("http://", "https://")):
             continue
 
         seen_asins.add(asin)
@@ -629,19 +634,19 @@ def process_remote_deals_feed(
         if eff_price < 49:
             continue
 
-        # Strip synthetic 1.5x MRP (33% OFF) and fake 999/1999 pairs unless verified in seed metadata
+        # Strip synthetic 1.5x MRP (33% OFF) and fake 999/1999 pairs; mark mrp_verified=True only when verified
         mrp_verified = False
         if meta.get("mrp_verified") and meta.get("mrp") and int(meta["mrp"]) > eff_price:
             mrp = int(meta["mrp"])
             mrp_verified = True
         elif raw_mrp > eff_price and not is_synthetic_mrp(eff_price, raw_mrp, raw_disc_pct) and not (eff_price == 999 and raw_mrp == 1999):
             mrp = raw_mrp
-            mrp_verified = True
+            mrp_verified = bool(item.get("mrp_verified") is True)
         else:
             mrp = 0
             mrp_verified = False
 
-        if mrp_verified and mrp > eff_price:
+        if mrp > eff_price:
             disc_pct = int(round(((mrp - live_price) / mrp) * 100)) if mrp > live_price > 0 else int(round(((mrp - eff_price) / mrp) * 100))
             eff_disc_pct = int(round(((mrp - eff_price) / mrp) * 100))
             savings = max(0, mrp - eff_price)
@@ -679,7 +684,7 @@ def process_remote_deals_feed(
             from dealbot.affiliate_tags import get_affiliate_tag_for_asin
             active_tag = get_affiliate_tag_for_asin(asin)
         except Exception:
-            active_tag = "dammaiprasad-21"
+            active_tag = (os.getenv("AMAZON_TAG") or os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21").strip()
         # Guard against broken/unverified ASINs: tagged search instead of a dead /dp/ page
         from dealbot.amazon_link_guard import build_amazon_search_url, is_valid_asin
         if item.get("link_status") == "fallback_search" or item.get("asin_verified") is False or not is_valid_asin(asin):
@@ -691,41 +696,10 @@ def process_remote_deals_feed(
         aff_url_bazarai = append_ascsubtag(base_url, asin, "bb-bazarai", title=title)
         aff_url_shorts = append_ascsubtag(base_url, asin, "bb-shorts", title=title)
 
-        is_loot = bool(eff_disc_pct >= 50 or (item.get("is_loot") and eff_disc_pct >= 40))
-        price_ctx = "all_time_low" if (mrp_verified and eff_disc_pct >= 55) else "real_drop"
-        has_coupon_or_bank = bool(coupon_disc or meta.get("coupon_code") or meta.get("bank_offer") or item.get("bank_offer"))
-
-        # Recompute Conversion-First EPC instead of blindly trusting upstream price*rate score
-        try:
-            from dealbot.profit_ranker import compute_conversion_epc
-            epc = compute_conversion_epc(
-                deal_price=eff_price,
-                category=category,
-                title=title,
-                discount_pct=eff_disc_pct,
-                brand_tier=brand_tier,
-                has_coupon_or_bank=has_coupon_or_bank,
-                is_loot=is_loot,
-                is_fresh=True,
-                verdict="all-time low" if price_ctx == "all_time_low" else "good buy",
-            )
-        except Exception:
-            epc = float(item.get("epc_score") or item.get("score") or 75.0)
-
-        score = epc if epc > 0 else 78.0
-        trending_score = score
-        buy_conf = int(min(99, max(75, int(74 + min(24, eff_disc_pct * 0.35 + (6 if brand_tier == "tier1" else 0))))))
-
-        # Compute realistic street-selling average distinct from inflated MRP when no sighting avg exists
+        # Enrich with real self-hosted price ledger history whenever tracked observations exist
+        # (no fabricated 0.62*MRP historical averages)
         raw_hist_avg = int(round(float(item.get("historical_avg") or 0))) if item.get("historical_avg") else 0
-        if raw_hist_avg > eff_price and (not mrp_verified or raw_hist_avg < mrp):
-            realistic_avg = raw_hist_avg
-        elif mrp_verified and mrp > eff_price:
-            realistic_avg = int(round(eff_price + (mrp - eff_price) * 0.62))
-        else:
-            realistic_avg = None
-
-        # Enrich with real self-hosted Keepa ledger history whenever tracked observations exist
+        realistic_avg = raw_hist_avg if (raw_hist_avg > eff_price and (mrp == 0 or raw_hist_avg < mrp)) else None
         tracked_min = eff_price
         tracked_max = mrp if mrp > eff_price else None
         tracked_days = 1
@@ -741,6 +715,32 @@ def process_remote_deals_feed(
                     realistic_avg = int(ts["tracked_avg"])
         except Exception:
             pass
+
+        # Calibrated loot & all-time-low classification (avoid flagging 70%+ of catalog)
+        price_ctx = "all_time_low" if (tracked_days >= 14 and eff_price <= tracked_min) else "real_drop"
+        has_coupon_or_bank = bool(coupon_disc or meta.get("coupon_code") or meta.get("bank_offer") or item.get("bank_offer"))
+
+        # Recompute Conversion-First EPC instead of blindly trusting upstream price*rate score
+        try:
+            from dealbot.profit_ranker import compute_conversion_epc
+            epc = compute_conversion_epc(
+                deal_price=eff_price,
+                category=category,
+                title=title,
+                discount_pct=eff_disc_pct,
+                brand_tier=brand_tier,
+                has_coupon_or_bank=has_coupon_or_bank,
+                is_loot=bool(eff_disc_pct >= 55 and mrp_verified and savings >= 500),
+                is_fresh=True,
+                verdict="all-time low" if price_ctx == "all_time_low" else "good buy",
+            )
+        except Exception:
+            epc = float(item.get("epc_score") or item.get("score") or 75.0)
+
+        score = epc if epc > 0 else 78.0
+        trending_score = score
+        is_loot = bool((eff_disc_pct >= 55 and mrp_verified and savings >= 500) or score >= 85)
+        buy_conf = int(min(99, max(75, int(74 + min(24, eff_disc_pct * 0.35 + (6 if brand_tier == "tier1" else 0))))))
 
         # Parse timestamp safely so last_verified_at_epoch is always a valid int
         item_updated = item.get("last_verified_at_epoch") or item.get("updated_at")
@@ -853,7 +853,7 @@ def process_remote_deals_feed(
                         from dealbot.affiliate_tags import get_affiliate_tag_for_asin
                         s_tag = get_affiliate_tag_for_asin(s_asin)
                     except Exception:
-                        s_tag = "dammaiprasad-21"
+                        s_tag = (os.getenv("AMAZON_TAG") or os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21").strip()
                     s_base = f"https://www.amazon.in/dp/{s_asin}?tag={s_tag}&linkCode=ll1"
                     s_score = float(sd.get("agent_score") or 82.0)
                     seed_obj = {
@@ -889,11 +889,12 @@ def process_remote_deals_feed(
                         "score": s_score,
                         "trending_score": s_score,
                         "buy_confidence": int(min(98, max(78, s_score))),
-                        "price_context": "all_time_low" if s_disc >= 45 else "real_drop",
+                        "price_context": "real_drop",
                         "historical_min": s_price,
-                        "historical_avg": int(round(s_price + (s_mrp - s_price) * 0.62)) if s_mrp > s_price else None,
+                        "historical_avg": None,
                         "historical_max": s_mrp if s_mrp > s_price else None,
-                        "is_loot": bool(s_disc >= 50),
+                        "tracked_days": 1,
+                        "is_loot": bool((s_disc >= 55 and s_mrp_ver and s_sav >= 500) or s_score >= 85),
                         "is_diwali_steal": False,
                         "is_cookie_magnet": bool(s_price <= 499),
                         "is_daily_essential": bool(s_cat in ("Home & Kitchen", "Personal Care & Grocery")),
@@ -1555,13 +1556,13 @@ def sync_price_sightings_cache(conn: sqlite3.Connection) -> None:
         cur.execute("SELECT COUNT(*) FROM price_sightings")
         count = cur.fetchone()[0]
         if count == 0:
-            # Aggregation from price_seen
+            # Aggregation from price_seen (schema uses product_id, not deal_id)
             cur.execute("""
                 INSERT OR IGNORE INTO price_sightings (canonical_id, min_price, max_price, avg_price, last_price, sighting_count, first_seen_at, last_seen_at)
                 SELECT 
                     CASE 
-                        WHEN deal_id LIKE 'amz-%' THEN 'amazon:' || SUBSTR(deal_id, 5)
-                        ELSE deal_id 
+                        WHEN product_id LIKE 'amz-%' THEN 'amazon:' || SUBSTR(product_id, 5)
+                        ELSE product_id 
                     END as canonical_id,
                     MIN(price) as min_price,
                     MAX(price) as max_price,
@@ -1571,7 +1572,7 @@ def sync_price_sightings_cache(conn: sqlite3.Connection) -> None:
                     MIN(seen_at) as first_seen_at,
                     MAX(seen_at) as last_seen_at
                 FROM price_seen
-                WHERE price IS NOT NULL AND price > 0
+                WHERE price IS NOT NULL AND price > 0 AND product_id IS NOT NULL
                 GROUP BY canonical_id
             """)
             # Also insert from posted_deals for any missing
@@ -1783,7 +1784,8 @@ def export_web_feed(
         logger.warning(f"sync_telegram_deals_from_dealdash error: {e}")
 
     partner_tag = (
-        os.getenv("AMAZON_AFFILIATE_TAG")
+        os.getenv("AMAZON_TAG")
+        or os.getenv("AMAZON_AFFILIATE_TAG")
         or os.getenv("AMAZON_PARTNER_TAG")
         or "dammaiprasad-21"
     ).strip()

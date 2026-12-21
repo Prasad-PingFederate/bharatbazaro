@@ -19,6 +19,7 @@ function verifyInternalSecret(req) {
   if (!configured) return false;
   const candidate = (
     extractBearerToken(req) ||
+    String(req.headers?.['x-internal-sync-secret'] || '').trim() ||
     String(req.headers?.['x-internal-secret'] || '').trim()
   );
   if (!candidate) return false;

@@ -43,7 +43,7 @@ CAMPAIGNS_PATH = ROOT_DIR / "data" / "cuelinks_campaigns.json"
 LIVE_DEALS_PATH = ROOT_DIR / "data" / "live_deals.json"
 DEFAULT_CID = (os.getenv("CUELINKS_PUB_ID", "") or "343988").strip()
 
-NON_ROOT_HTML_DIRS: Tuple[str, ...] = ("deal", "brand", "collections", "deals", "guides")
+NON_ROOT_HTML_DIRS: Tuple[str, ...] = ("deal", "brand", "collections", "deals", "guides", "compare", "sales")
 SYNTHETIC_ASINS: Tuple[str, ...] = ("B000000001", "B000000002", "B000000003")
 PLACEHOLDER_TITLE_RE = re.compile(r"^Amazon Deal [A-Z0-9]{10}$", re.IGNORECASE)
 CHROME_131_HEADERS = {
@@ -149,6 +149,37 @@ def check_html_pages(cid: str, root_dir: Optional[Path] = None) -> Dict[str, Any
         "by_dir": by_dir,
         "bad_pages": all_bad[:50],
         "bad_count": len(all_bad),
+    }
+
+
+def check_local_assets(root_dir: Optional[Path] = None) -> Dict[str, Any]:
+    """Verify every local CSS/JS <link href> and <script src> across HTML pages resolves on disk."""
+    base = Path(root_dir) if root_dir else ROOT_DIR
+    broken: List[Dict[str, str]] = []
+    checked = 0
+    files: List[Path] = sorted(base.glob("*.html"))
+    for rel_dir in NON_ROOT_HTML_DIRS:
+        dpath = base / rel_dir
+        if dpath.exists():
+            files.extend(sorted(dpath.glob("*.html")))
+    attr_re = re.compile(r'(?:href|src)=["\']([^"\'#?]+\.(?:css|js))(?:\?[^"\']*)?["\']', re.I)
+    for f in files:
+        txt = f.read_text(encoding="utf-8", errors="replace")
+        if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', txt, re.I):
+            continue
+        for raw_ref in attr_re.findall(txt):
+            ref = raw_ref.strip()
+            if not ref or ref.startswith(("http://", "https://", "//", "data:", "javascript:")):
+                continue
+            checked += 1
+            target = (base / ref.lstrip("/")) if ref.startswith("/") else (f.parent / ref)
+            if not target.is_file():
+                rel_page = f.relative_to(base).as_posix()
+                broken.append({"page": rel_page, "ref": ref})
+    return {
+        "checked_refs": checked,
+        "broken_count": len(broken),
+        "broken_refs": broken[:50],
     }
 
 
@@ -421,6 +452,7 @@ def main() -> int:
             pass
 
     html_res = check_html_pages(DEFAULT_CID)
+    assets_res = check_local_assets()
     synthetic_res = check_synthetic_asins_on_root()
     featured_res = check_featured_amazon_deals(
         LIVE_DEALS_PATH, sample_size=max(0, args.probe_limit), probe_live=args.probe_limit > 0
@@ -456,6 +488,7 @@ def main() -> int:
     api_ok_or_keyless = api_res.get("ok") is not False
     overall_ok = (
         html_res["bad_count"] == 0
+        and assets_res["broken_count"] == 0
         and js_res.get("ok")
         and api_ok_or_keyless
         and amazon_safe
@@ -469,6 +502,7 @@ def main() -> int:
         "mode": api_res.get("mode", "keyless_cid_only"),
         "overall_ok": overall_ok,
         "html_pages": html_res,
+        "local_assets": assets_res,
         "synthetic_asins_on_root": synthetic_res,
         "placeholder_titles_count": featured_res["placeholder_titles_count"],
         "featured_amazon_probed": featured_res.get("probed_count", 0),
@@ -496,6 +530,7 @@ def main() -> int:
         f"- **Overall:** {'PASS' if overall_ok else 'FAIL'} | **Checked:** `{report['checked_at']}`",
         f"- **Root HTML Pages:** `{html_res['root_ok_count']}/{html_res['root_total']}` OK, bad: `{html_res['root_bad_pages']}`",
         f"- **Non-Root HTML Pages:** `{html_res['non_root_ok_count']}/{html_res['non_root_total']}` OK (bad: `{html_res['non_root_bad_count']}`, by dir: `{html_res['by_dir']}`)",
+        f"- **Local CSS/JS Assets:** `{assets_res['checked_refs']}` refs checked, `{assets_res['broken_count']}` broken `{assets_res['broken_refs'][:5]}`",
         f"- **Synthetic ASINs on Root HTML:** `{synthetic_res['count']}` page(s) `{synthetic_res['found']}`",
         f"- **Placeholder Titles in `live_deals.json`:** `{featured_res['placeholder_titles_count']}/{featured_res['total_deals']}`",
         f"- **Featured Amazon Live Check (top {featured_res.get('probed_count', 0)} real-title):** `{len(featured_res['featured_amazon_live_ok'])}` live 200, `{len(featured_res['featured_amazon_404s'])}` confirmed 404, `{len(featured_res['featured_amazon_warn'])}` warn/throttled",

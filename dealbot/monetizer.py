@@ -34,7 +34,13 @@ logger = logging.getLogger("dealbot.monetizer")
 # Known shortener domains to proactively expand
 SHORTENER_DOMAINS: Set[str] = {
     "amzn.to",
+    "amzn.in",
+    "amzn.eu",
+    "a.co",
     "fkrt.it",
+    "myntr.it",
+    "ajiio.in",
+    "clnk.in",
     "bit.ly",
     "tinyurl.com",
     "t.co",
@@ -228,13 +234,20 @@ def get_cached_unshortened_url(url: str, db_path: Optional[str] = None) -> Optio
         try:
             with sqlite3.connect(db_file, timeout=2.0) as conn:
                 cur = conn.execute(
-                    "SELECT resolved_url, created_at, ttl_seconds FROM unshortened_url_cache WHERE short_url = ?",
+                    "SELECT resolved_url, strftime('%s', created_at), ttl_seconds FROM unshortened_url_cache WHERE short_url = ?",
                     (url,),
                 )
                 row = cur.fetchone()
                 if row:
-                    resolved, created_at, ttl = row
-                    return resolved
+                    resolved, created_epoch_raw, ttl = row
+                    try:
+                        created_epoch = float(created_epoch_raw) if created_epoch_raw is not None else 0.0
+                        ttl_sec = float(ttl) if ttl is not None else 86400.0
+                    except (TypeError, ValueError):
+                        created_epoch, ttl_sec = 0.0, 86400.0
+                    if created_epoch > 0 and (now - created_epoch) <= ttl_sec and resolved and resolved != url:
+                        return resolved
+                    return None
         except Exception:
             pass
     return None
@@ -362,7 +375,7 @@ def unshorten_url(
             logger.debug("Redirect expansion stopped at %s: %s", current_url, e)
             break
 
-    if session is None:
+    if session is None and current_url and current_url != url:
         cache_unshortened_url(url, current_url, db_path=db_path)
     return current_url
 
@@ -433,74 +446,109 @@ def extract_flipkart_params(url: str) -> Tuple[Optional[str], Optional[str]]:
     return pid, lid
 
 
+def _host_matches(host: str, domain: str) -> bool:
+    h = (host or "").strip().lower().removeprefix("www.")
+    d = (domain or "").strip().lower().removeprefix("www.")
+    if not h or not d:
+        return False
+    return h == d or h.endswith("." + d)
+
+
+def get_approved_cuelinks_domains() -> Set[str]:
+    """Load approved Cuelinks merchant domains from data/cuelinks_campaigns.json + CUELINKS_APPROVED_DOMAINS env var.
+
+    Keyless cid=343988 works out-of-the-box for verified stores; adding newly approved
+    India campaigns (e.g. acer.com, agaro.in, ageasy.in, aubank.in) is config-only.
+    """
+    domains: Set[str] = set()
+    camp_path = Path(__file__).resolve().parent.parent / "data" / "cuelinks_campaigns.json"
+    if camp_path.exists():
+        try:
+            import json as _json
+            rows = _json.loads(camp_path.read_text(encoding="utf-8"))
+            if isinstance(rows, list):
+                for row in rows:
+                    if not isinstance(row, dict):
+                        continue
+                    t_url = str(row.get("tracking_url") or "")
+                    parsed_t = urllib.parse.urlparse(t_url)
+                    inner = (urllib.parse.parse_qs(parsed_t.query).get("url") or [t_url])[0]
+                    inner_host = (urllib.parse.urlparse(inner).hostname or "").lower().removeprefix("www.")
+                    if inner_host and not _host_matches(inner_host, "linksredirect.com") and not _host_matches(inner_host, "clnk.in") and not any(_host_matches(inner_host, amz) for amz in ("amazon.in", "amazon.com", "amzn.to", "amzn.in", "amzn.eu", "a.co")):
+                        domains.add(inner_host)
+        except Exception as exc:
+            logger.debug("Could not load approved domains from cuelinks_campaigns.json: %s", exc)
+
+    env_extra = os.getenv("CUELINKS_APPROVED_DOMAINS", "").strip()
+    if env_extra:
+        for item in env_extra.split(","):
+            d = item.strip().lower().removeprefix("www.")
+            if d and "." in d:
+                domains.add(d)
+    return domains
+
+
+def is_approved_cuelinks_url(url: str) -> bool:
+    """Return True only if url targets an approved Cuelinks merchant domain (never unapproved Rs.0 stores)."""
+    parsed = urllib.parse.urlparse(url or "")
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    if not host:
+        return False
+    return any(_host_matches(host, d) for d in get_approved_cuelinks_domains())
+
+
 def detect_store(url: str) -> str:
-    """Identify e-commerce store from URL domain."""
+    """Identify e-commerce store from URL domain using exact/suffix host checks."""
     if not url:
         return "unknown"
 
     parsed = urllib.parse.urlparse(url)
-    host = parsed.netloc.lower().split(":")[0]
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    if not host:
+        return "unknown"
 
-    if any(h in host for h in ("amazon.", "amzn.")):
+    if any(_host_matches(host, d) for d in ("amazon.in", "amazon.com", "amazon.co.uk", "amazon.ae", "amzn.to", "amzn.in", "amzn.eu", "a.co")):
         return "amazon"
-    if any(h in host for h in ("flipkart.", "fkrt.")):
+    if any(_host_matches(host, d) for d in ("flipkart.com", "fkrt.it", "dl.flipkart.com")):
         return "flipkart"
-    if "myntra." in host:
-        return "myntra"
-    if "ajiogram." in host:
-        return "ajiogram"
-    if "ajio." in host:
-        return "ajio"
-    if "tatacliq." in host:
-        return "tatacliq"
-    if "nykaa." in host:
-        return "nykaa"
-    if "croma." in host:
-        return "croma"
-    if "plumgoodness." in host:
-        return "plumgoodness"
-    if "oppo." in host:
-        return "oppo"
-    if "realme." in host:
-        return "realme"
-    if "reliancedigital." in host:
-        return "reliancedigital"
-    if "vijaysales." in host:
-        return "vijaysales"
-    if "meesho." in host:
-        return "meesho"
-    if "snapdeal." in host:
-        return "snapdeal"
-    if "shopsy." in host:
-        return "shopsy"
-    if "firstcry." in host:
-        return "firstcry"
-    if "pepperfry." in host:
-        return "pepperfry"
-    if "lenskart." in host:
-        return "lenskart"
-    if "jiomart." in host:
-        return "jiomart"
-    if "bigbasket." in host:
-        return "bigbasket"
-    if "mamaearth." in host:
-        return "mamaearth"
-    if "boat-lifestyle." in host:
-        return "boat"
-    if "puma." in host:
-        return "puma"
-    if "nike." in host:
-        return "nike"
-    if "adidas." in host:
-        return "adidas"
-    if "decathlon." in host:
-        return "decathlon"
-    if "1mg." in host:
-        return "1mg"
-    if "pharmeasy." in host:
-        return "pharmeasy"
+    store_domains = (
+        ("myntra.com", "myntra"),
+        ("myntr.it", "myntra"),
+        ("ajiogram.ajio.com", "ajiogram"),
+        ("ajio.com", "ajio"),
+        ("ajiio.in", "ajio"),
+        ("tatacliq.com", "tatacliq"),
+        ("nykaa.com", "nykaa"),
+        ("nykaafashion.com", "nykaa"),
+        ("nykaaman.com", "nykaa"),
+        ("croma.com", "croma"),
+        ("plumgoodness.com", "plumgoodness"),
+        ("oppo.com", "oppo"),
+        ("realme.com", "realme"),
+        ("reliancedigital.in", "reliancedigital"),
+        ("vijaysales.com", "vijaysales"),
+        ("meesho.com", "meesho"),
+        ("snapdeal.com", "snapdeal"),
+        ("shopsy.in", "shopsy"),
+        ("firstcry.com", "firstcry"),
+        ("pepperfry.com", "pepperfry"),
+        ("lenskart.com", "lenskart"),
+        ("jiomart.com", "jiomart"),
+        ("bigbasket.com", "bigbasket"),
+        ("mamaearth.in", "mamaearth"),
+        ("boat-lifestyle.com", "boat"),
+        ("puma.com", "puma"),
+        ("nike.com", "nike"),
+        ("adidas.co.in", "adidas"),
+        ("decathlon.in", "decathlon"),
+        ("1mg.com", "1mg"),
+        ("pharmeasy.in", "pharmeasy"),
+    )
+    for dom, label in store_domains:
+        if _host_matches(host, dom):
+            return label
 
-    return host or "unknown"
+    return host
 
 
 def validate_amazon_cloaking(url: str) -> Tuple[bool, str]:
@@ -594,29 +642,44 @@ def monetize_url(
     exp_host = exp_parsed.netloc.lower().split(":")[0]
     if exp_host in ("linksredirect.com", "www.linksredirect.com", "clnk.in", "www.clnk.in"):
         exp_qs = urllib.parse.parse_qs(exp_parsed.query)
+        exp_cids = [v.strip() for k, v in urllib.parse.parse_qsl(exp_parsed.query) if k.lower() == "cid" and v.strip()]
         inner_url = (exp_qs.get("url") or [None])[0]
+        if exp_host.endswith("clnk.in") and not exp_cids:
+            # Do NOT pass through cid-less clnk.in shortlinks as monetized (could belong to a competitor).
+            return MonetizationResult(
+                monetized_url=expanded_url,
+                store="cuelinks",
+                is_monetized=False,
+                error_reason="Unverified cid-less clnk.in shortlink (cannot confirm publisher attribution)",
+                subid=(exp_qs.get("subid") or [None])[0],
+                canonical_id=f"cuelinks-{deal_id or 'deal'}",
+            )
         if inner_url:
-            inner_host = urllib.parse.urlparse(inner_url).netloc.lower().split(":")[0]
-            if any(h in inner_host for h in ("amazon.", "amzn.")):
+            inner_host = (urllib.parse.urlparse(inner_url).hostname or "").lower().removeprefix("www.")
+            if any(_host_matches(inner_host, amz) for amz in ("amazon.in", "amazon.com", "amazon.co.uk", "amazon.ae", "amzn.to", "amzn.in", "amzn.eu", "a.co")):
                 expanded_url = inner_url
             else:
                 expanded_url = enforce_cuelinks_cid(expanded_url)
                 inner_store = detect_store(inner_url)
                 existing_subid = (exp_qs.get("subid") or [None])[0]
+                approved = is_approved_cuelinks_url(inner_url)
                 return MonetizationResult(
-                    monetized_url=expanded_url,
+                    monetized_url=expanded_url if approved else strip_tracking_params(inner_url),
                     store=inner_store if inner_store != "unknown" else "cuelinks",
-                    is_monetized=True,
-                    error_reason=None,
+                    is_monetized=approved,
+                    error_reason=None if approved else f"Unapproved Cuelinks merchant domain: {inner_host}",
                     subid=existing_subid,
                     canonical_id=f"{inner_store}-{deal_id or 'deal'}",
                 )
         else:
+            enforced = enforce_cuelinks_cid(expanded_url)
+            target_cid = cuelinks_cid()
+            has_our_cid = bool(target_cid) and f"cid={urllib.parse.quote(target_cid, safe='')}" in enforced
             return MonetizationResult(
-                monetized_url=enforce_cuelinks_cid(expanded_url),
+                monetized_url=enforced,
                 store="cuelinks",
-                is_monetized=True,
-                error_reason=None,
+                is_monetized=has_our_cid,
+                error_reason=None if has_our_cid else "Cuelinks wrapper missing verified cid",
                 subid=(exp_qs.get("subid") or [None])[0],
                 canonical_id=f"cuelinks-{deal_id or 'deal'}",
             )
@@ -740,9 +803,10 @@ def monetize_url(
     subid_agg = custom_subid or build_subid(channel=channel, category=category, deal_id=deal_id, network="aggregator")
     encoded_target = urllib.parse.quote(clean_url, safe="")
 
-    # 7a. Cuelinks
+    # 7a. Cuelinks (strictly approved domains via data/cuelinks_campaigns.json + CUELINKS_APPROVED_DOMAINS)
+    # Keyless cid=343988 works first-class without CUELINKS_API_KEY, while unapproved Rs.0 stores fall through.
     cuelinks_pub_id = cuelinks_cid()  # env CUELINKS_PUB_ID, else approved 343988
-    if cuelinks_pub_id:
+    if cuelinks_pub_id and is_approved_cuelinks_url(clean_url):
         cuelinks_url = (
             f"https://linksredirect.com/?cid={cuelinks_pub_id}&subid={subid_agg}&url={encoded_target}"
         )

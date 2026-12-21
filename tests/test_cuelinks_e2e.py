@@ -216,16 +216,25 @@ assert.strictEqual(
 assert.strictEqual(anchors[0].getAttribute('data-bb-cuelinks'), null);
 assert.strictEqual(anchors[0].getAttribute('data-cue'), null);
 
-// All 10 non-Amazon stores auto-converted with Google Ads subid + data-cue + sponsored rel
-for (let i = 1; i <= 10; i++) {
+// Verified 5 active Cuelinks stores (anchors 1..5) auto-converted with cid=343988 + subid + sponsored rel
+for (let i = 1; i <= 5; i++) {
   const h = anchors[i].getAttribute('href');
   assert.ok(
     h.startsWith('https://linksredirect.com/?cid=343988&subid=bb_gads_dec23_sale&url='),
-    `Anchor ${i} failed: ${h}`
+    `Approved anchor ${i} failed: ${h}`
   );
   assert.strictEqual(anchors[i].getAttribute('rel'), 'sponsored nofollow noopener');
   assert.strictEqual(anchors[i].getAttribute('target'), '_blank');
   assert.strictEqual(anchors[i].getAttribute('data-cue'), 'bb_gads_dec23_sale');
+}
+
+// Unapproved Rs.0 stores (anchors 6..10: flipkart, myntra, ajio, croma, nykaa) MUST stay unwrapped
+for (let i = 6; i <= 10; i++) {
+  const h = anchors[i].getAttribute('href');
+  assert.ok(
+    !h.includes('linksredirect.com'),
+    `Unapproved anchor ${i} was unexpectedly wrapped: ${h}`
+  );
 }
 
 // clnk.in must not double-wrap; data-cuelinks="skip" must stay untouched

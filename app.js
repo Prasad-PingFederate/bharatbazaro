@@ -3402,10 +3402,11 @@
       if (qTab) filter = qTab;
       const qPrice = params.get('price') || params.get('max_price');
       if (qPrice) maxPrice = qPrice;
-      return { category: cat, filter: filter, maxPrice: maxPrice, asin: params.get('asin') };
+      const qSearch = (params.get('q') || params.get('search') || '').trim();
+      return { category: cat, filter: filter, maxPrice: maxPrice, q: qSearch, asin: params.get('asin') };
     }
 
-    return { category: cat, filter: filter, maxPrice: maxPrice, asin: null };
+    return { category: cat, filter: filter, maxPrice: maxPrice, q: '', asin: null };
   }
 
   function handleUrlRouting() {
@@ -3451,6 +3452,11 @@
           p.classList.toggle('active', pPrice === String(route.maxPrice));
         });
       }
+    }
+
+    if (route.q) {
+      state.filters.search = route.q;
+      if (el.searchInput) el.searchInput.value = route.q;
     }
 
     if (route.asin) {
@@ -3665,7 +3671,7 @@
     return `<div class="bb-price-asof" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of ${escapeHtml(priceAsOfLabel(d))}. ${BB_PRICE_NOTE}</div>`;
   }
   function checkPriceCtaHtml(url) {
-    return `<a href="${escapeHtml(url || 'https://www.amazon.in/?tag=dammaiprasad-21')}" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a>`;
+    return `<a href="${escapeHtml(url || `https://www.amazon.in/?tag=${AMAZON_TAG}&linkCode=ll2&ascsubtag=bb-fallback`)}" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a>`;
   }
   window.BBPriceCompliance = { isPriceFresh, priceEpoch, priceAsOfLabel, priceAsOfHtml, checkPriceCtaHtml, note: BB_PRICE_NOTE };
 

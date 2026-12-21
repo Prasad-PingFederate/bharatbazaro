@@ -144,10 +144,10 @@ FLIPKART_STRIP_PARAMS = {
     "ssid", "gclid", "fbclid", "ref_", "semcmpid"
 }
 
-def unroll_shortlink(url: str, timeout: int = 6) -> str:
+def unroll_shortlink(url: str, timeout: int = 6, max_hops: int = 6) -> str:
     """
-    Detect shortened URLs and resolve redirect chain (HEAD with fallback to GET).
-    Caches resolved destination URLs in memory.
+    Detect shortened URLs and resolve redirect chain with SSRF guard and hop cap.
+    Only caches successfully expanded destinations (never caches failures/unchanged URLs).
     """
     if not url:
         return ""
@@ -155,31 +155,60 @@ def unroll_shortlink(url: str, timeout: int = 6) -> str:
         return SHORTLINK_CACHE[url]
 
     parsed = urllib.parse.urlparse(url)
-    domain = parsed.netloc.lower()
-    is_short = any(s in domain for s in SHORTLINK_DOMAINS)
+    domain = (parsed.hostname or "").lower().removeprefix("www.")
+    is_short = any(domain == s or domain.endswith("." + s) for s in SHORTLINK_DOMAINS)
     if not is_short:
         return url
+
+    try:
+        from dealbot.monetizer import is_safe_url
+    except Exception:
+        is_safe_url = None
 
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7",
     }
-    target = url
+    current = url
+    visited = {url}
     try:
-        resp = requests.head(url, allow_redirects=True, timeout=timeout, headers=headers)
-        if resp.url and resp.url != url and resp.status_code in (200, 301, 302, 307, 308):
-            target = resp.url
-        elif resp.status_code in (400, 403, 405) or resp.url == url:
-            resp_get = requests.get(url, allow_redirects=True, timeout=timeout, headers=headers, stream=True)
-            if resp_get.url:
-                target = resp_get.url
-            resp_get.close()
+        for _ in range(max_hops):
+            if is_safe_url is not None:
+                ok, reason = is_safe_url(current)
+                if not ok:
+                    logger.warning(f"[SSRF Guard] Blocked shortlink hop {current}: {reason}")
+                    break
+            resp = requests.head(current, allow_redirects=False, timeout=timeout, headers=headers)
+            if resp.status_code in (400, 403, 405):
+                resp = requests.get(current, allow_redirects=False, timeout=timeout, headers=headers, stream=True)
+                loc = resp.headers.get("location")
+                resp.close()
+            else:
+                loc = resp.headers.get("location")
+            raw_loc = resp.headers.get("location")
+            if not (isinstance(raw_loc, str) and raw_loc):
+                raw_loc = resp.headers.get("Location")
+            loc = raw_loc.strip() if isinstance(raw_loc, str) and raw_loc.strip() else ""
+            if not loc and isinstance(getattr(resp, "url", None), str) and resp.url != current:
+                loc = resp.url.strip()
+            if resp.status_code in (301, 302, 303, 307, 308) and loc:
+                next_url = urllib.parse.urljoin(current, loc)
+                if next_url in visited:
+                    break
+                visited.add(next_url)
+                current = next_url
+                next_host = (urllib.parse.urlparse(current).hostname or "").lower().removeprefix("www.")
+                if not any(next_host == s or next_host.endswith("." + s) for s in SHORTLINK_DOMAINS):
+                    break
+                continue
+            break
     except requests.RequestException as e:
         logger.warning(f"Could not unroll shortlink {url}: {e}")
 
-    SHORTLINK_CACHE[url] = target
-    return target
+    if current and current != url:
+        SHORTLINK_CACHE[url] = current
+    return current
 
 
 def expand_and_convert_url(raw_url: Optional[str]) -> tuple[str, str, str]:

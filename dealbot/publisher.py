@@ -1017,20 +1017,22 @@ def format_caption(deal: Deal, copywriter: Optional[AICopywriter] = None) -> str
 
     lines.append("")
     buy_url = deal.url or "#"
+    from dealbot.affiliate_tags import get_primary_affiliate_tag
+    _pub_tag = get_primary_affiliate_tag()
     if getattr(deal, "link_status", None) == "fallback_search" or "amazon.in/s?" in buy_url.lower():
         from dealbot.amazon_link_guard import build_amazon_search_url
-        buy_url = build_amazon_search_url(deal.title, subtag="bb-telegram")
+        buy_url = build_amazon_search_url(deal.title, tag=_pub_tag, subtag="bb-telegram")
     else:
         asin_m = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", buy_url)
         if not asin_m and deal.id and deal.id.startswith("amz-"):
             asin_c = deal.id.replace("amz-", "").strip().upper()
             if len(asin_c) == 10:
-                buy_url = f"https://www.amazon.in/dp/{asin_c}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-telegram"
+                buy_url = f"https://www.amazon.in/dp/{asin_c}?tag={_pub_tag}&linkCode=ll1&ascsubtag=bb-telegram"
         elif asin_m:
-            buy_url = f"https://www.amazon.in/dp/{asin_m.group(1).upper()}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-telegram"
+            buy_url = f"https://www.amazon.in/dp/{asin_m.group(1).upper()}?tag={_pub_tag}&linkCode=ll1&ascsubtag=bb-telegram"
         elif (not buy_url or buy_url == "#") and "amazon" in (deal.retailer or "").lower():
             from dealbot.amazon_link_guard import build_amazon_search_url
-            buy_url = build_amazon_search_url(deal.title, subtag="bb-telegram")
+            buy_url = build_amazon_search_url(deal.title, tag=_pub_tag, subtag="bb-telegram")
     lines.append(f'🛒 <a href="{html.escape(buy_url)}"><b>Buy Now on {retailer}</b></a>')
     lines.append("🔁 Forward this if it is still live")
     lines.append("")
@@ -1116,19 +1118,21 @@ def send_telegram_deal(deal: Deal, dry_run: bool = True, copywriter: Optional[AI
     disc_part = f" ({deal.discount_percent}% OFF)" if deal.discount_percent else ""
     buy_text = f"🛒 Grab Deal @ {disp_price}{disc_part}" if disp_price else f"🛒 Buy Now on {deal.retailer or 'Store'}"
     tg_url = deal.url or "#"
+    from dealbot.affiliate_tags import get_primary_affiliate_tag
+    _btn_tag = get_primary_affiliate_tag()
     if "amazon.in/s?" in tg_url.lower():
         from dealbot.amazon_link_guard import build_amazon_search_url
-        tg_url = build_amazon_search_url(deal.title, subtag="bb-telegram")
+        tg_url = build_amazon_search_url(deal.title, tag=_btn_tag, subtag="bb-telegram")
     elif asin and len(asin) == 10 and (
         not tg_url or tg_url == "#" or "tag=" not in tg_url
         or "amzn." in tg_url.lower() or "amazon." in tg_url.lower()
     ):
         # Always rebuild Amazon buttons from the ASIN so the store tag + subtag are ours
         # (feed URLs can carry amzn.to shortlinks or a different tag).
-        tg_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-telegram"
+        tg_url = f"https://www.amazon.in/dp/{asin}?tag={_btn_tag}&linkCode=ll1&ascsubtag=bb-telegram"
     elif (not tg_url or tg_url == "#") and "amazon" in (deal.retailer or "").lower():
         from dealbot.amazon_link_guard import build_amazon_search_url
-        tg_url = build_amazon_search_url(deal.title, subtag="bb-telegram")
+        tg_url = build_amazon_search_url(deal.title, tag=_btn_tag, subtag="bb-telegram")
     primary_row = [{"text": buy_text, "url": tg_url}]
 
     row2 = []

@@ -54,10 +54,8 @@
     (function () {
       var ACTIVE_TAG = 'dammaiprasad-21';
       var ALLOWED_HOSTS = [
-        'amazon.in', 'amzn.to', 'flipkart.com', 'fkrt.it', 'myntra.com',
-        'ajio.com', 'nykaa.com', 'nykaafashion.com', 'nykaaman.com',
-        'croma.com', 'tatacliq.com', 'reliancedigital.in', 'meesho.com',
-        'boat-lifestyle.com', 'mamaearth.in', 'makemytrip.com'
+        'amazon.in', 'tatacliq.com', 'plumgoodness.com',
+        'oppo.com', 'realme.com', 'ajiogram.ajio.com'
       ];
 
       function isAllowedHost(hostname) {
@@ -93,7 +91,7 @@
           try {
             var parsed = new URL(rawTarget);
             if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && isAllowedHost(parsed.hostname)) {
-              if (/amazon\.in$/i.test(parsed.hostname)) {
+              if (/(^|\.)amazon\.in$/i.test(parsed.hostname)) {
                 parsed.searchParams.set('tag', ACTIVE_TAG);
                 parsed.searchParams.set('linkCode', 'll1');
                 parsed.searchParams.set('ascsubtag', (params.get('subid') || 'bb-out').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50));
@@ -129,7 +127,7 @@
     <h1 id="bbTitle">Page Not Found</h1>
     <p id="bbMsg">This deal link may have expired or moved. Browse today's steepest verified Amazon India price drops below.</p>
     <a id="bbPrimaryBtn" class="btn" href="/">Explore Today's Live Deals &rarr;</a>
-    <a class="btn btn-alt" href="/sales/christmas-secret-santa-gifts-india-2026.html">Christmas &amp; Secret Santa Gifts</a>
+    <a class="btn btn-alt" href="/deals.html">Today's Top Verified Deals</a>
     <div class="disc">As an Amazon Associate I earn from qualifying purchases.</div>
   </main>
   <script>
@@ -142,7 +140,7 @@
         if (msg) msg.textContent = 'Taking you directly to the store. Tap below if the app does not open automatically.';
         if (btn) {
           btn.href = window.__bbResolvedTarget;
-          btn.rel = 'sponsored noopener';
+          btn.rel = 'sponsored nofollow noopener';
           btn.textContent = window.__bbResolvedAsin ? 'Open Deal in Amazon App ↗' : 'Continue to Store ↗';
         }
       }

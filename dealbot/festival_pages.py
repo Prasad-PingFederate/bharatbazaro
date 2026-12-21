@@ -322,7 +322,7 @@ def _render_festival_deal_card(d: Dict[str, Any], idx: int, subtag: str) -> str:
 
 def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, root_dir: Optional[Path] = None) -> List[str]:
     """Generate /sales/*.html festival hub pages and return their canonical URLs for sitemap.xml."""
-    from dealbot.ssg_engine import _is_valid_amazon_asin, _ssg_clean_title, _ssg_is_placeholder_title, analytics_tags
+    from dealbot.ssg_engine import _is_valid_amazon_asin, _ssg_clean_title, _ssg_is_placeholder_title, analytics_tags, cuelinks_tags
 
     if root_dir is None:
         root_dir = Path(__file__).resolve().parent.parent
@@ -479,6 +479,7 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
       <a href="/coupons.html" style="color:#34d399;text-decoration:none;font-weight:700;">Hidden Coupons</a>
     </nav>
   </header>
+  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
 
   <main style="max-width:1200px;margin:0 auto;padding:24px;">
     <nav aria-label="Breadcrumb" style="font-size:13px;color:#94a3b8;margin-bottom:14px;">
@@ -562,7 +563,7 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
   </main>
 
   <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
-    <p>As an Amazon Associate I earn from qualifying purchases. Prices, bank discounts, and availability are subject to change.</p>
+    <p>As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you. Prices, bank discounts, and availability are subject to change.</p>
     <p style="margin-top:8px;">
       <a href="/" style="color:#38bdf8;">Home</a> |
       <a href="/deals.html" style="color:#38bdf8;">All Deals</a> |
@@ -570,9 +571,12 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
       <a href="/about.html" style="color:#38bdf8;">About</a> |
       <a href="/editorial-policy.html" style="color:#38bdf8;">Editorial Policy</a> |
       <a href="/affiliate-disclosure.html" style="color:#38bdf8;">Disclosure</a> |
+      <a href="/privacy-policy.html" style="color:#38bdf8;">Privacy</a> |
+      <a href="/terms-of-service.html" style="color:#38bdf8;">Terms</a> |
       <a href="/contact.html" style="color:#38bdf8;">Contact</a>
     </p>
   </footer>
+  {cuelinks_tags()}
   <script src="/affiliate_autopilot.js" defer></script>
 </body>
 </html>

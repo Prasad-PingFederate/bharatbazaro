@@ -20,9 +20,49 @@
   var DEFAULT_CID = '343988'; // Official Cuelinks cId / Channel ID for BharatBazaro
   var DEFAULT_CHANNEL_ID = '343988'; // Verified BharatBazaro channel on cuelinks.com
 
-  var AMAZON_HOST_RE = /(^|\.)(amazon\.(in|com|co\.uk|ae)|amzn\.(to|in|eu))$/i;
+  var AMAZON_HOST_RE = /(^|\.)(amazon\.(in|com|co\.uk|ae)|amzn\.(to|in|eu)|a\.co)$/i;
   var CUELINKS_HOST_RE = /(^|\.)(linksredirect\.com|clnk\.in)$/i;
-  var MERCHANT_HOST_RE = /(^|\.)(flipkart\.com|fkrt\.it|myntra\.com|ajio\.com|ajiogram\.ajio\.com|tatacliq\.com|nykaa\.com|croma\.com|reliancedigital\.in|vijaysales\.com|meesho\.com|snapdeal\.com|shopsy\.in|firstcry\.com|pepperfry\.com|lenskart\.com|jiomart\.com|bigbasket\.com|mamaearth\.in|plumgoodness\.com|oppo\.com|boat-lifestyle\.com|puma\.com|nike\.com|adidas\.co\.in|decathlon\.in|1mg\.com|pharmeasy\.in|netmeds\.com|healthkart\.com|urbanladder\.com|wakefit\.co|gonoise\.com|realme\.com|oneplus\.in|mi\.com|samsung\.com|ikea\.com)$/i;
+  // Verified live-tracking Cuelinks merchants on cid=343988 (aligned with affiliate_autopilot.js & data/cuelinks_health.json).
+  // Do NOT wrap unapproved Rs.0 stores (Flipkart, Myntra, Ajio main, Croma, Nykaa, Reliance Digital, Meesho) until approved.
+  var VERIFIED_CUELINKS_DOMAINS = [
+    'tatacliq.com',
+    'plumgoodness.com',
+    'oppo.com',
+    'realme.com',
+    'ajiogram.ajio.com',
+  ];
+  // Campaigns with deeplink_allowed: false on Cuelinks — only monetize homepage URLs, never deep product paths.
+  var NO_DEEPLINK_DOMAINS = ['ajiogram.ajio.com'];
+  var TRACKING_PARAMS_TO_STRIP = ['affid', 'affextparam1', 'affextparam2', 'cid', 'subid', 'subid2', 'subid3', 'subid4', 'subid5', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid', 'igshid'];
+
+  function getApprovedDomains() {
+    var list = VERIFIED_CUELINKS_DOMAINS.slice();
+    if (Array.isArray(window.BB_CUELINKS_EXTRA_DOMAINS)) {
+      for (var i = 0; i < window.BB_CUELINKS_EXTRA_DOMAINS.length; i++) {
+        var d = String(window.BB_CUELINKS_EXTRA_DOMAINS[i] || '').trim().toLowerCase().replace(/^www\./, '');
+        if (d && list.indexOf(d) === -1) list.push(d);
+      }
+    }
+    return list;
+  }
+
+  function hostMatchesList(hostname, list) {
+    var h = String(hostname || '').toLowerCase().replace(/^www\./, '');
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      if (h === d || h.endsWith('.' + d)) return true;
+    }
+    return false;
+  }
+
+  function stripTrackingParams(urlObj) {
+    var toDel = [];
+    urlObj.searchParams.forEach(function (_v, k) {
+      if (TRACKING_PARAMS_TO_STRIP.indexOf(k.toLowerCase()) !== -1) toDel.push(k);
+    });
+    for (var i = 0; i < toDel.length; i++) urlObj.searchParams.delete(toDel[i]);
+    return urlObj;
+  }
 
   // 343988 is the only approved channel; foreign window.cId / BB_CUELINKS_CID values are ignored.
   function getCid() {
@@ -68,7 +108,11 @@
     var u = safeParseUrl(raw);
     if (!u || (u.protocol !== 'https:' && u.protocol !== 'http:')) return false;
     if (AMAZON_HOST_RE.test(u.hostname) || CUELINKS_HOST_RE.test(u.hostname)) return false;
-    return MERCHANT_HOST_RE.test(u.hostname);
+    if (!hostMatchesList(u.hostname, getApprovedDomains())) return false;
+    if (hostMatchesList(u.hostname, NO_DEEPLINK_DOMAINS) && u.pathname && u.pathname !== '/') {
+      return false;
+    }
+    return true;
   }
 
   function buildSubId(overrideSubId) {
@@ -98,9 +142,13 @@
       return u.toString();
     }
     var cid = getCid();
-    if (!cid || !MERCHANT_HOST_RE.test(u.hostname)) {
+    if (!cid || !hostMatchesList(u.hostname, getApprovedDomains())) {
       return u.toString();
     }
+    if (hostMatchesList(u.hostname, NO_DEEPLINK_DOMAINS) && u.pathname && u.pathname !== '/') {
+      return u.toString();
+    }
+    stripTrackingParams(u);
     var subid = buildSubId(overrideSubId);
     return 'https://linksredirect.com/?cid=' + encodeURIComponent(cid) +
       '&subid=' + encodeURIComponent(subid) +

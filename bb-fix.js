@@ -121,7 +121,7 @@
       var dc = document.createElement('div');
       dc.id = 'bb-disc';
       dc.textContent =
-        'Disclosure: As an Amazon Associate and multi-store affiliate partner, BharatBazaro may earn a commission from qualifying purchases at no extra cost to you.';
+        'Disclosure: #ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.';
       document.body.prepend(dc);
     }
 

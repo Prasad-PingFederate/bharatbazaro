@@ -368,6 +368,21 @@ export function monetizeMerchantUrl(rawUrl, options = {}) {
       };
     }
     const parsed = new URL(cleanUrl);
+    // Do not blindly append ?tag= to Amazon shortlinks (does not override embedded tag)
+    if (/(^|\.)(amzn\.(to|in|eu)|a\.co)$/i.test(parsed.hostname)) {
+      return {
+        ok: true,
+        monetized: false,
+        merchant,
+        asin: null,
+        network: 'amazon_shortlink_unresolved',
+        networkLabel: 'Unresolved Amazon shortlink (expand before tagging)',
+        commissionRetention: '0% (resolve shortlink)',
+        cleanUrl,
+        monetizedUrl: cleanUrl,
+        subids,
+      };
+    }
     parsed.searchParams.set('tag', cfg.amazonTag);
     parsed.searchParams.set('linkCode', 'll2');
     parsed.searchParams.set('ascsubtag', subid1);

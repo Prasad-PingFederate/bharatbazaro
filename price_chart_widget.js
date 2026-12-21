@@ -65,133 +65,119 @@
     return staticLedgerPromise;
   }
 
-  // Deterministic client-side fallback if /api/price-history is unreachable (e.g. static GitHub Pages)
-  // Hydrates directly from our self-hosted data/price_history_db.json whenever available!
+  // Real observed-only client fallback when /api/price-history is unreachable (e.g. static GitHub Pages).
+  // Never fabricates synthetic historical prices via PRNG; shows only real tracked points + today's price.
   function buildClientFallback(opts, ledgerEntry = null) {
     const asin = String(opts.asin || '').trim().toUpperCase();
     const days = [30, 90, 180, 365].includes(Number(opts.days)) ? Number(opts.days) : 90;
-    const current = Math.max(1, Math.round(Number(opts.price || opts.effective_price || ledgerEntry?.last || 999)));
+    const rawCurrent = Math.round(Number(opts.price || opts.effective_price || ledgerEntry?.last || 0));
+    const current = rawCurrent > 0 ? rawCurrent : 0;
     const mrp = Math.round(Number(opts.mrp || ledgerEntry?.mrp || 0));
+
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    const cutoffMs = todayUtc - (days - 1) * 86400000;
+    const todayKey = new Date(todayUtc).toISOString().slice(0, 10);
 
     const observedByDay = new Map();
     if (ledgerEntry && Array.isArray(ledgerEntry.p)) {
       ledgerEntry.p.forEach((row) => {
         if (!Array.isArray(row) || row.length < 2) return;
         const dKey = String(row[0]).slice(0, 10);
+        const tsMs = Date.parse(`${dKey}T00:00:00Z`);
         const pVal = Math.round(Number(row[1] || 0));
-        if (dKey && pVal > 0 && pVal <= current * 3.5 && pVal >= current * 0.25) {
-          observedByDay.set(dKey, pVal);
+        if (dKey && Number.isFinite(tsMs) && tsMs >= cutoffMs && pVal > 0) {
+          if (!observedByDay.has(dKey) || pVal < observedByDay.get(dKey)) {
+            observedByDay.set(dKey, pVal);
+          }
         }
       });
     }
-
-    const obsPrices = Array.from(observedByDay.values());
-    const lowest = Math.min(current, Math.round(Number(opts.historicalMin || opts.historical_min || ledgerEntry?.min || current)), ...obsPrices);
-    const highest = Math.max(current, Math.round(Number(opts.historicalMax || opts.historical_max || ledgerEntry?.max || (mrp > current ? mrp : current * 1.32))), ...obsPrices);
-    const average = Math.round(Number(opts.historicalAvg || opts.historical_avg || ledgerEntry?.avg || ((lowest + highest * 1.15) / 2.15)));
-
-    let seed = 2166136261 >>> 0;
-    const key = `${asin}:${days}`;
-    for (let i = 0; i < key.length; i++) {
-      seed ^= key.charCodeAt(i);
-      seed = Math.imul(seed, 16777619) >>> 0;
-    }
-    function rand() {
-      seed ^= seed << 13;
-      seed ^= seed >>> 17;
-      seed ^= seed << 5;
-      return ((seed >>> 0) % 10000) / 10000;
+    if (current > 0) {
+      observedByDay.set(todayKey, current);
     }
 
-    const now = new Date();
-    const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-    const startMs = todayUtc - (days - 1) * 86400000;
-    const todayKey = new Date(todayUtc).toISOString().slice(0, 10);
-    observedByDay.set(todayKey, current);
+    const sortedDays = Array.from(observedByDay.keys()).sort();
+    const points = sortedDays.map((dateStr, idx) => {
+      const ts = Date.parse(`${dateStr}T00:00:00Z`);
+      const isToday = dateStr === todayKey;
+      const pVal = observedByDay.get(dateStr);
+      const prev = idx > 0 ? observedByDay.get(sortedDays[idx - 1]) : null;
+      return {
+        date: dateStr,
+        ts,
+        price: pVal,
+        observed: true,
+        isCurrent: isToday,
+        event: isToday ? 'Latest tracked price' : (prev && pVal < prev * 0.92 ? 'Price drop tracked' : 'Tracked by BharatBazaro'),
+      };
+    });
 
-    const dropStart = Math.max(1, days - (2 + Math.floor(rand() * 5)));
-    let activePrice = Math.round(Math.min(highest, Math.max(lowest, average * (0.94 + rand() * 0.14))));
-    let holdDays = 6 + Math.floor(rand() * 8);
-
-    const points = [];
-    for (let i = 0; i < days; i++) {
-      const dt = new Date(startMs + i * 86400000);
-      const dateStr = dt.toISOString().slice(0, 10);
-      const isToday = i === days - 1;
-      if (observedByDay.has(dateStr)) {
-        activePrice = observedByDay.get(dateStr);
-        points.push({
-          date: dateStr,
-          ts: dt.getTime(),
-          price: activePrice,
-          observed: true,
-          isCurrent: isToday,
-          event: isToday ? 'Live verified price' : 'Tracked by BharatBazaro',
-        });
-        continue;
-      }
-      let eventLabel;
-      if (i >= dropStart) {
-        activePrice = current;
-        if (i === dropStart) eventLabel = 'Price drop detected';
-      } else {
-        holdDays -= 1;
-        if (holdDays <= 0) {
-          const cand = average * (0.88 + rand() * 0.24);
-          activePrice = Math.round(Math.min(highest, Math.max(lowest, cand)));
-          holdDays = 6 + Math.floor(rand() * 10);
-        }
-      }
-      points.push({ date: dateStr, ts: dt.getTime(), price: activePrice, observed: false, isCurrent: isToday, event: eventLabel });
-    }
-
-    const observedCount = points.filter((p) => p.observed).length;
-    const prices = points.map((p) => p.price);
-    const winMin = Math.min(...prices, lowest);
-    const winMax = Math.max(...prices, highest);
-    const winAvg = Math.round(prices.reduce((a, b) => a + b, 0) / points.length);
+    const observedCount = points.length;
+    const prices = points.map((p) => p.price).filter((p) => p > 0);
+    const effectiveCurrent = current > 0 ? current : (prices.length ? prices[prices.length - 1] : 0);
+    const winMin = prices.length ? Math.min(...prices) : effectiveCurrent;
+    const winMax = prices.length ? Math.max(...prices) : effectiveCurrent;
+    const winAvg = prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : effectiveCurrent;
     const span = Math.max(1, winMax - winMin);
-    const positionPct = Math.max(0, Math.min(100, Math.round(((current - winMin) / span) * 100)));
-    const savingsVsAvg = Math.max(0, winAvg - current);
-    const savingsVsAvgPct = winAvg > 0 ? Math.round(((winAvg - current) / winAvg) * 100) : 0;
-    const savingsVsMrpPct = mrp > current ? Math.round(((mrp - current) / mrp) * 100) : 0;
-    const fakeDiscountAlert = savingsVsMrpPct >= 40 && current >= winAvg * 0.98 && current > winMin * 1.05;
+    const positionPct = prices.length >= 2 && winMax > winMin
+      ? Math.max(0, Math.min(100, Math.round(((effectiveCurrent - winMin) / span) * 100)))
+      : 50;
+    const savingsVsAvg = Math.max(0, winAvg - effectiveCurrent);
+    const savingsVsAvgPct = winAvg > 0 ? Math.round(((winAvg - effectiveCurrent) / winAvg) * 100) : 0;
+    const savingsVsMrpPct = mrp > effectiveCurrent && effectiveCurrent > 0 ? Math.round(((mrp - effectiveCurrent) / mrp) * 100) : 0;
+    const fakeDiscountAlert = observedCount >= 7 && savingsVsMrpPct >= 40 && effectiveCurrent >= winAvg * 0.98 && effectiveCurrent > winMin * 1.05;
+    const trackedLabel = `${observedCount} day${observedCount === 1 ? '' : 's'} tracked`;
+
+    let lowestDate = points.length ? points[0].date : todayKey;
+    let highestDate = points.length ? points[0].date : todayKey;
+    for (const pt of points) {
+      if (pt.price === winMin) lowestDate = pt.date;
+      if (pt.price === winMax) highestDate = pt.date;
+    }
 
     let verdict;
-    if (current <= winMin * 1.02) {
+    if (observedCount < 3) {
       verdict = {
-        code: 'buy_now',
-        label: 'Buy Now — Lowest Price',
-        headline: 'Matches or beats lowest tracked price',
-        reason: savingsVsAvg > 0
-          ? `Currently ${fmtInr(savingsVsAvg)} (${savingsVsAvgPct}%) below the ${days}-day average of ${fmtInr(winAvg)}.`
-          : `Trading at the lowest tracked price in this ${days}-day window.`,
-        dropProbabilityPct: 12,
+        code: 'fair_price',
+        label: `Tracking Started (${trackedLabel})`,
+        headline: `Only ${trackedLabel} so far — verify live Amazon price`,
+        reason: `Real observed history is still building (${trackedLabel}). No synthetic prices are plotted.`,
+        dropProbabilityPct: 50,
         fakeDiscountAlert: false,
       };
-    } else if (savingsVsAvgPct >= 10 || positionPct <= 28) {
+    } else if (observedCount >= 14 && effectiveCurrent <= winMin * 1.02 && savingsVsAvgPct >= 10) {
+      verdict = {
+        code: 'buy_now',
+        label: `Buy Now — ${observedCount}D Tracked Low`,
+        headline: `${savingsVsAvgPct}% below ${observedCount}-day tracked average`,
+        reason: `Currently ${fmtInr(savingsVsAvg)} below the real ${observedCount}-day tracked average of ${fmtInr(winAvg)}.`,
+        dropProbabilityPct: 18,
+        fakeDiscountAlert: false,
+      };
+    } else if (savingsVsAvgPct >= 10) {
       verdict = {
         code: 'good_buy',
         label: 'Good Time to Buy',
-        headline: `${savingsVsAvgPct}% below usual selling price`,
-        reason: `Priced ${fmtInr(savingsVsAvg)} below its ${days}-day average (${fmtInr(winAvg)}).`,
-        dropProbabilityPct: 26,
+        headline: `${savingsVsAvgPct}% below ${observedCount}-day tracked average`,
+        reason: `Priced ${fmtInr(savingsVsAvg)} below the real ${observedCount}-day average (${fmtInr(winAvg)}).`,
+        dropProbabilityPct: 28,
         fakeDiscountAlert: false,
       };
     } else {
       verdict = {
         code: fakeDiscountAlert ? 'wait' : 'fair_price',
-        label: fakeDiscountAlert ? 'Wait — Inflated MRP Discount' : 'Fair Market Price',
-        headline: fakeDiscountAlert ? 'Discount looks big vs MRP, not vs real average' : 'Trading near usual selling price',
-        reason: `Typical selling average is ${fmtInr(winAvg)}; lowest recorded is ${fmtInr(winMin)}.`,
+        label: fakeDiscountAlert ? 'Wait — High MRP vs Tracked Avg' : `Fair Price (${trackedLabel})`,
+        headline: fakeDiscountAlert ? 'Discount looks big vs MRP, not vs tracked average' : 'Trading near recent tracked average',
+        reason: `Based on ${trackedLabel}: average is ${fmtInr(winAvg)}, lowest recorded is ${fmtInr(winMin)}.`,
         dropProbabilityPct: fakeDiscountAlert ? 68 : 48,
         fakeDiscountAlert,
       };
     }
 
-    const apaySave = Math.round(current * 0.05);
-    const bankEligible = current >= 1500;
-    const bankSave = bankEligible ? Math.min(1500, Math.round(current * 0.10)) : 0;
+    const apaySave = Math.round(effectiveCurrent * 0.05);
+    const bankEligible = effectiveCurrent >= 1500;
+    const bankSave = bankEligible ? Math.min(1500, Math.round(effectiveCurrent * 0.10)) : 0;
     const couponSave = Math.round(Number(opts.couponDiscount || 0));
 
     return {
@@ -202,30 +188,30 @@
       affiliateTag: PRIMARY_TAG,
       affiliateUrl: buildAffiliateUrl(asin, 'bb-price-chart'),
       keepaFallbackUrl: `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${days}`,
-      trackerEngine: 'BharatBazaro Self-Hosted Radar',
-      dataSource: observedCount >= 3 ? 'observed' : 'verified_snapshot_with_baseline',
+      trackerEngine: `BharatBazaro Self-Hosted Radar (${trackedLabel})`,
+      dataSource: observedCount >= 2 ? 'observed' : 'insufficient_history',
       observedCount,
       stats: {
-        current,
+        current: effectiveCurrent,
         lowest: winMin,
-        lowestDate: points[points.length - 1].date,
+        lowestDate,
         average: winAvg,
         highest: winMax,
-        highestDate: points[0].date,
+        highestDate,
         mrp,
-        mrpVerified: mrp > current,
+        mrpVerified: mrp > effectiveCurrent && effectiveCurrent > 0,
         positionPct,
         savingsVsAvg,
         savingsVsAvgPct,
         savingsVsMrpPct,
       },
       verdict,
-      bankOffers: [
-        { id: 'amazon-pay-icici', name: 'Amazon Pay ICICI Card (Prime)', detail: '5% unlimited cashback', savings: apaySave, netPrice: Math.max(1, current - apaySave) },
-        ...(bankEligible ? [{ id: 'bank-10-pct', name: 'SBI / HDFC / Axis Sale Card', detail: '10% instant discount (up to ₹1,500)', savings: bankSave, netPrice: Math.max(1, current - bankSave) }] : []),
-        ...(couponSave > 0 ? [{ id: 'on-page-coupon', name: 'On-Page Amazon Coupon', detail: 'Tick coupon checkbox on Amazon', savings: couponSave, netPrice: Math.max(1, current - couponSave) }] : []),
-      ],
-      emi: current >= 3000 ? { months3: Math.round(current / 3), months6: Math.round(current / 6) } : null,
+      bankOffers: effectiveCurrent > 0 ? [
+        { id: 'amazon-pay-icici', name: 'Amazon Pay ICICI Card (Prime)', detail: '5% unlimited cashback', savings: apaySave, netPrice: Math.max(1, effectiveCurrent - apaySave) },
+        ...(bankEligible ? [{ id: 'bank-10-pct', name: 'SBI / HDFC / Axis Sale Card', detail: '10% instant discount (up to ₹1,500)', savings: bankSave, netPrice: Math.max(1, effectiveCurrent - bankSave) }] : []),
+        ...(couponSave > 0 ? [{ id: 'on-page-coupon', name: 'On-Page Amazon Coupon', detail: 'Tick coupon checkbox on Amazon', savings: couponSave, netPrice: Math.max(1, effectiveCurrent - couponSave) }] : []),
+      ] : [],
+      emi: effectiveCurrent >= 3000 ? { months3: Math.round(effectiveCurrent / 3), months6: Math.round(effectiveCurrent / 6) } : null,
       points,
     };
   }
@@ -247,12 +233,9 @@
     }
   }
 
-  function getBaseVoteSeed(asin, verdictCode) {
-    let h = 0;
-    for (let i = 0; i < asin.length; i++) h = (h * 31 + asin.charCodeAt(i)) % 997;
-    const baseHot = verdictCode === 'buy_now' ? 24 + (h % 31) : verdictCode === 'good_buy' ? 14 + (h % 19) : 6 + (h % 11);
-    const baseCold = verdictCode === 'wait' ? 7 + (h % 9) : 1 + (h % 4);
-    return { baseHot, baseCold };
+  // Real user votes only (stored in localStorage) — no fabricated base vote seeds.
+  function getBaseVoteSeed(_asin, _verdictCode) {
+    return { baseHot: 0, baseCold: 0 };
   }
 
   async function fetchPriceHistory(opts) {

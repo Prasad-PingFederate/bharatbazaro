@@ -37,6 +37,10 @@
     }
     try {
       const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
+      // Do not blindly append ?tag= to shortlinks (does not override embedded tag)
+      if (/(^|\.)(amzn\.(to|in|eu)|a\.co)$/i.test(u.hostname)) {
+        return u.toString();
+      }
       ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach(p => u.searchParams.delete(p));
       u.searchParams.set('tag', BB_TAG);
       u.searchParams.set('linkCode', 'll1');
@@ -147,52 +151,18 @@
     }
   };
 
-  // 3. Real-Time Urgency Flash Sale Countdown Timer
+  // 3. Do NOT render fabricated daily-resetting countdown timers (compliance / dark-pattern prevention)
   function initCountdownTimers() {
-    function updateTimers() {
-      const now = new Date();
-      // IST Midnight target: today's 23:59:59 IST
-      const nowUtc = now.getTime() + (now.getTimezoneOffset() * 60000);
-      const nowIst = new Date(nowUtc + (3600000 * 5.5));
-      const endIst = new Date(nowIst);
-      endIst.setHours(23, 59, 59, 999);
-
-      let diffMs = endIst.getTime() - nowIst.getTime();
-      if (diffMs < 0) diffMs = 0;
-
-      const hrs = Math.floor(diffMs / 3600000);
-      const mins = Math.floor((diffMs % 3600000) / 60000);
-      const secs = Math.floor((diffMs % 60000) / 1000);
-
-      const strHrs = String(hrs).padStart(2, '0');
-      const strMins = String(mins).padStart(2, '0');
-      const strSecs = String(secs).padStart(2, '0');
-
-      document.querySelectorAll('.bb-countdown-time').forEach(el => {
-        el.textContent = `${strHrs}h : ${strMins}m : ${strSecs}s`;
-      });
-    }
-
-    updateTimers();
-    setInterval(updateTimers, 1000);
+    document.querySelectorAll('.bb-countdown-time').forEach(el => {
+      el.textContent = 'Check live price';
+    });
   }
 
-  // 4. Live Social Proof "People Viewing This Deal"
+  // 4. Do NOT fabricate synthetic "people viewing" social-proof counts (CCPA dark-pattern prevention)
   function initSocialProofViewers() {
     document.querySelectorAll('.bb-live-viewers').forEach(el => {
-      const seedText = el.getAttribute('data-seed') || location.pathname || 'deal';
-      let hash = 0;
-      for (let i = 0; i < seedText.length; i++) {
-        hash = (hash << 5) - hash + seedText.charCodeAt(i);
-        hash |= 0;
-      }
-      const timeBlock = Math.floor(Date.now() / 900000); // 15-minute slot
-      const count = Math.abs((hash + timeBlock) % 17) + 8; // 8 to 24 viewers
-
-      const countSpan = el.querySelector('.bb-viewers-count');
-      if (countSpan) {
-        countSpan.textContent = count;
-      }
+      el.hidden = true;
+      el.style.display = 'none';
     });
   }
 

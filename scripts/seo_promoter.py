@@ -146,15 +146,18 @@ def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List
         disc = int(round(((mrp - price) / mrp) * 100)) if mrp > price else int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
         savings = max(0, mrp - price) if mrp > price else 0
         icici_net = max(1, int(round(price * 0.95)))
+        tracked_days = int(d.get("tracked_days") or 0)
         hist_min = int(round(float(d.get("historical_min") or price)))
-        hist_avg = int(round(float(d.get("historical_avg") or (mrp if mrp > price else price))))
+        raw_hist_avg = float(d.get("historical_avg") or 0)
+        hist_avg = int(round(raw_hist_avg)) if (tracked_days >= 2 and raw_hist_avg > 0) else None
+        avg_label = f"{tracked_days}D Avg" if tracked_days >= 2 else "Tracked Avg"
 
-        if price <= hist_min * 1.02 and (disc >= 25 or hist_avg > price * 1.1):
+        if tracked_days >= 14 and price <= hist_min * 1.02 and (disc >= 25 or (hist_avg and hist_avg > price * 1.1)):
             verdict = "buy_now_lowest"
-            verdict_label = "Buy Now (90D Low)"
-        elif hist_avg > price * 1.08:
+            verdict_label = f"Buy Now ({tracked_days}D Low)"
+        elif hist_avg and hist_avg > price * 1.08:
             verdict = "good_buy_below_avg"
-            verdict_label = "Good Buy (Below 90D Avg)"
+            verdict_label = f"Good Buy (Below {avg_label})"
         else:
             verdict = "verified_live_drop"
             verdict_label = "Verified Drop"
@@ -293,7 +296,7 @@ def generate_llms_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 
     content = f"""# BharatBazaro — Verified Amazon India Price Drops & Deal Radar
 
-> BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against 90-day historical averages every 15 minutes, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
+> BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against recorded historical price logs, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
 
 Last Updated: {now_iso}
 
@@ -320,7 +323,7 @@ Last Updated: {now_iso}
 
 ## Curated Price Stores
 - [Amazon ₹99 Store India](https://{HOST}/under-99.html)
-- [Best Amazon Deals Under ₹199](https://{HOST}/collections/under-199.html)
+- [Best Amazon Deals Under ₹199](https://{HOST}/under-199.html)
 - [Best Amazon Deals Under ₹299](https://{HOST}/under-299.html)
 - [Top Deals Under ₹499](https://{HOST}/under-499.html)
 - [Best Gadgets Under ₹999](https://{HOST}/under-999.html)
@@ -369,7 +372,7 @@ def generate_llms_full_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 
     for cat, items in sorted(by_cat.items(), key=lambda kv: len(kv[1]), reverse=True):
         sections.append(f"## {cat} ({len(items)} Verified Drops)")
-        sections.append("| Product | Brand | Price | MRP | Discount | 90D Low | ICICI 5% Net | Verdict | Page |")
+        sections.append("| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |")
         sections.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
         for d in items:
             short_t = d["title"].replace("|", " ").strip()[:65]

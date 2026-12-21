@@ -26,8 +26,11 @@
   function hostOf(href) {
     try { return new URL(href, location.href).hostname.toLowerCase(); } catch (_) { return ''; }
   }
+  function isAmazonShortlinkHost(href) {
+    return /(^|\.)(amzn\.(to|in|eu)|a\.co)$/.test(hostOf(href));
+  }
   function isAmazonHost(href) {
-    return /(^|\.)(amazon\.in|amzn\.(to|in))$/.test(hostOf(href));
+    return /(^|\.)amazon\.in$/.test(hostOf(href)) || isAmazonShortlinkHost(href);
   }
   function isCuelinksHost(href) {
     return /(^|\.)(linksredirect\.com|clnk\.in)$/.test(hostOf(href));
@@ -63,11 +66,11 @@
   ];
 
   var PARTNER_STORES_BAR = [
-    { id: 'tatacliq', label: 'Tata CLiQ', icon: '🏷️', rate: '4.5% / Sale', url: 'https://www.tatacliq.com/' },
-    { id: 'plumgoodness', label: 'Plum Goodness', icon: '🌿', rate: '15% / Sale', url: 'https://plumgoodness.com/collections/serums' },
-    { id: 'oppo', label: 'Oppo India', icon: '📱', rate: '2.14% / Sale', url: 'https://www.oppo.com/in/smartphones/' },
-    { id: 'realme', label: 'RealMe', icon: '⚡', rate: '1.05% / Sale', url: 'https://www.realme.com/in/realme-phones' },
-    { id: 'ajiogram', label: 'Ajio Gram', icon: '👟', rate: '9% / Sale', url: 'https://ajiogram.ajio.com/' },
+    { id: 'tatacliq', label: 'Tata CLiQ', icon: '🏷️', url: 'https://www.tatacliq.com/' },
+    { id: 'plumgoodness', label: 'Plum Goodness', icon: '🌿', url: 'https://plumgoodness.com/collections/serums' },
+    { id: 'oppo', label: 'Oppo India', icon: '📱', url: 'https://www.oppo.com/in/smartphones/' },
+    { id: 'realme', label: 'RealMe', icon: '⚡', url: 'https://www.realme.com/in/realme-phones' },
+    { id: 'ajiogram', label: 'Ajio Gram', icon: '👟', url: 'https://ajiogram.ajio.com/' },
   ];
 
   var CUEWORDS = [
@@ -279,8 +282,14 @@
         continue;
       }
 
-      // Ensure every Amazon direct link strictly uses dammaiprasad-21 + linkCode=ll1
+      // Ensure every direct Amazon URL (never shortlinks like amzn.to/amzn.in) carries tag + linkCode + ascsubtag
       if (isAmazonHost(href)) {
+        if (isAmazonShortlinkHost(href)) {
+          // Do not blindly append ?tag= to shortlinks (does not override embedded tag)
+          a.setAttribute('rel', 'sponsored nofollow noopener');
+          a.dataset.bbMonetized = 'shortlink';
+          continue;
+        }
         try {
           var amzU = new URL(href);
           amzU.searchParams.set('tag', AMAZON_TAG);
@@ -291,7 +300,7 @@
             amzU.searchParams.set('ascsubtag', 'bb-auto-' + pageSlug);
           }
           a.setAttribute('href', amzU.toString());
-          a.setAttribute('rel', 'sponsored noopener');
+          a.setAttribute('rel', 'sponsored nofollow noopener');
           a.dataset.bbMonetized = '1';
         } catch (_) {}
         continue;
@@ -302,7 +311,7 @@
         if (partner && isStoreMonetized(partner.id)) {
           a.dataset.bbOriginalHref = href;
           a.setAttribute('href', buildOutUrl(href, 'autopilot', 'auto-' + pageSlug + '-' + partner.id));
-          a.setAttribute('rel', 'sponsored noopener');
+          a.setAttribute('rel', 'sponsored nofollow noopener');
           a.setAttribute('target', '_blank');
           a.dataset.bbMonetized = '1';
         }
@@ -331,7 +340,7 @@
     var linksHtml = monetizedStores.map(function (s) {
       var outHref = buildOutUrl(s.url, 'partner_bar', 'store-' + s.id);
       return (
-        '<a href="' + outHref + '" target="_blank" rel="sponsored noopener" class="bb-partner-chip" data-bb-monetized="1" title="Shop live offers on ' + s.label + '">' +
+        '<a href="' + outHref + '" target="_blank" rel="sponsored nofollow noopener" class="bb-partner-chip" data-bb-monetized="1" title="Shop live offers on ' + s.label + '">' +
         '<span>' + s.icon + ' ' + s.label + '</span>' +
         '</a>'
       );
@@ -379,7 +388,7 @@
         var target = buildSearchTarget(st.id, query);
         var href = buildOutUrl(target, 'compare_card', 'cmp-' + st.id + '-' + asin);
         html +=
-          '<a href="' + href + '" target="_blank" rel="sponsored noopener" class="bb-compare-chip" data-bb-monetized="1" title="Check ' + st.label + ' price for ' + query.replace(/"/g, '') + '">' +
+          '<a href="' + href + '" target="_blank" rel="sponsored nofollow noopener" class="bb-compare-chip" data-bb-monetized="1" title="Check ' + st.label + ' price for ' + query.replace(/"/g, '') + '">' +
           st.label + ' ↗</a>';
       }
       row.innerHTML = html;
@@ -401,7 +410,7 @@
             var chips = detailStores.map(function (st) {
               var target = buildSearchTarget(st.id, detailQuery);
               var href = buildOutUrl(target, 'compare_detail', 'cmp-' + st.id + '-' + pageSlug);
-              return '<a href="' + href + '" target="_blank" rel="sponsored noopener" class="bb-compare-chip" data-bb-monetized="1">Check on ' + st.label + ' ↗</a>';
+              return '<a href="' + href + '" target="_blank" rel="sponsored nofollow noopener" class="bb-compare-chip" data-bb-monetized="1">Check on ' + st.label + ' ↗</a>';
             }).join('');
             box.innerHTML =
               '<span class="bb-compare-label">Compare Price Across Stores:</span>' +
@@ -465,7 +474,7 @@
           link.className = 'bb-cueword-link';
           link.textContent = matchedText;
           link.target = '_blank';
-          link.rel = 'sponsored noopener';
+          link.rel = 'sponsored nofollow noopener';
           link.dataset.bbMonetized = '1';
           link.title = 'Shop verified ' + cw.term + ' deals';
           link.href =

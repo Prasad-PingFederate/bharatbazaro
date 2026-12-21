@@ -120,6 +120,7 @@ def test_monetize_amazon_canonical(monkeypatch):
 
 def test_monetize_non_amazon_cuelinks(monkeypatch):
     monkeypatch.setenv("CUELINKS_PUB_ID", "12345")
+    monkeypatch.setenv("CUELINKS_APPROVED_DOMAINS", "flipkart.com,myntra.com")
     fk_url = "https://www.flipkart.com/item/p/itm123?affid=competitor"
 
     res = monetize_url(fk_url, source="telegram", verdict="good_buy", allow_unshorten=False)
@@ -132,16 +133,23 @@ def test_monetize_non_amazon_cuelinks(monkeypatch):
 
 def test_monetize_non_amazon_unconfigured(monkeypatch):
     monkeypatch.delenv("CUELINKS_PUB_ID", raising=False)
+    monkeypatch.delenv("CUELINKS_APPROVED_DOMAINS", raising=False)
     monkeypatch.delenv("AFFILIATE_REDIRECT_TEMPLATE", raising=False)
     monkeypatch.delenv("FLIPKART_AFFID", raising=False)
 
+    # Unapproved Rs.0 store (myntra.com) MUST NOT be wrapped via keyless Cuelinks.
     myntra_url = "https://www.myntra.com/tshirt/123"
     res = monetize_url(myntra_url, allow_unshorten=False)
     assert res.store == "myntra"
-    # Unset CUELINKS_PUB_ID now falls back to the owner's default Cuelinks cid (343988).
-    assert res.is_monetized is True
-    assert res.error_reason is None
-    assert res.monetized_url.startswith("https://linksredirect.com/?cid=343988&")
+    assert res.is_monetized is False
+
+    # Approved store (plumgoodness.com) works cleanly via keyless default cid=343988.
+    plum_url = "https://plumgoodness.com/collections/serums"
+    res_plum = monetize_url(plum_url, allow_unshorten=False)
+    assert res_plum.store == "plumgoodness"
+    assert res_plum.is_monetized is True
+    assert res_plum.error_reason is None
+    assert res_plum.monetized_url.startswith("https://linksredirect.com/?cid=343988&")
 
 
 def test_can_publish_monetization_gate():

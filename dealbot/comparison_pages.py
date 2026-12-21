@@ -322,6 +322,14 @@ def _get_analytics_tags() -> str:
         return ""
 
 
+def _get_cuelinks_tags() -> str:
+    try:
+        from dealbot.ssg_engine import cuelinks_tags
+        return cuelinks_tags()
+    except Exception:
+        return ""
+
+
 def _clean_title(raw: str) -> str:
     t = html_lib.unescape(str(raw or "")).strip()
     t = re.sub(r"^\[[^\]]+\]\s*", "", t)
@@ -512,7 +520,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
             </div>
             <div class="cmp-pick-actions">
               <a href="{aff}" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-primary">🛒 Open Deal in Amazon App ↗</a>
-              <a href="/deal/{asin}.html" class="cmp-cta-secondary">📈 90-Day Price Breakdown</a>
+              <a href="/deal/{asin}.html" class="cmp-cta-secondary">📈 Tracked Price Breakdown</a>
             </div>
           </div>
         </article>""")
@@ -606,7 +614,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
     }
 
     return f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en-IN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -694,10 +702,11 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
       </a>
       <div class="header-actions">
         <a href="/deals.html" class="btn" style="background:rgba(30,41,59,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.28);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🔥 Live Deals</a>
-        <a href="/sales/christmas-secret-santa-gifts-india-2026.html" class="btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🎄 Christmas Gifts</a>
+        <a href="/under-499.html" class="btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🏷️ Top Offers</a>
       </div>
     </div>
   </header>
+  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
 
   <main class="cmp-wrap">
     <nav class="cmp-crumb" aria-label="Breadcrumb">
@@ -770,7 +779,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a href="https://www.amazon.in/gp/goldbox?tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-goldbox-cmp" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-primary">⚡ Amazon Today's Lightning Deals ↗</a>
         <a href="https://www.amazon.in/b?node=15325111031&amp;tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-coupons-cmp" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-secondary">🎟️ Clip Free Amazon Coupons ↗</a>
-        <a href="https://www.amazon.in/s?k=christmas+gifts+india&amp;tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-xmas-cmp" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-secondary">🎄 Christmas Gifts on Amazon ↗</a>
+        <a href="https://www.amazon.in/s?k=best+sellers+india&amp;tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-top-cmp" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-secondary">🔥 Top Bestsellers on Amazon ↗</a>
       </div>
     </section>
 
@@ -790,17 +799,19 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
         <a href="/affiliate-disclosure.html" class="footer-link">Affiliate Disclosure</a>
         <a href="/contact.html" class="footer-link">Contact</a>
         <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
+        <a href="/terms-of-service.html" class="footer-link">Terms of Service</a>
         <a href="{TELEGRAM_URL}" target="_blank" rel="noopener noreferrer" class="footer-link">📲 Telegram Alerts</a>
         <a href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="footer-link">💬 WhatsApp Deals</a>
       </div>
       <div class="footer-disclosure">
-        <p><i>#ad Affiliate Disclosure: As an Amazon Associate, BharatBazaro earns from qualifying purchases at zero extra cost to you. Prices and stock on Amazon.in change frequently—always verify final checkout price in the Amazon Shopping App.</i></p>
+        <p><i>#ad Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at zero extra cost to you. Prices and stock on Amazon.in change frequently—always verify final checkout price in the Amazon Shopping App.</i></p>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 BharatBazaro India · Independent Amazon Price Verification &amp; Buyer Comparison Guides</p>
       </div>
     </div>
   </footer>
+  {_get_cuelinks_tags()}
   <script src="/affiliate_autopilot.js" defer></script>
 </body>
 </html>

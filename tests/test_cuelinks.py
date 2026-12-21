@@ -122,6 +122,7 @@ def test_fetch_cuelinks_deals_no_key_returns_empty(monkeypatch):
 
 def test_monetizer_recognizes_extended_indian_stores(monkeypatch):
     monkeypatch.setenv("CUELINKS_PUB_ID", "77777")
+    monkeypatch.delenv("CUELINKS_APPROVED_DOMAINS", raising=False)
     assert detect_store("https://www.reliancedigital.in/tv") == "reliancedigital"
     assert detect_store("https://www.meesho.com/kurta") == "meesho"
     assert detect_store("https://www.lenskart.com/frames") == "lenskart"
@@ -134,6 +135,18 @@ def test_monetizer_recognizes_extended_indian_stores(monkeypatch):
     assert detect_cuelinks_merchant("https://www.oppo.com/in/smartphones/") == "Oppo India"
     assert detect_cuelinks_merchant("https://ajiogram.ajio.com/") == "Ajio Gram"
 
+    # Unapproved store (croma.com) stays unmonetized unless explicitly enabled via CUELINKS_APPROVED_DOMAINS.
+    res_unapproved = monetize_url("https://www.croma.com/ac", source="web", verdict="deal", allow_unshorten=False)
+    assert res_unapproved.store == "croma"
+    assert res_unapproved.is_monetized is False
+
+    # Approved store (plumgoodness.com) and env-approved store (croma.com) monetize with cid=77777.
+    res_approved = monetize_url("https://plumgoodness.com/collections/serums", source="web", verdict="deal", allow_unshorten=False)
+    assert res_approved.store == "plumgoodness"
+    assert res_approved.is_monetized is True
+    assert "linksredirect.com/?cid=77777" in res_approved.monetized_url
+
+    monkeypatch.setenv("CUELINKS_APPROVED_DOMAINS", "croma.com")
     res = monetize_url("https://www.croma.com/ac", source="web", verdict="deal", allow_unshorten=False)
     assert res.store == "croma"
     assert res.is_monetized is True

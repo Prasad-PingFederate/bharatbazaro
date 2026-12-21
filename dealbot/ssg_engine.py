@@ -125,6 +125,48 @@ from dealbot.price_freshness import (
 
 logger = logging.getLogger(__name__)
 
+def _primary_tag(asin: Optional[str] = None) -> str:
+    """Resolve Amazon affiliate tag via env/affiliate_tags module without hardcoded fallbacks scattered inline."""
+    try:
+        from dealbot.affiliate_tags import get_affiliate_tag_for_asin, get_primary_affiliate_tag
+        return get_affiliate_tag_for_asin(asin) if asin else get_primary_affiliate_tag()
+    except Exception:
+        return (
+            os.getenv("AMAZON_TAG")
+            or os.getenv("AMAZON_AFFILIATE_TAG")
+            or os.getenv("AMAZON_PARTNER_TAG")
+            or "dammaiprasad-21"
+        ).strip()
+
+
+def _replace_ascsubtag(url: str, subtag: str) -> str:
+    """Replace or append ascsubtag cleanly using urllib.parse (never leaves '&&' or '?&')."""
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    s = str(url or "").strip()
+    if not s:
+        return s
+    try:
+        parts = urlsplit(s)
+        pairs = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k.lower() != "ascsubtag"]
+        pairs.append(("ascsubtag", subtag))
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(pairs), parts.fragment))
+    except Exception:
+        sep = "&" if "?" in s else "?"
+        return f"{s}{sep}ascsubtag={subtag}"
+
+
+def render_ssr_disclosure_banner() -> str:
+    """Concise above-the-fold affiliate disclosure visible without JS (Amazon Associates + ASCI)."""
+    return (
+        '<div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);'
+        'border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;'
+        'text-align:center;font-size:0.78rem;color:#cbd5e1;">'
+        '#ad As an Amazon Associate I earn from qualifying purchases. '
+        'We also participate in affiliate partner programs (including Cuelinks) '
+        'and may earn a commission at no extra cost to you.</div>'
+    )
+
+
 PAGE_CONFIGS = [
     {
         "filename": "index.html",
@@ -225,6 +267,19 @@ PAGE_CONFIGS = [
         "breadcrumb_name": "₹99 Store",
     },
     {
+        "filename": "under-199.html",
+        "title": "Best Amazon India Deals Under ₹199 Today | BharatBazaro",
+        "canonical": "https://bharatbazaro.com/under-199.html",
+        "meta_description": "Today's top Amazon India deals under ₹199. Hand-picked groceries, cables, grooming tools, and daily essentials with verified price drops.",
+        "hero_title": 'Top Curated Deals <span class="gradient-text">Under ₹199</span>',
+        "hero_subtitle": "Curated daily essentials, cables, grooming tools, and kitchen helpers strictly under ₹199.",
+        "category_slug": None,
+        "initial_filter": None,
+        "initial_max_price": 199,
+        "breadcrumb_name": "Deals Under ₹199",
+        "subtag": "bb-seo-under199",
+    },
+    {
         "filename": "under-299.html",
         "title": "Daily Essentials & Value Deals Under ₹299 | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-299.html",
@@ -290,7 +345,7 @@ PAGE_CONFIGS = [
     {
         "filename": "collections/under-199.html",
         "title": "Best Amazon India Deals Under ₹199 Today | BharatBazaro",
-        "canonical": "https://bharatbazaro.com/collections/under-199.html",
+        "canonical": "https://bharatbazaro.com/under-199.html",
         "meta_description": "Today's top Amazon India deals under ₹199. Hand-picked groceries, cables, grooming tools, and daily essentials with verified price drops.",
         "hero_title": 'Top Curated Deals <span class="gradient-text">Under ₹199</span>',
         "hero_subtitle": "Curated daily essentials, cables, grooming tools, and kitchen helpers under ₹199.",
@@ -316,7 +371,7 @@ PAGE_CONFIGS = [
     {
         "filename": "collections/loot-of-the-day.html",
         "title": "Loot of the Day — 70%–90% Off Flash Deals | BharatBazaro",
-        "canonical": "https://bharatbazaro.com/collections/loot-of-the-day.html",
+        "canonical": "https://bharatbazaro.com/deals.html",
         "meta_description": "Today's top viral loot deals and screaming price drops on Amazon India. 70% to 90% off deals updated live every 30 minutes.",
         "hero_title": 'Loot of the Day <span class="gradient-text">(70%–90% Off)</span>',
         "hero_subtitle": "Viral price drops, all-time lows, and screaming discounts verified live by AI Deal Radar.",
@@ -582,17 +637,11 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
     elif card_subtag == "bb-grid" and d.get("affiliate_url_grid"):
         raw_aff = d.get("affiliate_url_grid")
     elif d.get("base_affiliate_url"):
-        base_u = d.get("base_affiliate_url")
-        clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_u)).rstrip("?&")
-        sep = "&" if "?" in clean else "?"
-        raw_aff = f"{clean}{sep}ascsubtag={card_subtag}"
+        raw_aff = _replace_ascsubtag(d.get("base_affiliate_url"), card_subtag)
     elif d.get("affiliate_url"):
-        base_u = d.get("affiliate_url")
-        clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_u)).rstrip("?&")
-        sep = "&" if "?" in clean else "?"
-        raw_aff = f"{clean}{sep}ascsubtag={card_subtag}"
+        raw_aff = _replace_ascsubtag(d.get("affiliate_url"), card_subtag)
     else:
-        raw_aff = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag={card_subtag}"
+        raw_aff = f"https://www.amazon.in/dp/{asin}?tag={_primary_tag(asin)}&linkCode=ll1&ascsubtag={card_subtag}"
     cuelinks_attr = ' data-bb-cuelinks="1"' if is_non_amazon_deal else ""
     link_rel = "sponsored nofollow noopener"
     aff_btn_url = html_lib.escape(raw_aff)
@@ -979,13 +1028,12 @@ def filter_deals_for_page(page_cfg: dict, all_deals: List[Dict[str, Any]]) -> Li
         return coupons[:30]
 
     if max_price is not None:
-        matched = [d for d in all_deals if not is_low_roi_or_zero_commission(d) and (d.get("effective_price") or d.get("list_price") or 0) <= max_price]
-        if len(matched) < 6:
-            # Backfill with nearest lowest price deals
-            sorted_all = sorted([d for d in all_deals if not is_low_roi_or_zero_commission(d)], key=lambda x: (x.get("effective_price") or x.get("list_price") or 999999))
-            matched = sorted_all[:max(6, len(matched))]
-        else:
-            matched.sort(key=lambda x: (x.get("effective_price") or x.get("list_price") or 999999))
+        matched = [
+            d for d in all_deals
+            if not is_low_roi_or_zero_commission(d)
+            and 0 < (d.get("effective_price") or d.get("list_price") or 0) <= max_price
+        ]
+        matched.sort(key=lambda x: (x.get("effective_price") or x.get("list_price") or 999999))
         return matched[:30]
 
     if not slug or slug == "all":
@@ -1023,9 +1071,10 @@ def filter_deals_for_page(page_cfg: dict, all_deals: List[Dict[str, Any]]) -> Li
 
 
 def analytics_tags() -> str:
-    """Emit Search Console + GA4 only when real IDs are configured. Never ship placeholder IDs."""
+    """Emit Search Console + GA4 + Clarity only when real IDs are configured. Never ship placeholder IDs."""
     verify = os.getenv("GOOGLE_SITE_VERIFICATION", "").strip()
     ga = os.getenv("GA_MEASUREMENT_ID", "").strip()
+    clarity = os.getenv("CLARITY_PROJECT_ID", "").strip()
     parts = ['<!-- BB-ANALYTICS-START -->']
     if verify and re.fullmatch(r"[A-Za-z0-9_-]{8,128}", verify) and "search-console-verify" not in verify:
         parts.append(f'<meta name="google-site-verification" content="{html_lib.escape(verify)}" />')
@@ -1044,6 +1093,16 @@ def analytics_tags() -> str:
             "  }\n"
             "});\n"
             "</script>"
+        )
+    if re.fullmatch(r"[a-z0-9]{6,20}", clarity):
+        parts.append(
+            '<script type="text/javascript">'
+            '(function(c,l,a,r,i,t,y){'
+            'c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+            't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
+            'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);'
+            f'}})(window, document, "clarity", "script", "{clarity}");'
+            '</script>'
         )
     parts.append("<!-- BB-ANALYTICS-END -->")
     return "\n".join(parts)
@@ -1193,7 +1252,7 @@ def build_head_html(page_cfg: dict, page_deals: list) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
 <script src="/bb-fix.js"></script>{PRICE_GUARD_SNIPPET}</head>'''
 
 
@@ -1222,7 +1281,9 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
         raw_disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
         has_verified_disc = not _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, d.get("mrp_verified"))
         savings = max(0, raw_mrp - eff_price) if has_verified_disc else 0
-        hist_avg = int(round(float(d.get("historical_avg") or (raw_mrp if has_verified_disc else eff_price))))
+        tracked_days = int(d.get("tracked_days") or 0)
+        raw_hist_avg = float(d.get("historical_avg") or 0)
+        hist_avg = int(round(raw_hist_avg)) if (tracked_days >= 2 and raw_hist_avg > 0) else 0
         hist_min = int(round(float(d.get("historical_min") or eff_price)))
 
         if has_verified_disc and raw_disc > 0:
@@ -1230,29 +1291,26 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
         else:
             disc_cell = "Verified Live Price"
 
-        if eff_price <= hist_min * 1.02 and (has_verified_disc and raw_disc >= 30):
-            verdict_html = '<span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span>'
+        if tracked_days >= 14 and eff_price <= hist_min * 1.02 and (has_verified_disc and raw_disc >= 30):
+            verdict_html = '<span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span>'
         elif hist_avg > eff_price * 1.08:
             below_pct = int(round(((hist_avg - eff_price) / hist_avg) * 100))
             verdict_html = f'<span style="color:#38bdf8; font-weight:700;">✅ {below_pct}% below avg</span>'
         else:
             verdict_html = '<span style="color:#10b981; font-weight:700;">✓ Verified Drop</span>'
 
-        try:
-            from dealbot.affiliate_tags import get_affiliate_tag_for_asin
-            _t5_tag = get_affiliate_tag_for_asin(asin)
-        except Exception:
-            _t5_tag = "dammaiprasad-21"
+        _t5_tag = _primary_tag(asin)
         from dealbot.amazon_link_guard import resolve_deal_affiliate_url
         # Broken/unverified ASINs fall back to a tagged search instead of a dead /dp/ page
         aff_url = html_lib.escape(resolve_deal_affiliate_url(d, subtag="bb-top5", tag=_t5_tag), quote=True)
         deal_url = f"/deal/{asin}.html"
+        avg_note = f"{tracked_days}D Avg: ₹{hist_avg:,}" if hist_avg > 0 else "Tracked Price"
 
         rows.append(f"""          <tr style="border-bottom: 1px solid var(--border-card);">
             <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#{rank}</td>
             <td style="padding: 10px;">
               <a href="{deal_url}" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">{title}</a>
-              <span style="font-size:0.75rem; color:var(--text-muted);">{brand} · 90D Avg: ₹{hist_avg:,}</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">{brand} · {avg_note}</span>
             </td>
             <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹{eff_price:,}</td>
             <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">{disc_cell}</td>
@@ -1271,7 +1329,7 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
           <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
         </h2>
         <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
-          Prices as of {now_ist} (oldest in this table) · {PRICE_NOTE} Includes 90-day average check &amp; Amazon Pay ICICI 5% cashback net price.
+          Prices as of {now_ist} (oldest in this table) · {PRICE_NOTE} Includes tracked price history check &amp; Amazon Pay ICICI 5% cashback net price.
         </p>
       </div>
       <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
@@ -1279,7 +1337,7 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
           <thead>
             <tr style="border-bottom: 2px solid var(--border-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase;">
               <th style="padding: 10px; text-align: center;">Rank</th>
-              <th style="padding: 10px;">Product &amp; 90-Day Avg</th>
+              <th style="padding: 10px;">Product &amp; Tracked Avg</th>
               <th style="padding: 10px;">Today's Price</th>
               <th style="padding: 10px;">Verified Savings</th>
               <th style="padding: 10px;">ICICI 5% Net</th>
@@ -1550,7 +1608,7 @@ def render_seo_crawl_hub_section(
     <section id="seoCrawlHub" class="seo-crawl-hub" style="margin: 36px 0 12px; padding: 24px; border-radius: 16px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.18);">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <h2 style="font-size:1.15rem;font-weight:800;color:#f8fafc;margin:0;">🧭 Browse Festival Sales, Brand Hubs &amp; Price History Directory</h2>
-        <span style="font-size:0.8rem;color:#94a3b8;">Direct links to verified 90-day Amazon India price charts</span>
+        <span style="font-size:0.8rem;color:#94a3b8;">Direct links to tracked Amazon India price charts</span>
       </div>
 {festival_block}
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
@@ -1561,7 +1619,7 @@ def render_seo_crawl_hub_section(
         <a href="/electronics.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">⚡ Electronics &amp; Audio</a>
         <a href="/grocery.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🧴 Grocery &amp; Essentials</a>
         <a href="/under-99.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">⚡ Under ₹99</a>
-        <a href="/collections/under-199.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎯 Under ₹199</a>
+        <a href="/under-199.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎯 Under ₹199</a>
         <a href="/under-299.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🏷️ Under ₹299</a>
         <a href="/under-499.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🔥 Under ₹499</a>
         <a href="/under-999.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎧 Under ₹999</a>
@@ -1571,7 +1629,7 @@ def render_seo_crawl_hub_section(
 {brand_chips}
       </div>
       <details open style="margin-top:10px;">
-        <summary style="cursor:pointer;font-size:0.9rem;font-weight:700;color:#fbbf24;margin-bottom:10px;">📈 Top {len(deal_links)} Tracked Amazon India Deals &amp; 90-Day Price History Pages</summary>
+        <summary style="cursor:pointer;font-size:0.9rem;font-weight:700;color:#fbbf24;margin-bottom:10px;">📈 Top {len(deal_links)} Tracked Amazon India Deals &amp; Price History Pages</summary>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px;">
 {chr(10).join(deal_links)}
         </div>
@@ -1608,9 +1666,15 @@ def generate_page_html(
     """Generate complete standalone static HTML for a given page configuration."""
     html_out = base_html
 
-    # 1. Cleanly replace the entire <head>...</head> section
+    # 1. Cleanly replace the entire <head>...</head> section & normalize lang/assets
+    html_out = re.sub(r'<html\s+lang=["\']en["\']', '<html lang="en-IN"', html_out, count=1)
     new_head = build_head_html(page_cfg, page_deals)
     html_out = re.sub(r'<head>.*?</head>', new_head, html_out, count=1, flags=re.DOTALL)
+    html_out = html_out.replace('href="style.css"', 'href="/style.css"').replace('src="app.js"', 'src="/app.js"')
+
+    # 1a. Inject concise above-the-fold SSR disclosure idempotently after </header>
+    if 'class="bb-ssr-disclosure"' not in html_out and '</header>' in html_out:
+        html_out = html_out.replace('</header>', f'</header>\n  {render_ssr_disclosure_banner()}', 1)
 
     # 1b. Keep featured daily deals chip pointing to today's valid daily deals page
     today_ist = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
@@ -1788,25 +1852,31 @@ def generate_page_html(
         store_links_block = '''
         <div class="footer-links footer-stores" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px;">
           <a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>
-          <a href="/collections/under-199.html" class="footer-link">🎯 Under ₹199</a>
+          <a href="/under-199.html" class="footer-link">🎯 Under ₹199</a>
           <a href="/under-299.html" class="footer-link">🏷️ Under ₹299 Deals</a>
           <a href="/under-499.html" class="footer-link">🔥 Under ₹499 Loots</a>
           <a href="/under-999.html" class="footer-link">🎧 Under ₹999 Deals</a>
-          <a href="/collections/loot-of-the-day.html" class="footer-link">🚨 Loot of the Day</a>
+          <a href="/deals.html" class="footer-link">🚨 Loot of the Day</a>
           <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>
+          <a href="/about.html" class="footer-link">About</a>
+          <a href="/affiliate-disclosure.html" class="footer-link">Disclosure</a>
+          <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
+          <a href="/terms-of-service.html" class="footer-link">Terms of Service</a>
+          <a href="/contact.html" class="footer-link">Contact</a>
           <a href="/feed.xml" class="footer-link" target="_blank" rel="alternate" type="application/rss+xml">📡 RSS 2.0 Feed</a>
         </div>'''
         html_out = re.sub(r'(<div class="footer-links">.*?</div>)', r'\g<1>' + store_links_block, html_out, count=1, flags=re.DOTALL)
 
-    if '/collections/under-199.html' not in html_out:
+    html_out = html_out.replace('href="/collections/under-199.html"', 'href="/under-199.html"')
+    if '/under-199.html' not in html_out:
         html_out = html_out.replace(
             '<a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>',
-            '<a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>\n          <a href="/collections/under-199.html" class="footer-link">🎯 Under ₹199</a>'
+            '<a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>\n          <a href="/under-199.html" class="footer-link">🎯 Under ₹199</a>'
         )
-    if '/collections/loot-of-the-day.html' not in html_out:
+    if '/deals.html' not in html_out and '/collections/loot-of-the-day.html' not in html_out:
         html_out = html_out.replace(
             '<a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>',
-            '<a href="/collections/loot-of-the-day.html" class="footer-link">🚨 Loot of the Day</a>\n          <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>'
+            '<a href="/deals.html" class="footer-link">🚨 Loot of the Day</a>\n          <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>'
         )
     html_out = html_out.replace('href="/privacy-policy"', 'href="/privacy-policy.html"')
     html_out = html_out.replace('href="/terms-of-service"', 'href="/terms-of-service.html"')
@@ -1843,8 +1913,8 @@ def generate_page_html(
         script_injections.append(f'<script>window.INITIAL_MAX_PRICE = {init_max_price};</script>')
 
     if script_injections:
-        injection_code = "  " + "\n  ".join(script_injections) + "\n  <script src=\"app.js\">"
-        html_out = re.sub(r'\s*<script\s+src=["\']app\.js["\']>', f'\n{injection_code}', html_out, count=1)
+        injection_code = "  " + "\n  ".join(script_injections) + '\n  <script src="/app.js">'
+        html_out = re.sub(r'\s*<script\s+src=["\']/?app\.js["\']>', f'\n{injection_code}', html_out, count=1)
 
     # 10b. Inject verified Cuelinks partner stores strip idempotently (Ajio, Tata Cliq, Plum Goodness, Flipkart, etc.)
     html_out = re.sub(r'\s*<section\s+class=["\']bb-partner-stores["\'][^>]*>.*?</section>', '', html_out, flags=re.DOTALL)
@@ -1944,20 +2014,17 @@ def render_product_page_html(
     elif is_broken_deal_record(deal) or not is_valid_asin(deal.get("asin")):
         raw_aff = build_amazon_search_url(raw_title, subtag="bb-seo")
     elif deal.get("base_affiliate_url"):
-        base_u = deal.get("base_affiliate_url")
-        clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_u)).rstrip("?&")
-        sep = "&" if "?" in clean else "?"
-        raw_aff = f"{clean}{sep}ascsubtag=bb-seo"
+        raw_aff = _replace_ascsubtag(deal.get("base_affiliate_url"), "bb-seo")
     elif deal.get("affiliate_url_seo"):
         raw_aff = deal.get("affiliate_url_seo")
     else:
-        raw_aff = deal.get("affiliate_url") or f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-seo"
+        raw_aff = deal.get("affiliate_url") or f"https://www.amazon.in/dp/{asin}?tag={_primary_tag(asin)}&linkCode=ll1&ascsubtag=bb-seo"
         if "ascsubtag=" in raw_aff:
-            raw_aff = re.sub(r"ascsubtag=[^&]+", "ascsubtag=bb-seo", raw_aff)
+            raw_aff = _replace_ascsubtag(raw_aff, "bb-seo")
         elif "tag=" in raw_aff:
             raw_aff += ("&" if "?" in raw_aff else "?") + "ascsubtag=bb-seo"
         else:
-            raw_aff = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-seo"
+            raw_aff = f"https://www.amazon.in/dp/{asin}?tag={_primary_tag(asin)}&linkCode=ll1&ascsubtag=bb-seo"
     affiliate_url = html_lib.escape(raw_aff)
 
     bot_username = os.getenv("TELEGRAM_BOT_USERNAME", "DealDash_ai_Bot").lstrip("@")
@@ -1995,12 +2062,18 @@ def render_product_page_html(
     short_title = _compact_seo(raw_title, max_title_prefix)
     page_title = f"{short_title}{title_suffix}"
 
+    tracked_days = int(deal.get("tracked_days") or 0)
     hist_min = int(round(float(deal.get("historical_min") or eff_price)))
-    hist_avg = int(round(float(deal.get("historical_avg") or (mrp if mrp > eff_price else eff_price))))
+    raw_hist_avg = float(deal.get("historical_avg") or 0)
+    hist_avg = int(round(raw_hist_avg)) if (tracked_days >= 2 and raw_hist_avg > 0) else 0
     hist_max = int(round(float(deal.get("historical_max") or (mrp if mrp > eff_price else eff_price))))
     coupon_disc = int(deal.get("coupon_discount") or 0)
+    window_label = f"{tracked_days}-day" if tracked_days >= 2 else "tracked"
 
-    desc_tail = f" on Amazon India: 90-day price history (lowest tracked ₹{hist_min:,}), coupons & bank offers. Check today's price on Amazon."
+    if hist_avg > 0:
+        desc_tail = f" on Amazon India: {window_label} price history (lowest tracked ₹{hist_min:,}), coupons & bank offers. Check today's price."
+    else:
+        desc_tail = f" on Amazon India: tracked price history (lowest recorded ₹{hist_min:,}), coupons & bank offers. Check today's price."
     max_desc_prefix = max(24, 158 - len(desc_tail))
     short_desc_name = _compact_seo(raw_title, max_desc_prefix)
     meta_desc = f"{short_desc_name}{desc_tail}"
@@ -2060,30 +2133,35 @@ def render_product_page_html(
 
     category_hub_url = _category_to_hub_url(raw_category)
     category_hub_path = "/" + category_hub_url.split("https://bharatbazaro.com/", 1)[-1]
-    editorial_rating = round(max(3.2, min(5.0, 3.0 + (float(real_deal_score) / 100.0) * 2.0)), 1)
-    price_valid_until = (datetime.now(timezone.utc) + timedelta(days=30)).strftime("%Y-%m-%d")
-    verified_ist_date = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%d %b %Y")
-    below_avg_inr = max(0, hist_avg - eff_price)
-    below_avg_pct = int(round((below_avg_inr / hist_avg) * 100)) if hist_avg > eff_price else 0
-    if eff_price <= hist_min * 1.02 and (disc_pct >= 25 or below_avg_pct >= 10):
-        verdict_headline = "Buy Now — Matches 90-Day Lowest Price"
+    price_valid_until = (datetime.now(timezone.utc) + timedelta(hours=24)).strftime("%Y-%m-%d")
+    below_avg_inr = max(0, hist_avg - eff_price) if hist_avg > 0 else 0
+    below_avg_pct = int(round((below_avg_inr / hist_avg) * 100)) if (hist_avg > eff_price and hist_avg > 0) else 0
+    if tracked_days >= 14 and eff_price <= hist_min * 1.02 and (disc_pct >= 25 or below_avg_pct >= 10):
+        verdict_headline = f"Buy Now — Matches {tracked_days}-Day Lowest Tracked Price"
     elif below_avg_pct >= 10:
-        verdict_headline = f"Good Buy — {below_avg_pct}% Below Tracked 90-Day Average"
+        verdict_headline = f"Good Buy — {below_avg_pct}% Below {window_label.title()} Tracked Average"
     else:
         verdict_headline = "Verified Live Price — Compare Chart Before Checkout"
 
-    editorial_summary = (
-        f"90-day tracked average is ₹{hist_avg:,} (lowest recorded ₹{hist_min:,}). "
-        "Amazon Pay ICICI Prime card gives 5% unlimited cashback. Check today's price on Amazon before buying."
-    )
+    if hist_avg > 0:
+        editorial_summary = (
+            f"{window_label.title()} tracked average is ₹{hist_avg:,} (lowest recorded ₹{hist_min:,}). "
+            "Amazon Pay ICICI Prime card gives 5% unlimited cashback. Check today's price on Amazon before buying."
+        )
+        faq_avg_sentence = f"Compare today's price on Amazon with the {window_label} tracked average of ₹{hist_avg:,} and the lowest recorded price of ₹{hist_min:,}. "
+        faq_track_sentence = f"BharatBazaro tracks Amazon India ASIN {asin} across {tracked_days} recorded day(s) against its average (₹{hist_avg:,}) and lowest recorded price (₹{hist_min:,}) to flag fake MRP markups."
+    else:
+        editorial_summary = (
+            f"Lowest recorded price so far is ₹{hist_min:,} (tracking builds day by day). "
+            "Amazon Pay ICICI Prime card gives 5% unlimited cashback. Check today's price on Amazon before buying."
+        )
+        faq_avg_sentence = f"Tracking for this ASIN is underway (lowest recorded price so far ₹{hist_min:,}). "
+        faq_track_sentence = f"BharatBazaro monitors Amazon India ASIN {asin} over time (lowest recorded ₹{hist_min:,}) to verify genuine drops and flag synthetic MRP hikes."
 
     faq_items = [
         (
             f"Is {short_title} a good deal on Amazon India?",
-            (
-                f"Compare today's price on Amazon with the 90-day tracked average of ₹{hist_avg:,} and the lowest recorded price of ₹{hist_min:,}. "
-                + PRICE_NOTE
-            ),
+            faq_avg_sentence + PRICE_NOTE,
         ),
         (
             f"How do I get extra bank discount or coupon on {short_title}?",
@@ -2095,7 +2173,7 @@ def render_product_page_html(
         ),
         (
             f"How does BharatBazaro verify the price history for ASIN {asin}?",
-            f"BharatBazaro tracks Amazon India ASIN {asin} continuously against its 90-day historical average (₹{hist_avg:,}) and lowest recorded price (₹{hist_min:,}) to flag fake MRP markups and confirm genuine drops.",
+            faq_track_sentence,
         ),
     ]
 
@@ -2110,21 +2188,16 @@ def render_product_page_html(
             "@type": "Brand",
             "name": raw_brand
         },
-        "review": {
-            "@type": "Review",
-            "author": {
-                "@type": "Organization",
-                "name": "BharatBazaro Deal Radar"
-            },
-            "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": f"{editorial_rating:.1f}",
-                "bestRating": "5",
-                "worstRating": "1"
-            },
-            "reviewBody": editorial_summary
-        }
     }
+    if price_fresh and not is_expired and eff_price > 0:
+        product_ld["offers"] = {
+            "@type": "Offer",
+            "url": canonical,
+            "priceCurrency": "INR",
+            "price": str(eff_price),
+            "availability": "https://schema.org/InStock",
+            "priceValidUntil": price_valid_until,
+        }
     if has_verified_rating and rating and review_count:
         product_ld["aggregateRating"] = {
             "@type": "AggregateRating",
@@ -2245,8 +2318,9 @@ def render_product_page_html(
         # Site is static (GitHub Pages): /go/ redirect routes 404 there, so link straight to Amazon.
         from dealbot.amazon_link_guard import build_amazon_search_url, is_valid_asin
         if is_valid_asin(asin) and deal.get("link_status") != "fallback_search" and deal.get("asin_verified") is not False:
-            go_url = html_lib.escape(f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-deal-page")
-            go_sticky_url = html_lib.escape(f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-deal-sticky")
+            _dp_tag = _primary_tag(asin)
+            go_url = html_lib.escape(f"https://www.amazon.in/dp/{asin}?tag={_dp_tag}&linkCode=ll1&ascsubtag=bb-deal-page")
+            go_sticky_url = html_lib.escape(f"https://www.amazon.in/dp/{asin}?tag={_dp_tag}&linkCode=ll1&ascsubtag=bb-deal-sticky")
         else:
             go_url = html_lib.escape(build_amazon_search_url(deal.get("title"), subtag="bb-deal-page"))
             go_sticky_url = html_lib.escape(build_amazon_search_url(deal.get("title"), subtag="bb-deal-sticky"))
@@ -2294,8 +2368,11 @@ def render_product_page_html(
     img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
 
 
+    from urllib.parse import quote as _url_quote
+    wa_share_url = f"https://api.whatsapp.com/send?text={_url_quote(f'Amazon Deal: {raw_title}: {canonical}', safe='')}"
+    hist_avg_display = f"₹{hist_avg:,}" if hist_avg > 0 else "Tracking..."
     page_html = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en-IN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2333,7 +2410,7 @@ def render_product_page_html(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="/style.css">
 <script src="/bb-fix.js"></script>{PRICE_GUARD_SNIPPET}</head>
 <body{body_scope}>
   <!-- Header -->
@@ -2361,6 +2438,7 @@ def render_product_page_html(
       </div>
     </div>
   </header>
+  {render_ssr_disclosure_banner()}
 
   <!-- Breadcrumbs -->
   <nav class="container" style="padding: 16px 20px; font-size: 0.85rem; color: var(--text-secondary);" aria-label="Breadcrumb">
@@ -2379,7 +2457,7 @@ def render_product_page_html(
           <div style="position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; z-index: 2;">
             {badges_html}
           </div>
-          <img src="{image_url}" alt="{title}" data-asin="{asin}" style="max-width: 100%; max-height: 380px; object-fit: contain; border-radius: var(--radius-md);" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">
+          <img src="{image_url}" alt="{title}" data-asin="{asin}" width="380" height="380" style="max-width: 100%; max-height: 380px; width: auto; height: auto; object-fit: contain; border-radius: var(--radius-md);" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">
         </div>
         <div style="margin-top: 16px; font-size: 0.82rem; color: var(--text-muted);">
           Amazon ASIN: <code style="color: var(--color-cyan); font-family: var(--font-mono);">{asin}</code> · Brand: <b>{brand}</b>
@@ -2439,7 +2517,7 @@ def render_product_page_html(
             <a href="{track_telegram_url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px; border-color: #38bdf8; color: #38bdf8; font-weight: 700;">
               <span>🔔 Set Price Alert</span>
             </a>
-            <a href="https://api.whatsapp.com/send?text={html_lib.escape(f'🔥 Amazon Deal: {raw_title}: {canonical}')}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px;">
+            <a href="{wa_share_url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px;">
               <span>💬 Share WhatsApp</span>
             </a>
             <a href="/" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px;">
@@ -2450,15 +2528,15 @@ def render_product_page_html(
       </div>
     </div>
 
-    <!-- Keepa Price History Chart Section -->
+    <!-- Tracked Price History Chart Section -->
     <section style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-xl); padding: 32px; margin-bottom: 40px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
         <div>
           <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">
-            📈 90-Day Amazon Price History &amp; Keepa Verification
+            📈 Tracked Amazon Price History ({html_lib.escape(window_label.title())})
           </h2>
           <p style="font-size: 0.88rem; color: var(--text-secondary);">
-            Automated verification confirms whether this price drop is a genuine all-time low.
+            Self-hosted price log tracks real observed prices to spot genuine drops.
           </p>
         </div>
         <div style="display: flex; gap: 16px; font-family: var(--font-mono); font-size: 0.85rem;">
@@ -2468,7 +2546,7 @@ def render_product_page_html(
           </div>
           <div style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 8px 14px; border-radius: 8px;">
             <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">TRACKED AVG</span>
-            <span style="color: #38bdf8; font-weight: 700;">₹{hist_avg:,}</span>
+            <span style="color: #38bdf8; font-weight: 700;">{hist_avg_display}</span>
           </div>
           <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); padding: 8px 14px; border-radius: 8px;">
             <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">LOWEST RECORDED</span>
@@ -2570,18 +2648,24 @@ def render_product_page_html(
         </div>
         <div class="footer-links footer-stores" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px;">
           <a href="/under-99.html" class="footer-link">⚡ ₹99 Store</a>
-          <a href="/collections/under-199.html" class="footer-link">🎯 Under ₹199</a>
+          <a href="/under-199.html" class="footer-link">🎯 Under ₹199</a>
           <a href="/under-299.html" class="footer-link">🏷️ Under ₹299 Deals</a>
           <a href="/under-499.html" class="footer-link">🔥 Under ₹499 Loots</a>
           <a href="/under-999.html" class="footer-link">🎧 Under ₹999 Deals</a>
-          <a href="/collections/loot-of-the-day.html" class="footer-link">🚨 Loot of the Day</a>
+          <a href="/deals.html" class="footer-link">🚨 Loot of the Day</a>
           <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>
+          <a href="/about.html" class="footer-link">About</a>
+          <a href="/editorial-policy.html" class="footer-link">Editorial Policy</a>
+          <a href="/affiliate-disclosure.html" class="footer-link">Disclosure</a>
+          <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
+          <a href="/terms-of-service.html" class="footer-link">Terms of Service</a>
+          <a href="/contact.html" class="footer-link">Contact</a>
           <a href="/feed.xml" class="footer-link" target="_blank" rel="alternate" type="application/rss+xml">📡 RSS 2.0 Feed</a>
         </div>
       </div>
 
       <div class="footer-disclosure">
-        <p><i>#ad Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. BharatBazaro.com is a participant in the Amazon Associates Programme, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. Prices, coupons, and product availability are subject to change by Amazon at any moment.</i></p>
+        <p><i>#ad Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you. BharatBazaro.com is a participant in the Amazon Associates Programme, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.in. Prices, coupons, and product availability are subject to change by Amazon at any moment.</i></p>
       </div>
 
       <div class="footer-bottom">
@@ -2689,13 +2773,14 @@ def generate_rss_feed(deals: List[Dict[str, Any]], root_dir: Path) -> Path:
         eff_price = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
         mrp = int(round(float(d.get("mrp") or 0)))
         disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
-        try:
-            from dealbot.affiliate_tags import get_affiliate_tag_for_asin
-            _rss_tag = get_affiliate_tag_for_asin(asin)
-        except Exception:
-            _rss_tag = "dammaiprasad-21"
+        _rss_tag = _primary_tag(asin)
         aff_url = f"https://www.amazon.in/dp/{asin}?tag={_rss_tag}&linkCode=ll1&ascsubtag=bb-rss"
-        img_url = d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"
+        raw_img_rss = str(d.get("image_url") or "").strip()
+        media_tag = (
+            f'\n      <media:content url="{html_lib.escape(raw_img_rss)}" medium="image" type="image/jpeg" />'
+            if (raw_img_rss.startswith(("http://", "https://")) and "/images/P/" not in raw_img_rss)
+            else ""
+        )
         deal_url = f"https://bharatbazaro.com/deal/{asin}.html"
 
         post_epoch = d.get("posted_at_epoch") or d.get("updated_at_epoch")
@@ -2725,8 +2810,8 @@ def generate_rss_feed(deals: List[Dict[str, Any]], root_dir: Path) -> Path:
             )
             +
             f"{coupon_p}"
-            f"<p><a href='{aff_url}' target='_blank'>🛒 <strong>Grab Deal on Amazon.in</strong></a> | "
-            f"<a href='{deal_url}'>📈 <strong>View Keepa Chart &amp; Price History on BharatBazaro</strong></a></p>"
+            f"<p><a href='{aff_url}' target='_blank' rel='sponsored nofollow noopener'>🛒 <strong>Grab Deal on Amazon.in</strong></a> | "
+            f"<a href='{deal_url}'>📈 <strong>View Price History on BharatBazaro</strong></a></p>"
         )
 
         item_xml = f'''    <item>
@@ -2734,8 +2819,7 @@ def generate_rss_feed(deals: List[Dict[str, Any]], root_dir: Path) -> Path:
       <link>{deal_url}</link>
       <guid isPermaLink="true">{deal_url}</guid>
       <pubDate>{item_pub_date}</pubDate>
-      <description><![CDATA[{description_content}]]></description>
-      <media:content url="{img_url}" medium="image" type="image/jpeg" />
+      <description><![CDATA[{description_content}]]></description>{media_tag}
     </item>'''
         items_xml.append(item_xml)
 
@@ -2774,17 +2858,38 @@ def _sitemap_loc_exists(root_dir: Path, loc: str) -> bool:
     return (root_dir / rel).is_file()
 
 
+def _sitemap_file_lastmod(root_dir: Path, loc: str, fallback: str) -> str:
+    """Return genuine per-file UTC YYYY-MM-DD mtime for a sitemap URL."""
+    prefix = "https://bharatbazaro.com/"
+    if not loc.startswith(prefix):
+        return fallback
+    rel = loc[len(prefix):]
+    target = (root_dir / "index.html") if rel == "" else (root_dir / rel)
+    try:
+        return datetime.fromtimestamp(target.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%d")
+    except OSError:
+        return fallback
+
+
+def _html_is_noindex(path: Path) -> bool:
+    try:
+        head = path.read_text(encoding="utf-8", errors="replace")[:4096]
+        return bool(re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', head, re.I))
+    except OSError:
+        return True
+
+
 def update_sitemap_xml(
     root_dir: Path,
     deal_asins: Optional[List[str]] = None,
     extra_urls: Optional[List[str]] = None,
-    max_deal_urls: int = 60,
+    max_deal_urls: int = 500,
 ):
     """
-    Build a high-signal, crawl-budget-optimized sitemap.xml where:
-    - Every <loc> matches an exact static .html file on disk and exact self-canonical URL
-    - Zero duplicate collection URLs, zero empty/noindex brand shells, zero dummy ASINs
-    - Top 60 conversion-ranked active deals (100% statically linked from index.html)
+    Build a high-signal sitemap.xml where:
+    - Every <loc> matches an exact indexable static .html file on disk and self-canonical URL
+    - Zero duplicate collection URLs, zero noindex pages, zero dummy ASINs
+    - Genuine per-file <lastmod> timestamps (from file mtime)
     """
     sitemap_path = root_dir / "sitemap.xml"
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -2799,28 +2904,41 @@ def update_sitemap_xml(
         ("https://bharatbazaro.com/fashion.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/grocery.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/beauty.html", today, "daily", "0.9"),
-        # 3. High-Intent Price Stores & Curated Collections (exact .html, non-duplicate)
+        # 3. High-Intent Price Stores & Coupon Hub (exact canonical .html, non-duplicate)
         ("https://bharatbazaro.com/under-99.html", today, "daily", "0.9"),
-        ("https://bharatbazaro.com/collections/under-199.html", today, "daily", "0.9"),
+        ("https://bharatbazaro.com/under-199.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/under-299.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/under-499.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/under-999.html", today, "daily", "0.9"),
-        ("https://bharatbazaro.com/collections/loot-of-the-day.html", today, "hourly", "0.9"),
         ("https://bharatbazaro.com/coupons.html", today, "hourly", "0.9"),
-        # 4. Evergreen SEO Buying Guides
-        ("https://bharatbazaro.com/guides/best-earbuds-headphones-deals-india.html", today, "weekly", "0.8"),
-        ("https://bharatbazaro.com/guides/best-mobile-smartphone-price-drops-india.html", today, "weekly", "0.8"),
-        ("https://bharatbazaro.com/guides/best-home-kitchen-appliances-loot-deals.html", today, "weekly", "0.8"),
-        ("https://bharatbazaro.com/guides/amazon-india-hidden-coupon-price-error-tricks.html", today, "weekly", "0.8"),
-        ("https://bharatbazaro.com/guides/best-amazon-deals-under-99-299-499-india.html", today, "weekly", "0.8"),
+        # 4. E-E-A-T Trust & Legal Pages
+        ("https://bharatbazaro.com/about.html", today, "monthly", "0.6"),
+        ("https://bharatbazaro.com/editorial-policy.html", today, "monthly", "0.6"),
+        ("https://bharatbazaro.com/affiliate-disclosure.html", today, "monthly", "0.6"),
+        ("https://bharatbazaro.com/contact.html", today, "monthly", "0.6"),
+        ("https://bharatbazaro.com/privacy-policy.html", today, "monthly", "0.5"),
+        ("https://bharatbazaro.com/terms-of-service.html", today, "monthly", "0.5"),
     ]
+
+    # Auto-discover all indexable guides, comparison hubs, festival sales, and brand hubs
+    for sub_dir, freq, prio in (
+        ("guides", "weekly", "0.8"),
+        ("compare", "weekly", "0.85"),
+        ("sales", "daily", "0.95"),
+        ("brand", "daily", "0.8"),
+    ):
+        dpath = root_dir / sub_dir
+        if dpath.is_dir():
+            for f in sorted(dpath.glob("*.html")):
+                if not _html_is_noindex(f):
+                    candidate_urls.append((f"https://bharatbazaro.com/{sub_dir}/{f.name}", today, freq, prio))
 
     for extra in extra_urls or []:
         if extra:
             prio = "0.95" if "/sales/" in extra else "0.85"
             candidate_urls.append((extra, today, "daily", prio))
 
-    # 5. Top Conversion-Ranked Live Programmatic Deal Pages (ordered, never orphan, zero dummy ASINs)
+    # 5. All Indexable Programmatic Deal Pages (ordered, zero dummy ASINs, zero noindex)
     ordered_asins: List[str] = []
     seen_asins = set()
 
@@ -2828,12 +2946,12 @@ def update_sitemap_xml(
         clean = str(raw_asin or "").replace("amz-", "").replace("amazon:", "").strip().upper()
         if not _is_valid_amazon_asin(clean) or clean in seen_asins:
             return
-        if not (root_dir / "deal" / f"{clean}.html").is_file():
+        deal_file = root_dir / "deal" / f"{clean}.html"
+        if not deal_file.is_file() or _html_is_noindex(deal_file):
             return
         seen_asins.add(clean)
         ordered_asins.append(clean)
 
-    # Prefer explicit ranked ASIN order passed from pre_render_all_pages / live_deals.json
     for asin in (deal_asins or []):
         _add_asin(asin)
         if len(ordered_asins) >= max_deal_urls:
@@ -2851,20 +2969,31 @@ def update_sitemap_xml(
             except Exception:
                 pass
 
+    deal_dir = root_dir / "deal"
+    if len(ordered_asins) < max_deal_urls and deal_dir.is_dir():
+        for f in sorted(deal_dir.glob("*.html")):
+            _add_asin(f.stem)
+            if len(ordered_asins) >= max_deal_urls:
+                break
+
     for asin in ordered_asins[:max_deal_urls]:
         candidate_urls.append((f"https://bharatbazaro.com/deal/{asin}.html", today, "daily", "0.8"))
 
-    # Deduplicate and strictly verify each <loc> exists on disk
+    # Deduplicate and strictly verify each <loc> exists on disk and is indexable
     urls = []
     seen_locs = set()
-    for loc, lastmod, freq, prio in candidate_urls:
+    for loc, _fallback_lm, freq, prio in candidate_urls:
         if loc in seen_locs:
             continue
         if not _sitemap_loc_exists(root_dir, loc):
             logger.warning(f"Skipping non-existent sitemap URL: {loc}")
             continue
+        rel = loc[len("https://bharatbazaro.com/"):]
+        target_p = (root_dir / "index.html") if rel == "" else (root_dir / rel)
+        if _html_is_noindex(target_p):
+            continue
         seen_locs.add(loc)
-        urls.append((loc, lastmod, freq, prio))
+        urls.append((loc, _sitemap_file_lastmod(root_dir, loc, today), freq, prio))
 
     url_blocks = []
     for loc, lastmod, freq, prio in urls:
@@ -2877,7 +3006,7 @@ def update_sitemap_xml(
 
     xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{"".join(url_blocks)}
+{chr(10).join(url_blocks)}
 </urlset>
 '''
     sitemap_path.write_text(xml, encoding="utf-8")
@@ -2953,7 +3082,7 @@ def _orphan_deal_from_page(html_text: str, asin: str) -> Optional[Dict[str, Any]
         "mrp": 0,
         "mrp_verified": False,
         "rating_verified": False,
-        "affiliate_url": f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-seo",
+        "affiliate_url": f"https://www.amazon.in/dp/{asin}?tag={_primary_tag(asin)}&linkCode=ll1&ascsubtag=bb-seo",
     }
 
 
@@ -2974,8 +3103,14 @@ def rerender_orphan_deal_pages(
             old_html = page.read_text(encoding="utf-8")
         except Exception:
             continue
-        if 'data-bb-orphan="1"' in old_html and 'bb-fresh-only" hidden' not in old_html:
-            continue  # already re-rendered in an earlier cycle
+        if (
+            'data-bb-orphan="1"' in old_html
+            and 'bb-fresh-only" hidden' not in old_html
+            and '"reviewRating"' not in old_html
+            and '<html lang="en-IN"' in old_html
+            and 'bb-ssr-disclosure' in old_html
+        ):
+            continue  # already re-rendered in an earlier cycle with clean schema & disclosure
         deal = _orphan_deal_from_page(old_html, asin)
         if not deal:
             continue
@@ -3066,7 +3201,7 @@ def pre_render_all_pages(
     # (prevents Google Search Console "Discovered - currently not indexed" crawl-budget dilution)
     top_sitemap_asins = [
         str(d.get("asin") or "").strip().upper()
-        for d in select_sitemap_top_deals(deals, limit=60)
+        for d in select_sitemap_top_deals(deals, limit=500)
     ]
     top_sitemap_asin_set = set(top_sitemap_asins)
 

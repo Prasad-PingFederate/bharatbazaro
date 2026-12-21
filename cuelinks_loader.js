@@ -1,0 +1,197 @@
+/**
+ * BharatBazaro Global Cuelinks Auto-Converter (Option A — Site-Wide)
+ *
+ * Runs across ALL pages (index.html, home.html, deals.html, electronics.html,
+ * fashion.html, beauty.html, grocery.html, coupons.html, /deal/*, /brand/*, /collections/*).
+ *
+ * Hybrid Commission Protection:
+ * - Amazon India (`amazon.in`, `amzn.to`, `amzn.in`, `tag=dammaiprasad-21`) stays DIRECT so
+ *   BharatBazaro keeps 100% Amazon Associates commission.
+ * - ALL other Indian merchants (Flipkart, Myntra, Ajio, Croma, Nykaa, TataCliq,
+ *   Reliance Digital, Vijay Sales, Meesho, Snapdeal, Shopsy, FirstCry, Pepperfry,
+ *   Lenskart, JioMart, BigBasket, Mamaearth, boAt, Puma, Nike, Adidas, Decathlon, etc.)
+ *   are auto-converted to Cuelinks affiliate links (`linksredirect.com/?cid=...&subid=...&url=...`)
+ *   and also hooked into Cuelinks official `cuelinksv2.js` when `window.BB_CUELINKS_CID` is set.
+ * - Automatically attaches Google Ads / UTM attribution into `subid` (e.g. `bb_gads_home`).
+ */
+(function () {
+  'use strict';
+
+  var DEFAULT_CID = '343988'; // Official Cuelinks cId / Channel ID for BharatBazaro
+  var DEFAULT_CHANNEL_ID = '343988'; // Verified BharatBazaro channel on cuelinks.com
+
+  var AMAZON_HOST_RE = /(^|\.)(amazon\.(in|com|co\.uk|ae)|amzn\.(to|in|eu))$/i;
+  var CUELINKS_HOST_RE = /(^|\.)(linksredirect\.com|clnk\.in)$/i;
+  var MERCHANT_HOST_RE = /(^|\.)(flipkart\.com|fkrt\.it|myntra\.com|ajio\.com|ajiogram\.ajio\.com|tatacliq\.com|nykaa\.com|croma\.com|reliancedigital\.in|vijaysales\.com|meesho\.com|snapdeal\.com|shopsy\.in|firstcry\.com|pepperfry\.com|lenskart\.com|jiomart\.com|bigbasket\.com|mamaearth\.in|plumgoodness\.com|oppo\.com|boat-lifestyle\.com|puma\.com|nike\.com|adidas\.co\.in|decathlon\.in|1mg\.com|pharmeasy\.in|netmeds\.com|healthkart\.com|urbanladder\.com|wakefit\.co|gonoise\.com|realme\.com|oneplus\.in|mi\.com|samsung\.com|ikea\.com)$/i;
+
+  function getCid() {
+    var raw = window.BB_CUELINKS_CID || window.cId || DEFAULT_CID;
+    return String(raw).trim();
+  }
+
+  function getChannelId() {
+    return String(window.BB_CUELINKS_CHANNEL_ID || DEFAULT_CHANNEL_ID).trim();
+  }
+
+  function safeParseUrl(raw) {
+    if (!raw) return null;
+    try {
+      return new URL(String(raw).trim(), window.location.href);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function isAmazonUrl(raw) {
+    var u = safeParseUrl(raw);
+    return Boolean(u && AMAZON_HOST_RE.test(u.hostname));
+  }
+
+  function isCuelinksUrl(raw) {
+    var u = safeParseUrl(raw);
+    return Boolean(u && CUELINKS_HOST_RE.test(u.hostname));
+  }
+
+  function isCuelinksDomain(raw) {
+    var u = safeParseUrl(raw);
+    if (!u || (u.protocol !== 'https:' && u.protocol !== 'http:')) return false;
+    if (AMAZON_HOST_RE.test(u.hostname) || CUELINKS_HOST_RE.test(u.hostname)) return false;
+    return MERCHANT_HOST_RE.test(u.hostname);
+  }
+
+  function buildSubId(overrideSubId) {
+    if (overrideSubId) {
+      return String(overrideSubId).replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40) || 'bb_web';
+    }
+    var params = new URLSearchParams(window.location.search || '');
+    var hasGclid = Boolean(params.get('gclid'));
+    var utmSource = (params.get('utm_source') || '').toLowerCase();
+    var utmCampaign = (params.get('utm_campaign') || '').replace(/[^a-zA-Z0-9_]/g, '').slice(0, 14);
+    var pageSlug = (window.location.pathname || 'home')
+      .replace(/^\//, '')
+      .replace(/\.html$/i, '')
+      .replace(/[^a-zA-Z0-9]/g, '_')
+      .replace(/_+/g, '_')
+      .slice(0, 12) || 'home';
+
+    var prefix = (hasGclid || utmSource === 'google' || utmSource === 'gads') ? 'bb_gads_' : 'bb_web_';
+    var combined = utmCampaign ? (prefix + utmCampaign) : (prefix + pageSlug);
+    return combined.replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40) || 'bb_web';
+  }
+
+  function monetizeNonAmazonUrl(rawUrl, overrideSubId) {
+    var u = safeParseUrl(rawUrl);
+    if (!u || (u.protocol !== 'https:' && u.protocol !== 'http:')) return rawUrl;
+    if (AMAZON_HOST_RE.test(u.hostname) || CUELINKS_HOST_RE.test(u.hostname)) {
+      return u.toString();
+    }
+    var cid = getCid();
+    if (!cid || !MERCHANT_HOST_RE.test(u.hostname)) {
+      return u.toString();
+    }
+    var subid = buildSubId(overrideSubId);
+    return 'https://linksredirect.com/?cid=' + encodeURIComponent(cid) +
+      '&subid=' + encodeURIComponent(subid) +
+      '&url=' + encodeURIComponent(u.toString());
+  }
+
+  // Expose helpers for app.js & conversion_engine.js
+  window.BB_CUELINKS_CHANNEL_ID = getChannelId();
+  window.bbIsAmazonUrl = isAmazonUrl;
+  window.bbIsCuelinksDomain = isCuelinksDomain;
+  window.bbMonetizeNonAmazonUrl = monetizeNonAmazonUrl;
+
+  function convertAnchor(anchor) {
+    if (!anchor || !anchor.getAttribute) return;
+    if (anchor.getAttribute('data-bb-cuelinks') === '1' || anchor.getAttribute('data-cuelinks') === 'skip') {
+      return;
+    }
+    var href = anchor.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('/') || href.startsWith('javascript:')) {
+      return;
+    }
+    // Keep direct Amazon Associates links untouched (100% commission)
+    if (isAmazonUrl(href) || isCuelinksUrl(href)) {
+      return;
+    }
+    if (!isCuelinksDomain(href)) return;
+
+    var subid = buildSubId();
+    var converted = monetizeNonAmazonUrl(href, subid);
+    if (converted && converted !== href) {
+      anchor.setAttribute('href', converted);
+      anchor.setAttribute('data-bb-cuelinks', '1');
+      anchor.setAttribute('data-cue', subid);
+      anchor.setAttribute('rel', 'sponsored nofollow noopener');
+      if (!anchor.getAttribute('target')) {
+        anchor.setAttribute('target', '_blank');
+      }
+    }
+  }
+
+  function scanLinks(root) {
+    if (!getCid()) return;
+    var scope = root && root.querySelectorAll ? root : document;
+    var anchors = scope.querySelectorAll('a[href]');
+    for (var i = 0; i < anchors.length; i++) {
+      convertAnchor(anchors[i]);
+    }
+  }
+
+  function loadOfficialCuelinksScript(cid) {
+    if (window.__bbCuelinksScriptLoaded || !cid) return;
+    window.__bbCuelinksScriptLoaded = true;
+    window.cId = cid;
+    if (!window.subID) {
+      window.subID = buildSubId();
+    }
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.async = true;
+    s.src = (document.location.protocol === 'http:' ? 'http://cdn0.cuelinks.com/js/' : 'https://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';
+    (document.body || document.head || document.documentElement).appendChild(s);
+  }
+
+  function init() {
+    var cid = getCid();
+    if (!cid) return;
+
+    // 1. Convert all existing non-Amazon merchant links immediately
+    scanLinks(document);
+
+    // 2. Watch for dynamically rendered deal cards from app.js / BazarAI
+    if (typeof MutationObserver === 'function' && document.body) {
+      var obs = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var node = added[j];
+            if (node.nodeType !== 1) continue;
+            if (node.tagName === 'A') {
+              convertAnchor(node);
+            } else if (node.querySelectorAll) {
+              scanLinks(node);
+            }
+          }
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+
+    // 3. Keep window.cId & window.subID set cleanly without auto-loading cuelinksv2.js.
+    //    Official cuelinksv2.js ignores Amazon exclusions and rewrites initial-DOM Amazon
+    //    links through linksredirect.com on mousedown/click. Enable explicitly only when
+    //    window.BB_ENABLE_CUELINKS_V2 === true.
+    window.cId = cid;
+    window.subID = buildSubId();
+    if (window.BB_ENABLE_CUELINKS_V2 === true) {
+      loadOfficialCuelinksScript(cid);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

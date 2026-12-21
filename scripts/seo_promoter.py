@@ -233,7 +233,8 @@ def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
         disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
         asin = d.get("asin")
         deal_url = f"https://{HOST}/deal/{asin}.html"
-        aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1"
+        from dealbot.amazon_link_guard import resolve_deal_affiliate_url
+        aff_url = resolve_deal_affiliate_url(d, subtag="bb-social", tag=partner_tag)
         mrp_str = f" | MRP: ~₹{mrp:,}~" if mrp and isinstance(mrp, (int, float)) and mrp > p else ""
         tg_lines.append(f"{idx}️⃣ *{t}*")
         tg_lines.append(f"💰 Deal Price: *₹{p:,}* ({disc}% OFF{mrp_str})")

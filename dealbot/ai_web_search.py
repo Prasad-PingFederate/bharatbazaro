@@ -141,8 +141,10 @@ def search_gemini_grounded(timeout: float = 10.0) -> List[WebDealCandidate]:
         "Search Google for today's newest Amazon India (amazon.in) price drops, loot deals, "
         "all-time low electronics, home appliances, smartphones, audio, daily essentials deals, "
         "and on-page coupon offers in India today. "
+        "IMPORTANT: Never invent, guess, or recall Amazon ASINs or /dp/ URLs from memory. "
+        "Only return product names, prices, and coupons from live search results. "
         "Return a strict JSON list without markdown formatting: "
-        '[{"product_name": "...", "amazon_url_or_asin": "...", "deal_price": 1499, "mrp": 3999, "coupon_note": "..."}]'
+        '[{"product_name": "...", "deal_price": 1499, "mrp": 3999, "coupon_note": "..."}]'
     )
 
     # First attempt with google_search grounding
@@ -153,6 +155,7 @@ def search_gemini_grounded(timeout: float = 10.0) -> List[WebDealCandidate]:
 
     candidates: List[WebDealCandidate] = []
     response_data = None
+    used_grounding = True
 
     try:
         req = urllib.request.Request(
@@ -164,8 +167,9 @@ def search_gemini_grounded(timeout: float = 10.0) -> List[WebDealCandidate]:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             response_data = json.loads(resp.read().decode("utf-8", errors="ignore"))
     except Exception as e:
-        logger.debug(f"Gemini grounded search with tools failed ({e}), falling back to standard prompt...")
-        # Fallback without tools parameter if tier doesn't support it
+        logger.debug(f"Gemini grounded search with tools failed ({e}), falling back to ungrounded product names only...")
+        used_grounding = False
+        # Fallback without tools parameter if tier doesn't support it (ASINs strictly stripped)
         try:
             payload_simple = {"contents": [{"parts": [{"text": prompt}]}]}
             req = urllib.request.Request(
@@ -185,14 +189,18 @@ def search_gemini_grounded(timeout: float = 10.0) -> List[WebDealCandidate]:
 
     try:
         cand_block = response_data.get("candidates", [])[0]
-        # 1. Inspect groundingMetadata for live amazon.in URLs
+        # 1. Inspect groundingMetadata for live amazon.in URLs (only grounded URLs may supply ASINs)
         grounded_urls: List[str] = []
+        grounded_asins: Set[str] = set()
         grounding_meta = cand_block.get("groundingMetadata", {})
         for chunk in grounding_meta.get("groundingChunks", []):
             web = chunk.get("web", {})
             uri = web.get("uri", "")
             if "amazon.in" in uri or "amzn.to" in uri:
                 grounded_urls.append(uri)
+                m_chunk_asin = ASIN_PATTERN.search(uri)
+                if m_chunk_asin:
+                    grounded_asins.add(m_chunk_asin.group(1).upper())
 
         # 2. Extract model text response
         text = cand_block.get("content", {}).get("parts", [])[0].get("text", "")
@@ -209,11 +217,15 @@ def search_gemini_grounded(timeout: float = 10.0) -> List[WebDealCandidate]:
                 for idx, item in enumerate(items):
                     cand = WebDealCandidate.from_dict(item, engine="gemini_grounded")
                     if cand:
-                        if not cand.asin and idx < len(grounded_urls):
+                        # Never trust an LLM-output ASIN unless it is backed verbatim by groundingChunks
+                        if not used_grounding or (cand.asin and cand.asin.upper() not in grounded_asins):
+                            cand.asin = None
+                            cand.amazon_url_or_asin = None
+                        if not cand.asin and used_grounding and idx < len(grounded_urls):
                             cand.grounded_url = grounded_urls[idx]
                             m_asin = ASIN_PATTERN.search(grounded_urls[idx])
                             if m_asin:
-                                cand.asin = m_asin.group(1)
+                                cand.asin = m_asin.group(1).upper()
                         candidates.append(cand)
     except Exception as e:
         logger.debug(f"Error parsing Gemini deal search response: {e}")
@@ -512,12 +524,18 @@ def fetch_ai_web_search_deals(max_results: int = 8, timeout: float = 10.0) -> Li
     asin_lookups = 0
     max_asin_lookups = 4  # Cap organic search lookups per cycle to avoid throttling
 
-    for cand in unique_candidates:
+    from dealbot.amazon_link_guard import guard_amazon_link
+
+    for idx, cand in enumerate(unique_candidates):
         if len(deals) >= max_results:
             break
 
         asin = cand.asin
-        # If candidate lacks ASIN, use our smart resolver (up to 4 lookups per cycle)
+        # Never allow ungrounded Gemini candidates to supply an ASIN without live product resolution
+        if cand.source_engine == "gemini_grounded" and not cand.grounded_url:
+            asin = None
+
+        # If candidate lacks ASIN, use our live Amazon.in organic search resolver (up to 4 lookups per cycle)
         if not asin and asin_lookups < max_asin_lookups:
             asin_lookups += 1
             resolved_asin = resolve_query_to_amazon_asin(cand.product_name, timeout=4.0)
@@ -525,13 +543,19 @@ def fetch_ai_web_search_deals(max_results: int = 8, timeout: float = 10.0) -> Li
                 asin = resolved_asin
                 cand.asin = resolved_asin
 
-        if not asin:
-            continue
-
-        aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1"
+        guarded = guard_amazon_link(
+            url_or_asin=asin,
+            title=cand.product_name,
+            subtag="bb-aiweb",
+            verify_live=bool(asin),
+            timeout=min(timeout, 6.0),
+        )
+        aff_url = guarded["url"]
+        valid_asin = guarded["asin"] if guarded["is_valid_dp"] else None
+        deal_id = f"aiweb:{valid_asin}" if valid_asin else f"aiweb:search:{idx}"
 
         deal = Deal(
-            id=f"aiweb:{asin}",
+            id=deal_id,
             retailer="Amazon",
             title=cand.product_name,
             url=aff_url,

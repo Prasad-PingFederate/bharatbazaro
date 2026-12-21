@@ -2,6 +2,7 @@ import html
 import urllib.parse
 from dealbot.ssg_engine import (
     ensure_og_banner,
+    load_cuelinks_campaigns,
     pre_render_all_pages,
     render_deal_card_html,
     generate_page_html,
@@ -33,6 +34,27 @@ from dealbot.agent import (
 logger = logging.getLogger(__name__)
 
 AMAZON_ASIN_REGEX = re.compile(r"/(?:dp|gp/product|exec/obidos/ASIN|aw/d)/([A-Z0-9]{10})", re.IGNORECASE)
+
+# Synthetic test ASINs and verified dead HTTP 404 ASINs excluded from exported feeds
+BLOCKED_ASINS = frozenset({
+    "B000000001", "B000000002", "B000000003",
+    "B0BC8P3X64", "B0CYQ4M4N5",
+})
+
+
+def _resolve_campaigns_for_ssg(root_dir: Path, output_dir: Optional[Path] = None) -> List[Dict[str, Any]]:
+    """Load persisted Cuelinks campaigns (never skips partner strip even without API key)."""
+    campaigns = load_cuelinks_campaigns(root_dir)
+    if not campaigns and output_dir and (output_dir / "cuelinks_campaigns.json").exists():
+        campaigns = load_cuelinks_campaigns(output_dir.parent)
+    if not campaigns:
+        try:
+            from dealbot.cuelinks_client import load_or_seed_campaigns
+            target_path = (output_dir or (root_dir / "data")) / "cuelinks_campaigns.json"
+            campaigns = load_or_seed_campaigns(target_path)
+        except Exception as e:
+            logger.debug(f"load_or_seed_campaigns fallback error: {e}")
+    return campaigns
 
 
 def resolve_telegram_url() -> str:
@@ -300,8 +322,10 @@ def sync_live_deals_json_from_dealdash(output_dir: Path, timeout: float = 6.0) -
     return 0
 
 
-def append_ascsubtag(base_url: Optional[str], asin: str, subtag: str = "bb-grid") -> str:
-    """Cleanly append or replace ascsubtag on base affiliate URL."""
+def append_ascsubtag(base_url: Optional[str], asin: Optional[str], subtag: str = "bb-grid", title: Optional[str] = None) -> str:
+    """Cleanly append or replace ascsubtag on base affiliate URL, or fall back to tagged search URL."""
+    from dealbot.amazon_link_guard import build_amazon_search_url, extract_asin, is_valid_asin
+
     tag = (os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21").strip()
     if base_url and ("amazon." in base_url or "amzn." in base_url):
         try:
@@ -311,13 +335,18 @@ def append_ascsubtag(base_url: Optional[str], asin: str, subtag: str = "bb-grid"
             flat_qs["ascsubtag"] = subtag
             if "tag" not in flat_qs or not flat_qs["tag"]:
                 flat_qs["tag"] = tag
+            if "/s" in parsed.path.lower() and "linkCode" not in flat_qs:
+                flat_qs["linkCode"] = "ll1"
             new_query = urllib.parse.urlencode(flat_qs, doseq=True)
             return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, parsed.fragment))
         except Exception:
             clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_url)).rstrip("?&")
             sep = "&" if "?" in clean else "?"
             return f"{clean}{sep}ascsubtag={subtag}"
-    return f"https://www.amazon.in/dp/{asin}?tag={tag}&linkCode=ll1&ascsubtag={subtag}"
+    clean_asin = extract_asin(asin)
+    if clean_asin and is_valid_asin(clean_asin):
+        return f"https://www.amazon.in/dp/{clean_asin}?tag={tag}&linkCode=ll1&ascsubtag={subtag}"
+    return build_amazon_search_url(title, tag=tag, subtag=subtag)
 
 
 def fetch_remote_dealdash_feed(
@@ -391,7 +420,7 @@ def process_remote_deals_feed(
 
     for item in remote_deals:
         asin = extract_asin(item.get("asin") or item.get("id")) or str(item.get("asin") or "").strip().upper()
-        if not asin or asin in seen_asins:
+        if not asin or asin in seen_asins or asin in BLOCKED_ASINS:
             continue
         seen_asins.add(asin)
 
@@ -425,12 +454,19 @@ def process_remote_deals_feed(
         reviews = int(item.get("review_count") or 1500)
         epc = float(item.get("epc_score") or 0.0)
 
-        # Base affiliate URL with preserved subtag placements
-        base_url = str(item.get("base_affiliate_url") or f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21").strip()
-        aff_url_grid = append_ascsubtag(base_url, asin, "bb-grid")
-        aff_url_seo = append_ascsubtag(base_url, asin, "bb-seo")
-        aff_url_bazarai = append_ascsubtag(base_url, asin, "bb-bazarai")
-        aff_url_shorts = append_ascsubtag(base_url, asin, "bb-shorts")
+        # Base affiliate URL with preserved subtag placements (guard against broken/missing ASINs)
+        from dealbot.amazon_link_guard import build_amazon_search_url, is_valid_asin
+        raw_base = str(item.get("base_affiliate_url") or "").strip()
+        if item.get("link_status") == "fallback_search" or item.get("asin_verified") is False or not is_valid_asin(asin):
+            base_url = build_amazon_search_url(title, subtag="bb-grid")
+        elif raw_base:
+            base_url = raw_base
+        else:
+            base_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1"
+        aff_url_grid = append_ascsubtag(base_url, asin, "bb-grid", title=title)
+        aff_url_seo = append_ascsubtag(base_url, asin, "bb-seo", title=title)
+        aff_url_bazarai = append_ascsubtag(base_url, asin, "bb-bazarai", title=title)
+        aff_url_shorts = append_ascsubtag(base_url, asin, "bb-shorts", title=title)
 
         # Map EPC directly to score and trending_score so grid and BazarAI prioritize it
         score = epc
@@ -914,18 +950,34 @@ def deal_to_web_json(
             claim_steps.append(f"📦 Add qualifying combo items to your cart: {off}.")
     claim_steps.append(f"🎉 Complete checkout at the effective deal price of ₹{eff_p:,}!")
 
-    clean_aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1&ascsubtag=bb-grid"
-    image_url = deal.image_url
-    if not image_url or "/images/P/" in image_url:
-        if img_cache and asin in img_cache and img_cache[asin].get("image_url") and "/images/P/" not in img_cache[asin]["image_url"]:
-            image_url = img_cache[asin]["image_url"]
-        else:
-            image_url = image_url or f"https://m.media-amazon.com/images/P/{asin}.jpg"
+    from dealbot.amazon_link_guard import build_amazon_search_url, is_valid_asin
 
     resolved_title = deal.title or "Amazon Special Deal"
     if not resolved_title or resolved_title.startswith("Amazon Deal") or resolved_title.startswith("Trending Amazon Deal"):
         if img_cache and asin in img_cache and img_cache[asin].get("title"):
             resolved_title = img_cache[asin]["title"]
+
+    deal_url_str = str(getattr(deal, "url", "") or "")
+    is_search_fallback = (
+        getattr(deal, "link_status", None) == "fallback_search"
+        or "amazon.in/s?" in deal_url_str.lower()
+        or not is_valid_asin(asin)
+    )
+    if is_search_fallback:
+        clean_aff_url = build_amazon_search_url(resolved_title, tag=partner_tag, subtag="bb-grid")
+        link_status = "fallback_search"
+        asin_verified = False
+    else:
+        clean_aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1&ascsubtag=bb-grid"
+        link_status = getattr(deal, "link_status", None) or "unverified"
+        asin_verified = getattr(deal, "asin_verified", None)
+
+    image_url = deal.image_url
+    if not image_url or "/images/P/" in image_url:
+        if img_cache and asin in img_cache and img_cache[asin].get("image_url") and "/images/P/" not in img_cache[asin]["image_url"]:
+            image_url = img_cache[asin]["image_url"]
+        else:
+            image_url = image_url or (f"https://m.media-amazon.com/images/P/{asin}.jpg" if is_valid_asin(asin) else "")
 
     return {
         "id": f"amazon:{asin}",
@@ -936,6 +988,8 @@ def deal_to_web_json(
         "category": ui_category,
         "image_url": image_url,
         "affiliate_url": clean_aff_url,
+        "link_status": link_status,
+        "asin_verified": asin_verified,
         "mrp": mrp,
         "list_price": list_p,
         "effective_price": eff_p,
@@ -1178,7 +1232,8 @@ def export_web_feed(
                     # SSG Pre-rendering of index.html and all standalone category landing pages
                     try:
                         ensure_og_banner(root_dir)
-                        pre_render_all_pages(final_deals, stats, root_dir=root_dir)
+                        resolved_campaigns = _resolve_campaigns_for_ssg(root_dir, output_dir)
+                        pre_render_all_pages(final_deals, stats, root_dir=root_dir, campaigns=resolved_campaigns)
                     except Exception as e:
                         logger.error(f"Error pre-rendering SSG HTML pages: {e}", exc_info=True)
 
@@ -1273,7 +1328,7 @@ def export_web_feed(
             elif canon_id.startswith("amazon:"):
                 asin = canon_id.replace("amazon:", "").strip().upper()
 
-            if not asin or len(asin) != 10:
+            if not asin or len(asin) != 10 or asin in BLOCKED_ASINS:
                 continue
 
             caption = d_dict.get("caption") or ""
@@ -1385,7 +1440,7 @@ def export_web_feed(
     if current_cycle_deals:
         for d in current_cycle_deals:
             asin = extract_asin(d)
-            if not asin or len(asin) != 10:
+            if not asin or len(asin) != 10 or asin in BLOCKED_ASINS:
                 continue
             s_ctx = sightings.get(f"amazon:{asin}") or sightings.get(d.id)
             score = getattr(d, "agent_score", None) or 75
@@ -1408,7 +1463,7 @@ def export_web_feed(
             seed_deals = load_local_deals(local_deals_path)
             for sd in seed_deals:
                 s_asin = extract_asin(sd)
-                if not s_asin or len(s_asin) != 10:
+                if not s_asin or len(s_asin) != 10 or s_asin in BLOCKED_ASINS:
                     continue
                 if s_asin not in deals_by_asin:
                     score = getattr(sd, "agent_score", None) or 75
@@ -1427,8 +1482,12 @@ def export_web_feed(
         except Exception as e:
             logger.warning(f"Error loading seed deals in web_exporter: {e}")
 
-    # Guard: Strictly filter out any anomalies with zero or missing price
-    deal_list = [d for d in deals_by_asin.values() if (d.get("effective_price") or 0) > 0]
+    # Guard: Strictly filter out anomalies with zero/missing price and blocked synthetic/dead ASINs
+    deal_list = [
+        d for d in deals_by_asin.values()
+        if (d.get("effective_price") or 0) > 0
+        and str(d.get("asin") or "").strip().upper() not in BLOCKED_ASINS
+    ]
 
     # Filter out 0% commission smartphones and capped laptops > 35,000 so feeds focus on high-commission (5%-9%) items
     from dealbot.ssg_engine import is_low_roi_or_zero_commission
@@ -1530,11 +1589,19 @@ def export_web_feed(
     except Exception as e:
         logger.error(f"Error exporting AI briefing: {e}", exc_info=True)
 
+    # Sync verified Cuelinks partner store campaigns (Ajio, Tata Cliq, Plum Goodness, Flipkart, Myntra, etc.)
+    try:
+        from dealbot.cuelinks_client import sync_cuelinks_campaigns_file
+        sync_cuelinks_campaigns_file(output_path=output_dir / "cuelinks_campaigns.json")
+    except Exception as e:
+        logger.warning(f"Cuelinks campaigns sync error: {e}")
+
     # SSG Pre-rendering of index.html and all 6 standalone category landing pages
     root_dir = Path(__file__).resolve().parent.parent
     try:
         ensure_og_banner(root_dir)
-        pre_render_all_pages(final_deals, stats, root_dir=root_dir)
+        resolved_campaigns = _resolve_campaigns_for_ssg(root_dir, output_dir)
+        pre_render_all_pages(final_deals, stats, root_dir=root_dir, campaigns=resolved_campaigns)
     except Exception as e:
         logger.error(f"Error pre-rendering SSG HTML pages: {e}", exc_info=True)
 
@@ -1590,9 +1657,15 @@ def export_web_data(store=None, **kwargs):
             stats = json.load(f)
 
     try:
+        from dealbot.cuelinks_client import sync_cuelinks_campaigns_file
+        sync_cuelinks_campaigns_file(output_path=output_dir / "cuelinks_campaigns.json")
+    except Exception:
+        pass
+    try:
         export_ai_briefing(deals, stats, output_dir=output_dir)
     except Exception:
         pass
     ensure_og_banner(root_dir)
-    pre_render_all_pages(deals, stats, root_dir=root_dir)
+    resolved_campaigns = _resolve_campaigns_for_ssg(root_dir, output_dir)
+    pre_render_all_pages(deals, stats, root_dir=root_dir, campaigns=resolved_campaigns)
     return {"deals_count": len(deals), "stats": stats}

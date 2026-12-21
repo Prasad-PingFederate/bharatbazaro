@@ -69,6 +69,11 @@ jobs:
           AI_TIMEOUT_SECONDS: '12'
           AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG || vars.AMAZON_AFFILIATE_TAG || 'dammaiprasad-21' }}
           AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG || vars.AMAZON_AFFILIATE_TAG || 'dammaiprasad-21' }}
+          # Keyless Cuelinks mode: CUELINKS_API_KEY is optional/unavailable; cid=343988 + linksredirect.com + data/cuelinks_campaigns.json handle partner stores
+          CUELINKS_PUB_ID: ${{ secrets.CUELINKS_PUB_ID || vars.CUELINKS_PUB_ID || '343988' }}
+          CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
+          CUELINKS_CHANNEL_ID: ${{ vars.CUELINKS_CHANNEL_ID || '343988' }}
+          FLIPKART_AFFILIATE_ID: ${{ secrets.FLIPKART_AFFILIATE_ID }}
           TELEGRAM_CHANNEL_LINK: ${{ vars.TELEGRAM_CHANNEL_LINK || 'https://t.me/Flash_Deals_Flipkart_Amazon' }}
           WHATSAPP_CHANNEL_LINK: ${{ vars.WHATSAPP_CHANNEL_LINK || 'https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2' }}
           X_ACCOUNT_LINK: ${{ vars.X_ACCOUNT_LINK || 'https://x.com/PrasadDammai' }}
@@ -79,7 +84,7 @@ jobs:
           TELEGRAM_24X7: 'true'
           FEEDS_ENABLED: 'true'
           MIN_DISCOUNT_PERCENT: '30'
-          ALLOWED_RETAILERS: 'Amazon'
+          ALLOWED_RETAILERS: ${{ vars.ALLOWED_RETAILERS || 'Amazon,Flipkart,Myntra,Ajio,Ajio Gram,Croma,Nykaa,TataCliq,Tata Cliq,Plum Goodness,Oppo India,RealMe,Reliance Digital,Vijay Sales,Meesho,Snapdeal,Shopsy,FirstCry,Pepperfry,Lenskart,JioMart,BigBasket,Mamaearth,boAt,Puma,Nike,Adidas,Decathlon' }}
           AGENT_MODE: 'true'
           AGENT_LLM: 'true'
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}

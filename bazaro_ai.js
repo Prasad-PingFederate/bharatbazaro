@@ -14,12 +14,33 @@
 
   const AFFILIATE_TAG = 'dammaiprasad-21';
 
-  function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-bazarai') {
-    if (!urlOrAsin) return `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=${subtag}`;
+  function toSafeSearchUrl(title, subtag = 'bb-bazarai') {
+    const cleanTitle = String(title || '').replace(/^Amazon Deal\s*\(?[A-Z0-9]{10}\)?$/i, '').trim() || 'Amazon India Deals';
+    return `https://www.amazon.in/s?k=${encodeURIComponent(cleanTitle)}&tag=${AFFILIATE_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+  }
+
+  function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-bazarai', fallbackTitle = '') {
+    if (!urlOrAsin) return toSafeSearchUrl(fallbackTitle, subtag);
     const raw = String(urlOrAsin).trim();
+    // Preserve non-Amazon merchant URLs and Cuelinks links instead of overwriting them to Amazon
+    if (/^https?:\/\//i.test(raw) && !/(amazon\.(in|com|co\.uk|ae)|amzn\.(to|in|eu))/i.test(raw)) {
+      if (typeof window.bbMonetizeNonAmazonUrl === 'function') {
+        return window.bbMonetizeNonAmazonUrl(raw, subtag);
+      }
+      return raw;
+    }
+    if (/amazon\.in\/s\b/i.test(raw)) {
+      try {
+        const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
+        return toSafeSearchUrl(u.searchParams.get('k') || fallbackTitle, subtag);
+      } catch {
+        return toSafeSearchUrl(fallbackTitle, subtag);
+      }
+    }
     const exactAsin = raw.match(/^[A-Z0-9]{10}$/i);
     const pathAsin = raw.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/)([A-Z0-9]{10})/i);
-    const asin = exactAsin ? exactAsin[0].toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
+    const rawAsin = exactAsin ? exactAsin[0].toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
+    const asin = (rawAsin && /\d/.test(rawAsin) && rawAsin !== 'B0UNKNOWN0') ? rawAsin : null;
     if (asin) {
       return `https://www.amazon.in/dp/${asin}?tag=${AFFILIATE_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     }
@@ -27,10 +48,11 @@
       const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
       ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach(p => u.searchParams.delete(p));
       u.searchParams.set('tag', AFFILIATE_TAG);
+      u.searchParams.set('linkCode', 'll1');
       u.searchParams.set('ascsubtag', subtag);
       return u.toString();
     } catch {
-      return `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=${subtag}`;
+      return toSafeSearchUrl(fallbackTitle, subtag);
     }
   }
 
@@ -115,12 +137,21 @@
       const buyBtn = e.target.closest('.bazar-btn-buy, .mini-card-img-link, .mini-card-title');
       if (buyBtn && navigator.sendBeacon) {
         const href = buyBtn.getAttribute('href') || '';
-        const m = href.match(/\/a\/([A-Z0-9]{10})/i) || href.match(/\/dp\/([A-Z0-9]{10})/i);
+        let m = href.match(/\/(?:a|go|dp)\/([A-Z0-9]{10})(?:[/?#]|$)/i);
+        if (!m && /(?:linksredirect\.com|clnk\.in)/i.test(href)) {
+          try {
+            const u = new URL(href, window.location.origin);
+            const target = u.searchParams.get('url') || '';
+            m = target.match(/\/(?:a|go|dp)\/([A-Z0-9]{10})(?:[/?#]|$)/i);
+          } catch (_) {}
+        }
         const asin = m ? m[1].toUpperCase() : '';
+        const subMatch = href.match(/(?:ascsubtag|subtag|subid)=([a-zA-Z0-9_\-]+)/i);
+        const subtag = subMatch ? subMatch[1] : 'bb-bazarai';
         try {
           navigator.sendBeacon('/api/track-click', JSON.stringify({
             asin: asin,
-            subtag: 'bb-bazarai',
+            subtag: subtag,
             channel: 'bazarai',
             action: 'click_buy',
             source: 'bazarai_mini_card',
@@ -133,7 +164,7 @@
               event_category: 'outbound',
               event_label: href,
               asin: asin,
-              subtag: 'bb-bazarai'
+              subtag: subtag
             });
           } catch (_) {}
         }
@@ -427,7 +458,13 @@
     const mrp = deal.mrp || 0;
     const discPct = deal.effective_discount_pct || deal.discount_pct || 0;
     const imgUrl = deal.image_url || `https://m.media-amazon.com/images/P/${asin}.jpg`;
-    const shortAffUrl = asin ? `https://bharatbazaro.com/a/${asin}?subtag=bb-bazarai` : toSafeAffiliateUrl(asin, 'bb-bazarai');
+    const isBroken = deal.link_status === 'fallback_search' || deal.asin_verified === false || (deal.affiliate_url && /amazon\.in\/s\b/i.test(deal.affiliate_url));
+    const shortAffUrl = isBroken
+      ? toSafeSearchUrl(title, 'bb-bazarai')
+      : (asin ? `https://bharatbazaro.com/a/${asin}?subtag=bb-bazarai` : toSafeAffiliateUrl(deal.affiliate_url || asin, 'bb-bazarai', title));
+    const waShareLink = isBroken
+      ? toSafeSearchUrl(title, 'bb-wa')
+      : `https://bharatbazaro.com/a/${asin}?subtag=bb-wa`;
     const dealPageUrl = `/deal/${asin}.html`;
     const buyConf = deal.buy_confidence || 85;
 
@@ -437,7 +474,7 @@
       `💰 Deal Price: *₹${effPrice.toLocaleString('en-IN')}* (MRP ~₹${mrp.toLocaleString('en-IN')}~)\n` +
       `📉 Discount: *${discPct}% OFF*\n` +
       (deal.coupon_text ? `🎟️ Coupon: *${deal.coupon_text}*\n` : '') +
-      `🛒 *Order on Amazon:* https://bharatbazaro.com/a/${asin}?subtag=bb-wa`
+      `🛒 *Order on Amazon:* ${waShareLink}`
     );
     const waUrl = `https://api.whatsapp.com/send?text=${waShareText}`;
 

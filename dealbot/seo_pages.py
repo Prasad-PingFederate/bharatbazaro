@@ -58,11 +58,12 @@ def _seo_card(d: Dict[str, Any], idx: int) -> str:
     price = _money(d.get("effective_price") or d.get("list_price") or d.get("price")) or "Check price"
     mrp = _money(d.get("mrp") or d.get("original_price"))
     disc = int(_deal_discount(d) or 0)
+    from dealbot.amazon_link_guard import resolve_deal_affiliate_url
     aff = str(d.get("affiliate_url") or "")
-    if not aff and asin:
-        aff = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-seo"
-    if not aff:
-        aff = "https://www.amazon.in/?tag=dammaiprasad-21"
+    if not aff or "amazon.in/dp/" in aff.lower() and (d.get("link_status") == "fallback_search" or d.get("asin_verified") is False):
+        aff = resolve_deal_affiliate_url(d, subtag="bb-seo")
+    elif not aff:
+        aff = resolve_deal_affiliate_url(d, subtag="bb-seo")
     aff = html_lib.escape(aff, quote=True)
     deal_href = f"/deal/{asin}.html" if asin else aff
     img = html_lib.escape(str(d.get("image_url") or d.get("image") or f"{SITE}/og-banner.png"), quote=True)
@@ -87,7 +88,7 @@ def _seo_card(d: Dict[str, Any], idx: int) -> str:
 
 def _shell(title: str, h1: str, subtitle: str, canonical: str, cards_html: str, schema: str, today_slug: str, today_human: str) -> str:
     import html as html_lib
-    from dealbot.ssg_engine import analytics_tags
+    from dealbot.ssg_engine import analytics_tags, cuelinks_tags
 
     nav = (
         f'<a href="/deals/{today_slug}.html" style="color:#38bdf8;text-decoration:none;font-weight:700;">Amazon deals today</a>'
@@ -130,6 +131,7 @@ def _shell(title: str, h1: str, subtitle: str, canonical: str, cards_html: str, 
     <p>As an Amazon Associate, BharatBazaro earns from qualifying purchases. Prices can change.</p>
     <p><a href="/" style="color:#38bdf8;">Home</a> | <a href="/sitemap.xml" style="color:#38bdf8;">Sitemap</a></p>
   </footer>
+  {cuelinks_tags()}
 </body>
 </html>
 """

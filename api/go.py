@@ -7,15 +7,39 @@ Logs telemetry asynchronously to data/state.sqlite3 and returns an instant HTTP 
 """
 
 from http.server import BaseHTTPRequestHandler
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, quote_plus
 import hashlib
+import json
 import os
 import re
 import sqlite3
 import time
 
 AFFILIATE_TAG = "dammaiprasad-21"
-ASIN_REGEX = re.compile(r"^[A-Z0-9]{10}$", re.I)
+ASIN_REGEX = re.compile(r"^(?=.*\d)[A-Z0-9]{10}$", re.I)
+
+
+def _lookup_broken_deal_fallback(asin: str):
+    """If ASIN is flagged fallback_search in data/live_deals.json, return its title."""
+    try:
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        live_path = os.path.join(base_dir, "data", "live_deals.json")
+        if os.path.exists(live_path):
+            with open(live_path, "r", encoding="utf-8") as f:
+                deals = json.load(f)
+            for d in deals:
+                if str(d.get("asin") or "").upper() == asin:
+                    if d.get("link_status") == "fallback_search" or d.get("asin_verified") is False:
+                        return d.get("title") or "Amazon India Deals"
+                    return None
+    except Exception:
+        pass
+    return None
+
+
+def _build_search_fallback(query_text: str, subtag: str) -> str:
+    q = (query_text or "").strip() or "Amazon India Deals"
+    return f"https://www.amazon.in/s?k={quote_plus(q)}&tag={AFFILIATE_TAG}&linkCode=ll1&ascsubtag={subtag}"
 
 # Channel normalization mapping
 CHANNEL_MAP = {
@@ -110,14 +134,15 @@ class handler(BaseHTTPRequestHandler):
         # 1. Extract ASIN from query param or path
         asin = (query.get("asin", [""])[0]).strip().upper()
         if not asin:
-            m = re.search(r"/(?:go|a)/([A-Za-z0-9]{10})", parsed.path, re.I)
+            m = re.search(r"/(?:go|a)/([A-Za-z0-9]{10})(?:[/?#]|$)", parsed.path, re.I)
             if m:
                 asin = m.group(1).upper()
 
         if not asin or not ASIN_REGEX.match(asin):
-            # Fallback redirect to homepage
+            # Fallback redirect to tagged Amazon.in search URL
+            q_title = (query.get("k", [""])[0] or query.get("q", [""])[0] or query.get("title", [""])[0]).strip()
             self.send_response(302)
-            self.send_header("Location", f"https://www.amazon.in/?tag={AFFILIATE_TAG}&ascsubtag=bb-invalid")
+            self.send_header("Location", _build_search_fallback(q_title, "bb-invalid"))
             self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
             self.end_headers()
             return
@@ -126,7 +151,7 @@ class handler(BaseHTTPRequestHandler):
         raw_channel = (query.get("channel", [""])[0]).strip().lower()
         utm_source = (query.get("utm_source", [""])[0]).strip().lower()
         utm_campaign = (query.get("utm_campaign", [""])[0]).strip()
-        raw_subtag = (query.get("subtag", [""])[0]).strip()
+        raw_subtag = (query.get("subtag", [""])[0] or query.get("ascsubtag", [""])[0]).strip()
 
         channel = CHANNEL_MAP.get(raw_channel) or CHANNEL_MAP.get(utm_source) or "website"
         subtag = raw_subtag or f"bb-{channel}"
@@ -146,8 +171,13 @@ class handler(BaseHTTPRequestHandler):
         except Exception:
             pass
 
-        # 5. Build Canonical Amazon App & Web Affiliate URL
-        dest_url = f"https://www.amazon.in/dp/{asin}?tag={AFFILIATE_TAG}&linkCode=ll1&ascsubtag={subtag}"
+        # 5. Build Canonical Amazon App & Web Affiliate URL (or search fallback if ASIN flagged broken)
+        broken_title = _lookup_broken_deal_fallback(asin)
+        if broken_title is not None:
+            q_override = (query.get("k", [""])[0] or query.get("title", [""])[0]).strip()
+            dest_url = _build_search_fallback(q_override or broken_title, subtag)
+        else:
+            dest_url = f"https://www.amazon.in/dp/{asin}?tag={AFFILIATE_TAG}&linkCode=ll1&ascsubtag={subtag}"
 
         self.send_response(302)
         self.send_header("Location", dest_url)

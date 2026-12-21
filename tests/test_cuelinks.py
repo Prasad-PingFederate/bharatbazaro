@@ -1,0 +1,302 @@
+import json
+from pathlib import Path
+from unittest.mock import MagicMock
+
+from dealbot.cuelinks_client import (
+    DEFAULT_CUELINKS_CHANNEL_ID,
+    build_cuelinks_redirect_url,
+    convert_url_via_api,
+    detect_cuelinks_merchant,
+    fetch_cuelinks_deals,
+    get_cuelinks_config,
+    load_or_seed_campaigns,
+    map_cuelinks_offers_to_deals,
+    normalize_cuelinks_campaigns,
+)
+from dealbot.monetizer import detect_store, monetize_url
+from dealbot.sources import expand_and_convert_url
+from dealbot.ssg_engine import (
+    cuelinks_tags,
+    render_deal_card_html,
+    render_partner_stores_strip_html,
+)
+from scripts import verify_cuelinks_daily
+
+
+def test_build_cuelinks_redirect_skips_amazon_and_wraps_non_amazon():
+    assert build_cuelinks_redirect_url("https://www.amazon.in/dp/B0BS1QCFHX", cid="12345") is None
+    assert build_cuelinks_redirect_url("https://amzn.to/abc", cid="12345") is None
+    assert build_cuelinks_redirect_url("https://www.flipkart.com/p/itm123", cid="") is None
+
+    wrapped = build_cuelinks_redirect_url(
+        "https://www.myntra.com/shoes/123",
+        cid="12345",
+        subid="bb_gads_home",
+    )
+    assert wrapped is not None
+    assert wrapped.startswith("https://linksredirect.com/?cid=12345&subid=bb_gads_home&url=")
+    assert "myntra.com" in wrapped
+
+    already = "https://clnk.in/abc123"
+    assert build_cuelinks_redirect_url(already, cid="12345") == already
+
+
+def test_convert_url_via_api_uses_token_header_and_skips_amazon():
+    mock_session = MagicMock()
+    mock_resp = MagicMock(status_code=200)
+    mock_resp.json.return_value = {
+        "data": {
+            "url": "https://www.myntra.com/shoes/123",
+            "short_url": "https://clnk.in/xyz99",
+            "aff_url": "https://linksredirect.com/?cid=12345",
+            "affiliated": True,
+        }
+    }
+    mock_session.post.return_value = mock_resp
+
+    # Never hijacks Amazon
+    assert convert_url_via_api("https://www.amazon.in/dp/B0BS1QCFHX", api_key="secret", session=mock_session) is None
+    mock_session.post.assert_not_called()
+
+    result = convert_url_via_api(
+        "https://www.myntra.com/shoes/123",
+        subid="bb_gads_fashion",
+        api_key="my-api-key",
+        channel_id=DEFAULT_CUELINKS_CHANNEL_ID,
+        session=mock_session,
+    )
+    assert result == "https://clnk.in/xyz99"
+    call_kwargs = mock_session.post.call_args.kwargs
+    assert call_kwargs["headers"]["Authorization"] == "Token my-api-key"
+    assert call_kwargs["json"]["channel_id"] == int(DEFAULT_CUELINKS_CHANNEL_ID)
+
+
+def test_map_cuelinks_offers_to_deals_filters_amazon_and_maps_multi_merchant():
+    offers = [
+        {
+            "id": 101,
+            "campaign_id": 1,
+            "title": "Flat 50% Off Running Shoes",
+            "description": "End of reason sale",
+            "coupon_code": "MYNTRA50",
+            "tracking_url": "https://www.myntra.com/shoes",
+        },
+        {
+            "id": 102,
+            "campaign_id": 2,
+            "title": "Amazon Great Indian Festival",
+            "tracking_url": "https://www.amazon.in/deals",
+        },
+        {
+            "id": 103,
+            "campaign_id": 3,
+            "title": "Up to 40% Off Kitchen Appliances",
+            "tracking_url": "https://clnk.in/fkkitchen",
+        },
+    ]
+    campaigns_by_id = {
+        1: {"id": 1, "name": "Myntra"},
+        2: {"id": 2, "name": "Amazon India"},
+        3: {"id": 3, "name": "Flipkart"},
+    }
+    deals = map_cuelinks_offers_to_deals(offers, campaigns_by_id=campaigns_by_id, pub_id="99999")
+    assert len(deals) == 2
+
+    myntra_deal = deals[0]
+    assert myntra_deal.retailer == "Myntra"
+    assert myntra_deal.category == "fashion"
+    assert myntra_deal.discount_percent == 50
+    assert myntra_deal.coupon_code == "MYNTRA50"
+    assert "linksredirect.com/?cid=99999" in myntra_deal.url
+
+    fk_deal = deals[1]
+    assert fk_deal.retailer == "Flipkart"
+    assert fk_deal.category == "home"
+    assert fk_deal.url == "https://clnk.in/fkkitchen"
+
+
+def test_fetch_cuelinks_deals_no_key_returns_empty(monkeypatch):
+    monkeypatch.delenv("CUELINKS_API_KEY", raising=False)
+    assert fetch_cuelinks_deals() == []
+
+
+def test_monetizer_recognizes_extended_indian_stores(monkeypatch):
+    monkeypatch.setenv("CUELINKS_PUB_ID", "77777")
+    assert detect_store("https://www.reliancedigital.in/tv") == "reliancedigital"
+    assert detect_store("https://www.meesho.com/kurta") == "meesho"
+    assert detect_store("https://www.lenskart.com/frames") == "lenskart"
+    assert detect_store("https://plumgoodness.com/collections/serums") == "plumgoodness"
+    assert detect_store("https://www.oppo.com/in/smartphones/") == "oppo"
+    assert detect_store("https://ajiogram.ajio.com/") == "ajiogram"
+    assert detect_store("https://www.realme.com/in/realme-phones") == "realme"
+    assert detect_cuelinks_merchant("https://www.croma.com/ac") == "Croma"
+    assert detect_cuelinks_merchant("https://plumgoodness.com/collections/serums") == "Plum Goodness"
+    assert detect_cuelinks_merchant("https://www.oppo.com/in/smartphones/") == "Oppo India"
+    assert detect_cuelinks_merchant("https://ajiogram.ajio.com/") == "Ajio Gram"
+
+    res = monetize_url("https://www.croma.com/ac", source="web", verdict="deal", allow_unshorten=False)
+    assert res.store == "croma"
+    assert res.is_monetized is True
+    assert "linksredirect.com/?cid=77777" in res.monetized_url
+
+
+def test_ssg_cuelinks_tags_and_non_amazon_card_url(monkeypatch):
+    monkeypatch.setenv("CUELINKS_PUB_ID", "55555")
+    monkeypatch.setenv("CUELINKS_CHANNEL_ID", "343988")
+    tags = cuelinks_tags()
+    assert 'window.BB_CUELINKS_CHANNEL_ID = "343988"' in tags
+    assert 'window.BB_CUELINKS_CID = "55555"' in tags
+    assert '/cuelinks_loader.js' in tags
+
+    card_html = render_deal_card_html(
+        {
+            "asin": "cl-myntra-101",
+            "retailer": "Myntra",
+            "title": "Flat 50% Off Running Shoes",
+            "affiliate_url": "https://linksredirect.com/?cid=55555&subid=bb_web&url=https%3A%2F%2Fwww.myntra.com",
+            "effective_price": 1499,
+            "mrp": 2999,
+            "discount_pct": 50,
+            "category": "fashion",
+        }
+    )
+    assert "linksredirect.com" in card_html
+    assert "amazon.in/s?" not in card_html
+
+
+def test_normalize_campaigns_and_partner_strip_transparency():
+    raw_campaigns = [
+        {"id": 2589, "name": "Ajio Gram", "payout": "9.00% / Sale", "epc_7d": "2.40", "cookie_duration": "1 Day", "deeplink_allowed": False, "social_allowed": False, "validation_rate": 46.99, "tracking_url": "https://ajiogram.ajio.com/"},
+        {"id": 9568, "name": "Ajio", "payout": "9.00% / Sale", "epc_7d": "4.10", "cookie_duration": "1 Day", "deeplink_allowed": True, "social_allowed": True, "validation_rate": 72.0, "tracking_url": "https://clnk.in/ajio9568"},
+        {"id": 7771, "name": "Plum Goodness", "payout": "15.00% / Sale", "epc_7d": "5.20", "category": "beauty", "tracking_url": "https://www.plumgoodness.com/"},
+        {"id": 8881, "name": "Amazon India", "payout": "3.17% / Sale", "epc_7d": "9.90", "tracking_url": "https://www.amazon.in/"},
+    ]
+    normalized = normalize_cuelinks_campaigns(raw_campaigns, pub_id="SIM_CID_999")
+    # Amazon excluded so direct Amazon Associates tag stays untouched
+    assert len(normalized) == 3
+    assert all("amazon" not in c["name"].lower() for c in normalized)
+    # Highest EPC sorts first
+    assert normalized[0]["name"] == "Plum Goodness"
+
+    strip_beauty = render_partner_stores_strip_html(normalized, page_category="beauty")
+    assert "Plum Goodness" in strip_beauty
+    assert "15.00% / Sale" in strip_beauty
+    assert "linksredirect.com/?cid=SIM_CID_999" in strip_beauty
+    assert "Homepage only" in strip_beauty
+    assert "Web only" in strip_beauty
+    assert "Val: 47%" in strip_beauty
+    assert 'rel="sponsored nofollow noopener"' in strip_beauty
+
+
+def test_keyless_defaults_and_seeded_campaigns_file(monkeypatch, tmp_path):
+    monkeypatch.delenv("CUELINKS_PUB_ID", raising=False)
+    monkeypatch.delenv("CUELINKS_CHANNEL_ID", raising=False)
+    cfg = get_cuelinks_config()
+    assert cfg["pub_id"] == "343988"
+    assert cfg["channel_id"] == "343988"
+
+    # Missing file falls back safely to 5 verified live-tracking seeds (zero Amazon)
+    seeded = load_or_seed_campaigns(campaigns_path=tmp_path / "missing.json")
+    assert len(seeded) == 5
+    assert all("amazon" not in c["name"].lower() for c in seeded)
+    assert all("linksredirect.com/?cid=343988" in c["tracking_url"] for c in seeded)
+
+    # Checked-in data/cuelinks_campaigns.json exists, is valid, has 5 verified stores & zero Amazon
+    live_path = Path(__file__).resolve().parent.parent / "data" / "cuelinks_campaigns.json"
+    assert live_path.exists()
+    live = json.loads(live_path.read_text(encoding="utf-8"))
+    assert len(live) == 5
+    names = {c["name"] for c in live}
+    assert names == {"Tata Cliq", "Plum Goodness", "Oppo India", "RealMe", "Ajio Gram"}
+    assert all("amazon" not in c["name"].lower() for c in live)
+    ajio_gram = next(c for c in live if c["name"] == "Ajio Gram")
+    assert ajio_gram["deeplink_allowed"] is False
+    assert ajio_gram["social_allowed"] is False
+    assert ajio_gram["validation_rate"] == 46.99
+
+
+def test_monetizer_preserves_existing_cuelinks_links_and_unwraps_amazon_wrapper(monkeypatch):
+    monkeypatch.delenv("CUELINKS_PUB_ID", raising=False)
+    monkeypatch.setenv("AMAZON_TAG", "dammaiprasad-21")
+
+    cl_url = "https://linksredirect.com/?cid=343988&subid=bb_store_plum_7771&url=https%3A%2F%2Fplumgoodness.com%2F"
+    res = monetize_url(cl_url, allow_unshorten=True)
+    assert res.is_monetized is True
+    assert res.monetized_url == cl_url
+    assert res.subid == "bb_store_plum_7771"
+    assert res.store == "plumgoodness"
+
+    wrapped_amz = "https://linksredirect.com/?cid=343988&subid=bad&url=https%3A%2F%2Fwww.amazon.in%2Fdp%2FB0BS1QCFHX%3Ftag%3Dother-21"
+    amz_res = monetize_url(wrapped_amz, allow_unshorten=True)
+    assert amz_res.store == "amazon"
+    assert amz_res.is_monetized is True
+    assert "tag=dammaiprasad-21" in amz_res.monetized_url
+    assert "linksredirect.com" not in amz_res.monetized_url
+
+    # Foreign or missing cid= is rewritten to CUELINKS_PUB_ID (default 343988) while keeping subid= and url=
+    foreign_url = "https://linksredirect.com/?cid=99999&subid=keep_me&url=https%3A%2F%2Fwww.tatacliq.com%2F"
+    fixed_foreign = monetize_url(foreign_url, allow_unshorten=False)
+    assert fixed_foreign.is_monetized is True
+    assert "cid=343988" in fixed_foreign.monetized_url
+    assert "cid=99999" not in fixed_foreign.monetized_url
+    assert "subid=keep_me" in fixed_foreign.monetized_url
+    assert "tatacliq.com" in fixed_foreign.monetized_url
+
+    missing_cid_url = "https://linksredirect.com/?subid=keep_sub&url=https%3A%2F%2Fplumgoodness.com%2F"
+    monkeypatch.setenv("CUELINKS_PUB_ID", "343988")
+    fixed_missing = monetize_url(missing_cid_url, allow_unshorten=False)
+    assert "cid=343988" in fixed_missing.monetized_url
+    assert "subid=keep_sub" in fixed_missing.monetized_url
+    assert "plumgoodness.com" in fixed_missing.monetized_url
+
+
+def test_sources_detects_non_amazon_retailers():
+    cases = [
+        ("https://www.ajio.com/sneakers/789", "Ajio"),
+        ("https://ajiogram.ajio.com/", "Ajio Gram"),
+        ("https://www.tatacliq.com/p-mp000000012345", "TataCliq"),
+        ("https://plumgoodness.com/collections/serums", "Plum Goodness"),
+        ("https://www.oppo.com/in/smartphones/", "Oppo India"),
+        ("https://www.realme.com/in/realme-phones", "Realme"),
+        ("https://www.myntra.com/shoes/456", "Myntra"),
+        ("https://www.croma.com/kettle/111", "Croma"),
+        ("https://www.nykaa.com/serum/222", "Nykaa"),
+    ]
+    for url, expected_retailer in cases:
+        _, _, retailer = expand_and_convert_url(url)
+        assert retailer == expected_retailer, f"{url} -> got {retailer!r}, expected {expected_retailer!r}"
+
+
+def test_verify_script_markers_keyless_mode_and_promotion(monkeypatch, tmp_path):
+    monkeypatch.delenv("CUELINKS_API_KEY", raising=False)
+    api = verify_cuelinks_daily.check_api_v3()
+    assert api["api_key_configured"] is False
+    assert api["mode"] == "keyless_cid_only"
+    assert api["ok"] is None
+
+    assert verify_cuelinks_daily.has_explicit_tracking(
+        "https://tjzuh.com/g/abc/?subid=20261221cl1&subid2=343988&ulp=https%3A%2F%2Fwww.tatacliq.com%2F", "343988"
+    )
+    assert verify_cuelinks_daily.has_explicit_tracking(
+        "https://plumgoodness.com/?utm_medium=cuelink&utm_source=ap&utm_campaign=affiliate_20261221cl1", "343988"
+    )
+    assert verify_cuelinks_daily.has_explicit_tracking(
+        "https://oppo-in.sjv.io/jW6ZA0?subId1=20261221cl1&sharedid=343988&u=https://www.oppo.com/in/", "343988"
+    )
+    assert verify_cuelinks_daily.has_explicit_tracking(
+        "https://tracking.ajio.business/click?pid=19&offer_id=18&sub3=20261221cl1&sub1=cuelinks_343988", "343988"
+    )
+    assert not verify_cuelinks_daily.has_explicit_tracking("https://www.flipkart.com/", "343988")
+    assert not verify_cuelinks_daily.has_explicit_tracking("https://www.flipkart.com/?utm_source=random", "343988")
+
+    # Auto-promotion is idempotent, never drops existing, never adds Amazon
+    camp_file = tmp_path / "cuelinks_campaigns.json"
+    camp_file.write_text(json.dumps(load_or_seed_campaigns(campaigns_path=tmp_path / "none.json")), encoding="utf-8")
+    promoted_1 = verify_cuelinks_daily.promote_watchlist_to_campaigns(["Flipkart", "Amazon", "Tata Cliq"], "343988", camp_file)
+    assert promoted_1 == ["Flipkart"]
+    promoted_2 = verify_cuelinks_daily.promote_watchlist_to_campaigns(["Flipkart", "Myntra"], "343988", camp_file)
+    assert promoted_2 == ["Myntra"]
+    saved = json.loads(camp_file.read_text(encoding="utf-8"))
+    assert len(saved) == 7
+    assert all("amazon" not in c["name"].lower() for c in saved)
+

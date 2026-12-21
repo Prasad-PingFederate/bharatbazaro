@@ -42,13 +42,36 @@
   const DEFAULT_TELEGRAM_URL = 'https://t.me/Flash_Deals_Flipkart_Amazon';
 
   // 1. Canonicalize ANY Amazon URL so cookies/tags are never dropped
-  function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-grid') {
-    if (!urlOrAsin) return `https://www.amazon.in/?tag=${BB_TAG}&ascsubtag=${subtag}`;
+  function toSafeSearchUrl(title, subtag = 'bb-grid') {
+    const cleanTitle = String(title || '').replace(/^Amazon Deal\s*\(?[A-Z0-9]{10}\)?$/i, '').trim() || 'Amazon India Deals';
+    return `https://www.amazon.in/s?k=${encodeURIComponent(cleanTitle)}&tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+  }
+
+  function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-grid', fallbackTitle = '') {
+    if (!urlOrAsin) return toSafeSearchUrl(fallbackTitle, subtag);
 
     const raw = String(urlOrAsin).trim();
-    const isStandaloneAsin = (/^(?:B0[A-Z0-9]{8}|[0-9]{9}[0-9X]|B[A-Z0-9]{9})$/i.test(raw) && /\d/.test(raw));
-    const pathAsin = raw.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/|\/asin\/|\/d\/)([A-Z0-9]{10})/i);
-    const asin = isStandaloneAsin ? raw.toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
+    // Keep non-Amazon stores (Flipkart, Myntra, Ajio, Croma, Nykaa, TataCliq, Cuelinks) on Cuelinks
+    if (/^https?:\/\//i.test(raw) && !/(amazon\.(in|com|co\.uk|ae)|amzn\.(to|in|eu))/i.test(raw)) {
+      if (typeof window.bbMonetizeNonAmazonUrl === 'function') {
+        return window.bbMonetizeNonAmazonUrl(raw, subtag);
+      }
+      return raw;
+    }
+    if (/amazon\.in\/s\b/i.test(raw)) {
+      try {
+        const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
+        const q = u.searchParams.get('k') || fallbackTitle;
+        return toSafeSearchUrl(q, subtag);
+      } catch {
+        return toSafeSearchUrl(fallbackTitle, subtag);
+      }
+    }
+
+    const isStandaloneAsin = (/^(?:B0[A-Z0-9]{8}|[0-9]{9}[0-9X]|B[A-Z0-9]{9})$/i.test(raw) && /\d/.test(raw) && raw.toUpperCase() !== 'B0UNKNOWN0' && raw.toUpperCase() !== 'B000000000');
+    const pathAsin = raw.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/|\/asin\/|\/d\/)([A-Z0-9]{10})(?:[/?#]|$)/i);
+    const extractedAsin = isStandaloneAsin ? raw.toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
+    const asin = (extractedAsin && /\d/.test(extractedAsin) && extractedAsin !== 'B0UNKNOWN0' && extractedAsin !== 'B000000000') ? extractedAsin : null;
 
     // Cleanest URL format for Android/iOS Amazon Shopping App Universal Links:
     if (asin) {
@@ -60,10 +83,11 @@
       const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
       ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach(p => u.searchParams.delete(p));
       u.searchParams.set('tag', BB_TAG);
+      u.searchParams.set('linkCode', 'll1');
       u.searchParams.set('ascsubtag', subtag);
       return u.toString();
     } catch {
-      return `https://www.amazon.in/?tag=${BB_TAG}&ascsubtag=${subtag}`;
+      return toSafeSearchUrl(fallbackTitle, subtag);
     }
   }
 
@@ -111,8 +135,20 @@
   }
 
   function getAffiliateUrlWithSubtag(deal, subtag = 'bb-grid') {
-    const asin = typeof deal === 'string' ? deal : (deal.asin || (deal.affiliate_url ? deal.affiliate_url : ''));
-    return toSafeAffiliateUrl(asin, subtag);
+    if (typeof deal === 'string') return toSafeAffiliateUrl(deal, subtag);
+    if (!deal) return toSafeSearchUrl('', subtag);
+    const rawUrl = String(deal.affiliate_url || deal.url || '').trim();
+    const isNonAmazon =
+      (deal.retailer && !/^amazon/i.test(String(deal.retailer))) ||
+      (/^https?:\/\//i.test(rawUrl) && !/(amazon\.(in|com|co\.uk|ae)|amzn\.(to|in|eu))/i.test(rawUrl));
+    if (isNonAmazon && /^https?:\/\//i.test(rawUrl)) {
+      return toSafeAffiliateUrl(rawUrl, subtag, deal.title || '');
+    }
+    if (deal.link_status === 'fallback_search' || deal.asin_verified === false || (deal.affiliate_url && /amazon\.in\/s\b/i.test(deal.affiliate_url))) {
+      return toSafeSearchUrl(deal.title || '', subtag);
+    }
+    const target = deal.asin || deal.affiliate_url || '';
+    return toSafeAffiliateUrl(target, subtag, deal.title || '');
   }
 
   // ── 2. DOM ELEMENT REFERENCES ──────────────────────────────────────────────
@@ -943,10 +979,10 @@
   function createAmazonUnlockerCard(query) {
     const qEnc = encodeURIComponent(query);
     const tag = 'dammaiprasad-21';
-    const allUrl = `https://www.amazon.in/s?k=${qEnc}&rh=p_72%3A1318476031%2Cp_n_pct-off-with-tax%3A2665399031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-search`;
-    const u499Url = `https://www.amazon.in/s?k=${qEnc}&rh=p_36%3A-49900%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-search`;
-    const u999Url = `https://www.amazon.in/s?k=${qEnc}&rh=p_36%3A-99900%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-search`;
-    const halfOffUrl = `https://www.amazon.in/s?k=${qEnc}&rh=p_n_pct-off-with-tax%3A2665401031%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll2&ascsubtag=bb-search`;
+    const allUrl = `https://www.amazon.in/s?k=${qEnc}&rh=p_72%3A1318476031%2Cp_n_pct-off-with-tax%3A2665399031&s=review-rank&tag=${tag}&linkCode=ll1&ascsubtag=bb-search`;
+    const u499Url = `https://www.amazon.in/s?k=${qEnc}&rh=p_36%3A-49900%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll1&ascsubtag=bb-search`;
+    const u999Url = `https://www.amazon.in/s?k=${qEnc}&rh=p_36%3A-99900%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll1&ascsubtag=bb-search`;
+    const halfOffUrl = `https://www.amazon.in/s?k=${qEnc}&rh=p_n_pct-off-with-tax%3A2665401031%2Cp_72%3A1318476031&s=review-rank&tag=${tag}&linkCode=ll1&ascsubtag=bb-search`;
 
     return `
       <div class="amazon-catalog-unlocker">
@@ -1577,7 +1613,7 @@
         effective_price: null,
         list_price: null,
         mrp: null,
-        affiliate_url: `https://www.amazon.in/dp/${asin}?tag=${AMAZON_TAG}&linkCode=ll1`,
+        affiliate_url: `https://www.amazon.in/dp/${asin}?tag=${AMAZON_TAG}&linkCode=ll1&ascsubtag=bb-modal`,
         image_url: `https://m.media-amazon.com/images/P/${asin}.jpg`,
         price_context: 'normal',
         buy_confidence: 85,
@@ -1616,7 +1652,7 @@
     }
 
     if (el.modalBuyBtn) {
-      el.modalBuyBtn.href = toSafeAffiliateUrl(deal.asin || deal.affiliate_url, 'bb-modal');
+      el.modalBuyBtn.href = getAffiliateUrlWithSubtag(deal, 'bb-modal');
       el.modalBuyBtn.setAttribute('rel', 'sponsored noopener');
     }
 
@@ -2353,7 +2389,7 @@
     const p = topDeal.effective_price || topDeal.list_price || 0;
     const mrp = topDeal.mrp || topDeal.original_price;
     const disc = topDeal.effective_discount_pct || topDeal.discount_pct || 0;
-    const affUrl = toSafeAffiliateUrl(topDeal.asin, 'bb-exit-modal');
+    const affUrl = getAffiliateUrlWithSubtag(topDeal, 'bb-exit-modal');
     const svgPlaceholder = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==";
 
     container.innerHTML = `
@@ -2411,9 +2447,16 @@
         const link = e.target.closest('a');
         if (link && navigator.sendBeacon) {
           const href = link.getAttribute('href') || '';
-          const m = href.match(/\/dp\/([A-Z0-9]{10})/i) || href.match(/\/a\/([A-Z0-9]{10})/i);
+          let m = href.match(/\/(?:dp|a|go)\/([A-Z0-9]{10})(?:[/?#]|$)/i);
+          if (!m && /(?:linksredirect\.com|clnk\.in)/i.test(href)) {
+            try {
+              const u = new URL(href, window.location.origin);
+              const target = u.searchParams.get('url') || '';
+              m = target.match(/\/(?:dp|a|go)\/([A-Z0-9]{10})(?:[/?#]|$)/i);
+            } catch (_) {}
+          }
           const asin = m ? m[1].toUpperCase() : '';
-          const subMatch = href.match(/ascsubtag=([a-zA-Z0-9_\-]+)/i) || href.match(/subtag=([a-zA-Z0-9_\-]+)/i);
+          const subMatch = href.match(/(?:ascsubtag|subtag|subid)=([a-zA-Z0-9_\-]+)/i);
           const subtag = subMatch ? subMatch[1] : 'bb-grid';
           try {
             navigator.sendBeacon('/api/track-click', JSON.stringify({

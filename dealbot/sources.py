@@ -249,6 +249,22 @@ def expand_and_convert_url(raw_url: Optional[str]) -> tuple[str, str, str]:
         deal_id = f"fk-{pid}" if pid else f"fk-{abs(hash(parsed.path))}"
         return clean_url, deal_id, "Flipkart"
 
+    # 3. Known non-Amazon / non-Flipkart Indian merchants (Cuelinks-eligible)
+    try:
+        from dealbot.cuelinks_client import detect_cuelinks_merchant, is_cuelinks_link
+        probe_url = url
+        if is_cuelinks_link(url):
+            inner_targets = urllib.parse.parse_qs(parsed.query).get("url") or []
+            if inner_targets and inner_targets[0]:
+                probe_url = inner_targets[0]
+        detected = detect_cuelinks_merchant(probe_url)
+        if detected and detected not in ("Store", "Online Store"):
+            return url, f"deal-{abs(hash(url))}", detected
+        if is_cuelinks_link(url):
+            return url, f"deal-{abs(hash(url))}", "Cuelinks"
+    except Exception:
+        pass
+
     return url, f"deal-{abs(hash(url))}", "Online Store"
 
 
@@ -914,6 +930,17 @@ def collect_all_deals() -> List[Deal]:
                 seen_ids.add(d.id)
                 deals.append(d)
 
+    # 2b. Cuelinks Publisher API v3 (Flipkart, Myntra, Ajio, Croma, Nykaa, TataCliq, etc.)
+    if os.getenv("CUELINKS_API_KEY", "").strip():
+        try:
+            from dealbot.cuelinks_client import fetch_cuelinks_deals
+            for d in fetch_cuelinks_deals():
+                if d.id not in seen_ids and d.is_valid():
+                    seen_ids.add(d.id)
+                    deals.append(d)
+        except Exception as exc:
+            logger.warning(f"Error fetching Cuelinks offers: {exc}")
+
     # 3. Local manual fallback deals
     local_file = os.getenv("LOCAL_DEALS_FILE", "data/deals.json")
     path = Path(local_file)
@@ -925,15 +952,22 @@ def collect_all_deals() -> List[Deal]:
             deals.append(d)
 
     # Filter by allowed retailers:
-    # 1. Respect explicit ALLOWED_RETAILERS if set (e.g. ALLOWED_RETAILERS=Amazon)
-    # 2. If not specified, automatically skip Flipkart if FLIPKART_AFFILIATE_ID is missing or placeholder
+    # 1. Respect explicit ALLOWED_RETAILERS if set (e.g. ALLOWED_RETAILERS=Amazon,Flipkart,Myntra or "all")
+    # 2. Prevent unmonetized non-Amazon leakage when neither CUELINKS_PUB_ID nor FLIPKART_AFFILIATE_ID is set.
+    cuelinks_pub_id = os.getenv("CUELINKS_PUB_ID", "").strip()
+    fk_id = os.getenv("FLIPKART_AFFILIATE_ID", "").strip().lower()
+    has_fk_direct = bool(fk_id and fk_id not in ("yourflipkartid", "none", "false"))
+
     allowed_raw = os.getenv("ALLOWED_RETAILERS", "").strip()
-    if allowed_raw:
+    if allowed_raw and allowed_raw.lower() not in ("all", "*"):
         allowed = {r.strip().lower() for r in allowed_raw.split(",") if r.strip()}
         deals = [d for d in deals if d.retailer.lower() in allowed]
-    else:
-        fk_id = os.getenv("FLIPKART_AFFILIATE_ID", "").strip().lower()
-        if not fk_id or fk_id in ["yourflipkartid", "none", "false"]:
-            deals = [d for d in deals if d.retailer.lower() != "flipkart"]
+
+    if not cuelinks_pub_id:
+        deals = [
+            d for d in deals
+            if d.retailer.lower() in ("amazon", "amazon india")
+            or (d.retailer.lower() == "flipkart" and has_fk_direct)
+        ]
 
     return deals

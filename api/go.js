@@ -16,7 +16,8 @@ export default async function handler(req, res) {
   }
 
   if (!asin || !ASIN_REGEX.test(asin)) {
-    return res.redirect(302, `https://www.amazon.in/?tag=${AFFILIATE_TAG}&ascsubtag=bb-invalid`);
+    const qTitle = (url.searchParams.get('k') || url.searchParams.get('q') || url.searchParams.get('title') || 'Amazon India Deals').trim();
+    return res.redirect(302, `https://www.amazon.in/s?k=${encodeURIComponent(qTitle)}&tag=${AFFILIATE_TAG}&linkCode=ll1&ascsubtag=bb-invalid`);
   }
 
   const rawChannel = (url.searchParams.get('channel') || url.searchParams.get('utm_source') || 'web').toLowerCase();

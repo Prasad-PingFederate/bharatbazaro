@@ -213,7 +213,8 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
         eff_p = d.get("effective_price") or d.get("list_price") or 0
         mrp = d.get("mrp") or d.get("original_price")
         disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
-        aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1&ascsubtag=bb-seo"
+        from dealbot.amazon_link_guard import resolve_deal_affiliate_url
+        aff_url = resolve_deal_affiliate_url(d, subtag="bb-seo", tag=partner_tag)
         img_attr = 'fetchpriority="high" decoding="async" width="220" height="220"' if idx < 3 else 'loading="lazy" decoding="async" width="220" height="220"'
 
         deal_cards_html.append(f"""
@@ -324,6 +325,8 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
         """
         for f in spec["faqs"]
     )
+
+    from dealbot.ssg_engine import cuelinks_tags
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -480,6 +483,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
 
   <script src="/decision_models/decision.js" defer></script>
   <script src="/bazaro_ai.js" defer></script>
+  {cuelinks_tags()}
 </body>
 </html>
 """

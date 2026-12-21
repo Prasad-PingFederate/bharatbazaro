@@ -220,6 +220,19 @@ def validate_critic(copy_text: str, deal: Deal) -> bool:
                 logger.info(f"Critic rejected AI copy: hallucinated bank offer '{bank}' (metadata: {deal.bank_offer})")
                 return False
 
+    # 5. ASIN / URL hallucination guard: reject invented Amazon /dp/ URLs or foreign ASINs
+    if re.search(r"amazon\.(?:in|com)/[^\s]*/?(?:dp|gp/product)/", copy_text, re.IGNORECASE):
+        logger.info("Critic rejected AI copy: LLM emitted an Amazon product URL.")
+        return False
+    from dealbot.amazon_link_guard import extract_asin as _extract_asin
+    deal_asin = _extract_asin(getattr(deal, "url", None)) or _extract_asin(
+        str(getattr(deal, "id", "") or "").replace("amz-", "").replace("amazon:", "").replace("aiweb:", "")
+    )
+    for m_asin in re.findall(r"\b(B0[A-Z0-9]{8})\b", copy_text, re.IGNORECASE):
+        if not deal_asin or m_asin.upper() != deal_asin:
+            logger.info(f"Critic rejected AI copy: hallucinated ASIN '{m_asin}' (deal ASIN: {deal_asin})")
+            return False
+
     return True
 
 class AICopywriter:
@@ -548,7 +561,7 @@ class AICopywriter:
             f"{extra_info}"
             f"Rules:\n"
             f"1. One sentence only, under 140 characters, include the deal price digits.\n"
-            f"2. No URL, no hashtag, no buy button.\n"
+            f"2. No URL, no ASIN, no hashtag, no buy button; never invent or guess Amazon ASINs or /dp/ links.\n"
             f"3. Plain text or <b>/<i> only.\n"
         )
 

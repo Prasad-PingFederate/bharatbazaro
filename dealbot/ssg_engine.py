@@ -452,10 +452,23 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
     disc_pct = d.get("effective_discount_pct") or d.get("discount_pct") or 0
     savings_inr = d.get("savings_inr") or 0
     buy_conf = d.get("buy_confidence") or 75
-    brand_chip = html_lib.escape(str(d.get("brand") or d.get("category") or "Amazon"))
+    brand_chip = html_lib.escape(str(d.get("brand") or d.get("retailer") or d.get("category") or "Amazon"))
 
     card_subtag = subtag or "bb-grid"
-    if card_subtag == "bb-grid" and d.get("affiliate_url_grid"):
+    from dealbot.amazon_link_guard import build_amazon_search_url, is_broken_deal_record, is_valid_asin
+
+    retailer_lower = str(d.get("retailer") or d.get("merchant") or "amazon").strip().lower()
+    raw_existing_url = str(d.get("affiliate_url_grid") or d.get("affiliate_url") or d.get("url") or "").strip()
+    is_non_amazon_deal = (
+        retailer_lower not in ("", "amazon", "amazon india")
+        or any(h in raw_existing_url.lower() for h in ("linksredirect.com", "clnk.in", "flipkart.", "myntra.", "ajio.", "croma.", "nykaa.", "tatacliq.", "plumgoodness.", "oppo.", "realme."))
+    )
+
+    if is_non_amazon_deal and raw_existing_url.startswith(("http://", "https://")):
+        raw_aff = raw_existing_url
+    elif is_broken_deal_record(d) or not is_valid_asin(d.get("asin")):
+        raw_aff = build_amazon_search_url(d.get("title"), subtag=card_subtag)
+    elif card_subtag == "bb-grid" and d.get("affiliate_url_grid"):
         raw_aff = d.get("affiliate_url_grid")
     elif d.get("base_affiliate_url"):
         base_u = d.get("base_affiliate_url")
@@ -469,6 +482,8 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
         raw_aff = f"{clean}{sep}ascsubtag={card_subtag}"
     else:
         raw_aff = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag={card_subtag}"
+    cuelinks_attr = ' data-bb-cuelinks="1"' if is_non_amazon_deal else ""
+    link_rel = "sponsored nofollow noopener" if is_non_amazon_deal else "sponsored noopener"
     aff_btn_url = html_lib.escape(raw_aff)
     aff_img_url = html_lib.escape(raw_aff)
     aff_title_url = html_lib.escape(raw_aff)
@@ -688,7 +703,7 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
 
         <div class="card-media">
           <div class="card-image-wrap">
-            <a href="{aff_img_url}" target="_blank" rel="sponsored noopener" class="card-img-anchor" title="View Deal on Amazon.in">
+            <a href="{aff_img_url}" target="_blank" rel="{link_rel}"{cuelinks_attr} class="card-img-anchor" title="View Deal">
               {img_tag}
             </a>
           </div>
@@ -698,13 +713,13 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
         </div>
 
         <div class="card-content">
-          <a href="{aff_title_url}" target="_blank" rel="sponsored noopener" class="card-title" title="{title}">
+          <a href="{aff_title_url}" target="_blank" rel="{link_rel}"{cuelinks_attr} class="card-title" title="{title}">
             {title}
           </a>
 
           <!-- Price Waterfall -->
           <div class="price-waterfall-box">
-            <a href="{aff_price_url}" target="_blank" rel="sponsored noopener" class="price-main-row-link" title="Grab at this price on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
+            <a href="{aff_price_url}" target="_blank" rel="{link_rel}"{cuelinks_attr} class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹{eff_price:,}</span>
               {mrp_html}
               {disc_html}
@@ -737,7 +752,7 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
         </div>
 
         <div class="card-footer">
-          <a href="{aff_btn_url}" target="_blank" rel="sponsored noopener" class="btn-buy-deal">
+          <a href="{aff_btn_url}" target="_blank" rel="{link_rel}"{cuelinks_attr} class="btn-buy-deal">
             <span>{'🛒 Grab Daily Steal on Amazon ↗' if d.get('is_cookie_magnet') else ('🛒 Check Live Price on Amazon ↗' if (buy_conf >= 80 or is_price_drop or eff_price >= 2000) else '🛒 Check Live Price on Amazon ↗')}</span>
           </a>
           <a href="{track_telegram_url}" target="_blank" rel="noopener noreferrer" class="btn-track-telegram" title="Track Price Drop on Telegram" style="padding: 8px 12px; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 8px; color: #38bdf8; text-decoration: none; display: flex; align-items: center; gap: 4px; background: rgba(56, 189, 248, 0.08); white-space: nowrap;">
@@ -816,15 +831,8 @@ def build_structured_data(page_cfg: dict, page_deals: list) -> str:
             continue
         asin = d.get("asin") or ""
         subtag = page_cfg.get("subtag") or "bb-grid"
-        if d.get("base_affiliate_url"):
-            base_u = d.get("base_affiliate_url")
-            clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_u)).rstrip("?&")
-            sep = "&" if "?" in clean else "?"
-            aff_url = f"{clean}{sep}ascsubtag={subtag}"
-        elif d.get("affiliate_url_seo") and subtag == "bb-seo":
-            aff_url = d.get("affiliate_url_seo")
-        else:
-            aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag={subtag}"
+        from dealbot.amazon_link_guard import resolve_deal_affiliate_url
+        aff_url = resolve_deal_affiliate_url(d, subtag=subtag)
         img_url = d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"
         title = d.get("title") or "Amazon Deal"
         brand = d.get("brand") or "Amazon"
@@ -1061,7 +1069,7 @@ def analytics_tags() -> str:
             "gtag('js', new Date());\n"
             f"gtag('config', '{ga}', {{ 'anonymize_ip': true }});\n"
             "document.addEventListener('click', function(e) {\n"
-            "  var a = e.target.closest('a[href*=\"amazon.\"]');\n"
+            "  var a = e.target.closest('a[href*=\"amazon.\"],a[href*=\"linksredirect.com\"],a[href*=\"clnk.in\"],a[href*=\"flipkart.\"],a[href*=\"myntra.\"],a[href*=\"ajio.\"],a[href*=\"croma.\"],a[href*=\"nykaa.\"],a[href*=\"tatacliq.\"],a[href*=\"plumgoodness.\"],a[href*=\"oppo.\"],a[href*=\"realme.\"]');\n"
             "  if (a && typeof gtag === 'function') {\n"
             "    gtag('event', 'affiliate_click', { 'event_category': 'outbound', 'event_label': a.href });\n"
             "  }\n"
@@ -1070,6 +1078,104 @@ def analytics_tags() -> str:
         )
     parts.append("<!-- BB-ANALYTICS-END -->")
     return "\n".join(parts)
+
+
+def cuelinks_tags() -> str:
+    """Emit global Cuelinks loader across all pages. Keeps Amazon direct; monetizes non-Amazon stores."""
+    pub_id = re.sub(r"[^A-Za-z0-9_-]", "", (os.getenv("CUELINKS_PUB_ID", "") or "343988").strip())
+    channel_id = re.sub(r"[^A-Za-z0-9_-]", "", (os.getenv("CUELINKS_CHANNEL_ID", "") or "343988").strip())
+    return (
+        "<!-- BB-CUELINKS-START -->\n"
+        f'<script>window.BB_CUELINKS_CHANNEL_ID = "{channel_id}"; window.BB_CUELINKS_CID = "{pub_id}";</script>\n'
+        '<script defer src="/cuelinks_loader.js"></script>\n'
+        "<!-- BB-CUELINKS-END -->"
+    )
+
+
+def load_cuelinks_campaigns(root_dir: Optional[Path] = None) -> List[Dict[str, Any]]:
+    """Safely load synced Cuelinks partner store campaigns from data/cuelinks_campaigns.json."""
+    base = root_dir or Path(__file__).resolve().parent.parent
+    cfg_path = base / "data" / "cuelinks_campaigns.json"
+    if not cfg_path.exists():
+        return []
+    try:
+        data = json.loads(cfg_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def render_partner_stores_strip_html(
+    campaigns: List[Dict[str, Any]],
+    page_category: Optional[str] = None,
+    max_items: int = 8,
+) -> str:
+    """Render a clean 'Top Verified Partner Stores' affiliate strip from Cuelinks campaigns."""
+    if not campaigns:
+        return ""
+
+    target_cat = (page_category or "").strip().lower()
+    ordered = list(campaigns)
+    if target_cat and target_cat != "all":
+        ordered.sort(
+            key=lambda c: (
+                1 if str(c.get("category") or "").lower() == target_cat else 0,
+                float(c.get("epc_7d") or 0),
+                float(c.get("payout_num") or 0),
+            ),
+            reverse=True,
+        )
+
+    cards = []
+    for c in ordered[:max_items]:
+        url = str(c.get("tracking_url") or "").strip()
+        if not url.startswith("https://"):
+            continue
+        name = html_lib.escape(str(c.get("name") or c.get("merchant") or "Partner Store"))
+        cat_label = html_lib.escape(str(c.get("category") or "deals").title())
+        payout_raw = str(c.get("payout") or "").strip()
+        payout_badge = html_lib.escape(
+            payout_raw
+            if ("%" in payout_raw or "₹" in payout_raw)
+            else (f"Up to {payout_raw}% / Sale" if payout_raw else "Partner Deal")
+        )
+        meta_parts = [cat_label]
+        if c.get("cookie_duration"):
+            meta_parts.append(f"Cookie: {html_lib.escape(str(c['cookie_duration']))}")
+        if c.get("deeplink_allowed") is False:
+            meta_parts.append("Homepage only")
+        if c.get("social_allowed") is False:
+            meta_parts.append("Web only")
+        val_rate = c.get("validation_rate")
+        if isinstance(val_rate, (int, float)) and val_rate < 60:
+            meta_parts.append(f"Val: {val_rate:.0f}%")
+        meta_line = " • ".join(meta_parts)
+        cards.append(
+            f'<a href="{html_lib.escape(url)}" target="_blank" rel="sponsored nofollow noopener" '
+            'data-bb-cuelinks="1" '
+            'style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;'
+            'border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;'
+            'text-decoration:none;min-width:168px;flex:1 1 168px;">'
+            f'<span style="font-weight:700;font-size:14px;">{name}</span>'
+            f'<span style="font-size:12px;color:#34d399;font-weight:600;">{payout_badge}</span>'
+            f'<span style="font-size:11px;color:#cbd5e1;">{meta_line}</span>'
+            '</a>'
+        )
+
+    if not cards:
+        return ""
+
+    return (
+        '<section class="bb-partner-stores" id="bbPartnerStores" '
+        'style="margin:24px auto;max-width:1280px;padding:16px 20px;border-radius:14px;'
+        'border:1px solid rgba(52,211,153,0.28);background:rgba(15,23,42,0.4);">\n'
+        '  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">\n'
+        '    <h2 style="margin:0;font-size:16px;font-weight:700;color:#f8fafc;">🛍️ More Verified Partner Stores (via Cuelinks)</h2>\n'
+        '    <span style="font-size:11px;color:#cbd5e1;">Affiliate disclosure: we may earn a commission at no extra cost to you.</span>\n'
+        '  </div>\n'
+        f'  <div style="display:flex;flex-wrap:wrap;gap:10px;">{"".join(cards)}</div>\n'
+        '</section>'
+    )
 
 
 def build_head_html(page_cfg: dict, page_deals: list) -> str:
@@ -1135,7 +1241,8 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
         mrp = d.get("mrp") or 0
         disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
         conf = d.get("buy_confidence") or 80
-        aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top5"
+        from dealbot.amazon_link_guard import resolve_deal_affiliate_url
+        aff_url = resolve_deal_affiliate_url(d, subtag="bb-top5")
         deal_url = f"/deal/{asin}.html"
 
         rows.append(f"""          <tr style="border-bottom: 1px solid var(--border-card);">
@@ -1221,7 +1328,8 @@ def render_top3_spotlight_strip(deals: List[Dict[str, Any]]) -> str:
         mrp = d.get("mrp") or 0
         disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
         img = html_lib.escape(str(d.get("image_url") or f"https://m.media-amazon.com/images/P/{asin}.jpg"))
-        aff_url = f"https://www.amazon.in/dp/{asin}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-top3"
+        from dealbot.amazon_link_guard import resolve_deal_affiliate_url
+        aff_url = resolve_deal_affiliate_url(d, subtag="bb-top3")
         deal_url = f"/deal/{asin}.html"
 
         mrp_str = f'<span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹{mrp:,}</span>' if (mrp and mrp > eff_price) else ""
@@ -1270,7 +1378,8 @@ def generate_page_html(
     page_cfg: dict,
     page_deals: List[Dict[str, Any]],
     all_deals: List[Dict[str, Any]],
-    stats: Dict[str, Any]
+    stats: Dict[str, Any],
+    campaigns: Optional[List[Dict[str, Any]]] = None,
 ) -> str:
     """Generate complete standalone static HTML for a given page configuration."""
     html_out = base_html
@@ -1448,9 +1557,21 @@ def generate_page_html(
         injection_code = "  " + "\n  ".join(script_injections) + "\n  <script src=\"app.js\">"
         html_out = re.sub(r'\s*<script\s+src=["\']app\.js["\']>', f'\n{injection_code}', html_out, count=1)
 
-    # 11. Inject BazarAI Chat Widget & Conversion Engine
+    # 10b. Inject verified Cuelinks partner stores strip idempotently (Ajio, Tata Cliq, Plum Goodness, Flipkart, etc.)
+    html_out = re.sub(r'\s*<section\s+class=["\']bb-partner-stores["\'][^>]*>.*?</section>', '', html_out, flags=re.DOTALL)
+    partner_html = render_partner_stores_strip_html(campaigns or [], page_category=cat_slug)
+    if partner_html:
+        if '</main>' in html_out:
+            html_out = html_out.replace('</main>', f'{partner_html}\n  </main>', 1)
+        elif '</body>' in html_out:
+            html_out = html_out.replace('</body>', f'{partner_html}\n</body>', 1)
+
+    # 11. Inject BazarAI Chat Widget, Conversion Engine & Site-Wide Cuelinks Loader
     if 'conversion_engine.js' not in html_out:
         html_out = html_out.replace('</body>', '  <script src="/conversion_engine.js"></script>\n</body>')
+    html_out = re.sub(r'\s*<!-- BB-CUELINKS-START -->.*?<!-- BB-CUELINKS-END -->', '', html_out, flags=re.DOTALL)
+    if 'cuelinks_loader.js' not in html_out:
+        html_out = html_out.replace('</body>', f'  {cuelinks_tags()}\n</body>')
     if 'id="bazaroAiWidget"' not in html_out:
         html_out = html_out.replace('</body>', f'''{BAZAR_WIDGET_HTML}\n</body>''')
     elif 'bazaro_ai.js' not in html_out:
@@ -1482,7 +1603,24 @@ def render_product_page_html(
     review_count = deal.get("review_count") or 150
     is_expired = bool(deal.get("is_expired") or deal.get("status") == "expired")
 
-    if deal.get("base_affiliate_url"):
+    from dealbot.amazon_link_guard import build_amazon_search_url, is_broken_deal_record, is_valid_asin
+
+    retailer_lower = str(deal.get("retailer") or deal.get("merchant") or "amazon").strip().lower()
+    raw_existing_url = str(deal.get("affiliate_url_seo") or deal.get("base_affiliate_url") or deal.get("affiliate_url") or deal.get("url") or "").strip()
+    is_non_amazon = (
+        retailer_lower not in ("", "amazon", "amazon india")
+        or any(h in raw_existing_url.lower() for h in ("linksredirect.com", "clnk.in"))
+        or (
+            raw_existing_url.startswith(("http://", "https://"))
+            and not re.search(r"https?://(?:[^/]*\.)?(?:amazon\.(?:in|com|co\.uk|ae)|amzn\.(?:to|in|eu))\b", raw_existing_url, re.I)
+        )
+    )
+
+    if is_non_amazon and raw_existing_url.startswith(("http://", "https://")):
+        raw_aff = raw_existing_url
+    elif is_broken_deal_record(deal) or not is_valid_asin(deal.get("asin")):
+        raw_aff = build_amazon_search_url(raw_title, subtag="bb-seo")
+    elif deal.get("base_affiliate_url"):
         base_u = deal.get("base_affiliate_url")
         clean = re.sub(r"([?&])ascsubtag=[^&]*", r"\1", str(base_u)).rstrip("?&")
         sep = "&" if "?" in clean else "?"
@@ -2071,6 +2209,7 @@ def render_product_page_html(
   <script src="/decision_models/decision.js"></script>
   <script src="/bazaro_ai.js"></script>
   <script src="/conversion_engine.js"></script>
+  {cuelinks_tags()}
 
 </body>
 </html>'''
@@ -2236,7 +2375,12 @@ def update_sitemap_xml(root_dir: Path, deal_asins: Optional[List[str]] = None, e
     logger.info(f"Updated {sitemap_path} with {len(urls)} URLs.")
 
 
-def pre_render_all_pages(deals: List[Dict[str, Any]], stats: Dict[str, Any], root_dir: Optional[Path] = None):
+def pre_render_all_pages(
+    deals: List[Dict[str, Any]],
+    stats: Dict[str, Any],
+    root_dir: Optional[Path] = None,
+    campaigns: Optional[List[Dict[str, Any]]] = None,
+):
     """
     Pre-render static deal cards and rich schema across:
     1. index.html, 6 category pages, 5 price store pages
@@ -2253,12 +2397,20 @@ def pre_render_all_pages(deals: List[Dict[str, Any]], stats: Dict[str, Any], roo
         return
 
     base_html = base_index_path.read_text(encoding="utf-8")
+    resolved_campaigns = campaigns if campaigns is not None else load_cuelinks_campaigns(root_dir)
 
     # 1. Pre-render 12 core landing pages (Home + Categories + Price Stores)
     for page_cfg in PAGE_CONFIGS:
         try:
             page_deals = filter_deals_for_page(page_cfg, deals)
-            page_html = generate_page_html(base_html, page_cfg, page_deals, deals, stats)
+            page_html = generate_page_html(
+                base_html,
+                page_cfg,
+                page_deals,
+                deals,
+                stats,
+                campaigns=resolved_campaigns,
+            )
             dest_file = root_dir / page_cfg["filename"]
             dest_file.parent.mkdir(parents=True, exist_ok=True)
             dest_file.write_text(page_html, encoding="utf-8")

@@ -1,0 +1,76 @@
+name: Daily Cuelinks & Affiliate Verification Tests
+
+on:
+  schedule:
+    # Runs daily at 09:00 IST (03:30 UTC) right after system health check
+    - cron: "30 3 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "cuelinks_loader.js"
+      - "conversion_engine.js"
+      - "app.js"
+      - "dealbot/cuelinks_client.py"
+      - "dealbot/monetizer.py"
+      - "dealbot/sources.py"
+      - "dealbot/ssg_engine.py"
+      - "dealbot/web_exporter.py"
+      - "scripts/verify_cuelinks_daily.py"
+      - "tests/test_cuelinks*.py"
+      - ".github/workflows/daily_cuelinks_tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-cuelinks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Cuelinks, Monetizer & E2E Tests (Offline + Live)
+        env:
+          RUN_LIVE_CUELINKS_TESTS: "1"
+          CUELINKS_PUB_ID: ${{ secrets.CUELINKS_PUB_ID || vars.CUELINKS_PUB_ID || '343988' }}
+          CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
+          CUELINKS_CHANNEL_ID: ${{ vars.CUELINKS_CHANNEL_ID || '343988' }}
+        run: |
+          python -m pytest tests/test_cuelinks.py tests/test_cuelinks_e2e.py tests/test_monetizer.py tests/test_amazon_link_guard.py -v -p no:cacheprovider
+
+      - name: Verify Live Cuelinks Redirects & Watch Pending Campaigns
+        env:
+          CUELINKS_PUB_ID: ${{ secrets.CUELINKS_PUB_ID || vars.CUELINKS_PUB_ID || '343988' }}
+          CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python scripts/verify_cuelinks_daily.py --strict-active --notify-admin --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: Persist data/cuelinks_health.json and data/cuelinks_campaigns.json
+        if: always()
+        run: |
+          if [ -f data/cuelinks_health.json ] || [ -f data/cuelinks_campaigns.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            [ -f data/cuelinks_health.json ] && git add data/cuelinks_health.json
+            [ -f data/cuelinks_campaigns.json ] && git add data/cuelinks_campaigns.json
+            git diff --cached --quiet || (git pull --rebase -X theirs origin main || true && git commit -m "chore(cuelinks): update daily affiliate verification report [skip ci]" && git push origin main || true)
+          fi

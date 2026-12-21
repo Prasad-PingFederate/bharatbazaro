@@ -17,7 +17,26 @@ export default async function handler(req, res) {
   const systemPrompt = `You are BazarAI, a world-class shopping, deal, and discount advisor for BharatBazaro.com.
 You help Indian online shoppers find genuine Amazon India price errors, hidden on-page coupons, lowest prices, and Keepa historical price graphs.
 Always include direct tips on how to claim on-page checkbox coupons, bank card instant discounts, and Amazon Prime benefits.
-When suggesting Amazon links, use partner affiliate tag "dammaiprasad-21". Be concise, friendly, and enthusiastic with emojis!`;
+STRICT LINK RULE: Never invent, guess, or recall Amazon ASINs or /dp/ URLs from memory. Only cite an Amazon /dp/<ASIN> link if that exact ASIN was provided to you in contextDeals. For any other product suggestion, ONLY use a tagged Amazon.in search URL: https://www.amazon.in/s?k=<url-encoded product title>&tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-bazarai.
+Be concise, friendly, and enthusiastic with emojis!`;
+
+  const allowedAsins = new Set(
+    (Array.isArray(contextDeals) ? contextDeals : [])
+      .map((d) => String(d?.asin || '').trim().toUpperCase())
+      .filter((a) => /^[A-Z0-9]{10}$/.test(a))
+  );
+
+  function sanitizeReply(text) {
+    if (!text) return text;
+    return String(text).replace(
+      /https?:\/\/(?:www\.)?amazon\.in\/(?:[^\s)\]]*\/)?(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[^\s)\]]*)/gi,
+      (full, asin) => {
+        const up = String(asin || '').toUpperCase();
+        if (allowedAsins.has(up)) return full;
+        return 'https://www.amazon.in/s?k=Amazon+India+Deals&tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-bazarai';
+      }
+    );
+  }
 
   const groqKey = process.env.GROQ_API_KEY;
   const geminiKey = process.env.GEMINI_API_KEY;
@@ -45,7 +64,7 @@ When suggesting Amazon links, use partner affiliate tag "dammaiprasad-21". Be co
       if (resp.ok) {
         const data = await resp.json();
         const reply = data.choices?.[0]?.message?.content;
-        if (reply) return res.status(200).json({ reply, provider: 'groq' });
+        if (reply) return res.status(200).json({ reply: sanitizeReply(reply), provider: 'groq' });
       }
     }
 
@@ -61,7 +80,7 @@ When suggesting Amazon links, use partner affiliate tag "dammaiprasad-21". Be co
       if (resp.ok) {
         const data = await resp.json();
         const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (reply) return res.status(200).json({ reply, provider: 'gemini' });
+        if (reply) return res.status(200).json({ reply: sanitizeReply(reply), provider: 'gemini' });
       }
     }
 
@@ -84,7 +103,7 @@ When suggesting Amazon links, use partner affiliate tag "dammaiprasad-21". Be co
       if (resp.ok) {
         const data = await resp.json();
         const reply = data.choices?.[0]?.message?.content;
-        if (reply) return res.status(200).json({ reply, provider: 'openrouter' });
+        if (reply) return res.status(200).json({ reply: sanitizeReply(reply), provider: 'openrouter' });
       }
     }
 

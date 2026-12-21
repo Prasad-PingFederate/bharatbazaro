@@ -9,12 +9,29 @@
 
   const BB_TAG = 'dammaiprasad-21';
 
-  function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-coupon') {
-    if (!urlOrAsin) return `https://www.amazon.in/?tag=${BB_TAG}&ascsubtag=${subtag}`;
+  function toSafeAffiliateUrl(urlOrAsin, subtag = 'bb-coupon', fallbackTitle = '') {
+    if (!urlOrAsin) return `https://www.amazon.in/s?k=${encodeURIComponent(fallbackTitle || 'Amazon India Deals')}&tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     const raw = String(urlOrAsin).trim();
+    // Preserve non-Amazon merchant URLs and Cuelinks links instead of overwriting them to Amazon
+    if (/^https?:\/\//i.test(raw) && !/(amazon\.(in|com|co\.uk|ae)|amzn\.(to|in|eu))/i.test(raw)) {
+      if (typeof window.bbMonetizeNonAmazonUrl === 'function') {
+        return window.bbMonetizeNonAmazonUrl(raw, subtag);
+      }
+      return raw;
+    }
+    if (/amazon\.in\/s\b/i.test(raw)) {
+      try {
+        const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
+        const q = u.searchParams.get('k') || fallbackTitle || 'Amazon India Deals';
+        return `https://www.amazon.in/s?k=${encodeURIComponent(q)}&tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+      } catch {
+        return `https://www.amazon.in/s?k=${encodeURIComponent(fallbackTitle || 'Amazon India Deals')}&tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
+      }
+    }
     const exactAsin = raw.match(/^[A-Z0-9]{10}$/i);
     const pathAsin = raw.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/)([A-Z0-9]{10})/i);
-    const asin = exactAsin ? exactAsin[0].toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
+    const rawAsin = exactAsin ? exactAsin[0].toUpperCase() : (pathAsin ? pathAsin[1].toUpperCase() : null);
+    const asin = (rawAsin && /\d/.test(rawAsin) && rawAsin !== 'B0UNKNOWN0') ? rawAsin : null;
     if (asin) {
       return `https://www.amazon.in/dp/${asin}?tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     }
@@ -22,10 +39,11 @@
       const u = new URL(raw.startsWith('http') ? raw : `https://www.amazon.in/${raw}`);
       ['tag', 'ascsubtag', 'linkCode', 'ref', 'ref_'].forEach(p => u.searchParams.delete(p));
       u.searchParams.set('tag', BB_TAG);
+      u.searchParams.set('linkCode', 'll1');
       u.searchParams.set('ascsubtag', subtag);
       return u.toString();
     } catch {
-      return `https://www.amazon.in/?tag=${BB_TAG}&ascsubtag=${subtag}`;
+      return `https://www.amazon.in/s?k=${encodeURIComponent(fallbackTitle || 'Amazon India Deals')}&tag=${BB_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag)}`;
     }
   }
 
@@ -54,8 +72,9 @@
   }
 
   // 2. 1-Click Copy Coupon & Open Store
-  window.copyCouponAndOpen = function (code, affUrl, asin) {
-    const targetUrl = toSafeAffiliateUrl(affUrl || asin, 'bb-coupon');
+  window.copyCouponAndOpen = function (code, affUrl, asin, subtag) {
+    const resolvedSubtag = (subtag && String(subtag).trim()) || 'bb-coupon';
+    const targetUrl = toSafeAffiliateUrl(affUrl || asin, resolvedSubtag);
     if (!code) {
       if (targetUrl) window.open(targetUrl, '_blank', 'noopener');
       return;
@@ -91,7 +110,7 @@
         asin: asin || '',
         action: 'copy_coupon',
         code: cleanCode,
-        subtag: 'bb-coupon',
+        subtag: resolvedSubtag,
         channel: 'web',
         timestamp: new Date().toISOString()
       }));
@@ -102,7 +121,7 @@
           event_category: 'coupon_copy',
           asin: asin || '',
           coupon_code: cleanCode,
-          subtag: 'bb-coupon'
+          subtag: resolvedSubtag
         });
       } catch (_) {}
     }

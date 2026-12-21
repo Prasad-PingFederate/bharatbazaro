@@ -46,7 +46,6 @@ SHORTENER_DOMAINS: Set[str] = {
     "app.link",
     "vurl.com",
     "wishlink.com",
-    "linksredirect.com",
     "topdeal.app.link",
 }
 
@@ -448,6 +447,8 @@ def detect_store(url: str) -> str:
         return "flipkart"
     if "myntra." in host:
         return "myntra"
+    if "ajiogram." in host:
+        return "ajiogram"
     if "ajio." in host:
         return "ajio"
     if "tatacliq." in host:
@@ -456,6 +457,48 @@ def detect_store(url: str) -> str:
         return "nykaa"
     if "croma." in host:
         return "croma"
+    if "plumgoodness." in host:
+        return "plumgoodness"
+    if "oppo." in host:
+        return "oppo"
+    if "realme." in host:
+        return "realme"
+    if "reliancedigital." in host:
+        return "reliancedigital"
+    if "vijaysales." in host:
+        return "vijaysales"
+    if "meesho." in host:
+        return "meesho"
+    if "snapdeal." in host:
+        return "snapdeal"
+    if "shopsy." in host:
+        return "shopsy"
+    if "firstcry." in host:
+        return "firstcry"
+    if "pepperfry." in host:
+        return "pepperfry"
+    if "lenskart." in host:
+        return "lenskart"
+    if "jiomart." in host:
+        return "jiomart"
+    if "bigbasket." in host:
+        return "bigbasket"
+    if "mamaearth." in host:
+        return "mamaearth"
+    if "boat-lifestyle." in host:
+        return "boat"
+    if "puma." in host:
+        return "puma"
+    if "nike." in host:
+        return "nike"
+    if "adidas." in host:
+        return "adidas"
+    if "decathlon." in host:
+        return "decathlon"
+    if "1mg." in host:
+        return "1mg"
+    if "pharmeasy." in host:
+        return "pharmeasy"
 
     return host or "unknown"
 
@@ -484,6 +527,8 @@ def monetize_url(
     allow_unshorten: bool = True,
     session: Optional[requests.Session] = None,
     db_path: Optional[str] = None,
+    verify_live: Optional[bool] = None,
+    title: Optional[str] = None,
 ) -> MonetizationResult:
     """Canonicalize, strip competitor tracking, and inject attribution waterfall.
 
@@ -505,6 +550,53 @@ def monetize_url(
 
     # 1. Unshorten redirect URLs with loop & SSRF protection
     expanded_url = unshorten_url(url.strip(), session=session, db_path=db_path) if allow_unshorten else url.strip()
+
+    # 1b. Preserve already-wrapped Cuelinks links (never strip subid or double-wrap).
+    #     If a linksredirect.com wrapper targets Amazon, unwrap it to restore direct Amazon Associates tag.
+    exp_parsed = urllib.parse.urlparse(expanded_url)
+    exp_host = exp_parsed.netloc.lower().split(":")[0]
+    if exp_host in ("linksredirect.com", "www.linksredirect.com", "clnk.in", "www.clnk.in"):
+        exp_qs = urllib.parse.parse_qs(exp_parsed.query)
+        inner_url = (exp_qs.get("url") or [None])[0]
+        if inner_url:
+            inner_host = urllib.parse.urlparse(inner_url).netloc.lower().split(":")[0]
+            if any(h in inner_host for h in ("amazon.", "amzn.")):
+                expanded_url = inner_url
+            else:
+                if exp_host in ("linksredirect.com", "www.linksredirect.com"):
+                    target_cid = os.getenv("CUELINKS_PUB_ID", "").strip() or "343988"
+                    existing_cid = (exp_qs.get("cid") or [""])[0].strip()
+                    if existing_cid != target_cid:
+                        q_pairs = urllib.parse.parse_qsl(exp_parsed.query, keep_blank_values=True)
+                        new_pairs = [(k, v) for k, v in q_pairs if k.lower() != "cid"]
+                        new_pairs.insert(0, ("cid", target_cid))
+                        expanded_url = urllib.parse.urlunparse((
+                            exp_parsed.scheme,
+                            exp_parsed.netloc,
+                            exp_parsed.path,
+                            exp_parsed.params,
+                            urllib.parse.urlencode(new_pairs),
+                            exp_parsed.fragment,
+                        ))
+                inner_store = detect_store(inner_url)
+                existing_subid = (exp_qs.get("subid") or [None])[0]
+                return MonetizationResult(
+                    monetized_url=expanded_url,
+                    store=inner_store if inner_store != "unknown" else "cuelinks",
+                    is_monetized=True,
+                    error_reason=None,
+                    subid=existing_subid,
+                    canonical_id=f"{inner_store}-{deal_id or 'deal'}",
+                )
+        else:
+            return MonetizationResult(
+                monetized_url=expanded_url,
+                store="cuelinks",
+                is_monetized=True,
+                error_reason=None,
+                subid=(exp_qs.get("subid") or [None])[0],
+                canonical_id=f"cuelinks-{deal_id or 'deal'}",
+            )
 
     # 2. Extract variant parameters before stripping
     parsed_expanded = urllib.parse.urlparse(expanded_url)
@@ -553,6 +645,24 @@ def monetize_url(
                 extra_parts.append(f"{v_key}={urllib.parse.quote(str(val))}")
 
         extra_query = ("&" + "&".join(extra_parts)) if extra_parts else ""
+        live_check_enabled = (
+            verify_live
+            if verify_live is not None
+            else os.getenv("AMAZON_LINK_GUARD_LIVE", "false").lower() == "true"
+        )
+        if live_check_enabled:
+            from dealbot.amazon_link_guard import build_amazon_search_url, validate_amazon_dp_url
+            check = validate_amazon_dp_url(asin, session=session)
+            if not check.valid:
+                fallback_url = build_amazon_search_url(title, tag=amazon_tag, subtag=subid)
+                return MonetizationResult(
+                    monetized_url=fallback_url,
+                    store="amazon",
+                    is_monetized=True,
+                    error_reason=None,
+                    subid=subid,
+                    canonical_id=f"amz-{asin}",
+                )
         monetized = f"https://www.amazon.in/dp/{asin}?tag={amazon_tag}&ascsubtag={subid}{extra_query}"
         return MonetizationResult(
             monetized_url=monetized,

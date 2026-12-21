@@ -72,6 +72,10 @@ def inspect_stock(url: str, timeout: int = 8) -> str:
             return "unknown"
 
         text = resp.text[:80000]
+        # Explicit soft-404 / broken Amazon page check
+        text_lower = text.lower()
+        if "not a functioning page" in text_lower or "looking for something?" in text_lower:
+            return "out_of_stock"
         # Explicit bot/CAPTCHA detection
         if any(p.search(text) for p in CAPTCHA_PATTERNS):
             return "unknown"
@@ -283,6 +287,11 @@ def enrich_amazon_deal(url: str, timeout: int = 8) -> dict:
             return result
 
         text = resp.text
+        # Explicit soft-404 / broken Amazon page check
+        text_lower = text[:80000].lower()
+        if "not a functioning page" in text_lower or "looking for something?" in text_lower:
+            result["stock_status"] = "out_of_stock"
+            return result
         # Explicit bot/CAPTCHA detection
         if any(p.search(text[:80000]) for p in CAPTCHA_PATTERNS):
             result["stock_status"] = "unknown"

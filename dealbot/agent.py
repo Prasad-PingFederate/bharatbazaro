@@ -846,7 +846,7 @@ class DealAgent:
         try:
             raw = self.copywriter.generate_text(
                 prompt,
-                system_prompt="You only output JSON. Never invent deal ids.",
+                system_prompt="You only output JSON. Never invent deal ids, ASINs, or Amazon /dp/ URLs.",
                 response_json=True,
             )
             if not raw:

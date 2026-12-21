@@ -81,8 +81,39 @@
 
   function formatInr(val) {
     const n = Math.round(Number(val) || 0);
-    return n > 0 ? '₹' + n.toLocaleString('en-IN') : 'Check Amazon';
+    return n > 0 ? '₹' + n.toLocaleString('en-IN') : 'Check price on Amazon';
   }
+
+  // Amazon Associates: a scraped price may be shown only with its "as of" time
+  // and only within 24h of the fetch. Older/unknown -> price fields zeroed so
+  // every renderer below falls back to "Check price on Amazon".
+  function priceEpochOf(d) {
+    const pc = window.BBPriceCompliance;
+    if (pc && typeof pc.priceEpoch === 'function') return pc.priceEpoch(d);
+    const n = Number(d && (d.last_verified_at_epoch || d.updated_at_epoch)) || 0;
+    return n > 1e11 ? Math.floor(n / 1000) : n;
+  }
+  function asOfLabel(d) {
+    const pc = window.BBPriceCompliance;
+    if (pc && typeof pc.priceAsOfLabel === 'function') return pc.priceAsOfLabel(d);
+    const ep = priceEpochOf(d);
+    if (!ep) return '';
+    const ist = new Date((ep + 5.5 * 3600) * 1000);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${String(ist.getUTCDate()).padStart(2, '0')} ${months[ist.getUTCMonth()]}, ${String(ist.getUTCHours()).padStart(2, '0')}:${String(ist.getUTCMinutes()).padStart(2, '0')} IST`;
+  }
+  function maskStalePrice(d) {
+    if (!d) return d;
+    const ep = priceEpochOf(d);
+    const age = Date.now() / 1000 - ep;
+    const fresh = ep > 0 && age >= -600 && age <= 86400;
+    if (fresh) return Object.assign({}, d, { _priceAsOf: asOfLabel(d) });
+    return Object.assign({}, d, {
+      effective_price: 0, list_price: 0, price: 0, mrp: 0,
+      discount_pct: 0, effective_discount_pct: 0, savings_inr: 0, _priceAsOf: '',
+    });
+  }
+  const PRICE_NOTE = 'Prices may change; the price on Amazon at time of purchase applies.';
 
   function cleanTitle(raw, maxLen = 78) {
     const s = String(raw || 'Amazon India Verified Deal').split('|')[0].replace(/\s+/g, ' ').trim();
@@ -98,6 +129,10 @@
   }
 
   function getDealByAsin(asin) {
+    return maskStalePrice(rawGetDealByAsin(asin));
+  }
+
+  function rawGetDealByAsin(asin) {
     if (!asin) return null;
     const norm = String(asin).trim().toUpperCase();
     if (typeof window.__bbGetDealByAsin === 'function') {
@@ -130,7 +165,7 @@
 
   function getAllDeals() {
     if (typeof window.__bbGetAllDeals === 'function') {
-      return window.__bbGetAllDeals() || [];
+      return (window.__bbGetAllDeals() || []).map(maskStalePrice);
     }
     return [];
   }
@@ -149,7 +184,9 @@
   function trackInteraction(asin, action, channel) {
     if (!navigator.sendBeacon) return;
     try {
-      navigator.sendBeacon('/api/track-click', JSON.stringify({
+      const h = location.hostname;
+      if (!window.BB_API_BASE && h !== 'localhost' && h !== '127.0.0.1') return; // static hosting: no /api
+      navigator.sendBeacon((window.BB_API_BASE || '') + '/api/track-click', JSON.stringify({
         asin: asin || '',
         action,
         channel: channel || 'shopper_studio',
@@ -173,7 +210,8 @@
     if (studio.imgCache.has(rawUrl)) return studio.imgCache.get(rawUrl);
 
     // 1. Try same-origin SSRF-safe proxy for clean canvas export
-    if (/^https:\/\/(m\.media-amazon\.com|images-eu\.ssl-images-amazon\.com|images-na\.ssl-images-amazon\.com|images-amazon\.com)\//i.test(rawUrl)) {
+    const hasApi = !!window.BB_API_BASE || ['localhost', '127.0.0.1'].includes(location.hostname);
+    if (hasApi && /^https:\/\/(m\.media-amazon\.com|images-eu\.ssl-images-amazon\.com|images-na\.ssl-images-amazon\.com|images-amazon\.com)\//i.test(rawUrl)) {
       try {
         const res = await fetch(`/api/img-proxy?url=${encodeURIComponent(rawUrl)}`);
         if (res.ok && (res.headers.get('content-type') || '').startsWith('image/')) {
@@ -515,8 +553,8 @@
     }
     if (netEl) {
       netEl.textContent = net > 0
-        ? `Extra 5% cashback w/ Amazon Pay ICICI · Net ${formatInr(net)}`
-        : 'Verified live price on Amazon India';
+        ? `Price as of ${deal._priceAsOf}. ${PRICE_NOTE}`
+        : 'Prices on Amazon change often; see the current price there.';
     }
     if (prodImg) prodImg.src = deal.image_url || '';
     if (roomBuy) roomBuy.href = affiliateUrl(deal, 'bb-room-preview');
@@ -592,11 +630,12 @@
       // Clean price tag footer overlay
       const eff = Number(deal.effective_price || deal.list_price) || 0;
       const barH = 74;
+      // Exported image outlives the 24h window: never bake a price into it.
       ctx.fillStyle = 'rgba(11, 17, 32, 0.88)';
       ctx.fillRect(0, canvas.height - barH, canvas.width, barH);
       ctx.fillStyle = '#34d399';
       ctx.font = '700 28px Outfit, system-ui, sans-serif';
-      ctx.fillText(formatInr(eff), 28, canvas.height - 26);
+      ctx.fillText(eff > 0 ? 'See price ↗' : 'Check price', 28, canvas.height - 26);
       ctx.fillStyle = '#f8fafc';
       ctx.font = '500 22px Outfit, system-ui, sans-serif';
       ctx.fillText(cleanTitle(deal.title, 62), 185, canvas.height - 28);
@@ -765,7 +804,9 @@
     // Footer note
     ctx.fillStyle = muted;
     ctx.font = '500 21px Outfit, system-ui, sans-serif';
-    const foot = 'Checked live on BharatBazaro · Prices on Amazon may change anytime';
+    const foot = deal._priceAsOf
+      ? `Price as of ${deal._priceAsOf} · may change; Amazon's price at purchase applies`
+      : 'Check the current price on Amazon · bharatbazaro.com';
     ctx.fillText(foot, (w - ctx.measureText(foot).width) / 2, h - 46);
   }
 

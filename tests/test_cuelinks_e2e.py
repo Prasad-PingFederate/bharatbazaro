@@ -6,6 +6,7 @@ Live network tests run when RUN_LIVE_CUELINKS_TESTS=1 (enabled automatically in 
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -73,6 +74,20 @@ TRACKING_MARKERS = (
 )
 
 
+_META_REFRESH_RE = re.compile(
+    r'<meta[^>]+http-equiv=["\']?refresh["\']?[^>]+content=["\']?\s*0\s*;\s*url=', re.IGNORECASE
+)
+
+
+def _is_redirect_only_page(html_txt: str) -> bool:
+    """True for instant-redirect stubs (meta refresh 0s, no merchant links)."""
+    if not _META_REFRESH_RE.search(html_txt):
+        return False
+    body = html_txt.split("<body", 1)[-1]
+    outbound = re.findall(r'href=["\']https?://', body, re.IGNORECASE)
+    return not outbound
+
+
 def test_all_root_html_pages_include_cuelinks_loader_exactly_once():
     missing = []
     bad = []
@@ -82,6 +97,8 @@ def test_all_root_html_pages_include_cuelinks_loader_exactly_once():
             missing.append(name)
             continue
         html_txt = page.read_text(encoding="utf-8")
+        if _is_redirect_only_page(html_txt):
+            continue  # instant meta-refresh stub: no outbound links to monetize
         loader_count = html_txt.count("cuelinks_loader.js")
         has_cid = f'window.BB_CUELINKS_CID = "{EXPECTED_CID}"' in html_txt
         has_ch = f'window.BB_CUELINKS_CHANNEL_ID = "{EXPECTED_CID}"' in html_txt

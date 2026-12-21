@@ -11,6 +11,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from dealbot.price_freshness import PRICE_GUARD_SNIPPET, fresh_scope_attr, price_block_html
+
 logger = logging.getLogger(__name__)
 
 GUIDES_SPEC = [
@@ -221,8 +223,15 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
         aff_url = html_lib.escape(resolve_deal_affiliate_url(d, subtag="bb-seo", tag=partner_tag))
         img_attr = 'fetchpriority="high" decoding="async" width="220" height="220"' if idx < 3 else 'loading="lazy" decoding="async" width="220" height="220"'
 
+        guide_price_inner = f"""            <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px;">
+              <span style="font-size: 1.25rem; font-weight: 800; color: #10b981;">₹{eff_p:,}</span>
+              {f'<span style="font-size: 0.85rem; text-decoration: line-through; color: var(--text-muted);">₹{mrp:,}</span>' if mrp and mrp > eff_p else ''}
+              {f'<span style="font-size: 0.78rem; font-weight: 700; color: #ef4444; background: rgba(239, 68, 68, 0.12); padding: 2px 6px; border-radius: 4px;">{disc}% OFF</span>' if disc > 0 else ''}
+            </div>
+"""
+        guide_price_html = price_block_html(d, guide_price_inner, aff_url, cta_css="display:block;font-weight:700;color:#10b981;text-decoration:none;margin-bottom:10px;")
         deal_cards_html.append(f"""
-        <article class="deal-card" style="border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 14px; background: var(--bg-card); display: flex; flex-direction: column; justify-content: space-between;">
+        <article class="deal-card"{fresh_scope_attr(d)} style="border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 14px; background: var(--bg-card); display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="height: 180px; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden;">
               <a href="{aff_url}" target="_blank" rel="sponsored nofollow noopener" title="{title}">
@@ -232,11 +241,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
             <a href="{aff_url}" target="_blank" rel="sponsored nofollow noopener" style="font-size: 0.92rem; font-weight: 700; color: var(--text-main); text-decoration: none; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px;">
               {title}
             </a>
-            <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px;">
-              <span style="font-size: 1.25rem; font-weight: 800; color: #10b981;">₹{eff_p:,}</span>
-              {f'<span style="font-size: 0.85rem; text-decoration: line-through; color: var(--text-muted);">₹{mrp:,}</span>' if mrp and mrp > eff_p else ''}
-              {f'<span style="font-size: 0.78rem; font-weight: 700; color: #ef4444; background: rgba(239, 68, 68, 0.12); padding: 2px 6px; border-radius: 4px;">{disc}% OFF</span>' if disc > 0 else ''}
-            </div>
+            {guide_price_html}
           </div>
           <div style="display: flex; gap: 8px; margin-top: 10px;">
             <a href="{aff_url}" target="_blank" rel="sponsored nofollow noopener" style="flex: 1; text-align: center; background: #f59e0b; color: #090d16; padding: 8px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.85rem; text-decoration: none;">🛒 Grab on Amazon</a>
@@ -373,6 +378,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
   <script type="application/ld+json">
   {json.dumps(schema_breadcrumb, indent=2)}
   </script>
+  {PRICE_GUARD_SNIPPET}
 </head>
 <body>
   <!-- Header -->

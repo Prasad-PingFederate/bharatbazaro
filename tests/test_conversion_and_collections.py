@@ -83,18 +83,12 @@ def test_render_product_page_conversion_upgrades():
     assert "btn-copy-coupon-fast" in html
     assert "copyCouponAndOpen" in html
     assert "BOATLOOT50" in html
-    assert "✂️ COPY CODE & OPEN AMAZON" in html
+    assert "✂️ COPY CODE &amp; VIEW DEAL ON AMAZON" in html
 
-    # 2. Urgency Flash Sale Countdown Timer
-    assert "bb-urgency-flash-bar" in html
-    assert "bb-countdown-time" in html
-    assert "Flash Deal Ends in" in html
-
-    # 3. Live Social Proof Viewers Badge
-    assert "bb-live-viewers" in html
-    assert "bb-pulse-dot" in html
-    assert "bb-viewers-count" in html
-    assert "people viewing this deal right now" in html
+    # 2/3. Fake countdown timers and invented "people viewing" counts were removed
+    # (commit 7abb5451): fabricated urgency breaks Amazon Associates / consumer rules.
+    assert "Flash Deal Ends in" not in html
+    assert "people viewing this deal right now" not in html
 
     # 4. Conversion Engine script include
     assert 'src="/conversion_engine.js"' in html
@@ -173,18 +167,26 @@ def test_404_subtag_preservation_and_hygiene():
 
     assert "URLSearchParams" in html
     assert "subtag" in html
-    assert "tag=dammaiprasad-21" in html
+    # The tag is held in ACTIVE_TAG and appended as '?tag=' + ACTIVE_TAG.
+    assert "var ACTIVE_TAG = 'dammaiprasad-21'" in html
+    assert "'?tag=' + encodeURIComponent(ACTIVE_TAG)" in html
     assert "linkCode=ll1" in html
     assert "ascsubtag=" in html
 
 
 def test_promote_page_shortlinks_and_decision_model():
-    """Verify promote.html integrates decision models, short /a/ links, and WhatsApp-first CTAs."""
+    """Verify promote.html integrates decision models, direct tagged Amazon links, and WhatsApp-first CTAs.
+
+    /a/ short links 404 on GitHub Pages (static hosting), so promote.html builds direct
+    amazon.in/dp/<ASIN>?tag=...&ascsubtag=... links instead (commit 52acd417).
+    """
     with open("promote.html", "r", encoding="utf-8") as f:
         html = f.read()
 
     assert "decision_models/decision.js" in html
-    assert "/a/" in html
+    assert "/a/" not in html
+    assert "amazon.in/dp/${encodeURIComponent(d.asin)}?tag=" in html
+    assert "ascsubtag=" in html
     assert "bb-wa" in html
     assert "whatsapp-card" in html
     assert "#AmazonIndia" in html

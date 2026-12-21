@@ -47,6 +47,27 @@
   const SVG_FALLBACK_DATA_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==";
 
   const AMAZON_TAG = 'dammaiprasad-21';
+  const BB_TELEGRAM_URL = 'https://t.me/Flash_Deals_Flipkart_Amazon';
+  const BB_WHATSAPP_URL = 'https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2';
+  // The live site is static (GitHub Pages): /api/* routes do not exist there.
+  // Only call them on a local dev server or when a backend base is configured.
+  function hasBackendApi() {
+    if (window.BB_API_BASE) return true;
+    const h = (location && location.hostname) || '';
+    return h === 'localhost' || h === '127.0.0.1';
+  }
+  function apiUrl(path) {
+    return (window.BB_API_BASE ? String(window.BB_API_BASE).replace(/\/$/, '') : '') + path;
+  }
+  function alertChannelsHtml() {
+    return `<div class="bb-alert-channels" style="margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.3);font-size:0.85rem;">
+      <b>Get price drop alerts on Telegram/WhatsApp</b>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <a href="${BB_TELEGRAM_URL}" target="_blank" rel="noopener noreferrer" style="background:#0284c7;color:#fff;font-weight:700;padding:7px 12px;border-radius:8px;text-decoration:none;">📢 Telegram</a>
+        <a href="${BB_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff;font-weight:700;padding:7px 12px;border-radius:8px;text-decoration:none;">💬 WhatsApp</a>
+      </div>
+    </div>`;
+  }
   const BB_TAG = 'dammaiprasad-21';
   const DEFAULT_TELEGRAM_URL = 'https://t.me/Flash_Deals_Flipkart_Amazon';
 
@@ -124,11 +145,13 @@
 
     // 3. Shortlink or domain redirect
     if (/(amzn\.in|amzn\.to|amzn\.eu|amazon\.in)/i.test(raw)) {
-      try {
-        const res = await fetch(`/api/resolve?input=${encodeURIComponent(raw)}&subtag=${encodeURIComponent(subtag)}`);
-        if (res.ok) return await res.json();
-      } catch (e) {
-        console.warn("API resolve network error:", e);
+      if (hasBackendApi()) {
+        try {
+          const res = await fetch(apiUrl(`/api/resolve?input=${encodeURIComponent(raw)}&subtag=${encodeURIComponent(subtag)}`));
+          if (res.ok) return await res.json();
+        } catch (e) {
+          console.warn("API resolve network error:", e);
+        }
       }
     }
     return null;
@@ -727,8 +750,8 @@
         <span class="ticker-fire">${d.is_loot ? '🚨' : '🔥'}</span>
         <span class="ticker-brand">${escapeHtml(d.brand || 'Amazon')}:</span>
         <span class="ticker-title-text">${escapeHtml(d.title.substring(0, 48))}...</span>
-        <span class="ticker-price">₹${formatNumber(d.effective_price || d.list_price)}</span>
-        <span class="ticker-drop">${d.effective_discount_pct || d.discount_pct}% OFF</span>
+        ${isPriceFresh(d) ? `<span class="ticker-price">₹${formatNumber(d.effective_price || d.list_price)}</span>
+        <span class="ticker-drop">${d.effective_discount_pct || d.discount_pct}% OFF · as of ${escapeHtml(priceAsOfLabel(d))}</span>` : '<span class="ticker-price">Check price on Amazon</span>'}
       </span>
     `).join('');
 
@@ -1333,11 +1356,11 @@
               <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
                 ${escapeHtml(deal.title)}
               </a>
-              <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+              ${isPriceFresh(deal) ? `<div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
                 <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹${formatNumber(effPrice)}</span>
                 ${mrp && mrp > effPrice ? `<span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹${formatNumber(mrp)}</span>` : ''}
                 ${disc > 0 ? `<span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">${disc}% OFF</span>` : ''}
-              </div>
+              </div>${priceAsOfHtml(deal)}` : checkPriceCtaHtml(affUrl)}
             </div>
           </div>
           <div style="display:flex; gap:8px;">
@@ -1419,11 +1442,11 @@
                 </a>
                 <div class="instant-deal-body">
                   <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored nofollow noopener" class="instant-deal-title">${escapeHtml(d.title)}</a>
-                  <div class="instant-deal-price-row">
+                  ${isPriceFresh(d) ? `<div class="instant-deal-price-row">
                     <span class="instant-deal-price">₹${formatNumber(effPrice)}</span>
                     ${mrp > effPrice ? `<span class="instant-deal-mrp">₹${formatNumber(mrp)}</span>` : ''}
                     ${disc > 0 ? `<span class="instant-deal-disc">${disc}% OFF</span>` : ''}
-                  </div>
+                  </div>${priceAsOfHtml(d)}` : ''}
                   <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored nofollow noopener" class="instant-deal-cta">View Deal on Amazon ↗</a>
                 </div>
               </div>
@@ -1547,18 +1570,19 @@
           titleEl.textContent = String(best.title || '').split('|')[0].trim().slice(0, 96);
           titleEl.href = affUrl;
         }
-        if (priceEl) priceEl.textContent = `₹${formatNumber(effPrice)}`;
+        const heroFresh = isPriceFresh(best);
+        if (priceEl) priceEl.textContent = heroFresh ? `₹${formatNumber(effPrice)}` : 'Check price on Amazon';
         if (mrpEl) {
-          mrpEl.textContent = mrp > effPrice ? `₹${formatNumber(mrp)}` : '';
-          mrpEl.style.display = mrp > effPrice ? '' : 'none';
+          mrpEl.textContent = heroFresh && mrp > effPrice ? `₹${formatNumber(mrp)}` : '';
+          mrpEl.style.display = heroFresh && mrp > effPrice ? '' : 'none';
         }
         if (discEl) {
-          discEl.textContent = disc > 0 ? `${disc}% OFF` : 'VERIFIED LOW';
+          discEl.textContent = heroFresh && disc > 0 ? `${disc}% OFF` : 'AMAZON DEAL';
         }
         if (savEl) {
-          savEl.textContent = savings > 0
-            ? `Save ₹${formatNumber(savings)} · ₹${formatNumber(cardNet)} net w/ Amazon Pay ICICI`
-            : `₹${formatNumber(cardNet)} net w/ Amazon Pay ICICI 5% cashback`;
+          savEl.textContent = heroFresh
+            ? `Price as of ${priceAsOfLabel(best)}. ${BB_PRICE_NOTE}`
+            : 'Prices on Amazon change often; see the current price there.';
         }
         if (buyBtn) buyBtn.href = affUrl;
         if (chartBtn) chartBtn.setAttribute('data-asin', best.asin);
@@ -1777,6 +1801,7 @@
     const discPct = mrpVerified ? (d.effective_discount_pct || d.discount_pct || 0) : 0;
     const savingsInr = mrpVerified ? (d.savings_inr || Math.max(0, mrp - effPrice)) : 0;
     const ratingVerified = d.rating_verified !== false && d.rating && d.rating > 0;
+    const priceFresh = isPriceFresh(d);
 
     const realDealScore = computeDynamicDealScore(d);
     const strictATL = isStrictAllTimeLow(d);
@@ -1885,15 +1910,12 @@
     let whyBuySummary = "Lowest tracked price + verified seller";
     if (d.coupon_discount && d.coupon_discount > 0) {
       whyBuySummary = `Extra ₹${formatNumber(d.coupon_discount)} Amazon Coupon`;
-    } else if (mrpVerified && savingsInr >= 500) {
+    } else if (priceFresh && mrpVerified && savingsInr >= 500) {
       whyBuySummary = `Save ₹${formatNumber(savingsInr)} below MRP (${discPct}% OFF)`;
     } else if (d.brand_tier === 'tier1') {
       whyBuySummary = `Genuine Tier-1 ${d.brand || 'brand'} at verified low`;
     }
-    const isDealFresh = !isOlder && (d.is_fresh !== false && (d.age_hours === undefined || d.age_hours <= 24.0));
-    const trustBadgeHtml = isDealFresh
-      ? `<span class="trust-check">✓ Verified Live on Amazon</span>`
-      : `<span class="trust-check trust-warning">⚠️ Price subject to change on Amazon</span>`;
+    const trustBadgeHtml = `<span class="trust-check">Price subject to change on Amazon</span>`;
 
     const grabonTrustHtml = `
       <div class="grabon-trust-line">
@@ -1903,8 +1925,6 @@
       </div>
     `;
 
-    const rawTime = d.last_verified_at_epoch || d.updated_at_epoch || d.posted_at_epoch || d.last_verified_at_ist || d.updated_at;
-    const timeAgoStr = getTimeAgo(rawTime);
 
     const activeAlert = state.priceAlerts && state.priceAlerts[d.asin];
     const alertBtnClass = activeAlert ? 'btn-price-alert has-active-alert' : 'btn-price-alert';
@@ -1927,7 +1947,6 @@
             <button class="btn-hotness-degree ${isUpvoted ? 'voted' : ''}" data-asin="${escapeHtml(d.asin)}" data-base="${baseDegrees}" title="Upvote deal hotness">
               🔥 <span class="degree-count">${currentDegrees}°</span>
             </button>
-            <span class="time-ago">${escapeHtml(timeAgoStr)}</span>
             <button class="btn-watchlist ${isSaved ? 'saved' : ''}" data-asin="${escapeHtml(d.asin)}" title="${isSaved ? 'Remove from Watchlist' : 'Save to Watchlist'}">
               ${isSaved ? '❤️' : '🤍'}
             </button>
@@ -1956,8 +1975,8 @@
             ${escapeHtml(d.title)}
           </a>
 
-          <!-- Price Waterfall -->
-          <div class="price-waterfall-box">
+          <!-- Price Waterfall (only with a <24h "as of" time; else neutral CTA) -->
+          ${priceFresh ? `<div class="price-waterfall-box">
             <a href="${escapeHtml(affPriceUrl)}" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="View Deal on Amazon" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹${formatNumber(effPrice)}</span>
               ${mrpVerified && mrp > effPrice ? `<span class="original-mrp">₹${formatNumber(mrp)}</span>` : ''}
@@ -1965,9 +1984,9 @@
             </a>
             ${mrpVerified && savingsInr > 0 ? `<div class="savings-line">You save ₹${formatNumber(savingsInr)}</div>` : ''}
             ${cardPriceHtml}
+            ${priceAsOfHtml(d)}
           </div>
-
-          ${buyhatkeBarHtml}
+          ${buyhatkeBarHtml}` : `<div class="price-waterfall-box">${checkPriceCtaHtml(affPriceUrl)}</div>`}
           ${couponClaimBanner}
           ${calloutsHtml.length ? `<div class="callouts-list">${calloutsHtml.join('')}</div>` : ''}
           ${grabonTrustHtml}
@@ -2064,7 +2083,7 @@
 
     const steps = deal.claim_steps && deal.claim_steps.length > 0 ? deal.claim_steps : [
       "Click 'View Deal on Amazon ↗' to open the official Amazon India product page.",
-      `Complete checkout at the verified price of ₹${formatNumber(effPrice)}!`
+      'Complete checkout on Amazon (the price shown on Amazon at time of purchase applies).'
     ];
 
     modalContainer.innerHTML = `
@@ -2080,8 +2099,8 @@
         <div class="modal-body">
           <div class="modal-metrics-grid">
             <div class="metric-card">
-              <span class="metric-label">Current Deal Price</span>
-              <span data-nosnippet id="modalCurrentPrice" class="metric-value font-emerald">${effPrice ? `₹${formatNumber(effPrice)}` : 'Check on Amazon'}</span>
+              <span class="metric-label">${isPriceFresh(deal) ? `Price as of ${escapeHtml(priceAsOfLabel(deal))}` : 'Current Price'}</span>
+              <span data-nosnippet id="modalCurrentPrice" class="metric-value font-emerald">${effPrice && isPriceFresh(deal) ? `₹${formatNumber(effPrice)}` : 'Check on Amazon'}</span>
             </div>
             <div class="metric-card">
               <span class="metric-label">Tracked Historical Min</span>
@@ -2093,9 +2112,10 @@
             </div>
             <div class="metric-card">
               <span class="metric-label">MRP (List Price)</span>
-              <span data-nosnippet id="modalMrpPrice" class="metric-value text-muted">${mrpVerified ? `₹${formatNumber(deal.mrp)}` : 'Unverified'}</span>
+              <span data-nosnippet id="modalMrpPrice" class="metric-value text-muted">${mrpVerified && isPriceFresh(deal) ? `₹${formatNumber(deal.mrp)}` : 'See Amazon'}</span>
             </div>
           </div>
+          <div style="font-size:0.74rem;color:var(--text-muted);margin:6px 0 10px;">${BB_PRICE_NOTE}</div>
 
           <!-- Interactive Hoverable Price History Chart + Verdict + Bank Calculator + Drop Alert -->
           <div id="modalInteractiveChartHost"></div>
@@ -2205,6 +2225,9 @@
       verdictStr = `✅ <b>VERIFIED LIVE PRICE:</b> Currently available at ₹${formatNumber(effPrice)} on Amazon India.`;
     }
 
+    if (!isPriceFresh(deal)) {
+      verdictStr = `ℹ️ <b>CHECK TODAY'S PRICE ON AMAZON:</b> our last price check is older than 24 hours. Compare the live Amazon price with the tracked average${deal.historical_avg ? ` (₹${formatNumber(deal.historical_avg)})` : ''} before buying.`;
+    }
     modalVerdictText.innerHTML = verdictStr;
   }
 
@@ -2252,7 +2275,7 @@
             <div style="min-width:0; flex:1;">
               <div style="font-size:0.86rem; font-weight:700; color:var(--text-main); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(deal.title)}</div>
               <div style="margin-top:4px; font-size:0.84rem; color:var(--text-secondary);">
-                Current Verified Price: <strong style="color:#10b981; font-size:0.98rem;">₹${formatNumber(effPrice)}</strong>
+                ${isPriceFresh(deal) ? `Price as of ${escapeHtml(priceAsOfLabel(deal))}: <strong style="color:#10b981; font-size:0.98rem;">₹${formatNumber(effPrice)}</strong>` : 'Check the current price on Amazon'}
               </div>
             </div>
           </div>
@@ -2343,7 +2366,7 @@
         localStorage.setItem('bb_price_alerts', JSON.stringify(state.priceAlerts));
         if (saved && saved.id) {
           try {
-            await fetch(`/api/price-alerts?id=${encodeURIComponent(saved.id)}`, { method: 'DELETE' });
+            if (hasBackendApi()) await fetch(apiUrl(`/api/price-alerts?id=${encodeURIComponent(saved.id)}`), { method: 'DELETE' });
           } catch (_e) {}
         }
         closePriceAlertModal();
@@ -2353,6 +2376,10 @@
     }
 
     const form = modal.querySelector('#priceAlertForm');
+    if (form && !hasBackendApi()) {
+      // Static hosting default: lead with the channels that really deliver alerts.
+      form.insertAdjacentHTML('afterbegin', alertChannelsHtml());
+    }
     if (form) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -2390,15 +2417,44 @@
           contact: selectedChannel === 'browser' ? 'local-browser' : contactVal,
         };
 
+        const saveLocally = (msgHtml) => {
+          state.priceAlerts[deal.asin] = {
+            id: `local_${deal.asin}`,
+            asin: deal.asin,
+            title: deal.title,
+            target_price: Math.round(targetVal),
+            current_price: effPrice,
+            channel: 'browser',
+            contact: 'local-browser',
+          };
+          localStorage.setItem('bb_price_alerts', JSON.stringify(state.priceAlerts));
+          statusMsg.innerHTML = msgHtml;
+          statusMsg.className = 'price-alert-status-msg success';
+          renderDeals();
+        };
+
+        // Static hosting (no server): email/Telegram-DM alerts cannot be sent from
+        // here, so say so and offer the channels instead of a fake "saved".
+        if (!hasBackendApi()) {
+          if (selectedChannel === 'browser') {
+            saveLocally(`✓ Saved in this browser only (target ₹${formatNumber(Math.round(targetVal))}). For instant drops, join us:${alertChannelsHtml()}`);
+            showToast(`🔔 Target saved in this browser: ₹${formatNumber(Math.round(targetVal))}`);
+          } else {
+            statusMsg.innerHTML = `${selectedChannel === 'email' ? 'Email' : 'Telegram DM'} alerts are not available yet.${alertChannelsHtml()}`;
+            statusMsg.className = 'price-alert-status-msg error';
+          }
+          return;
+        }
+
         try {
-          const resp = await fetch('/api/price-alerts', {
+          const resp = await fetch(apiUrl('/api/price-alerts'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
           });
-          const data = await resp.json();
-          if (!resp.ok || !data.ok) {
-            statusMsg.textContent = (data && data.error) || 'Could not save price alert.';
+          const data = await resp.json().catch(() => null);
+          if (!resp.ok || !data || !data.ok) {
+            statusMsg.innerHTML = `${escapeHtml((data && data.error) || 'Could not save price alert.')}${alertChannelsHtml()}`;
             statusMsg.className = 'price-alert-status-msg error';
             return;
           }
@@ -2422,24 +2478,9 @@
           setTimeout(() => {
             closePriceAlertModal();
           }, 950);
-        } catch (_err) {
-          // Offline / local fallback
-          state.priceAlerts[deal.asin] = {
-            id: `local_${deal.asin}`,
-            asin: deal.asin,
-            title: deal.title,
-            target_price: Math.round(targetVal),
-            current_price: effPrice,
-            channel: selectedChannel,
-            contact: payload.contact,
-          };
-          localStorage.setItem('bb_price_alerts', JSON.stringify(state.priceAlerts));
-          statusMsg.textContent = `✓ Saved target-price alert at ₹${formatNumber(Math.round(targetVal))}!`;
-          statusMsg.className = 'price-alert-status-msg success';
-          renderDeals();
-          setTimeout(() => {
-            closePriceAlertModal();
-          }, 950);
+        } catch (err) {
+          console.warn('Price alert save failed:', err);
+          saveLocally(`Could not reach the alert server. Saved in this browser only.${alertChannelsHtml()}`);
         }
       });
     }
@@ -2684,14 +2725,16 @@
 
     // Crisp 3-line Indian WhatsApp forward: scannable, Amazon-policy safe, drives repeat traffic to BharatBazaro
     const shareText = [
-      `🔥 *${shortTitle}* — *₹${formatNumber(effPrice)}*${discPart}${mrpPart}${couponPart}`,
+      isPriceFresh(deal)
+        ? `🔥 *${shortTitle}* — *₹${formatNumber(effPrice)}*${discPart}${mrpPart}${couponPart} (price as of ${priceAsOfLabel(deal)}; may change)`
+        : `🔥 *${shortTitle}*${couponPart} — check today's price on Amazon`,
       `📉 Live Deal & Price History: ${dealPageUrl}`,
       `⚡ Today's top Amazon India steals: https://bharatbazaro.com`,
     ].join('\n');
 
     if (navigator.sendBeacon) {
       try {
-        navigator.sendBeacon('/api/track-click', JSON.stringify({
+        hasBackendApi() && navigator.sendBeacon(apiUrl('/api/track-click'), JSON.stringify({
           asin: deal.asin || '',
           subtag: 'bb-wa-share',
           channel: 'whatsapp',
@@ -3521,7 +3564,7 @@
           const subMatch = href.match(/(?:ascsubtag|subtag|subid)=([a-zA-Z0-9_\-]+)/i);
           const subtag = subMatch ? subMatch[1] : 'bb-grid';
           try {
-            navigator.sendBeacon('/api/track-click', JSON.stringify({
+            hasBackendApi() && navigator.sendBeacon(apiUrl('/api/track-click'), JSON.stringify({
               asin,
               subtag,
               channel: 'web',
@@ -3571,6 +3614,60 @@
     }
     return String(num);
   }
+
+  // ── Amazon Associates price compliance ────────────────────────────────────
+  // Prices are scraped (no PA-API): show one only with its "as of" IST time and
+  // only when fetched within the last 24h; otherwise a neutral CTA.
+  const BB_PRICE_MAX_AGE_SEC = 86400;
+  const BB_PRICE_NOTE = 'Prices may change; the price on Amazon at time of purchase applies.';
+  function parseEpochSec(raw) {
+    if (raw === null || raw === undefined || raw === '') return 0;
+    let n = Number(raw);
+    if (!Number.isFinite(n) || n <= 0) {
+      const m = String(raw).trim().match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?\s*IST$/i);
+      if (m) {
+        n = Math.floor((Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) - 5.5 * 3600 * 1000) / 1000);
+      } else {
+        const parsed = Date.parse(String(raw));
+        n = Number.isFinite(parsed) ? Math.floor(parsed / 1000) : 0;
+      }
+    }
+    if (n > 1e11) n = Math.floor(n / 1000);
+    return n > 0 ? n : 0;
+  }
+  function priceEpoch(d) {
+    if (!d) return 0;
+    const keys = ['price_fetched_at_epoch', 'last_verified_at_epoch', 'updated_at_epoch', 'last_verified_at_ist', 'updated_at'];
+    for (const k of keys) {
+      const ep = parseEpochSec(d[k]);
+      if (ep > 0) return ep;
+    }
+    return 0;
+  }
+  function isPriceFresh(d) {
+    const ep = priceEpoch(d);
+    if (!ep) return false;
+    const age = Date.now() / 1000 - ep;
+    return age >= -600 && age <= BB_PRICE_MAX_AGE_SEC;
+  }
+  function priceAsOfLabel(d) {
+    const ep = priceEpoch(d);
+    if (!ep) return '';
+    const ist = new Date((ep + 5.5 * 3600) * 1000);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dd = String(ist.getUTCDate()).padStart(2, '0');
+    const hh = String(ist.getUTCHours()).padStart(2, '0');
+    const mm = String(ist.getUTCMinutes()).padStart(2, '0');
+    return `${dd} ${months[ist.getUTCMonth()]}, ${hh}:${mm} IST`;
+  }
+  function priceAsOfHtml(d) {
+    if (!isPriceFresh(d)) return '';
+    return `<div class="bb-price-asof" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of ${escapeHtml(priceAsOfLabel(d))}. ${BB_PRICE_NOTE}</div>`;
+  }
+  function checkPriceCtaHtml(url) {
+    return `<a href="${escapeHtml(url || 'https://www.amazon.in/?tag=dammaiprasad-21')}" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a>`;
+  }
+  window.BBPriceCompliance = { isPriceFresh, priceEpoch, priceAsOfLabel, priceAsOfHtml, checkPriceCtaHtml, note: BB_PRICE_NOTE };
 
   function getTimeAgo(rawInput) {
     if (window.BBDealHelpers && typeof window.BBDealHelpers.formatTimeAgo === 'function') {

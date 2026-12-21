@@ -268,7 +268,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-<script src="/bb-fix.js"></script></head>
+<script src="/bb-fix.js"></script><script>(function(){var MAX=86400;function run(root){var now=Date.now()/1000;var s=(root||document).querySelectorAll('[data-price-ts]');for(var i=0;i<s.length;i++){var el=s[i];var ts=parseInt(el.getAttribute('data-price-ts'),10)||0;if(ts>0&&now-ts<=MAX)continue;var f=el.querySelectorAll('.bb-fresh-only');for(var j=0;j<f.length;j++)f[j].hidden=true;var t=el.querySelectorAll('.bb-stale-only');for(var k=0;k<t.length;k++)t[k].hidden=false;if(el.classList.contains('bb-fresh-only'))el.hidden=true;el.classList.add('bb-price-stale');}}window.bbApplyPriceGuard=run;if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){run();});}else{run();}})();</script></head>
 
 <body>
   <!-- Instagram / Facebook In-App Browser Warning Banner -->
@@ -409,7 +409,7 @@
         <aside class="bb-hero-deal-card" id="heroFeaturedDealCard" data-asin="B0G13V6TSR" aria-label="Featured Verified Drop">
           <div class="bb-hero-deal-top">
             <span class="bb-hero-deal-kicker">Today's Steepest Verified Drop</span>
-            <span class="bb-hero-deal-off" id="heroDealDisc">56% OFF</span>
+            <span class="bb-hero-deal-off" id="heroDealDisc">AMAZON DEAL</span>
           </div>
           <div class="bb-hero-deal-body">
             <a id="heroDealImgLink" href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-hero-loot" target="_blank" rel="sponsored nofollow noopener" class="bb-hero-deal-stage">
@@ -421,10 +421,10 @@
                 Amazon Basics Digital Safe with Electronic Keypad Locker for Home, 49L
               </a>
               <div class="bb-hero-deal-pricing">
-                <span class="bb-hero-deal-price" id="heroDealPrice">₹4,029</span>
-                <span class="bb-hero-deal-mrp" id="heroDealMrp">₹9,157</span>
+                <span class="bb-hero-deal-price" id="heroDealPrice">Check price on Amazon</span>
+                <span class="bb-hero-deal-mrp" id="heroDealMrp"></span>
               </div>
-              <div class="bb-hero-deal-savings" id="heroDealSavings">Save ₹5,128 · ₹3,828 net w/ Amazon Pay ICICI</div>
+              <div class="bb-hero-deal-savings" id="heroDealSavings">Prices on Amazon change often; see the current price there.</div>
             </div>
           </div>
           <div class="bb-hero-deal-footer">
@@ -748,6 +748,11 @@
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <section id="bbJoinAlerts" class="bb-join-alerts" aria-label="Free Instant Deal Alerts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px auto;padding:12px 14px;max-width:1200px;border-radius:12px;background:#0f172a;border:1px solid #334155;">
       <strong style="color:#fbbf24;font-size:0.95rem;">🔔 Free Instant Deal Alerts</strong>
       <span style="color:#cbd5e1;font-size:0.85rem;">Loot drops last minutes. Get them first:</span>
@@ -762,7 +767,7 @@
         <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Updated Live from 24/7 AI Radar</span>
       </div>
       <div class="spotlight-cards-grid">
-        <div class="spotlight-mini-card" data-asin="B0G13V6TSR">
+        <div class="spotlight-mini-card" data-asin="B0G13V6TSR" data-price-ts="1797785686">
           <div class="spotlight-ribbon">🏆 #1 TOP VALUE DEAL</div>
           <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
             <a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
@@ -772,11 +777,13 @@
               <a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
                 Amazon Basics Digital Safe with Electronic Keypad Locker for Home, Gross Capacity - 49L (Net - 43L), Grey
               </a>
-              <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+              <div class="bb-fresh-only" style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
                 <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹4,029</span>
                 <span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹9,157</span>
                 <span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">56% OFF</span>
               </div>
+              <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+              <div class="bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
@@ -785,7 +792,7 @@
             <a href="/deal/B0G13V6TSR.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
           </div>
         </div>
-        <div class="spotlight-mini-card" data-asin="B0D4QWY4S4">
+        <div class="spotlight-mini-card" data-asin="B0D4QWY4S4" data-price-ts="1797785686">
           <div class="spotlight-ribbon">🪙 #1 STEAL UNDER ₹499</div>
           <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
             <a href="https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
@@ -795,11 +802,13 @@
               <a href="https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
                 SLEEP REVOLUTION: CareFoam Orthopedic Pillow!
               </a>
-              <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+              <div class="bb-fresh-only" style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
                 <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹499</span>
                 <span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹5,367</span>
                 <span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">91% OFF</span>
               </div>
+              <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+              <div class="bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
@@ -808,7 +817,7 @@
             <a href="/deal/B0D4QWY4S4.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
           </div>
         </div>
-        <div class="spotlight-mini-card" data-asin="B0H4Z34V8T">
+        <div class="spotlight-mini-card" data-asin="B0H4Z34V8T" data-price-ts="1797785686">
           <div class="spotlight-ribbon">⚡ #3 LOWEST PRICE DROP</div>
           <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
             <a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
@@ -818,11 +827,13 @@
               <a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
                 Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top Fill Aromatic Air Diffuser for Home, Office, Bedroom, Living Room | 35dB, 360° Nozzle, Adjustable Mist, Auto Shut Off, 8Hr Runtime
               </a>
-              <div style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
+              <div class="bb-fresh-only" style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
                 <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹3,103</span>
                 <span style="font-size:0.78rem; text-decoration:line-through; color:var(--text-muted);">₹9,403</span>
                 <span style="font-size:0.75rem; font-weight:700; color:#ef4444; background:rgba(239,68,68,0.12); padding:2px 6px; border-radius:4px;">67% OFF</span>
               </div>
+              <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+              <div class="bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
@@ -834,13 +845,12 @@
       </div>
     </section>
     <div id="dealsGrid" class="deals-grid" data-anchor="deals-grid">
-      <article class="deal-card is-loot" data-asin="B0H5CT3NR9" id="deal-1" data-reels-num="1">
+      <article class="deal-card is-loot" data-asin="B0H5CT3NR9" id="deal-1" data-reels-num="1" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🚨 LOOT ALERT</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0H5CT3NR9" title="Save to Watchlist">
               🤍
             </button>
@@ -863,6 +873,7 @@
             Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | 4-in-1 with Idli Stand (2 Plates), Steamer With Stainless Steel Stand, Egg Boiler | 1 Year Warranty
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0H5CT3NR9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹1,499</span>
@@ -871,7 +882,7 @@
             </a>
             <div class="savings-line">Save ₹1,987 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -883,6 +894,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0H5CT3NR9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -898,13 +911,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0CSYYQ82J" id="deal-2" data-reels-num="2">
+      <article class="deal-card is-loot" data-asin="B0CSYYQ82J" id="deal-2" data-reels-num="2" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0CSYYQ82J" title="Save to Watchlist">
               🤍
             </button>
@@ -927,6 +939,7 @@
             Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes Nonstick Tawa, Frying Pan, Kadhai with Lid, Nylon Laddle &amp; Spatula | Non-Induction Base | Peach Color
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹1,435</span>
@@ -935,7 +948,7 @@
             </a>
             <div class="savings-line">Save ₹2,443 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -947,6 +960,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -962,13 +977,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0GK6PQ3W8" id="deal-3" data-reels-num="3">
+      <article class="deal-card is-loot" data-asin="B0GK6PQ3W8" id="deal-3" data-reels-num="3" data-price-ts="1797836195">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">Just now</span>
             <button type="button" class="btn-watchlist" data-asin="B0GK6PQ3W8" title="Save to Watchlist">
               🤍
             </button>
@@ -991,6 +1005,7 @@
             Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air Delivery Fan | 5 Star Rated, Upto 60% Energy Saving| Power: 380 RPM| 2 Year Warranty | (Pack of 1, White)
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹3,102</span>
@@ -999,7 +1014,7 @@
             </a>
             <div class="savings-line">Save ₹6,904 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 21 Dec, 12:26 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1011,6 +1026,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1026,13 +1043,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0GKDR88L4" id="deal-4" data-reels-num="4">
+      <article class="deal-card is-loot" data-asin="B0GKDR88L4" id="deal-4" data-reels-num="4" data-price-ts="1797836195">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">Just now</span>
             <button type="button" class="btn-watchlist" data-asin="B0GKDR88L4" title="Save to Watchlist">
               🤍
             </button>
@@ -1055,6 +1071,7 @@
             Havells Cook Pro TC-20| Up to 9 Cooking Modes| Digital Display for Time &amp; Power| Precision control with a single glide| 1 Year Door Step Warranty By Havells
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0GKDR88L4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹3,060</span>
@@ -1063,7 +1080,7 @@
             </a>
             <div class="savings-line">Save ₹6,811 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 21 Dec, 12:26 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1075,6 +1092,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0GKDR88L4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1090,13 +1109,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0D571P9KQ" id="deal-5" data-reels-num="5">
+      <article class="deal-card is-loot" data-asin="B0D571P9KQ" id="deal-5" data-reels-num="5" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0D571P9KQ" title="Save to Watchlist">
               🤍
             </button>
@@ -1119,6 +1137,7 @@
             Leader Beast 26T Mountain Cycle for Men with Front Suspension and Dual Disc Brake with Complete Cycle Accessories | Without Gear Cycle - Ideal for 10+ Years (Frame: 18 Inches) (26T, Matt Black)
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0D571P9KQ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹3,887</span>
@@ -1127,7 +1146,7 @@
             </a>
             <div class="savings-line">Save ₹4,751 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1139,6 +1158,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0D571P9KQ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1154,13 +1175,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0GTV7P6V9" id="deal-6" data-reels-num="6">
+      <article class="deal-card is-loot" data-asin="B0GTV7P6V9" id="deal-6" data-reels-num="6" data-price-ts="1797836195">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">Just now</span>
             <button type="button" class="btn-watchlist" data-asin="B0GTV7P6V9" title="Save to Watchlist">
               🤍
             </button>
@@ -1183,6 +1203,7 @@
             Wonderchef Nutri-Blend Turbo 750W Mixer Grinder Blender Smoothie Maker, 22000 RPM, 3 Jars, Stainless-Steel Blades, Sipper Jar &amp; Lid, 2-Yr Warranty, FREE Recipe Book by Chef Sanjeev Kapoor, Black &amp; Red
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0GTV7P6V9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹3,499</span>
@@ -1191,7 +1212,7 @@
             </a>
             <div class="savings-line">Save ₹5,035 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 21 Dec, 12:26 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1203,6 +1224,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0GTV7P6V9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1218,13 +1241,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0DMJRJMD6" id="deal-7" data-reels-num="7">
+      <article class="deal-card is-loot" data-asin="B0DMJRJMD6" id="deal-7" data-reels-num="7" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🚨 LOOT ALERT</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0DMJRJMD6" title="Save to Watchlist">
               🤍
             </button>
@@ -1247,6 +1269,7 @@
             Impakto Flex Onyx Men Casual Sneaker Classic Rounded to Pampering Cushioned Extra Comfort Lace-Up
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0DMJRJMD6?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹1,170</span>
@@ -1255,7 +1278,7 @@
             </a>
             <div class="savings-line">Save ₹7,830 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1267,6 +1290,8 @@
               <div class="range-marker" style="left: 7%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0DMJRJMD6?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1282,13 +1307,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0866B1P6B" id="deal-8" data-reels-num="8">
+      <article class="deal-card is-loot" data-asin="B0866B1P6B" id="deal-8" data-reels-num="8" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0866B1P6B" title="Save to Watchlist">
               🤍
             </button>
@@ -1311,6 +1335,7 @@
             PHILIPS WiZ 10W E27 Wi-Fi &amp; Bluetooth LED Smart Bulb
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0866B1P6B?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹479</span>
@@ -1319,7 +1344,7 @@
             </a>
             <div class="savings-line">Save ₹1,173 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1331,6 +1356,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0866B1P6B?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1346,13 +1373,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0GKDFR8YS" id="deal-9" data-reels-num="9">
+      <article class="deal-card " data-asin="B0GKDFR8YS" id="deal-9" data-reels-num="9" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0GKDFR8YS" title="Save to Watchlist">
               🤍
             </button>
@@ -1375,6 +1401,7 @@
             Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W | Touch Control, Digital Display, 6kV Surge Protection, SS304 Stainless Steel Grill, Cool Touch Body, 1 Yr Doorstep Warranty
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0GKDFR8YS?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹3,542</span>
@@ -1383,7 +1410,7 @@
             </a>
             <div class="savings-line">Save ₹2,361 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1395,6 +1422,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0GKDFR8YS?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1410,13 +1439,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0GPDCFVYT" id="deal-10" data-reels-num="10">
+      <article class="deal-card is-loot" data-asin="B0GPDCFVYT" id="deal-10" data-reels-num="10" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0GPDCFVYT" title="Save to Watchlist">
               🤍
             </button>
@@ -1439,6 +1467,7 @@
             Lifelong Carbon Steel (Iron) Kadhai 24cm | High Heat Stir Fry &amp; Bhuna Kadhai with Stainless Steel Handle | Naturally Seasoned Non-Stick Surface | Induction &amp; Gas Compatible | Lightweight Build
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0GPDCFVYT?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹496</span>
@@ -1447,7 +1476,7 @@
             </a>
             <div class="savings-line">Save ₹1,157 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1459,6 +1488,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0GPDCFVYT?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1474,13 +1505,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0HG97GN9R" id="deal-11" data-reels-num="11">
+      <article class="deal-card is-loot" data-asin="B0HG97GN9R" id="deal-11" data-reels-num="11" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0HG97GN9R" title="Save to Watchlist">
               🤍
             </button>
@@ -1503,6 +1533,7 @@
             Cetaphil Baby Mild Cleansing Bar for Newborns &amp; Babies 3 x 100 gm | With Shea Butter, Avocado Oil &amp; Olive Oil | Gentle, Hypoallergenic, Pediatrician Recommended | Dry &amp; Sensitive Skin (Pack of 3)
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0HG97GN9R?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹418</span>
@@ -1511,7 +1542,7 @@
             </a>
             <div class="savings-line">Save ₹1,023 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1523,6 +1554,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0HG97GN9R?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1538,13 +1571,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0C9DX5RFY" id="deal-12" data-reels-num="12">
+      <article class="deal-card is-loot" data-asin="B0C9DX5RFY" id="deal-12" data-reels-num="12" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0C9DX5RFY" title="Save to Watchlist">
               🤍
             </button>
@@ -1567,6 +1599,7 @@
             Lifelong LLGM109 Percussion Massage Gun
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0C9DX5RFY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹799</span>
@@ -1575,7 +1608,7 @@
             </a>
             <div class="savings-line">Save ₹2,675 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1587,6 +1620,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0C9DX5RFY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1602,13 +1637,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0C85T9PXW" id="deal-13" data-reels-num="13">
+      <article class="deal-card is-loot" data-asin="B0C85T9PXW" id="deal-13" data-reels-num="13" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0C85T9PXW" title="Save to Watchlist">
               🤍
             </button>
@@ -1631,6 +1665,7 @@
             MILTON Pro Lunch Box, 3 Microwave Safe Inner Steel Containers (180 ml, 320 ml, 450 ml), Plastic Chutney Dabba (100 ml), Steel Bottle (750 ml) with Durable Lunch Bag, Leak-Proof Tiffin for Office, Blue
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0C85T9PXW?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹799</span>
@@ -1639,7 +1674,7 @@
             </a>
             <div class="savings-line">Save ₹1,199 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1651,6 +1686,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0C85T9PXW?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1666,13 +1703,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B08VNY6TMH" id="deal-14" data-reels-num="14">
+      <article class="deal-card is-loot" data-asin="B08VNY6TMH" id="deal-14" data-reels-num="14" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B08VNY6TMH" title="Save to Watchlist">
               🤍
             </button>
@@ -1695,6 +1731,7 @@
             Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle | Free Pan India Installation| Front Suspension and Disc Brake (26T, SEA Green Black)
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B08VNY6TMH?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹4,969</span>
@@ -1703,7 +1740,7 @@
             </a>
             <div class="savings-line">Save ₹4,969 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1715,6 +1752,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B08VNY6TMH?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1730,13 +1769,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0CN3FXH55" id="deal-15" data-reels-num="15">
+      <article class="deal-card is-loot" data-asin="B0CN3FXH55" id="deal-15" data-reels-num="15" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0CN3FXH55" title="Save to Watchlist">
               🤍
             </button>
@@ -1759,6 +1797,7 @@
             AGARO SM3675 Scalp Massager Electric Head Kneading Massager
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0CN3FXH55?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹890</span>
@@ -1767,7 +1806,7 @@
             </a>
             <div class="savings-line">Save ₹1,236 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1779,6 +1818,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CN3FXH55?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1794,13 +1835,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0GYRQWLB5" id="deal-16" data-reels-num="16">
+      <article class="deal-card is-loot" data-asin="B0GYRQWLB5" id="deal-16" data-reels-num="16" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0GYRQWLB5" title="Save to Watchlist">
               🤍
             </button>
@@ -1823,6 +1863,7 @@
             Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique Translucent Body, 360° Swivel Cord, 6 Fabric Settings, 2 Year Warranty, Iron Press
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0GYRQWLB5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹549</span>
@@ -1831,7 +1872,7 @@
             </a>
             <div class="savings-line">Save ₹2,340 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1843,6 +1884,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0GYRQWLB5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1858,13 +1901,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B000I6IY2W" id="deal-17" data-reels-num="17">
+      <article class="deal-card is-loot" data-asin="B000I6IY2W" id="deal-17" data-reels-num="17" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B000I6IY2W" title="Save to Watchlist">
               🤍
             </button>
@@ -1887,6 +1929,7 @@
             Beurer German Engineering UB 33 Electric Underblanket for Single Bed I German Engineering I 3 Temperature Settings I Printed Cotton Top I Overheat Protection I Illuminated Controls I Machine Washable 30°C I OEKO-TEX Certified I 3-Year Warranty
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B000I6IY2W?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹1,122</span>
@@ -1895,7 +1938,7 @@
             </a>
             <div class="savings-line">Save ₹4,488 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1907,6 +1950,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B000I6IY2W?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1922,13 +1967,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0B176J8V5" id="deal-18" data-reels-num="18">
+      <article class="deal-card is-loot" data-asin="B0B176J8V5" id="deal-18" data-reels-num="18" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0B176J8V5" title="Save to Watchlist">
               🤍
             </button>
@@ -1951,6 +1995,7 @@
             Pigeon by Stovekraft Inox hydra 900ml pack of 2 Stainless Steel Drinking Water Bottle 900ml Flipper Cap- Silver (1 year Warranty)
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0B176J8V5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹379</span>
@@ -1959,7 +2004,7 @@
             </a>
             <div class="savings-line">Save ₹674 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -1971,6 +2016,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0B176J8V5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1986,13 +2033,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0F93Z2PRJ" id="deal-19" data-reels-num="19">
+      <article class="deal-card is-loot" data-asin="B0F93Z2PRJ" id="deal-19" data-reels-num="19" data-price-ts="1797836195">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">Just now</span>
             <button type="button" class="btn-watchlist" data-asin="B0F93Z2PRJ" title="Save to Watchlist">
               🤍
             </button>
@@ -2015,6 +2061,7 @@
             Lifelong Mixer Grinder for Kitchen | 3 Jar 500Watt Mixie with Chutney Jar, Liquidizing Jar &amp; Wet Grinder | Blender for Juices, Smoothies &amp; Purees with Stainless Steel Blades, 3-Speed &amp; Pulse Function
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0F93Z2PRJ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹1,499</span>
@@ -2023,7 +2070,7 @@
             </a>
             <div class="savings-line">Save ₹2,552 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 21 Dec, 12:26 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2035,6 +2082,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0F93Z2PRJ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2050,13 +2099,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0F8QC2Z7C" id="deal-20" data-reels-num="20">
+      <article class="deal-card is-loot" data-asin="B0F8QC2Z7C" id="deal-20" data-reels-num="20" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0F8QC2Z7C" title="Save to Watchlist">
               🤍
             </button>
@@ -2079,6 +2127,7 @@
             Havells Aquas Neo Water Purifier, RO + UF Purification, Vital Magnesium Enriched, 7-stages, 7L Storage, Ideal for Borewell, Tanker &amp; Municipal Water, Significant water savings, BIS Approved, Black
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0F8QC2Z7C?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹6,848</span>
@@ -2087,7 +2136,7 @@
             </a>
             <div class="savings-line">Save ₹11,660 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2099,6 +2148,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0F8QC2Z7C?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2114,13 +2165,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0FS17S4WK" id="deal-21" data-reels-num="21">
+      <article class="deal-card is-loot" data-asin="B0FS17S4WK" id="deal-21" data-reels-num="21" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0FS17S4WK" title="Save to Watchlist">
               🤍
             </button>
@@ -2143,6 +2193,7 @@
             Standard by Havells Vertex Neo 4 Star 15L Storage Water Heater(Geyser)|Faster Heating|Safe to Use|Saves Electricity|Hydro Guard Coated Anti Rust Tank|Temp. Setting Knob|5 Yr. Tank Warranty| White
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0FS17S4WK?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹5,227</span>
@@ -2151,7 +2202,7 @@
             </a>
             <div class="savings-line">Save ₹8,176 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2163,6 +2214,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0FS17S4WK?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2178,13 +2231,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B00UJRSM40" id="deal-22" data-reels-num="22">
+      <article class="deal-card is-loot" data-asin="B00UJRSM40" id="deal-22" data-reels-num="22" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B00UJRSM40" title="Save to Watchlist">
               🤍
             </button>
@@ -2207,6 +2259,7 @@
             Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B00UJRSM40?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹7,704</span>
@@ -2215,7 +2268,7 @@
             </a>
             <div class="savings-line">Save ₹10,639 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2227,6 +2280,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B00UJRSM40?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2242,13 +2297,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0CKVLCMJZ" id="deal-23" data-reels-num="23">
+      <article class="deal-card is-loot" data-asin="B0CKVLCMJZ" id="deal-23" data-reels-num="23" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0CKVLCMJZ" title="Save to Watchlist">
               🤍
             </button>
@@ -2271,6 +2325,7 @@
             Havells Delite Kop&#x27;ere Water Purifier (Black), RO+UV+pH Balance, 7 Stages, 6.5L Stainless Steel Tank,Copper+Zinc+Minerals, Suitable for Borewell, Tanker &amp; Municipal Water
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0CKVLCMJZ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹8,289</span>
@@ -2279,7 +2334,7 @@
             </a>
             <div class="savings-line">Save ₹10,550 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2291,6 +2346,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CKVLCMJZ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2306,13 +2363,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0BRG3G7P4" id="deal-24" data-reels-num="24">
+      <article class="deal-card is-loot" data-asin="B0BRG3G7P4" id="deal-24" data-reels-num="24" data-price-ts="1797836195">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">Just now</span>
             <button type="button" class="btn-watchlist" data-asin="B0BRG3G7P4" title="Save to Watchlist">
               🤍
             </button>
@@ -2335,6 +2391,7 @@
             1400 mm FAN ENTICER ART ES P.WHT.CHROME
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0BRG3G7P4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹3,780</span>
@@ -2343,7 +2400,7 @@
             </a>
             <div class="savings-line">Save ₹4,263 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 21 Dec, 12:26 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2355,6 +2412,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0BRG3G7P4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2370,13 +2429,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B09NK29KCP" id="deal-25" data-reels-num="25">
+      <article class="deal-card is-loot" data-asin="B09NK29KCP" id="deal-25" data-reels-num="25" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B09NK29KCP" title="Save to Watchlist">
               🤍
             </button>
@@ -2399,6 +2457,7 @@
             Crompton Laser Ray Maxx 36W LED Batten, 4 Feet | 6500K, Pack of 1
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B09NK29KCP?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹299</span>
@@ -2407,7 +2466,7 @@
             </a>
             <div class="savings-line">Save ₹381 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2419,6 +2478,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B09NK29KCP?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2434,13 +2495,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B07TBX8ZV2" id="deal-26" data-reels-num="26">
+      <article class="deal-card is-loot" data-asin="B07TBX8ZV2" id="deal-26" data-reels-num="26" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B07TBX8ZV2" title="Save to Watchlist">
               🤍
             </button>
@@ -2463,6 +2523,7 @@
             HomeMate Wi-Fi Smart Fan Regulator Touch Switch
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B07TBX8ZV2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹936</span>
@@ -2471,7 +2532,7 @@
             </a>
             <div class="savings-line">Save ₹4,914 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2483,6 +2544,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B07TBX8ZV2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2498,13 +2561,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0FJFN99PB" id="deal-27" data-reels-num="27">
+      <article class="deal-card is-loot" data-asin="B0FJFN99PB" id="deal-27" data-reels-num="27" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🚨 LOOT ALERT</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0FJFN99PB" title="Save to Watchlist">
               🤍
             </button>
@@ -2527,6 +2589,7 @@
             Lifelong Metal Adjustable Cloth Drying Stand | Balcony &amp; Window Hanging Laundry Rack | Wall-Mounted Cloth Hanger &amp; Organizer Shelf | Space-Saving Cloth Dryer Stand for Indoor &amp; Outdoor Use
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0FJFN99PB?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹557</span>
@@ -2535,7 +2598,7 @@
             </a>
             <div class="savings-line">Save ₹4,507 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2547,6 +2610,8 @@
               <div class="range-marker" style="left: 4%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0FJFN99PB?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2562,13 +2627,12 @@
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0F24RW9D2" id="deal-28" data-reels-num="28">
+      <article class="deal-card is-loot" data-asin="B0F24RW9D2" id="deal-28" data-reels-num="28" data-price-ts="1797785686">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🚨 LOOT ALERT</span>
           </div>
           <div class="card-top-actions">
-            <span class="time-ago">14h ago</span>
             <button type="button" class="btn-watchlist" data-asin="B0F24RW9D2" title="Save to Watchlist">
               🤍
             </button>
@@ -2591,6 +2655,7 @@
             Caprese Maree Sling Small Bag for Women|Adjustable Strap for Comfortable Wear|Versatile Handbag for Everyday Use, Travel, and Special Occasions
           </a>
 
+          <div class="bb-fresh-only">
           <div class="price-waterfall-box">
             <a href="https://www.amazon.in/dp/B0F24RW9D2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
               <span class="effective-price">₹696</span>
@@ -2599,7 +2664,7 @@
             </a>
             <div class="savings-line">Save ₹6,264 off verified MRP</div>
           </div>
-
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 20 Dec, 22:24 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2611,6 +2676,8 @@
               <div class="range-marker" style="left: 6%;">●</div>
             </div>
           </div>
+          </div>
+          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0F24RW9D2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-grid" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -3181,13 +3248,414 @@
         <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
-    <section class="quick-compare-section" id="top5CompareSection" style="margin-top: 36px; margin-bottom: 24px;">
+    
+
+    
+
+        <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1797785686" style="margin-top: 36px; margin-bottom: 24px;">
       <div class="section-header" style="margin-bottom: 16px;">
         <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
           <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
         </h2>
         <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
-          Verified live on Amazon India (21 Dec 2026, 12:26 PM IST) · Includes 90-day average check &amp; Amazon Pay ICICI 5% cashback net price.
+          Prices as of 20 Dec, 22:24 IST (oldest in this table) · Prices may change; the price on Amazon at time of purchase applies. Includes 90-day average check &amp; Amazon Pay ICICI 5% cashback net price.
+        </p>
+      </div>
+      <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
+        <table class="quick-compare-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase;">
+              <th style="padding: 10px; text-align: center;">Rank</th>
+              <th style="padding: 10px;">Product &amp; 90-Day Avg</th>
+              <th style="padding: 10px;">Today's Price</th>
+              <th style="padding: 10px;">Verified Savings</th>
+              <th style="padding: 10px;">ICICI 5% Net</th>
+              <th style="padding: 10px;">Buy Verdict</th>
+              <th style="padding: 10px; text-align: center;">Amazon Link</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0G13V6TSR.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Amazon Basics Digital Safe with Electronic Keypad Locker for Home, Gross Capacity - 49L </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Amazon Basics · 90D Avg: ₹4,029</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹4,029</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">56% OFF (Save ₹5,128)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹3,828 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H4Z34V8T.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top Fill Aromatic Air D</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Lifelong · 90D Avg: ₹3,075</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,103</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">67% OFF (Save ₹6,300)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,948 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#3</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H5CT3NR9.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | 4-in-1 with Idli S</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 90D Avg: ₹1,495</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,499</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">57% OFF (Save ₹1,987)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,424 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H5CT3NR9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#4</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0CSYYQ82J.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes Nonstick Tawa, Fryi</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 90D Avg: ₹1,435</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,435</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">63% OFF (Save ₹2,443)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,363 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#5</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0GK6PQ3W8.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Havells · 90D Avg: ₹7,382</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,102</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">69% OFF (Save ₹6,904)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,947 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+        <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1797785686" style="margin-top: 36px; margin-bottom: 24px;">
+      <div class="section-header" style="margin-bottom: 16px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+          <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
+          Prices as of 20 Dec, 22:24 IST (oldest in this table) · Prices may change; the price on Amazon at time of purchase applies. Includes 90-day average check &amp; Amazon Pay ICICI 5% cashback net price.
+        </p>
+      </div>
+      <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
+        <table class="quick-compare-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase;">
+              <th style="padding: 10px; text-align: center;">Rank</th>
+              <th style="padding: 10px;">Product &amp; 90-Day Avg</th>
+              <th style="padding: 10px;">Today's Price</th>
+              <th style="padding: 10px;">Verified Savings</th>
+              <th style="padding: 10px;">ICICI 5% Net</th>
+              <th style="padding: 10px;">Buy Verdict</th>
+              <th style="padding: 10px; text-align: center;">Amazon Link</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0G13V6TSR.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Amazon Basics Digital Safe with Electronic Keypad Locker for Home, Gross Capacity - 49L </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Amazon Basics · 90D Avg: ₹4,029</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹4,029</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">56% OFF (Save ₹5,128)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹3,828 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H4Z34V8T.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top Fill Aromatic Air D</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Lifelong · 90D Avg: ₹3,075</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,103</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">67% OFF (Save ₹6,300)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,948 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#3</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H5CT3NR9.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | 4-in-1 with Idli S</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 90D Avg: ₹1,495</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,499</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">57% OFF (Save ₹1,987)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,424 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H5CT3NR9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#4</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0CSYYQ82J.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes Nonstick Tawa, Fryi</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 90D Avg: ₹1,435</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,435</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">63% OFF (Save ₹2,443)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,363 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#5</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0GK6PQ3W8.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Havells · 90D Avg: ₹7,382</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,102</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">69% OFF (Save ₹6,904)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,947 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+        <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1797785686" style="margin-top: 36px; margin-bottom: 24px;">
+      <div class="section-header" style="margin-bottom: 16px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+          <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
+          Prices as of 20 Dec, 22:24 IST (oldest in this table) · Prices may change; the price on Amazon at time of purchase applies. Includes 90-day average check &amp; Amazon Pay ICICI 5% cashback net price.
+        </p>
+      </div>
+      <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
+        <table class="quick-compare-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase;">
+              <th style="padding: 10px; text-align: center;">Rank</th>
+              <th style="padding: 10px;">Product &amp; 90-Day Avg</th>
+              <th style="padding: 10px;">Today's Price</th>
+              <th style="padding: 10px;">Verified Savings</th>
+              <th style="padding: 10px;">ICICI 5% Net</th>
+              <th style="padding: 10px;">Buy Verdict</th>
+              <th style="padding: 10px; text-align: center;">Amazon Link</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0G13V6TSR.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Amazon Basics Digital Safe with Electronic Keypad Locker for Home, Gross Capacity - 49L </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Amazon Basics · 90D Avg: ₹4,029</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹4,029</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">56% OFF (Save ₹5,128)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹3,828 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H4Z34V8T.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top Fill Aromatic Air D</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Lifelong · 90D Avg: ₹3,075</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,103</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">67% OFF (Save ₹6,300)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,948 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#3</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H5CT3NR9.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | 4-in-1 with Idli S</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 90D Avg: ₹1,495</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,499</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">57% OFF (Save ₹1,987)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,424 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H5CT3NR9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#4</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0CSYYQ82J.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes Nonstick Tawa, Fryi</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 90D Avg: ₹1,435</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,435</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">63% OFF (Save ₹2,443)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,363 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#5</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0GK6PQ3W8.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Havells · 90D Avg: ₹7,382</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,102</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">69% OFF (Save ₹6,904)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,947 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+        <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1797785686" style="margin-top: 36px; margin-bottom: 24px;">
+      <div class="section-header" style="margin-bottom: 16px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+          <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
+          Prices as of 20 Dec, 22:24 IST (oldest in this table) · Prices may change; the price on Amazon at time of purchase applies. Includes 90-day average check &amp; Amazon Pay ICICI 5% cashback net price.
+        </p>
+      </div>
+      <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
+        <table class="quick-compare-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase;">
+              <th style="padding: 10px; text-align: center;">Rank</th>
+              <th style="padding: 10px;">Product &amp; 90-Day Avg</th>
+              <th style="padding: 10px;">Today's Price</th>
+              <th style="padding: 10px;">Verified Savings</th>
+              <th style="padding: 10px;">ICICI 5% Net</th>
+              <th style="padding: 10px;">Buy Verdict</th>
+              <th style="padding: 10px; text-align: center;">Amazon Link</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0G13V6TSR.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Amazon Basics Digital Safe with Electronic Keypad Locker for Home, Gross Capacity - 49L </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Amazon Basics · 90D Avg: ₹4,029</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹4,029</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">56% OFF (Save ₹5,128)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹3,828 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H4Z34V8T.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top Fill Aromatic Air D</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Lifelong · 90D Avg: ₹3,075</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,103</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">67% OFF (Save ₹6,300)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,948 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#3</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H5CT3NR9.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | 4-in-1 with Idli S</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 90D Avg: ₹1,495</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,499</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">57% OFF (Save ₹1,987)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,424 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H5CT3NR9?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#4</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0CSYYQ82J.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes Nonstick Tawa, Fryi</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 90D Avg: ₹1,435</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,435</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">63% OFF (Save ₹2,443)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,363 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#5</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0GK6PQ3W8.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Havells · 90D Avg: ₹7,382</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,102</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">69% OFF (Save ₹6,904)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,947 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 All-Time Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+        <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1797785686" style="margin-top: 36px; margin-bottom: 24px;">
+      <div class="section-header" style="margin-bottom: 16px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+          <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
+          Prices as of 20 Dec, 22:24 IST (oldest in this table) · Prices may change; the price on Amazon at time of purchase applies. Includes 90-day average check &amp; Amazon Pay ICICI 5% cashback net price.
         </p>
       </div>
       <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
@@ -3393,66 +3861,66 @@
       <details open style="margin-top:10px;">
         <summary style="cursor:pointer;font-size:0.9rem;font-weight:700;color:#fbbf24;margin-bottom:10px;">📈 Top 60 Tracked Amazon India Deals &amp; 90-Day Price History Pages</summary>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px;">
-          <a href="/deal/B0G13V6TSR.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Amazon Basics Digital Safe with Electronic Keypad Locker…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹4,029 · 56% off</span></a>
-          <a href="/deal/B0H4Z34V8T.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Cool Mist Ultrasonic Humidifier for Room…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹3,103 · 67% off</span></a>
-          <a href="/deal/B0H5CT3NR9.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Milton Electric Kettle Multipurpose 1.2L | 600W Multi…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹1,499 · 57% off</span></a>
-          <a href="/deal/B0CSYYQ82J.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹1,435 · 63% off</span></a>
-          <a href="/deal/B0GK6PQ3W8.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹3,102 · 69% off</span></a>
-          <a href="/deal/B0GKDR88L4.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells Cook Pro TC-20| Up to 9 Cooking Modes| Digital…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹3,060 · 69% off</span></a>
-          <a href="/deal/B0D571P9KQ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Leader Beast 26T Mountain Cycle for Men with Front…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹3,887 · 55% off</span></a>
-          <a href="/deal/B0GTV7P6V9.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Wonderchef Nutri-Blend Turbo 750W Mixer Grinder Blender…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹3,499 · 59% off</span></a>
-          <a href="/deal/B0DMJRJMD6.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Impakto Flex Onyx Men Casual Sneaker Classic Rounded to…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹1,170 · 87% off</span></a>
-          <a href="/deal/B0866B1P6B.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">PHILIPS WiZ 10W E27 Wi-Fi &amp; Bluetooth LED Smart Bulb</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹479 · 71% off</span></a>
-          <a href="/deal/B0GKDFR8YS.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W | Touch…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹3,542 · 40% off</span></a>
-          <a href="/deal/B0GPDCFVYT.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Carbon Steel (Iron) Kadhai 24cm | High Heat Stir…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹496 · 70% off</span></a>
-          <a href="/deal/B0HG97GN9R.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Cetaphil Baby Mild Cleansing Bar for Newborns &amp; Babies 3…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹418 · 71% off</span></a>
-          <a href="/deal/B0C9DX5RFY.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong LLGM109 Percussion Massage Gun</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹799 · 77% off</span></a>
-          <a href="/deal/B0C85T9PXW.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">MILTON Pro Lunch Box, 3 Microwave Safe Inner Steel…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹799 · 60% off</span></a>
-          <a href="/deal/B08VNY6TMH.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Leader Gladiator 26t Mountain Bike Multispeed (21 Speed)…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹4,969 · 50% off</span></a>
-          <a href="/deal/B0CN3FXH55.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">AGARO SM3675 Scalp Massager Electric Head Kneading Massager</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹890 · 58% off</span></a>
-          <a href="/deal/B0GYRQWLB5.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹549 · 81% off</span></a>
-          <a href="/deal/B000I6IY2W.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Beurer German Engineering UB 33 Electric Underblanket for…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹1,122 · 80% off</span></a>
-          <a href="/deal/B0B176J8V5.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Pigeon by Stovekraft Inox hydra 900ml pack of 2 Stainless…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹379 · 64% off</span></a>
-          <a href="/deal/B0F93Z2PRJ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Mixer Grinder for Kitchen | 3 Jar 500Watt Mixie…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹1,499 · 63% off</span></a>
-          <a href="/deal/B0F8QC2Z7C.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells Aquas Neo Water Purifier, RO + UF Purification,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹6,848 · 63% off</span></a>
-          <a href="/deal/B0FS17S4WK.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Standard by Havells Vertex Neo 4 Star 15L Storage Water…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹5,227 · 61% off</span></a>
-          <a href="/deal/B00UJRSM40.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC)…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹7,704 · 58% off</span></a>
-          <a href="/deal/B0CKVLCMJZ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells Delite Kop&#x27;ere Water Purifier (Black), RO+UV+pH…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹8,289 · 56% off</span></a>
-          <a href="/deal/B0BRG3G7P4.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">1400 mm FAN ENTICER ART ES P.WHT.CHROME</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹3,780 · 53% off</span></a>
-          <a href="/deal/B09NK29KCP.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Crompton Laser Ray Maxx 36W LED Batten, 4 Feet | 6500K,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹299 · 56% off</span></a>
-          <a href="/deal/B07TBX8ZV2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">HomeMate Wi-Fi Smart Fan Regulator Touch Switch</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹936 · 84% off</span></a>
-          <a href="/deal/B0FJFN99PB.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Metal Adjustable Cloth Drying Stand | Balcony &amp;…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹557 · 89% off</span></a>
-          <a href="/deal/B0F24RW9D2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Caprese Maree Sling Small Bag for Women|Adjustable Strap…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹696 · 90% off</span></a>
-          <a href="/deal/B094RYJQ1K.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Garnier Bright Complete Skin Naturals Vitamin C Face…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹318 · 58% off</span></a>
-          <a href="/deal/B0CM3K6H57.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Wonderchef Nutri Blend Smart CKM Automatic Mixer Grinder…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹2,308 · 40% off</span></a>
-          <a href="/deal/B0D4DZ7WL2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Kidsmate Cruiser Kick Scooter for Kids with Broad Wheels…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹899 · 87% off</span></a>
-          <a href="/deal/B07KY9BR2P.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Maybelline New York Super Stay Matte Ink Liquid Lipstick,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹312 · 55% off</span></a>
-          <a href="/deal/B0BZZ5H8XG.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Nescafe 3 In 1 Original Soluble Coffee Beverage, 30…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹305 · 59% off</span></a>
-          <a href="/deal/B0GWMLDVJF.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML |…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹302 · 57% off</span></a>
-          <a href="/deal/B0CMQMBNBC.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">BEARDO Perfume Giftset For Men, 20ml x 4 | Whisky Smoke,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹284 · 64% off</span></a>
-          <a href="/deal/B09QYV9R61.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Red Tape Solid Round Neck T-Shirt for Men | Premium…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹380 · 80% off</span></a>
-          <a href="/deal/B0C53S9X17.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Larah by Borosil 35 Pieces Opalware Dinner Set for Family…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹1,899 · 56% off</span></a>
-          <a href="/deal/B0D4QWY4S4.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">SLEEP REVOLUTION: CareFoam Orthopedic Pillow!</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹499 · 91% off</span></a>
-          <a href="/deal/B01L8ZNWN2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">HP v236w USB 2.0 64GB Pen Drive, Metal</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹787 · 78% off</span></a>
-          <a href="/deal/B0CP2FPPM5.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹197 · 84% off</span></a>
-          <a href="/deal/B0FLK7K4RM.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Beardo The Hero Edit- LSD, Mariner &amp; Legend Perfume for…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹229 · 64% off</span></a>
-          <a href="/deal/B01N0U17R4.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Prestige 1.8 Litres Electric Kettle (PKOSS 1.8)| 1500W|…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹712 · 54% off</span></a>
-          <a href="/deal/B0CG239B3T.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black)</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹402 · 52% off</span></a>
-          <a href="/deal/B0HCTZN41N.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">DAHI LOVER&#x27;S DREAM: Yogurt Maker!</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹762 · 75% off</span></a>
-          <a href="/deal/B0F8HJZQVP.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Pigeon Plastic 400 Watt Blue Food Blender with 3 Jars for…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹1,699 · 50% off</span></a>
-          <a href="/deal/B0D6NF542S.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Bombae Scentsutra Perfume Set for Women (30mlx3)</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹498 · 67% off</span></a>
-          <a href="/deal/B0CFFBZ23F.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Protein Shaker|100% Leakproof Stylish Protein…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹154 · 81% off</span></a>
-          <a href="/deal/B09K7RLCPL.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">PHILIPS Essential Air Fryer (Slate Grey, HD9200/60, 4.1L,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹8,495 · 53% off</span></a>
-          <a href="/deal/B0D4LR117P.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 138 cm)…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹3,150 · 41% off</span></a>
-          <a href="/deal/B0FR9SKYXY.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Crompton Aeries Curved 75cm 1280m3/hr Kitchen Curved…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹8,800 · 65% off</span></a>
-          <a href="/deal/B097PG9JPD.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹1,765 · 37% off</span></a>
-          <a href="/deal/B0DK1WFTQK.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Automatic Yogurt &amp; Curd Maker Machine for Home |…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹439 · 74% off</span></a>
-          <a href="/deal/B07KT52WZ2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Van Heusen Men&#x27;s Skinny Fit Formal Trousers…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹289 · 50% off</span></a>
-          <a href="/deal/B0FN4K4MPY.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">EPIC STEAL: Cult Walking Pad Treadmill!</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹7,380 · 82% off</span></a>
-          <a href="/deal/B098ZPRGGZ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹5,608 · 78% off</span></a>
-          <a href="/deal/B0HB9S9BDQ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Toy Imagine 55-Inch Kids Trampoline with Safety Enclosure…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹6,300 · 76% off</span></a>
-          <a href="/deal/B0CFF8PS6Y.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹99 · 73% off</span></a>
-          <a href="/deal/B0DDKMR1LT.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">MILTON plastic Oyster Jr. Gift Set PU Insulated…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;font-family:var(--font-mono);">₹849 · 49% off</span></a>
+          <a href="/deal/B0G13V6TSR.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Amazon Basics Digital Safe with Electronic Keypad Locker…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0H4Z34V8T.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Cool Mist Ultrasonic Humidifier for Room…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0H5CT3NR9.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Milton Electric Kettle Multipurpose 1.2L | 600W Multi…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CSYYQ82J.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0GK6PQ3W8.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0GKDR88L4.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells Cook Pro TC-20| Up to 9 Cooking Modes| Digital…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0D571P9KQ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Leader Beast 26T Mountain Cycle for Men with Front…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0GTV7P6V9.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Wonderchef Nutri-Blend Turbo 750W Mixer Grinder Blender…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0DMJRJMD6.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Impakto Flex Onyx Men Casual Sneaker Classic Rounded to…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0866B1P6B.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">PHILIPS WiZ 10W E27 Wi-Fi &amp; Bluetooth LED Smart Bulb</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0GKDFR8YS.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W | Touch…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0GPDCFVYT.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Carbon Steel (Iron) Kadhai 24cm | High Heat Stir…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0HG97GN9R.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Cetaphil Baby Mild Cleansing Bar for Newborns &amp; Babies 3…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0C9DX5RFY.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong LLGM109 Percussion Massage Gun</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0C85T9PXW.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">MILTON Pro Lunch Box, 3 Microwave Safe Inner Steel…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B08VNY6TMH.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Leader Gladiator 26t Mountain Bike Multispeed (21 Speed)…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CN3FXH55.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">AGARO SM3675 Scalp Massager Electric Head Kneading Massager</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0GYRQWLB5.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B000I6IY2W.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Beurer German Engineering UB 33 Electric Underblanket for…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0B176J8V5.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Pigeon by Stovekraft Inox hydra 900ml pack of 2 Stainless…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0F93Z2PRJ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Mixer Grinder for Kitchen | 3 Jar 500Watt Mixie…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0F8QC2Z7C.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells Aquas Neo Water Purifier, RO + UF Purification,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0FS17S4WK.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Standard by Havells Vertex Neo 4 Star 15L Storage Water…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B00UJRSM40.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC)…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CKVLCMJZ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Havells Delite Kop&#x27;ere Water Purifier (Black), RO+UV+pH…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0BRG3G7P4.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">1400 mm FAN ENTICER ART ES P.WHT.CHROME</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B09NK29KCP.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Crompton Laser Ray Maxx 36W LED Batten, 4 Feet | 6500K,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B07TBX8ZV2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">HomeMate Wi-Fi Smart Fan Regulator Touch Switch</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0FJFN99PB.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Metal Adjustable Cloth Drying Stand | Balcony &amp;…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0F24RW9D2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Caprese Maree Sling Small Bag for Women|Adjustable Strap…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B094RYJQ1K.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Garnier Bright Complete Skin Naturals Vitamin C Face…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CM3K6H57.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Wonderchef Nutri Blend Smart CKM Automatic Mixer Grinder…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0D4DZ7WL2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Kidsmate Cruiser Kick Scooter for Kids with Broad Wheels…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B07KY9BR2P.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Maybelline New York Super Stay Matte Ink Liquid Lipstick,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0BZZ5H8XG.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Nescafe 3 In 1 Original Soluble Coffee Beverage, 30…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0GWMLDVJF.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML |…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CMQMBNBC.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">BEARDO Perfume Giftset For Men, 20ml x 4 | Whisky Smoke,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B09QYV9R61.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Red Tape Solid Round Neck T-Shirt for Men | Premium…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0C53S9X17.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Larah by Borosil 35 Pieces Opalware Dinner Set for Family…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0D4QWY4S4.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">SLEEP REVOLUTION: CareFoam Orthopedic Pillow!</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B01L8ZNWN2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">HP v236w USB 2.0 64GB Pen Drive, Metal</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CP2FPPM5.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0FLK7K4RM.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Beardo The Hero Edit- LSD, Mariner &amp; Legend Perfume for…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B01N0U17R4.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Prestige 1.8 Litres Electric Kettle (PKOSS 1.8)| 1500W|…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CG239B3T.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black)</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0HCTZN41N.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">DAHI LOVER&#x27;S DREAM: Yogurt Maker!</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0F8HJZQVP.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Pigeon Plastic 400 Watt Blue Food Blender with 3 Jars for…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0D6NF542S.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Bombae Scentsutra Perfume Set for Women (30mlx3)</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CFFBZ23F.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Protein Shaker|100% Leakproof Stylish Protein…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B09K7RLCPL.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">PHILIPS Essential Air Fryer (Slate Grey, HD9200/60, 4.1L,…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0D4LR117P.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 138 cm)…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0FR9SKYXY.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Crompton Aeries Curved 75cm 1280m3/hr Kitchen Curved…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B097PG9JPD.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0DK1WFTQK.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Automatic Yogurt &amp; Curd Maker Machine for Home |…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B07KT52WZ2.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Van Heusen Men&#x27;s Skinny Fit Formal Trousers…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0FN4K4MPY.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">EPIC STEAL: Cult Walking Pad Treadmill!</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B098ZPRGGZ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0HB9S9BDQ.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Toy Imagine 55-Inch Kids Trampoline with Safety Enclosure…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0CFF8PS6Y.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
+          <a href="/deal/B0DDKMR1LT.html" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.16);color:#cbd5e1;font-size:0.82rem;text-decoration:none;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">MILTON plastic Oyster Jr. Gift Set PU Insulated…</span><span style="color:#34d399;font-weight:700;white-space:nowrap;">Price history →</span></a>
         </div>
       </details>
     </section>

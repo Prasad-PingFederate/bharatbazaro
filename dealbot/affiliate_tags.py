@@ -24,5 +24,15 @@ def get_amazon_offers_asins() -> Set[str]:
     return set()
 
 
+def get_primary_affiliate_tag() -> str:
+    """Read the tag at call time so env changes after import are honoured."""
+    return (
+        os.getenv("AMAZON_TAG")
+        or os.getenv("AMAZON_AFFILIATE_TAG")
+        or os.getenv("AMAZON_PARTNER_TAG")
+        or "dammaiprasad-21"
+    ).strip()
+
+
 def get_affiliate_tag_for_asin(asin: Optional[str], override_tag: Optional[str] = None) -> str:
-    return PRIMARY_AFFILIATE_TAG
+    return (override_tag or "").strip() or get_primary_affiliate_tag()

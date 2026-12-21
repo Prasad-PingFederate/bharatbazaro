@@ -138,8 +138,10 @@ def test_monetize_non_amazon_unconfigured(monkeypatch):
     myntra_url = "https://www.myntra.com/tshirt/123"
     res = monetize_url(myntra_url, allow_unshorten=False)
     assert res.store == "myntra"
-    assert res.is_monetized is False
-    assert "No affiliate network or publisher ID configured" in (res.error_reason or "")
+    # Unset CUELINKS_PUB_ID now falls back to the owner's default Cuelinks cid (343988).
+    assert res.is_monetized is True
+    assert res.error_reason is None
+    assert res.monetized_url.startswith("https://linksredirect.com/?cid=343988&")
 
 
 def test_can_publish_monetization_gate():

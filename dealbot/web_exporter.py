@@ -1422,7 +1422,7 @@ def deal_to_web_json(
             claim_steps.append(f"💸 Pay via Amazon Pay UPI to receive your cashback: {off}.")
         elif "Buy" in off:
             claim_steps.append(f"📦 Add qualifying combo items to your cart: {off}.")
-    claim_steps.append(f"🎉 Complete checkout at the effective deal price of ₹{eff_p:,}!")
+    claim_steps.append("🎉 Complete checkout on Amazon (the price shown on Amazon at time of purchase applies).")
 
     from dealbot.amazon_link_guard import build_amazon_search_url, is_valid_asin
     clean_aff_url = f"https://www.amazon.in/dp/{asin}?tag={partner_tag}&linkCode=ll1&ascsubtag=bb-grid"

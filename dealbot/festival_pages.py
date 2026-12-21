@@ -11,6 +11,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from dealbot.price_freshness import PRICE_GUARD_SNIPPET, fresh_scope_attr, price_block_html, price_is_fresh
+
 logger = logging.getLogger(__name__)
 
 SITE = "https://bharatbazaro.com"
@@ -290,20 +292,27 @@ def _render_festival_deal_card(d: Dict[str, Any], idx: int, subtag: str) -> str:
     img = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img, quote=True)
     prio = 'fetchpriority="high" decoding="async"' if idx < 3 else 'loading="lazy" decoding="async"'
     badge = (
-        f'<span style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px;">{disc}% OFF</span>'
-        if disc > 0
+        f'<span class="bb-fresh-only" style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px;">{disc}% OFF</span>'
+        if disc > 0 and price_is_fresh(d)
         else '<span style="background:#059669;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px;">VERIFIED DROP</span>'
     )
     brand = html_lib.escape(str(d.get("brand") or d.get("category") or "Amazon"))
     return (
-        '<article style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">'
+        f'<article{fresh_scope_attr(d)} style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">'
         f'<div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">{badge}'
         f'<span style="color:#94a3b8;font-size:12px;font-weight:600;">{brand}</span></div>'
         f'<a href="{deal_href}" style="display:block;text-align:center;background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;">'
         f'<img src="{img}" alt="{title}" width="200" height="200" {prio} onerror="this.onerror=null;this.src=\'{svg_placeholder}\';" style="object-fit:contain;max-height:175px;width:auto;margin:0 auto;" /></a>'
         f'<h3 style="font-size:14px;line-height:1.45;margin:0 0 10px;font-weight:700;"><a href="{deal_href}" style="color:#f8fafc;text-decoration:none;">{title}</a></h3></div>'
-        f'<div><div style="font-size:20px;font-weight:800;color:#22c55e;margin-bottom:4px;">₹{eff_price:,} {mrp_html}</div>'
-        f'{save_html}'
+        '<div>'
+        + price_block_html(
+            d,
+            f'<div style="font-size:20px;font-weight:800;color:#22c55e;margin-bottom:4px;">₹{eff_price:,} {mrp_html}</div>{save_html}',
+            html_lib.escape(aff, quote=True),
+            asof_css="font-size:11px;color:#94a3b8;margin:0 0 10px;line-height:1.35;",
+            cta_css="display:block;font-weight:700;color:#38bdf8;text-decoration:none;margin-bottom:10px;",
+        )
+        +
         '<div style="display:flex;gap:8px;">'
         f'<a href="{aff}" target="_blank" rel="nofollow sponsored noopener" style="flex:1;text-align:center;background:#059669;color:#fff;font-weight:800;font-size:13px;padding:10px 8px;border-radius:8px;text-decoration:none;">View on Amazon ↗</a>'
         f'<a href="{deal_href}" style="text-align:center;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;font-weight:700;font-size:13px;padding:10px 10px;border-radius:8px;text-decoration:none;">📈 Chart</a>'
@@ -456,6 +465,7 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
   <script type="application/ld+json">
 {schema_json}
   </script>
+  {PRICE_GUARD_SNIPPET}
 </head>
 <body style="background:#0f172a;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;margin:0;">
   <header style="background:#1e293b;border-bottom:1px solid #334155;padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">

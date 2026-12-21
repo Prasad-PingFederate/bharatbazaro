@@ -205,9 +205,9 @@ def test_product_schema_and_expired_alternatives(tmp_path):
 
     # Test Active Deal HTML & Schema
     active_html = render_product_page_html(active_deal, related_deals=related_deals, stats={})
-    assert "https://schema.org/InStock" in active_html
-    assert '"priceCurrency": "INR"' in active_html
-    assert '"price": "24999.0"' in active_html
+    # Amazon Associates: no scraped price/availability in Product schema (offers removed).
+    assert '"offers"' not in active_html
+    assert '"price": "24999"' not in active_html
     assert "Deal Expired" not in active_html
 
     # Test Expired Deal HTML & Schema
@@ -215,7 +215,7 @@ def test_product_schema_and_expired_alternatives(tmp_path):
     expired_deal["is_expired"] = True
     expired_html = render_product_page_html(expired_deal, related_deals=related_deals, stats={})
 
-    assert "https://schema.org/Discontinued" in expired_html
+    assert '"offers"' not in expired_html  # no availability schema (offers removed)
     assert "Deal Expired / Out of Stock" in expired_html
     assert "Top Active Alternatives (Ranked by Expected Profit)" in expired_html
     # Should include high-expected profit alternatives
@@ -224,10 +224,15 @@ def test_product_schema_and_expired_alternatives(tmp_path):
     # Test Sitemap XML Generation
     sitemap_dir = tmp_path / "site"
     sitemap_dir.mkdir()
-    update_sitemap_xml(sitemap_dir, deal_asins=["B0BS1QCFHX", "B002"])
+    # The sitemap lists only pages that exist on disk and only valid 10-char ASINs.
+    (sitemap_dir / "index.html").write_text("<html></html>", encoding="utf-8")
+    (sitemap_dir / "deal").mkdir()
+    (sitemap_dir / "deal" / "B0BS1QCFHX.html").write_text("<html></html>", encoding="utf-8")
+    update_sitemap_xml(sitemap_dir, deal_asins=["B0BS1QCFHX", "B002", "B0MISSING1"])
     sitemap_content = (sitemap_dir / "sitemap.xml").read_text(encoding="utf-8")
     assert "https://bharatbazaro.com/deal/B0BS1QCFHX.html" in sitemap_content
-    assert "https://bharatbazaro.com/deal/B002.html" in sitemap_content
+    assert "https://bharatbazaro.com/deal/B002.html" not in sitemap_content
+    assert "https://bharatbazaro.com/deal/B0MISSING1.html" not in sitemap_content
     assert "<loc>https://bharatbazaro.com/</loc>" in sitemap_content
 
 
@@ -250,15 +255,15 @@ def test_web_to_telegram_tracking_and_mobile_sticky_bar():
     # 1. Product Page
     html = render_product_page_html(loot_deal, related_deals=[], stats={})
     assert "mobile-sticky-buy-bar" in html
-    assert "sendBeacon('/api/track-click'" in html
+    # Site is static (GitHub Pages): no beacon to /api routes, which would 404.
+    assert "/api/track-click" not in html
     assert "t.me/DealDash_ai_Bot?start=track_electronics_17549_sony-wh-1000xm5-wireless" in html
-    assert "🔔 Track on Telegram" in html
-    assert "🔥 LOOT / ALL-TIME LOW" in html
+    assert "🔥 ALL-TIME LOW" in html
 
-    # 2. Deal Card
+    # 2. Deal Card: the redesigned card has no Telegram button; it must still carry
+    # the tagged Amazon buy link.
     card_html = render_deal_card_html(loot_deal)
-    assert "btn-track-telegram" in card_html
-    assert "start=track_electronics_17549_sony-wh-1000xm5-wireless" in card_html
-    assert "🔥 LOOT / ALL-TIME LOW" in card_html
+    assert "amazon.in/dp/B0BS1QCFHX" in card_html
+    assert "tag=dammaiprasad-21" in card_html
 
 

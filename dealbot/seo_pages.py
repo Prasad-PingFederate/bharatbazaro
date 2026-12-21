@@ -7,6 +7,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from dealbot.price_freshness import PRICE_GUARD_SNIPPET
+
 logger = logging.getLogger(__name__)
 
 BRAND_PAGES = (
@@ -99,19 +101,29 @@ def _seo_card(d: Dict[str, Any], idx: int, subtag: str = "bb-seo") -> str:
 
     prio = 'fetchpriority="high" decoding="async"' if idx < 3 else 'loading="lazy" decoding="async"'
     badge = (
-        f'<span style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">{disc}% OFF</span>'
+        f'<span class="bb-fresh-only" style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">{disc}% OFF</span>'
         if disc > 0
         else '<span style="background:#059669;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">VERIFIED DEAL</span>'
     )
     mrp_html = f'<del style="color:#94a3b8;font-size:13px;margin-left:6px;">{mrp}</del>' if mrp else ""
+    from dealbot.price_freshness import fresh_scope_attr, price_block_html
+    price_html = price_block_html(
+        d,
+        f'<div style="font-size:20px;font-weight:800;color:#22c55e;">{price} {mrp_html}</div>',
+        aff,
+        asof_css="font-size:11px;color:#94a3b8;margin:4px 0 12px;line-height:1.35;",
+        cta_css="display:block;font-weight:700;color:#38bdf8;text-decoration:none;margin-bottom:12px;",
+    )
+    if not fresh_scope_attr(d):
+        badge = '<span style="background:#059669;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">AMAZON DEAL</span>'
     return (
-        '<article class="deal-card" style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">'
+        f'<article class="deal-card"{fresh_scope_attr(d)} style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">'
         f'<div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">{badge}'
-        '<span style="color:#38bdf8;font-size:12px;">Verified live</span></div>'
+        '</div>'
         f'<a href="{deal_href}" style="display:block;text-align:center;background:#fff;border-radius:8px;padding:12px;margin-bottom:12px;">'
         f'<img src="{img}" alt="{title}" width="200" height="200" {prio} onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';" style="object-fit:contain;max-height:180px;width:auto;margin:0 auto;" /></a>'
         f'<h2 style="font-size:15px;line-height:1.4;margin:0 0 10px;"><a href="{deal_href}" style="color:#f8fafc;text-decoration:none;">{title}</a></h2></div>'
-        f'<div><div style="font-size:20px;font-weight:800;color:#22c55e;margin-bottom:12px;">{price} {mrp_html}</div>'
+        f'<div>{price_html}'
         f'<a href="{aff}" target="_blank" rel="nofollow sponsored noopener" style="display:block;text-align:center;background:#f97316;color:#fff;font-weight:700;padding:10px;border-radius:8px;text-decoration:none;">View Deal on Amazon ↗</a></div></article>'
     )
 
@@ -147,7 +159,8 @@ def _brand_editorial_and_faq(name: str, slug: str, matched: List[Dict[str, Any]]
     max_disc = max(discounts) if discounts else 0
     avg_disc = int(round(sum(discounts) / len(discounts))) if discounts else 0
 
-    min_price_txt = f"₹{min_price:,}" if min_price > 0 else "verified live prices"
+    # No current price in FAQ text/schema (crawler-cached); point to Amazon instead.
+    min_price_txt = "today's price on Amazon"
     disc_txt = f"up to {max_disc}% off" if max_disc > 0 else "verified live Amazon discounts"
     avg_txt = f"{avg_disc}% average markdown" if avg_disc > 0 else "tracked markdowns"
 
@@ -178,7 +191,7 @@ def _brand_editorial_and_faq(name: str, slug: str, matched: List[Dict[str, Any]]
     <section style="margin-top:36px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;">
       <h2 style="font-size:20px;margin:0 0 12px;color:#f8fafc;">{name} Amazon India Price Tracker &amp; Buying Guide ({today_human})</h2>
       <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0 0 14px;">
-        BharatBazaro is currently tracking <strong>{len(matched)} verified {name} deal{'s' if len(matched) != 1 else ''}</strong> on Amazon India, starting from <strong>{min_price_txt}</strong> with savings {disc_txt} ({avg_txt}). Unlike static coupon blogs that leave expired prices online for weeks, our autonomous radar refreshes Amazon India listings throughout the day and removes out-of-stock or overpriced items automatically.
+        BharatBazaro is currently tracking <strong>{len(matched)} verified {name} deal{'s' if len(matched) != 1 else ''}</strong> on Amazon India, with savings {disc_txt} ({avg_txt}). Unlike static coupon blogs that leave expired prices online for weeks, our autonomous radar refreshes Amazon India listings throughout the day and removes out-of-stock or overpriced items automatically.
       </p>
       <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0 0 18px;">
         Before buying any {name} product, tap the deal title above to open its dedicated <strong>90-day interactive price trend chart</strong>, check whether the current price sits near its lowest recorded level, and view net effective pricing with Indian credit card cashback and clip-on coupons. Looking for budget picks across other brands? Explore our <a href="/under-499.html" style="color:#38bdf8;">Under ₹499 Store</a>, <a href="/home.html" style="color:#38bdf8;">Home &amp; Kitchen Loots</a>, <a href="/beauty.html" style="color:#38bdf8;">Beauty &amp; Grooming Deals</a>, or <a href="/coupons.html" style="color:#38bdf8;">Hidden Amazon Coupons</a>.
@@ -258,6 +271,7 @@ def _shell(
   <meta name="twitter:image" content="{SITE}/og-banner.png" />
   <link rel="stylesheet" href="/style.css" />
   <script type="application/ld+json">{schema}</script>
+  {PRICE_GUARD_SNIPPET}
 </head>
 <body style="background:#0f172a;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;margin:0;">
   <header style="background:#1e293b;border-bottom:1px solid #334155;padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
@@ -414,8 +428,8 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     daily_dir = root_dir / "deals"
     daily_dir.mkdir(parents=True, exist_ok=True)
     for old in daily_dir.glob("*.html"):
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", old.stem) and old.stem != today_slug:
-            old.unlink()
+        # Old daily digests are kept (no file deletions); they stay linked from the sitemap history.
+        pass
     top = ranked[:24]
     cards = "\n".join(_seo_card(d, i, subtag="bb-daily") for i, d in enumerate(top)) or "<p>No live deals in this cycle.</p>"
     daily_url = f"{SITE}/deals/{today_slug}.html"

@@ -75,7 +75,9 @@ CHANNEL_MAP = {
 def _get_db_connection():
     # Resolve data/state.sqlite3 relative to project root
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    db_path = os.path.join(base_dir, "data", "state.sqlite3")
+    db_path = os.getenv("DATABASE_PATH") or os.path.join(base_dir, "data", "state.sqlite3")
+    if not os.path.isabs(db_path):
+        db_path = os.path.join(base_dir, db_path)
     try:
         os.makedirs(os.path.dirname(db_path), exist_ok=True)
         conn = sqlite3.connect(db_path, timeout=5.0)

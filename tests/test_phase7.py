@@ -264,7 +264,7 @@ def test_dual_price_verification_inline_keyboard(monkeypatch):
         assert keyboard[0][0]["url"] == "https://www.amazon.in/dp/B0BS1QCFHX?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-telegram"
 
         # Row 2: Verification tools & BharatBazaro web portal
-        assert "Keepa Chart" in keyboard[1][0]["text"]
+        assert "90-Day Price Chart" in keyboard[1][0]["text"]
         assert keyboard[1][0]["url"] == "https://keepa.com/#!product/10-B0BS1QCFHX"
 
         assert "BharatBazaro.com" in keyboard[1][1]["text"]

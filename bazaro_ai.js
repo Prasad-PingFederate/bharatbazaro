@@ -17,6 +17,56 @@
   'use strict';
 
   const AFFILIATE_TAG = 'dammaiprasad-21';
+  const TELEGRAM_URL = 'https://t.me/Flash_Deals_Flipkart_Amazon';
+  const WHATSAPP_URL = 'https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2';
+  const ASK_TELEGRAM_MD = `\n\n💬 Not what you need? [Ask on Telegram](${TELEGRAM_URL})`;
+
+  // The live site is static (GitHub Pages): /api/* does not exist there.
+  function hasBackendApi() {
+    if (window.BB_API_BASE) return true;
+    const h = (window.location && window.location.hostname) || '';
+    return h === 'localhost' || h === '127.0.0.1';
+  }
+  function apiUrl(path) {
+    return (window.BB_API_BASE ? String(window.BB_API_BASE).replace(/\/$/, '') : '') + path;
+  }
+
+  // Amazon Associates: show a scraped price only with its "as of" IST time and
+  // only when fetched within 24h; otherwise a neutral "Check price on Amazon".
+  const PRICE_NOTE = 'Prices may change; the price on Amazon at time of purchase applies.';
+  function priceEpoch(d) {
+    if (!d) return 0;
+    const keys = ['price_fetched_at_epoch', 'last_verified_at_epoch', 'updated_at_epoch', 'last_verified_at_ist', 'updated_at'];
+    for (const k of keys) {
+      const raw = d[k];
+      if (raw === null || raw === undefined || raw === '') continue;
+      let n = Number(raw);
+      if (!Number.isFinite(n) || n <= 0) {
+        const m = String(raw).trim().match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?\s*IST$/i);
+        if (m) n = Math.floor((Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) - 5.5 * 3600 * 1000) / 1000);
+        else {
+          const p = Date.parse(String(raw));
+          n = Number.isFinite(p) ? Math.floor(p / 1000) : 0;
+        }
+      }
+      if (n > 1e11) n = Math.floor(n / 1000);
+      if (n > 0) return n;
+    }
+    return 0;
+  }
+  function isPriceFresh(d) {
+    const ep = priceEpoch(d);
+    if (!ep) return false;
+    const age = Date.now() / 1000 - ep;
+    return age >= -600 && age <= 86400;
+  }
+  function priceAsOfLabel(d) {
+    const ep = priceEpoch(d);
+    if (!ep) return '';
+    const ist = new Date((ep + 5.5 * 3600) * 1000);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${String(ist.getUTCDate()).padStart(2, '0')} ${months[ist.getUTCMonth()]}, ${String(ist.getUTCHours()).padStart(2, '0')}:${String(ist.getUTCMinutes()).padStart(2, '0')} IST`;
+  }
 
   const FALLBACK_IMG_SVG =
     "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='100%' height='100%' fill='%23f1f5f9'/><text x='50%' y='44%' font-size='44' text-anchor='middle' dominant-baseline='middle'>⚡</text><text x='50%' y='72%' font-size='13' font-weight='bold' fill='%2364748b' text-anchor='middle' font-family='sans-serif'>Amazon Verified</text></svg>";
@@ -315,8 +365,8 @@
         const subMatch = href.match(/(?:ascsubtag|subtag|subid)=([a-zA-Z0-9_\-]+)/i);
         const subtag = subMatch ? subMatch[1] : 'bb-bazarai';
         try {
-          navigator.sendBeacon(
-            '/api/track-click',
+          if (hasBackendApi()) navigator.sendBeacon(
+            apiUrl('/api/track-click'),
             JSON.stringify({
               asin,
               subtag,
@@ -343,8 +393,8 @@
       const waBtn = e.target.closest('.bazar-btn-share-wa');
       if (waBtn && navigator.sendBeacon) {
         try {
-          navigator.sendBeacon(
-            '/api/track-click',
+          if (hasBackendApi()) navigator.sendBeacon(
+            apiUrl('/api/track-click'),
             JSON.stringify({
               subtag: 'bb-wa',
               channel: 'whatsapp',
@@ -407,22 +457,35 @@
     } catch (_) {}
 
     let savedOnServer = false;
-    try {
-      const resp = await fetch('/api/price-alerts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ asin, title, targetPrice, currentPrice, channel, contact }),
-      });
-      if (resp.ok) savedOnServer = true;
-    } catch (_) {}
+    let serverError = '';
+    if (hasBackendApi()) {
+      try {
+        const resp = await fetch(apiUrl('/api/price-alerts'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ asin, title, targetPrice, currentPrice, channel, contact }),
+        });
+        if (resp.ok) savedOnServer = true;
+        else serverError = `Alert server error (${resp.status}).`;
+      } catch (err) {
+        serverError = 'Could not reach the alert server.';
+        console.warn('BazarAI: price alert save failed', err);
+      }
+    }
 
     saveBtn.disabled = false;
-    saveBtn.textContent = '✅ Saved';
+    saveBtn.textContent = savedOnServer ? '✅ Saved' : '✅ Saved here';
     if (msgEl) {
       msgEl.className = 'bazar-alert-msg';
-      msgEl.textContent = savedOnServer
-        ? `✅ Alert active! We'll notify you below ₹${targetPrice.toLocaleString('en-IN')}.`
-        : `✅ Saved on this device! We'll alert you below ₹${targetPrice.toLocaleString('en-IN')}.`;
+      if (savedOnServer) {
+        msgEl.textContent = `✅ Alert active! We'll notify you below ₹${targetPrice.toLocaleString('en-IN')}.`;
+      } else {
+        // Static hosting: nothing can send email/Telegram DMs, so be honest and
+        // point to the channels that really post price drops.
+        msgEl.innerHTML = `${serverError ? escapeHtml(serverError) + ' ' : ''}Saved in this browser only. ` +
+          `Get price drop alerts on <a href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">Telegram</a> / ` +
+          `<a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.`;
+      }
     }
   }
 
@@ -777,8 +840,9 @@
     const mrp = Math.round(Number(deal.mrp || 0));
     const savings = mrp > effPrice && effPrice > 0 ? mrp - effPrice : 0;
     const discPct = Math.round(Number(deal.effective_discount_pct || deal.discount_pct || 0));
-    const iciciNet = effPrice > 0 ? Math.round(effPrice * 0.95) : 0;
-    const emi6m = effPrice >= 3000 ? Math.round(effPrice / 6) : 0;
+    const priceFresh = effPrice > 0 && isPriceFresh(deal);
+    const iciciNet = priceFresh ? Math.round(effPrice * 0.95) : 0;
+    const emi6m = priceFresh && effPrice >= 3000 ? Math.round(effPrice / 6) : 0;
     const rawImg = deal.image_url || '';
     const imgUrl = rawImg && !rawImg.includes('/images/P/') ? rawImg : FALLBACK_IMG_SVG;
     // Unverified/broken ASINs go to a tagged Amazon search (never a dead /dp/ page).
@@ -791,16 +855,16 @@
     const isLiveFetch = deal.source === 'amazon_live' || deal.source === 'amazon_catalog_discovery';
 
     const waPricePart =
-      effPrice > 0
+      priceFresh
         ? `💰 *₹${effPrice.toLocaleString('en-IN')}*${mrp > effPrice ? ` (MRP ~₹${mrp.toLocaleString('en-IN')}~${discPct > 0 ? `, ${discPct}% OFF` : ''})` : ''}`
-        : '💰 Check live Amazon India offer';
+        : '💰 Check today\'s price on Amazon';
     const waShareText = encodeURIComponent(`🔥 *${title.slice(0, 90)}*\n${waPricePart}\n🛒 ${waAffUrl}`);
     const waUrl = `https://api.whatsapp.com/send?text=${waShareText}`;
 
     const badgeHtml = isLiveFetch
       ? '<span class="bazar-source-tag live">⚡ Live Amazon.in</span>'
       : '<span class="bazar-source-tag radar">✅ Verified Radar</span>';
-    const savePill = savings >= 150 ? `<span class="bazar-save-tag">🔥 Save ₹${savings.toLocaleString('en-IN')}</span>` : '';
+    const savePill = priceFresh && savings >= 150 ? `<span class="bazar-save-tag">🔥 Save ₹${savings.toLocaleString('en-IN')}</span>` : '';
     const ratingHtml = deal.rating ? `<span class="bazar-rating-tag">⭐ ${Number(deal.rating).toFixed(1)}</span>` : '';
 
     const card = document.createElement('div');
@@ -817,10 +881,11 @@
         <div class="mini-card-details">
           <a href="${escapeHtml(directAffUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="mini-card-title" title="${escapeHtml(title)}">${escapeHtml(title)}</a>
           <div class="mini-card-price-row">
-            ${effPrice > 0 ? `<span class="mini-card-price">₹${effPrice.toLocaleString('en-IN')}</span>` : `<span class="mini-card-price live-check">Check Live ₹</span>`}
-            ${mrp > effPrice && effPrice > 0 ? `<span class="mini-card-mrp">₹${mrp.toLocaleString('en-IN')}</span>` : ''}
-            ${discPct > 0 ? `<span class="mini-card-disc">${discPct}% OFF</span>` : ''}
+            ${priceFresh ? `<span class="mini-card-price">₹${effPrice.toLocaleString('en-IN')}</span>` : `<a href="${escapeHtml(directAffUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="mini-card-price live-check">Check price on Amazon ↗</a>`}
+            ${priceFresh && mrp > effPrice ? `<span class="mini-card-mrp">₹${mrp.toLocaleString('en-IN')}</span>` : ''}
+            ${priceFresh && discPct > 0 ? `<span class="mini-card-disc">${discPct}% OFF</span>` : ''}
           </div>
+          ${priceFresh ? `<div class="mini-card-asof" style="font-size:0.7rem;opacity:0.75;">Price as of ${escapeHtml(priceAsOfLabel(deal))}. ${PRICE_NOTE}</div>` : ''}
           ${iciciNet > 0 ? `<div class="mini-card-icici">💳 ₹${iciciNet.toLocaleString('en-IN')} w/ ICICI 5%</div>` : ''}
           ${emi6m > 0 ? `<div class="mini-card-emi">📅 No-Cost EMI ~₹${emi6m.toLocaleString('en-IN')}/mo</div>` : ''}
           ${deal.coupon_text ? `<div class="mini-card-coupon">🎟️ ${escapeHtml(deal.coupon_text)}</div>` : ''}
@@ -859,7 +924,7 @@
           <div class="bazar-bundle-item">
             <div class="bazar-bundle-item-info">
               <div class="bazar-bundle-item-name">#${idx + 1} ${escapeHtml(item.title)}</div>
-              <div class="bazar-bundle-item-price">₹${Number(item.price || 0).toLocaleString('en-IN')}${item.discount_pct ? ` · ${item.discount_pct}% OFF` : ''}</div>
+              <div class="bazar-bundle-item-price">${isPriceFresh(item) ? `₹${Number(item.price || 0).toLocaleString('en-IN')}${item.discount_pct ? ` · ${item.discount_pct}% OFF` : ''} (as of ${escapeHtml(priceAsOfLabel(item))})` : 'Check price on Amazon'}</div>
             </div>
             <a href="${escapeHtml(aff)}" target="_blank" rel="sponsored nofollow noopener noreferrer" class="bazar-cmp-buy">Buy ↗</a>
           </div>
@@ -867,16 +932,17 @@
       })
       .join('');
 
+    const bundleFresh = (bundle.items || []).every((it) => isPriceFresh(it));
     card.innerHTML = `
       <div class="bazar-bundle-head">
         <span class="bazar-bundle-title">🎁 ${escapeHtml(bundle.title)}</span>
-        ${bundle.totalSavings > 0 ? `<span class="bazar-bundle-save">Save ₹${Number(bundle.totalSavings).toLocaleString('en-IN')}</span>` : ''}
+        ${bundleFresh && bundle.totalSavings > 0 ? `<span class="bazar-bundle-save">Save ₹${Number(bundle.totalSavings).toLocaleString('en-IN')}</span>` : ''}
       </div>
       <div class="bazar-bundle-list">${itemsHtml}</div>
-      <div class="bazar-bundle-footer">
+      ${bundleFresh ? `<div class="bazar-bundle-footer">
         <span>Total: <strong>₹${Number(bundle.totalPrice).toLocaleString('en-IN')}</strong></span>
         <span>ICICI 5%: <strong>₹${Number(bundle.iciciNetTotal).toLocaleString('en-IN')}</strong></span>
-      </div>
+      </div><div style="font-size:0.7rem;opacity:0.75;">${PRICE_NOTE}</div>` : ''}
     `;
     return card;
   }
@@ -962,9 +1028,10 @@
 
     const rowsHtml = comparison.items
       .map((item, idx) => {
-        const priceTxt = item.price > 0 ? `₹${item.price.toLocaleString('en-IN')}` : 'Live ₹';
-        const iciciTxt = item.icici_net_price > 0 ? `₹${item.icici_net_price.toLocaleString('en-IN')}` : '—';
-        const discTxt = item.discount_pct > 0 ? `${item.discount_pct}%` : '—';
+        const fresh = item.price > 0 && isPriceFresh(item);
+        const priceTxt = fresh ? `₹${item.price.toLocaleString('en-IN')}<div class="bazar-cmp-mrp" style="text-decoration:none;">as of ${escapeHtml(priceAsOfLabel(item))}</div>` : 'See Amazon';
+        const iciciTxt = fresh && item.icici_net_price > 0 ? `₹${item.icici_net_price.toLocaleString('en-IN')}` : '—';
+        const discTxt = fresh && item.discount_pct > 0 ? `${item.discount_pct}%` : '—';
         const badges = (item.badges || [])
           .slice(0, 2)
           .map((b) => `<span class="bazar-cmp-badge">${escapeHtml(b)}</span>`)
@@ -977,7 +1044,7 @@
               <div class="bazar-cmp-title">#${idx + 1} ${escapeHtml(item.shortTitle || item.title)}</div>
               ${badges ? `<div class="bazar-cmp-badges">${badges}</div>` : ''}
             </td>
-            <td class="bazar-cmp-num"><strong>${priceTxt}</strong>${item.mrp > item.price ? `<div class="bazar-cmp-mrp">₹${item.mrp.toLocaleString('en-IN')}</div>` : ''}</td>
+            <td class="bazar-cmp-num"><strong>${priceTxt}</strong>${fresh && item.mrp > item.price ? `<div class="bazar-cmp-mrp">₹${item.mrp.toLocaleString('en-IN')}</div>` : ''}</td>
             <td class="bazar-cmp-num">${discTxt}</td>
             <td class="bazar-cmp-num bazar-cmp-icici">${iciciTxt}</td>
             <td class="bazar-cmp-act">
@@ -1007,7 +1074,8 @@
     const hist = data.history || data;
     const asin = String(deal.asin || hist.asin || '').trim().toUpperCase();
     const title = deal.title || `Amazon Product (${asin})`;
-    const price = Math.round(Number(deal.price || hist.price || 0));
+    const inspectFresh = isPriceFresh(deal) || isPriceFresh(hist);
+    const price = inspectFresh ? Math.round(Number(deal.price || hist.price || 0)) : 0;
     const mrp = Math.round(Number(deal.mrp || hist.mrp || 0));
     const histMin = Math.round(Number(hist.historical_min || price || 0));
     const histAvg = Math.round(Number(hist.historical_avg || mrp || price || 0));
@@ -1024,7 +1092,7 @@
         <span class="keepa-asin">ASIN: ${escapeHtml(asin)}</span>
       </div>
       <div class="bazar-inspect-stats">
-        <div class="bazar-stat-box"><span>Live</span><strong>${price > 0 ? `₹${price.toLocaleString('en-IN')}` : 'Check'}</strong></div>
+        <div class="bazar-stat-box"><span>${price > 0 ? `As of ${escapeHtml(priceAsOfLabel(isPriceFresh(deal) ? deal : hist))}` : 'Today'}</span><strong>${price > 0 ? `₹${price.toLocaleString('en-IN')}` : 'Check on Amazon'}</strong></div>
         <div class="bazar-stat-box"><span>90D Low</span><strong>${histMin > 0 ? `₹${histMin.toLocaleString('en-IN')}` : '—'}</strong></div>
         <div class="bazar-stat-box"><span>90D Avg</span><strong>${histAvg > 0 ? `₹${histAvg.toLocaleString('en-IN')}` : '—'}</strong></div>
         <div class="bazar-stat-box highlight"><span>ICICI 5%</span><strong>${iciciNet > 0 ? `₹${iciciNet.toLocaleString('en-IN')}` : '—'}</strong></div>
@@ -1269,14 +1337,47 @@
     }));
   }
 
+  async function ensureLiveDealsLoaded() {
+    if (liveDealsCache.length > 0) return;
+    if (Array.isArray(window.__LIVE_DEALS__) && window.__LIVE_DEALS__.length > 0) {
+      liveDealsCache = window.__LIVE_DEALS__;
+      return;
+    }
+    try {
+      const res = await fetch('/data/live_deals.json');
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) liveDealsCache = data;
+      } else {
+        console.warn('BazarAI: live_deals.json HTTP', res.status);
+      }
+    } catch (err) {
+      console.warn('BazarAI: could not fetch live_deals.json', err);
+    }
+  }
+
   async function runAgentTurn(userInput) {
     showTyping(getTypingStatusForPrompt(userInput));
+
+    // Static hosting: no /api/chat. Answer from the local deal feed straight away.
+    if (!hasBackendApi()) {
+      try {
+        await ensureLiveDealsLoaded();
+        runStrictOfflineFallback(userInput);
+      } catch (err) {
+        console.warn('BazarAI: offline answer failed', err);
+        addBotMessage(`Sorry, I could not search deals right now.${ASK_TELEGRAM_MD}`, {});
+      } finally {
+        hideTyping();
+      }
+      return;
+    }
 
     try {
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timer = controller ? setTimeout(() => controller.abort(), 14000) : null;
 
-      const resp = await fetch('/api/chat', {
+      const resp = await fetch(apiUrl('/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller ? controller.signal : undefined,
@@ -1309,8 +1410,12 @@
         }
       }
 
+      console.warn('BazarAI: /api/chat unavailable (HTTP ' + resp.status + '), using local deal search');
+      await ensureLiveDealsLoaded();
       runStrictOfflineFallback(userInput);
-    } catch (_) {
+    } catch (err) {
+      console.warn('BazarAI: /api/chat failed, using local deal search', err);
+      await ensureLiveDealsLoaded();
       runStrictOfflineFallback(userInput);
     } finally {
       hideTyping();
@@ -1420,14 +1525,14 @@
     if (asinMatch) {
       const asin = asinMatch[1].toUpperCase();
       const found = liveDealsCache.find((d) => String(d.asin || '').toUpperCase() === asin);
-      const price = found ? Math.round(Number(found.effective_price || found.list_price || 0)) : 0;
+      const price = found && isPriceFresh(found) ? Math.round(Number(found.effective_price || found.list_price || 0)) : 0;
       const title = found ? found.title : `Amazon India Product (${asin})`;
       const aff = toSafeAffiliateUrl(asin, 'bb-bazarai-inspect');
-      const waPost = `🔥 *${title}*\n${price > 0 ? `💰 Deal Price: ₹${price.toLocaleString('en-IN')}\n` : ''}🛒 Grab Offer: ${aff}\n#ad · BharatBazaro.com`;
+      const waPost = `🔥 *${title}*\n${price > 0 ? `💰 Price: ₹${price.toLocaleString('en-IN')} (as of ${priceAsOfLabel(found)}; may change)\n` : ''}🛒 Grab Offer: ${aff}\n#ad · BharatBazaro.com`;
 
       addBotMessage(`🔍 **Analyzed Amazon ASIN: \`${asin}\`**\nInspect the interactive 90-day chart and 1-tap affiliate share kit below:`, {
         inspection: {
-          deal: { asin, title, price, mrp: found ? Math.round(Number(found.mrp || 0)) : 0, affiliate_url: aff, deal_page: found ? `/deal/${asin}.html` : '' },
+          deal: { asin, title, price, mrp: found ? Math.round(Number(found.mrp || 0)) : 0, last_verified_at_epoch: found ? priceEpoch(found) : 0, affiliate_url: aff, deal_page: found ? `/deal/${asin}.html` : '' },
           history: {
             asin,
             price,
@@ -1504,7 +1609,7 @@
 
     if (show.length > 0) {
       addBotMessage(
-        `Found **${show.length} relevant verified match${show.length > 1 ? 'es' : ''}**${cleanQuery ? ` for **"${cleanQuery}"**` : ''}${budget.maxPrice ? ` under ₹${budget.maxPrice.toLocaleString('en-IN')}` : ''}:`,
+        `Found **${show.length} relevant verified match${show.length > 1 ? 'es' : ''}**${cleanQuery ? ` for **"${cleanQuery}"**` : ''}${budget.maxPrice ? ` under ₹${budget.maxPrice.toLocaleString('en-IN')}` : ''}:${ASK_TELEGRAM_MD}`,
         {
           cards: show,
           customFilter,
@@ -1516,7 +1621,7 @@
     }
 
     addBotMessage(
-      `No exact local drop cached for **"${cleanQuery || text}"** right now — I never pad results with unrelated random items. Open this **4★+ 25%+ Off Amazon India Affiliate Portal** for live matching products:`,
+      `No exact local drop cached for **"${cleanQuery || text}"** right now — I never pad results with unrelated random items. Open this **4★+ 25%+ Off Amazon India Affiliate Portal** for live matching products:${ASK_TELEGRAM_MD}`,
       {
         customFilter: buildCustomAmazonFilter(cleanQuery || text, budget.maxPrice),
         sourceSummary: '🎯 Filtered Amazon.in Affiliate Portal',

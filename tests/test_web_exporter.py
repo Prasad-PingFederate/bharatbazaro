@@ -75,22 +75,33 @@ def test_deal_to_web_json():
     assert "https://www.amazon.in/dp/B0BS1QCFHX?tag=dammaiprasad-21&linkCode=ll1" in w_json["affiliate_url"]
 
 
-def test_export_web_feed(tmp_path):
+def test_export_web_feed(tmp_path, monkeypatch):
+    # Deals without a verified real product image are dropped by design, so give the
+    # three test ASINs a cached image (normally from data/*.json verified metadata).
+    import dealbot.web_exporter as we
+    monkeypatch.setattr(
+        we, "load_unified_verified_metadata",
+        lambda root_dir=None: {
+            f"B0EXPORT0{i}": {"image_url": f"https://m.media-amazon.com/images/I/test{i}.jpg"}
+            for i in range(1, 4)
+        },
+    )
     db_file = tmp_path / "test_store.db"
     store = StateStore(db_file)
 
-    # Insert 3 deals
+    # Insert 3 deals (B000000001-3 are in web_exporter.BLOCKED_ASINS as dummy ASINs,
+    # so use realistic-looking test ASINs instead).
     for i in range(1, 4):
         store.mark_posted(
-            deal_id=f"amz-B00000000{i}",
+            deal_id=f"amz-B0EXPORT0{i}",
             retailer="Amazon",
             chat_id="-1001",
             message_id=200 + i,
-            caption=f"🔥 <b>LOOT</b> · Amazon\n<b>Sony Product {i} Audio Gadget</b>\nList Price: ₹1,499 (Apply ₹200 on-page coupon)\n<code>SAVE200</code>",
+            caption=f"🔥 <b>LOOT</b> · Amazon\n<b>Sony Product {i} Audio Gadget</b>\nList Price: ₹1,499 (Apply ₹200 on-page coupon)\nMRP: <s>₹2,599</s>\n<code>SAVE200</code>",
             price=1499,
             discount=40,
             agent_score=85,
-            canonical_product_id=f"amazon:B00000000{i}",
+            canonical_product_id=f"amazon:B0EXPORT0{i}",
         )
 
     out_dir = tmp_path / "web_data"
@@ -103,7 +114,7 @@ def test_export_web_feed(tmp_path):
     with open(out_dir / "live_deals.json", "r", encoding="utf-8") as f:
         live_deals = json.load(f)
     assert len(live_deals) == 3
-    assert live_deals[0]["asin"] in {"B000000001", "B000000002", "B000000003"}
+    assert live_deals[0]["asin"] in {"B0EXPORT01", "B0EXPORT02", "B0EXPORT03"}
     assert live_deals[0]["brand"] == "Sony"
 
     with open(out_dir / "stats.json", "r", encoding="utf-8") as f:
@@ -208,7 +219,9 @@ def test_programmatic_seo_price_stores_and_rss_feed(tmp_path):
     assert (deal_dir / "B0TEST9901.html").exists()
     assert (deal_dir / "B0TEST2991.html").exists()
     deal_content = (deal_dir / "B0TEST9901.html").read_text(encoding="utf-8")
-    assert "https://graph.keepa.com/pricehistory.png?asin=B0TEST9901" in deal_content
+    # Self-hosted 90-day chart widget replaced the hot-linked graph.keepa.com image.
+    assert "data-bb-price-chart" in deal_content
+    assert 'data-asin="B0TEST9901"' in deal_content
     assert "tag=dammaiprasad-21" in deal_content
     assert '"@type": "Product"' in deal_content
 

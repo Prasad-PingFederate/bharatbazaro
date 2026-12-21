@@ -118,8 +118,9 @@
     }
 
     // Telemetry sendBeacon
-    if (navigator.sendBeacon) {
-      navigator.sendBeacon('/api/track-click', JSON.stringify({
+    const hasApi = !!window.BB_API_BASE || ['localhost', '127.0.0.1'].includes(location.hostname);
+    if (navigator.sendBeacon && hasApi) {
+      navigator.sendBeacon((window.BB_API_BASE || '') + '/api/track-click', JSON.stringify({
         asin: asin || '',
         action: 'copy_coupon',
         code: cleanCode,

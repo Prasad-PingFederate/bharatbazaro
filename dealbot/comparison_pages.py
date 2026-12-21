@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from dealbot.price_freshness import PRICE_GUARD_SNIPPET, PRICE_NOTE, fresh_scope_attr, price_asof_html, price_asof_label, price_epoch, price_is_fresh
+
 
 PARTNER_TAG = os.environ.get("AMAZON_PARTNER_TAG", "dammaiprasad-21").strip() or "dammaiprasad-21"
 TELEGRAM_URL = "https://t.me/Flash_Deals_Flipkart_Amazon"
@@ -438,10 +440,10 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
         mrp_s = f'<span style="text-decoration:line-through;color:#64748b;font-size:0.86rem;margin-left:6px;">₹{mrp:,}</span>' if mrp > p else ""
         disc_s = f'<span style="background:rgba(239,68,68,0.18);color:#fca5a5;padding:2px 7px;border-radius:6px;font-size:0.75rem;font-weight:700;margin-left:6px;">{disc}% OFF</span>' if disc > 0 else ""
         verdict_items.append(f"""
-        <div class="cmp-verdict-card" style="border-top:3px solid {badge_color};">
+        <div class="cmp-verdict-card"{fresh_scope_attr(deal)} style="border-top:3px solid {badge_color};">
           <div class="cmp-verdict-label" style="color:{badge_color};">{label}</div>
           <div class="cmp-verdict-name">{html_lib.escape(name)}</div>
-          <div class="cmp-verdict-price">₹{p:,}{mrp_s}{disc_s}</div>
+          {f'<div class="cmp-verdict-price bb-fresh-only">₹{p:,}{mrp_s}{disc_s}</div>' + price_asof_html(deal) if price_is_fresh(deal) else ''}
           <a href="{_aff_url(asin)}" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-sm">Check Live Price on Amazon ↗</a>
         </div>""")
 
@@ -465,17 +467,32 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
         aff = _aff_url(asin)
         role_tag = "Best Overall" if idx == 1 else ("Top Value" if d is best_value else (f"{disc}% Price Drop" if disc >= 50 else "Verified Pick"))
 
+        fresh = price_is_fresh(d)
+        if fresh:
+            price_cell = (
+                f'<span class="bb-fresh-only"><strong style="color:#34d399;font-size:1.02rem;">₹{p:,}</strong>'
+                + (f'<div style="font-size:0.76rem;color:#64748b;text-decoration:line-through;">MRP ₹{mrp:,}</div>' if mrp > p else '')
+                + f'<div style="font-size:0.7rem;color:#94a3b8;">as of {html_lib.escape(price_asof_label(price_epoch(d)))}</div></span>'
+                + '<span class="bb-stale-only" hidden>See price on Amazon</span>'
+            )
+            disc_cell = (
+                f'<span class="bb-fresh-only"><span style="color:#fbbf24;font-weight:700;">{disc}% Off</span><div style="font-size:0.75rem;color:#94a3b8;">Save ₹{savings:,}</div></span>'
+                if savings > 0 else '—'
+            )
+        else:
+            price_cell = "See price on Amazon"
+            disc_cell = "—"
         table_rows.append(f"""
-          <tr>
+          <tr{fresh_scope_attr(d)}>
             <td><strong>#{idx} {html_lib.escape(short_t)}</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:3px;">{html_lib.escape(role_tag)}</div></td>
-            <td style="white-space:nowrap;"><strong style="color:#34d399;font-size:1.02rem;">₹{p:,}</strong>{f'<div style="font-size:0.76rem;color:#64748b;text-decoration:line-through;">MRP ₹{mrp:,}</div>' if mrp > p else ''}</td>
-            <td style="white-space:nowrap;">{f'<span style="color:#fbbf24;font-weight:700;">{disc}% Off</span><div style="font-size:0.75rem;color:#94a3b8;">Save ₹{savings:,}</div>' if savings > 0 else 'Live Price'}</td>
+            <td style="white-space:nowrap;">{price_cell}</td>
+            <td style="white-space:nowrap;">{disc_cell}</td>
             <td style="font-size:0.84rem;color:#cbd5e1;">{html_lib.escape(highlights)}</td>
             <td style="white-space:nowrap;"><a href="{aff}" target="_blank" rel="sponsored nofollow noopener" class="cmp-table-btn">View on Amazon ↗</a></td>
           </tr>""")
 
         detail_cards.append(f"""
-        <article class="cmp-pick-card" id="pick-{idx}">
+        <article class="cmp-pick-card" id="pick-{idx}"{fresh_scope_attr(d)}>
           <div class="cmp-pick-media">
             <a href="{aff}" target="_blank" rel="sponsored nofollow noopener" title="{html_lib.escape(full_title)}">
               <img src="{html_lib.escape(img)}" alt="{html_lib.escape(short_t)}" width="200" height="200" loading="{'eager' if idx <= 2 else 'lazy'}" decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';">
@@ -484,11 +501,11 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
           <div class="cmp-pick-body">
             <div class="cmp-pick-kicker">#{idx} · {html_lib.escape(role_tag)}</div>
             <h3><a href="{aff}" target="_blank" rel="sponsored nofollow noopener">{html_lib.escape(full_title)}</a></h3>
-            <div class="cmp-pick-pricing">
+            {f'''<div class="cmp-pick-pricing bb-fresh-only">
               <span class="cmp-price-now">₹{p:,}</span>
               {f'<span class="cmp-price-mrp">₹{mrp:,}</span>' if mrp > p else ''}
               {f'<span class="cmp-price-badge">{disc}% OFF · Save ₹{savings:,}</span>' if savings > 0 else ''}
-            </div>
+            </div>{price_asof_html(d)}''' if fresh else ''}
             <div class="cmp-pros-cons">
               <div class="cmp-pro"><strong>✅ Why it’s worth buying:</strong> {html_lib.escape(highlights)}. {html_lib.escape(hub['pick_angle'])}</div>
               <div class="cmp-con"><strong>⚠️ Who should skip:</strong> {html_lib.escape(hub['skip_angle'])}</div>
@@ -616,6 +633,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
+  {PRICE_GUARD_SNIPPET}
   <style>
     .cmp-wrap {{ max-width: 1080px; margin: 28px auto 64px; padding: 0 18px; }}
     .cmp-crumb {{ font-size: 0.84rem; color: #94a3b8; margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; }}

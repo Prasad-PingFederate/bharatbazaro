@@ -1,5 +1,5 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-21T16:10:25Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-21T16:13:47Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
@@ -28,15 +28,15 @@ Updated: 2026-12-21T16:10:25Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Havells Delite Kop'ere Water Purifier (Black), RO+UV+pH Balance,  | Havells | ₹8,289 | ₹18,839 | 56% | ₹8,289 | ₹7,875 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0CKVLCMJZ.html) |
 | Larah by Borosil 35 Pieces Opalware Dinner Set for Family of 6 (B | Larah | ₹1,899 | ₹4,316 | 56% | ₹1,899 | ₹1,804 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0C53S9X17.html) |
 | Crompton Laser Ray Maxx 36W LED Batten, 4 Feet   6500K, Pack of 1 | Crompton | ₹299 | ₹680 | 56% | ₹299 | ₹284 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B09NK29KCP.html) |
-| Samsung 8 kg, 5 star, AI Control, AI Eco Bubble, Wi-Fi, Digital I | Samsung | ₹25,665 | ₹55,793 | 54% | ₹25,665 | ₹24,382 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CPJG92ZS.html) |
 | Prestige 1.8 Litres Electric Kettle (PKOSS 1.8)  1500W  Silver -  | Prestige | ₹712 | ₹1,548 | 54% | ₹649 | ₹676 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B01N0U17R4.html) |
 | PHILIPS Essential Air Fryer (Slate Grey, HD9200/60, 4.1L, 0.80 ki | Philips | ₹8,495 | ₹18,074 | 53% | ₹4,401 | ₹8,070 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B09K7RLCPL.html) |
-| Crompton DeskJoy 5W Rechargeable LED Table Lamp | Crompton | ₹309 | ₹657 | 53% | ₹309 | ₹294 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0F2MYGF8M.html) |
 | Bosch 9 kg 5 Star Front Load Fully-Automatic Washing Machine, AI  | Bosch | ₹27,740 | ₹57,255 | 52% | ₹27,740 | ₹26,353 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0D41L64NR.html) |
-| Aquaguard Aspire Blaze RO+UV Water Purifier   Instant Hot Water   | Aquaguard | ₹17,749 | ₹36,977 | 52% | ₹17,749 | ₹16,862 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0H2F9KKP9.html) |
 | Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹402 | ₹838 | 52% | ₹402 | ₹382 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0CG239B3T.html) |
+| Van Heusen Men's Skinny Fit Formal Trousers (VDTFESKFK26871_Grey_ | Van Heusen | ₹289 | ₹578 | 50% | ₹289 | ₹275 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B07KT52WZ2.html) |
+| MILTON plastic Oyster Jr. Gift Set PU Insulated Casserole, Set of | Milton | ₹849 | ₹1,665 | 49% | ₹849 | ₹807 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0DDKMR1LT.html) |
+| Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W   Touch Control, | Havells | ₹3,542 | ₹5,903 | 40% | ₹3,542 | ₹3,365 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0GKDFR8YS.html) |
 
-## Personal Care & Grocery (10 Verified Drops)
+## Personal Care & Grocery (9 Verified Drops)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Beardo Fire & Smoke Edition Perfume Combo for Men- Whiskey Smoke  | Beardo | ₹167 | ₹759 | 78% | ₹167 | ₹159 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FLK6RVHS.html) |
@@ -48,9 +48,8 @@ Updated: 2026-12-21T16:10:25Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Garnier Bright Complete Skin Naturals Vitamin C Face Wash, 150g(P | Garnier | ₹318 | ₹757 | 58% | ₹318 | ₹302 | Buy Now (19D Low) | [Inspect](https://bharatbazaro.com/deal/B094RYJQ1K.html) |
 | Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML   For Smoot | Dove | ₹302 | ₹699 | 57% | ₹302 | ₹287 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0GWMLDVJF.html) |
 | Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dan | Maybelline | ₹312 | ₹693 | 55% | ₹312 | ₹296 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
-| L'Oreal Paris Revitalift Hyaluronic Acid Lightweight Face Serum F | L'Oreal | ₹592 | ₹1,287 | 54% | ₹592 | ₹562 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CQP46F1H.html) |
 
-## Fashion & Footwear (8 Verified Drops)
+## Fashion & Footwear (7 Verified Drops)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | U.S. Polo ASSN. Men Lace Up Sneaker Shoes | U.S. Polo | ₹860 | ₹4,300 | 80% | ₹860 | ₹817 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CPFMW1FL.html) |
@@ -60,18 +59,23 @@ Updated: 2026-12-21T16:10:25Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra So | Van Heusen | ₹291 | ₹882 | 67% | ₹99 | ₹276 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B01M0GS016.html) |
 | adidas Unisex-Adult Aerosurgestride Running Shoes | Adidas | ₹1,919 | ₹4,798 | 60% | ₹1,163 | ₹1,823 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FN7WG5KB.html) |
 | TIMEX Fria Round 33mm Black Dial Analog Women Watch - TWEL14010 | Timex | ₹3,382 | ₹7,516 | 55% | ₹3,382 | ₹3,213 | Buy Now (19D Low) | [Inspect](https://bharatbazaro.com/deal/B08X3Q32H6.html) |
-| Fastrack Wonder Woman Quartz Analog Black Dial Metal Strap Watch  | Fastrack | ₹1,897 | ₹3,794 | 50% | ₹1,897 | ₹1,802 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B09T2WLGFZ.html) |
 
-## Laptops & Computing (4 Verified Drops)
+## Laptops & Computing (5 Verified Drops)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Gir | Acer | ₹880 | ₹7,333 | 88% | ₹880 | ₹836 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
 | HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | ₹7,593 | 86% | ₹1,063 | ₹1,010 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
 | HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | ₹1,998 | 75% | ₹505 | ₹480 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0FDKJB556.html) |
 | LG 27G610A 68.4 cm (27 Inch) Ultragear QHD (2560x1440) IPS Gaming | LG | ₹13,100 | ₹35,405 | 63% | ₹13,100 | ₹12,445 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GMQRBN4M.html) |
+| Lenovo Idea Tab (Smartchoice) with Tab Pen   WiFi Only  11" 2.5K  | Lenovo | ₹16,949 | ₹29,222 | 42% | ₹16,949 | ₹16,102 | Buy Now (21D Low) | [Inspect](https://bharatbazaro.com/deal/B0HBBTV4J4.html) |
 
 ## Audio & Headphones (2 Verified Drops)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in E | Sony | ₹4,341 | ₹12,978 | 67% | ₹4,341 | ₹4,124 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
 | JBL New Launch Tune 780NC Wireless Over Ear Headphones with Adapt | JBL | ₹7,999 | ₹19,998 | 60% | ₹7,999 | ₹7,599 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FV3RJBV7.html) |
+
+## Electronics & Audio (1 Verified Drops)
+| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PHILIPS 138 cm (55 inches) 4K Ultra HD QLED Smart QD-Mini LED Goo | Philips | ₹37,999 | ₹70,369 | 46% | ₹37,999 | ₹36,099 | Buy Now (20D Low) | [Inspect](https://bharatbazaro.com/deal/B0G6LTHMLF.html) |

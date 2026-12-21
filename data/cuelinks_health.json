@@ -1,82 +1,23 @@
 {
-  "checked_at": "2026-12-21T06:37:04.555823+00:00",
+  "checked_at": "2026-12-21T09:11:21.783318+00:00",
   "cid": "343988",
   "mode": "keyless_cid_only",
-  "overall_ok": false,
+  "overall_ok": true,
   "html_pages": {
-    "ok_count": 360,
-    "total_count": 424,
-    "root_ok_count": 16,
-    "root_total": 23,
-    "root_bad_pages": [
-      "about.html",
-      "affiliate-disclosure.html",
-      "contact.html",
-      "db-explorer.html",
-      "editorial-policy.html",
-      "mobiles.html",
-      "track-b.html"
-    ],
-    "non_root_ok_count": 344,
+    "ok_count": 419,
+    "total_count": 419,
+    "root_ok_count": 18,
+    "root_total": 18,
+    "root_bad_pages": [],
+    "non_root_ok_count": 401,
     "non_root_total": 401,
-    "non_root_bad_pages": [
-      "deal/B011C1B2XY.html",
-      "deal/B07KT52WZ2.html",
-      "deal/B07S356G82.html",
-      "deal/B082L5MBDV.html",
-      "deal/B0866B1P6B.html",
-      "deal/B08BVJYLZ3.html",
-      "deal/B08THVF36G.html",
-      "deal/B09CH8F5XJ.html",
-      "deal/B09NK29KCP.html",
-      "deal/B0B6C4Z14M.html",
-      "deal/B0BRG3G7P4.html",
-      "deal/B0BZZ5H8XG.html",
-      "deal/B0C53S9X17.html",
-      "deal/B0C7MZVQ2P.html",
-      "deal/B0CBJXSD2P.html",
-      "deal/B0CDPJ565Q.html",
-      "deal/B0CFF8PS6Y.html",
-      "deal/B0CG239B3T.html",
-      "deal/B0CKQX6THY.html",
-      "deal/B0CKZGGRT4.html",
-      "deal/B0CMQMBNBC.html",
-      "deal/B0CP2FPPM5.html",
-      "deal/B0CPFMW1FL.html",
-      "deal/B0CPJG92ZS.html",
-      "deal/B0CQP46F1H.html",
-      "deal/B0CVV45V8N.html",
-      "deal/B0D2TVS3M3.html",
-      "deal/B0D8KX39QT.html",
-      "deal/B0D9YVTQH5.html",
-      "deal/B0DN6FVPZ8.html",
-      "deal/B0DN6GP74M.html",
-      "deal/B0F1YNQ19Y.html",
-      "deal/B0F2MYJNCG.html",
-      "deal/B0F2VJN7FQ.html",
-      "deal/B0F389QTNV.html",
-      "deal/B0F8HJZQVP.html",
-      "deal/B0FBLVSKDF.html",
-      "deal/B0FCS5BSGX.html",
-      "deal/B0FD3M3X6G.html",
-      "deal/B0FLK6RVHS.html",
-      "deal/B0FLK7K4RM.html",
-      "deal/B0FR9SKYXY.html",
-      "deal/B0FVFXT4K9.html",
-      "deal/B0FWKTHQRL.html",
-      "deal/B0G12SRPB9.html",
-      "deal/B0G2GLPQ16.html",
-      "deal/B0G4R3MXRT.html",
-      "deal/B0G599TLD9.html",
-      "deal/B0G5Y7WSF4.html",
-      "deal/B0G61JSXWJ.html"
-    ],
-    "non_root_bad_count": 57,
+    "non_root_bad_pages": [],
+    "non_root_bad_count": 0,
     "by_dir": {
       "deal": {
-        "ok": 318,
+        "ok": 375,
         "total": 375,
-        "bad": 57
+        "bad": 0
       },
       "brand": {
         "ok": 16,
@@ -99,59 +40,8 @@
         "bad": 0
       }
     },
-    "bad_pages": [
-      "about.html",
-      "affiliate-disclosure.html",
-      "contact.html",
-      "db-explorer.html",
-      "editorial-policy.html",
-      "mobiles.html",
-      "track-b.html",
-      "deal/B011C1B2XY.html",
-      "deal/B07KT52WZ2.html",
-      "deal/B07S356G82.html",
-      "deal/B082L5MBDV.html",
-      "deal/B0866B1P6B.html",
-      "deal/B08BVJYLZ3.html",
-      "deal/B08THVF36G.html",
-      "deal/B09CH8F5XJ.html",
-      "deal/B09NK29KCP.html",
-      "deal/B0B6C4Z14M.html",
-      "deal/B0BRG3G7P4.html",
-      "deal/B0BZZ5H8XG.html",
-      "deal/B0C53S9X17.html",
-      "deal/B0C7MZVQ2P.html",
-      "deal/B0CBJXSD2P.html",
-      "deal/B0CDPJ565Q.html",
-      "deal/B0CFF8PS6Y.html",
-      "deal/B0CG239B3T.html",
-      "deal/B0CKQX6THY.html",
-      "deal/B0CKZGGRT4.html",
-      "deal/B0CMQMBNBC.html",
-      "deal/B0CP2FPPM5.html",
-      "deal/B0CPFMW1FL.html",
-      "deal/B0CPJG92ZS.html",
-      "deal/B0CQP46F1H.html",
-      "deal/B0CVV45V8N.html",
-      "deal/B0D2TVS3M3.html",
-      "deal/B0D8KX39QT.html",
-      "deal/B0D9YVTQH5.html",
-      "deal/B0DN6FVPZ8.html",
-      "deal/B0DN6GP74M.html",
-      "deal/B0F1YNQ19Y.html",
-      "deal/B0F2MYJNCG.html",
-      "deal/B0F2VJN7FQ.html",
-      "deal/B0F389QTNV.html",
-      "deal/B0F8HJZQVP.html",
-      "deal/B0FBLVSKDF.html",
-      "deal/B0FCS5BSGX.html",
-      "deal/B0FD3M3X6G.html",
-      "deal/B0FLK6RVHS.html",
-      "deal/B0FLK7K4RM.html",
-      "deal/B0FR9SKYXY.html",
-      "deal/B0FVFXT4K9.html"
-    ],
-    "bad_count": 64
+    "bad_pages": [],
+    "bad_count": 0
   },
   "synthetic_asins_on_root": {
     "found": [],
@@ -161,128 +51,148 @@
   "featured_amazon_probed": 20,
   "featured_amazon_live_ok": [
     {
-      "asin": "B08X3Q32H6",
-      "title": "TIMEX Fria Round 33mm Black Dial Analog Women Watch - TWEL14010",
-      "status": 200,
-      "bytes": 2198788
-    },
-    {
       "asin": "B0G13V6TSR",
       "title": "[HDFC CC] Amazon Basics Digital Safe with Electronic Keypad Locker for",
       "status": 200,
-      "bytes": 1789239
+      "bytes": 1232284
+    }
+  ],
+  "featured_amazon_404s": [],
+  "featured_amazon_warn": [
+    {
+      "asin": "B08X3Q32H6",
+      "title": "TIMEX Fria Round 33mm Black Dial Analog Women Watch - TWEL14010",
+      "status": 200,
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0H4Z34V8T",
       "title": "Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top F",
       "status": 200,
-      "bytes": 1988637
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0H5CT3NR9",
       "title": "Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | ",
       "status": 200,
-      "bytes": 2745847
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0B6C4Z14M",
       "title": "[HDFC CC] TIMEX Mens 43 mm Fashion Silver Dial Stainless Steel Chronog",
       "status": 200,
-      "bytes": 1512656
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0CSYYQ82J",
       "title": "Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes N",
       "status": 200,
-      "bytes": 2602516
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0FN7WG5KB",
       "title": "adidas Unisex-Adult Aerosurgestride Running Shoes",
       "status": 200,
-      "bytes": 1799004
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0GPQKGRYC",
       "title": "Kamiliant by American Tourister 3 Pc Harrier Edge 8W Set 56 Cm, 68 Cm ",
       "status": 200,
-      "bytes": 2612128
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0GK6PQ3W8",
       "title": "Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Con",
       "status": 200,
-      "bytes": 1869894
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0GKDR88L4",
       "title": "Havells Cook Pro TC-20| Up to 9 Cooking Modes| Digital Display for Tim",
       "status": 200,
-      "bytes": 1832170
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0DX24LN4C",
       "title": "Bata mule Slippers for Women",
       "status": 200,
-      "bytes": 1699495
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0D571P9KQ",
       "title": "Leader Beast 26T Mountain Cycle for Men with Front Suspension and Dual",
       "status": 200,
-      "bytes": 2861526
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0GTV7P6V9",
       "title": "Wonderchef Nutri-Blend Turbo 750W Mixer Grinder Blender Smoothie Maker",
       "status": 200,
-      "bytes": 2360209
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0B2K2CZC7",
       "title": "French Connection Women's Bisous Analog Watch Rose Gold Strap-FCN00015",
       "status": 200,
-      "bytes": 1699551
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0DMJRJMD6",
       "title": "Impakto Flex Onyx Men Casual Sneaker Classic Rounded to Pampering Cush",
       "status": 200,
-      "bytes": 1631248
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0866B1P6B",
       "title": "PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb",
       "status": 200,
-      "bytes": 2612336
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B09CH8F5XJ",
       "title": "Puma Mens Pacer Fire Sneaker",
       "status": 200,
-      "bytes": 2346027
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0GKDFR8YS",
       "title": "Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W | Touch Control, Digi",
       "status": 200,
-      "bytes": 1712099
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B01M0GS016",
       "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, S",
       "status": 200,
-      "bytes": 2470396
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     },
     {
       "asin": "B0GPDCFVYT",
       "title": "Lifelong Carbon Steel (Iron) Kadhai 24cm | High Heat Stir Fry & Bhuna ",
       "status": 200,
-      "bytes": 2560605
+      "bytes": 3793,
+      "note": "non_definitive_or_throttled"
     }
   ],
-  "featured_amazon_404s": [],
-  "featured_amazon_warn": [],
   "cuelinks_js": {
     "ok": true,
     "status": 200,
@@ -306,7 +216,7 @@
         "343988",
         "subid"
       ],
-      "location_preview": "https://tjzuh.com/g/f9pyfv0or6ac80e0897f22654840ad/?subid=20261221cl4de7o8r111&subid2=343988&ulp=https%3A%2F%2Fwww.tatacliq.com%2Fp-mp000000"
+      "location_preview": "https://tjzuh.com/g/f9pyfv0or6ac80e0897f22654840ad/?subid=20261221clseq6zxm91g&subid2=343988&ulp=https%3A%2F%2Fwww.tatacliq.com%2Fp-mp000000"
     },
     {
       "name": "Plum Goodness",
@@ -317,7 +227,7 @@
         "cuelink",
         "utm_medium=cuelink"
       ],
-      "location_preview": "https://plumgoodness.com/collections/serums?utm_medium=cuelink&utm_source=ap&utm_campaign=affiliate_20261221clk4ikmxxosz"
+      "location_preview": "https://plumgoodness.com/collections/serums?utm_medium=cuelink&utm_source=ap&utm_campaign=affiliate_20261221clbznm3n2kdn"
     },
     {
       "name": "Oppo India",
@@ -329,7 +239,7 @@
         "subid",
         "sharedid"
       ],
-      "location_preview": "https://oppo-in.sjv.io/jW6ZA0?subId1=20261221clz6dbggibdr&sharedid=343988&u=https://www.oppo.com/in/smartphones/"
+      "location_preview": "https://oppo-in.sjv.io/jW6ZA0?subId1=20261221cls4mnb6yjzy&sharedid=343988&u=https://www.oppo.com/in/smartphones/"
     },
     {
       "name": "RealMe",
@@ -340,7 +250,7 @@
         "343988",
         "subid"
       ],
-      "location_preview": "https://tjzuh.com/g/cdjrir5bwpac80e0897f359494a0af/?subid=20261221cl1oqfa16uxd&subid2=343988&ulp=https%3A%2F%2Fwww.realme.com%2Fin%2Frealme-"
+      "location_preview": "https://tjzuh.com/g/cdjrir5bwpac80e0897f359494a0af/?subid=20261221clgzyaiv5ahk&subid2=343988&ulp=https%3A%2F%2Fwww.realme.com%2Fin%2Frealme-"
     },
     {
       "name": "Ajio Gram",
@@ -352,7 +262,7 @@
         "cuelink",
         "ajio.business"
       ],
-      "location_preview": "https://tracking.ajio.business/click?pid=19&offer_id=18&sub3=20261221clw8iypnf59f&sub1=cuelinks_343988"
+      "location_preview": "https://tracking.ajio.business/click?pid=19&offer_id=18&sub3=20261221clbom82xiqnf&sub1=cuelinks_343988"
     }
   ],
   "watchlist_merchants": [

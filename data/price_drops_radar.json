@@ -1,7 +1,24 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-22T08:43:35.636348+00:00",
+  "updated_at": "2026-12-22T12:20:49.683701+00:00",
   "tracked_asins": 190,
-  "drops_detected": 0,
-  "drops": []
+  "drops_detected": 1,
+  "drops": [
+    {
+      "asin": "B0B4WJMRSY",
+      "title": "Amazon Brand - Symbol Men's Kurta Sets (SY-A22-MNA-ETK-02A_Mehndi.Green_2XL)",
+      "category": "fashion",
+      "current_price": 579,
+      "previous_price": 649,
+      "tracked_median": 649,
+      "tracked_min": 579,
+      "mrp": 3999,
+      "drop_vs_tracked_pct": 11,
+      "discount_pct": 86,
+      "is_all_time_low": true,
+      "tracked_days": 21,
+      "affiliate_url": "https://www.amazon.in/dp/B0B4WJMRSY?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-22T12:20:49.683596+00:00"
+    }
+  ]
 }

@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-22T18:15:22.487832+00:00",
+  "updated_at": "2026-12-22T21:32:45.763021+00:00",
   "tracked_asins": 190,
-  "drops_detected": 1,
+  "drops_detected": 2,
   "drops": [
     {
       "asin": "B0B4WJMRSY",
@@ -18,7 +18,23 @@
       "is_all_time_low": true,
       "tracked_days": 21,
       "affiliate_url": "https://www.amazon.in/dp/B0B4WJMRSY?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-22T18:15:22.487719+00:00"
+      "detected_at": "2026-12-22T21:32:45.762875+00:00"
+    },
+    {
+      "asin": "B0GGHXCQSR",
+      "title": "Fire-Boltt Ninja Phantom Smart Watch 1.83” Display, Transparent Clear Body Design, Bluetoo",
+      "category": "electronics",
+      "current_price": 1199,
+      "previous_price": 1499,
+      "tracked_median": 1499,
+      "tracked_min": 899,
+      "mrp": 1499,
+      "drop_vs_tracked_pct": 20,
+      "discount_pct": 20,
+      "is_all_time_low": false,
+      "tracked_days": 21,
+      "affiliate_url": "https://www.amazon.in/dp/B0GGHXCQSR?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-22T21:32:45.762900+00:00"
     }
   ]
 }

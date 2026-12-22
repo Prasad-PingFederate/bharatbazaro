@@ -1,0 +1,24 @@
+{
+  "deals": {
+    "B0866B1P6B": {
+      "id": "deal_B0866B1P6B",
+      "asin": "B0866B1P6B",
+      "title": "PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb",
+      "category": "Home & Kitchen",
+      "originalPrice": 1652,
+      "dealPrice": 479,
+      "discountPct": 71,
+      "affiliateUrl": "https://www.amazon.in/dp/B0866B1P6B?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-dispatch",
+      "affiliateTag": "dammaiprasad-21",
+      "shortUrl": null,
+      "dubLinkId": null,
+      "twentyRecordId": null,
+      "clicks": 1,
+      "conversions": 0,
+      "status": "ACTIVE",
+      "createdAt": "2026-12-22T08:43:35Z",
+      "updatedAt": "2026-12-22T11:40:04.599Z"
+    }
+  },
+  "promotions": []
+}

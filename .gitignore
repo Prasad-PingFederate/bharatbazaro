@@ -5,6 +5,7 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
+.playwright-cli/
 *.sqlite3-wal
 *.sqlite3-shm
 *.db-wal

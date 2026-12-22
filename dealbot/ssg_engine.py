@@ -1807,14 +1807,18 @@ def generate_page_html(
 
     # Inject MySmartPrice Top 5 Quick-Compare table above guides section or before </main>
     top5_table = render_top5_quick_compare_table(page_deals)
-    if '<section class="quick-compare-section"' in html_out:
-        html_out = re.sub(
-            r'<section\s+class=["\']quick-compare-section["\'][^>]*>.*?</section>',
-            top5_table.strip(),
-            html_out,
-            count=1,
-            flags=re.DOTALL
-        )
+    top5_pat = re.compile(
+        r'<section\s+[^>]*(?:id=["\']top5CompareSection["\']|class=["\'][^"\']*quick-compare-section[^"\']*["\'])[^>]*>.*?</section>',
+        re.DOTALL | re.IGNORECASE,
+    )
+    if top5_pat.search(html_out):
+        _top5_inserted = {"done": False}
+        def _replace_top5_once(_m):
+            if not _top5_inserted["done"]:
+                _top5_inserted["done"] = True
+                return top5_table.strip()
+            return ""
+        html_out = top5_pat.sub(_replace_top5_once, html_out)
     elif '<!-- 📚 Latest AI Buying Guides & Deal Tricks -->' in html_out:
         html_out = html_out.replace(
             '<!-- 📚 Latest AI Buying Guides & Deal Tricks -->',

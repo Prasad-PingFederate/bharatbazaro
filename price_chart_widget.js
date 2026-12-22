@@ -56,8 +56,7 @@
   let staticLedgerPromise = null;
   function loadStaticPriceLedger() {
     if (staticLedgerPromise) return staticLedgerPromise;
-    const isNestedPage = /\/(deal|brand|collections|guides)\//i.test(window.location.pathname || '');
-    const url = `${isNestedPage ? '../' : ''}data/price_history_db.json`;
+    const url = '/data/price_history_db.json';
     staticLedgerPromise = fetch(url, { cache: 'default' })
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => (json && typeof json.series === 'object' ? json.series : null))
@@ -238,6 +237,11 @@
     return { baseHot: 0, baseCold: 0 };
   }
 
+  function isStaticHosting() {
+    const host = String((window.location && window.location.hostname) || '').toLowerCase();
+    return host === 'bharatbazaro.com' || host === 'www.bharatbazaro.com' || host.endsWith('.github.io');
+  }
+
   async function fetchPriceHistory(opts) {
     const asin = String(opts.asin || '').trim().toUpperCase();
     const days = Number(opts.days || 90);
@@ -245,19 +249,21 @@
     if (opts.price) params.set('price', String(Math.round(Number(opts.price))));
     if (opts.mrp) params.set('mrp', String(Math.round(Number(opts.mrp))));
 
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 4500);
-      const res = await fetch(`/api/price-history?${params.toString()}`, { signal: controller.signal });
-      clearTimeout(timer);
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.points) && data.points.length >= 2) {
-          return data;
+    if (!isStaticHosting()) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4500);
+        const res = await fetch(`/api/price-history?${params.toString()}`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.points) && data.points.length >= 2) {
+            return data;
+          }
         }
+      } catch {
+        // fall through cleanly to self-hosted static ledger + deterministic baseline
       }
-    } catch {
-      // fall through cleanly to self-hosted static ledger + deterministic baseline
     }
     const staticSeries = await loadStaticPriceLedger();
     const ledgerEntry = staticSeries ? staticSeries[asin] || null : null;

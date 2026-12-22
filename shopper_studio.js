@@ -314,7 +314,7 @@
                   <div class="bb-room-light-overlay" id="bbRoomLightOverlay"></div>
                   <div class="bb-room-product-wrap" id="bbRoomProductWrap" style="left:50%;top:54%;">
                     <div class="bb-room-shadow" aria-hidden="true"></div>
-                    <img id="bbRoomProductImg" src="" alt="Product preview" class="bb-room-product-img blend-multiply" draggable="false" referrerpolicy="no-referrer">
+                    <img id="bbRoomProductImg" src="/fallback-deal.svg" alt="Product preview" class="bb-room-product-img blend-multiply" draggable="false" referrerpolicy="no-referrer">
                   </div>
                   <div class="bb-room-hint">Drag product to place · Adjust size &amp; lighting</div>
                 </div>
@@ -556,7 +556,7 @@
         ? `Price as of ${deal._priceAsOf}. ${PRICE_NOTE}`
         : 'Prices on Amazon change often; see the current price there.';
     }
-    if (prodImg) prodImg.src = deal.image_url || '';
+    if (prodImg) prodImg.src = deal.image_url || '/fallback-deal.svg';
     if (roomBuy) roomBuy.href = affiliateUrl(deal, 'bb-room-preview');
     if (cardBuy) cardBuy.href = affiliateUrl(deal, 'bb-shopper-card');
     if (roomFb) roomFb.textContent = '';

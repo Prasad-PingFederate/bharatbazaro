@@ -1,5 +1,18 @@
 [
   {
+    "asin": "B0866B1P6B",
+    "subtag": "bb-general",
+    "channel": "shopper_studio",
+    "action": "open_room_preview",
+    "price_tier": "unknown",
+    "affiliate_tag": "dammaiprasad-21",
+    "price": 0,
+    "device": "desktop",
+    "referrer": "http://localhost:3000/",
+    "timestamp": "2026-12-22T11:40:04.574Z",
+    "created_at": 1797939604
+  },
+  {
     "asin": "B09K7RLCPL",
     "subtag": "bb-web",
     "channel": "web",

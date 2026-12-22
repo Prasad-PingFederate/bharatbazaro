@@ -9734,3 +9734,40 @@ body:has(.modal-overlay:not(.hidden)) .bb-float-steal-bar {
   }
 }
 
+/* Mobile overflow hardening: deal detail grid, category pills, and header actions */
+@media (max-width: 768px) {
+  .deal-detail-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 16px !important;
+    gap: 20px !important;
+  }
+  .deal-detail-layout > *,
+  .product-info-col,
+  .product-media-col {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .header-actions {
+    flex-wrap: wrap !important;
+    justify-content: flex-start;
+    max-width: 100%;
+    gap: 6px;
+  }
+  .category-pills {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+  .search-section,
+  .controls-section,
+  .quick-compare-section,
+  .table-responsive {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

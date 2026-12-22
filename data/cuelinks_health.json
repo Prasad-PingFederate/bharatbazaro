@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T10:36:43.193054+00:00",
+  "checked_at": "2026-12-22T12:20:24.905811+00:00",
   "cid": "343988",
   "mode": "keyless_cid_only",
   "overall_ok": true,
@@ -63,129 +63,8 @@
     "count": 0
   },
   "placeholder_titles_count": 0,
-  "featured_amazon_probed": 20,
-  "featured_amazon_live_ok": [
-    {
-      "asin": "B08X3Q32H6",
-      "title": "TIMEX Fria Round 33mm Black Dial Analog Women Watch - TWEL14010",
-      "status": 200,
-      "bytes": 1813203
-    },
-    {
-      "asin": "B0G13V6TSR",
-      "title": "[HDFC CC] Amazon Basics Digital Safe with Electronic Keypad Locker for",
-      "status": 200,
-      "bytes": 1458478
-    },
-    {
-      "asin": "B0B6C4Z14M",
-      "title": "[HDFC CC] TIMEX Mens 43 mm Fashion Silver Dial Stainless Steel Chronog",
-      "status": 200,
-      "bytes": 1258255
-    },
-    {
-      "asin": "B0CSYYQ82J",
-      "title": "Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes N",
-      "status": 200,
-      "bytes": 2255570
-    },
-    {
-      "asin": "B0GKDFR8YS",
-      "title": "Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W | Touch Control, Digi",
-      "status": 200,
-      "bytes": 1443669
-    },
-    {
-      "asin": "B0GPQKGRYC",
-      "title": "Kamiliant by American Tourister 3 Pc Harrier Edge 8W Set 56 Cm, 68 Cm ",
-      "status": 200,
-      "bytes": 2208586
-    },
-    {
-      "asin": "B0H4Z34V8T",
-      "title": "Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top F",
-      "status": 200,
-      "bytes": 1461320
-    },
-    {
-      "asin": "B0GK6PQ3W8",
-      "title": "Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Con",
-      "status": 200,
-      "bytes": 1525246
-    },
-    {
-      "asin": "B0GKDR88L4",
-      "title": "Havells Cook Pro TC-20| Up to 9 Cooking Modes| Digital Display for Tim",
-      "status": 200,
-      "bytes": 1468630
-    },
-    {
-      "asin": "B0D571P9KQ",
-      "title": "Leader Beast 26T Mountain Cycle for Men with Front Suspension and Dual",
-      "status": 200,
-      "bytes": 2403825
-    },
-    {
-      "asin": "B0GTV7P6V9",
-      "title": "Wonderchef Nutri-Blend Turbo 750W Mixer Grinder Blender Smoothie Maker",
-      "status": 200,
-      "bytes": 2024715
-    },
-    {
-      "asin": "B08VNY6TMH",
-      "title": "Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle | ",
-      "status": 200,
-      "bytes": 2242794
-    },
-    {
-      "asin": "B0B2K2CZC7",
-      "title": "French Connection Women's Bisous Analog Watch Rose Gold Strap-FCN00015",
-      "status": 200,
-      "bytes": 1419678
-    },
-    {
-      "asin": "B0866B1P6B",
-      "title": "PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb",
-      "status": 200,
-      "bytes": 2242164
-    },
-    {
-      "asin": "B09CH8F5XJ",
-      "title": "Puma Mens Pacer Fire Sneaker",
-      "status": 200,
-      "bytes": 1952611
-    },
-    {
-      "asin": "B0CM3K6H57",
-      "title": "Wonderchef Nutri Blend Smart CKM Automatic Mixer Grinder with Dual Pul",
-      "status": 200,
-      "bytes": 2303588
-    },
-    {
-      "asin": "B0GPDCFVYT",
-      "title": "Lifelong Carbon Steel (Iron) Kadhai 24cm | High Heat Stir Fry & Bhuna ",
-      "status": 200,
-      "bytes": 2150662
-    },
-    {
-      "asin": "B0C9DX5RFY",
-      "title": "Lifelong LLGM109 Percussion Massage Gun",
-      "status": 200,
-      "bytes": 2496300
-    },
-    {
-      "asin": "B0H5CT3NR9",
-      "title": "Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | ",
-      "status": 200,
-      "bytes": 2363691
-    },
-    {
-      "asin": "B0C85T9PXW",
-      "title": "MILTON Pro Lunch Box, 3 Microwave Safe Inner Steel Containers (180 ml,",
-      "status": 200,
-      "bytes": 2374815
-    }
-  ],
+  "featured_amazon_probed": 0,
+  "featured_amazon_live_ok": [],
   "featured_amazon_404s": [],
   "featured_amazon_warn": [],
   "cuelinks_js": {
@@ -205,166 +84,148 @@
     {
       "name": "Tata Cliq",
       "target": "https://www.tatacliq.com/p-mp000000012345",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988",
-        "subid"
-      ],
-      "location_preview": "https://tjzuh.com/g/f9pyfv0or6ac80e0897f22654840ad/?subid=20261222cliplu5fw3iw&subid2=343988&ulp=https%3A%2F%2Fwww.tatacliq.com%2Fp-mp000000"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Plum Goodness",
       "target": "https://plumgoodness.com/collections/serums",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "cuelink",
-        "utm_medium=cuelink"
-      ],
-      "location_preview": "https://plumgoodness.com/collections/serums?utm_medium=cuelink&utm_source=ap&utm_campaign=affiliate_20261222clnbydmb167q"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Oppo India",
       "target": "https://www.oppo.com/in/smartphones/",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988",
-        "subid",
-        "sharedid"
-      ],
-      "location_preview": "https://oppo-in.sjv.io/jW6ZA0?subId1=20261222cl18tzdy6z8q&sharedid=343988&u=https://www.oppo.com/in/smartphones/"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "RealMe",
       "target": "https://www.realme.com/in/realme-phones",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988",
-        "subid"
-      ],
-      "location_preview": "https://tjzuh.com/g/cdjrir5bwpac80e0897f359494a0af/?subid=20261222cljf4wdylsqf&subid2=343988&ulp=https%3A%2F%2Fwww.realme.com%2Fin%2Frealme-"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Ajio Gram",
       "target": "https://ajiogram.ajio.com/",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988",
-        "cuelink",
-        "ajio.business"
-      ],
-      "location_preview": "https://tracking.ajio.business/click?pid=19&offer_id=18&sub3=20261222clvhrijj8j34&sub1=cuelinks_343988"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "BigRock",
       "target": "https://www.bigrock.in",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988",
-        "subid",
-        "sharedid"
-      ],
-      "location_preview": "https://bigrock-in.sjv.io/21ODRg?subId1=20261222cln5klbprg4d&sharedid=343988&u=https://www.bigrock.in"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "boAt",
       "target": "https://www.boat-lifestyle.com/",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988",
-        "subid"
-      ],
-      "location_preview": "https://tjzuh.com/g/7afdioyovsac80e0897f62c85ad976/?subid=20261222cl5akx4k1b18&subid2=343988&ulp=https%3A%2F%2Fwww.boat-lifestyle.com%2F"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Pepperfry",
       "target": "https://www.pepperfry.com/",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988"
-      ],
-      "location_preview": "https://pepperfry.gotrackier.io/click?campaign_id=2&pub_id=10&p1=20261222clwm78vrorzd&source=343988&url=https%3A%2F%2Fwww.pepperfry.com%2F"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Firstcry",
       "target": "https://www.firstcry.com/",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988",
-        "cuelink"
-      ],
-      "location_preview": "https://cuelinks.gotrackier.com/click?campaign_id=57&pub_id=4&source=289301&p1=20261222clzz1uwnxbbl&url=https%3A%2F%2Fwww.firstcry.com%2F%3F"
+        "skipped_on_push"
+      ]
     },
     {
       "name": "World of Warships",
       "target": "https://promo.worldofwarships.asia/glows-34505/asia-en/",
-      "status": 302,
       "tracking": true,
+      "skipped_live_probe": true,
       "markers": [
-        "343988",
-        "subid",
-        "sharedid",
-        "pxf.io"
-      ],
-      "location_preview": "https://world-of-warships.pxf.io/4PzAPG?subId1=20261222cl9f4x68yxer&sharedid=343988"
+        "skipped_on_push"
+      ]
     }
   ],
   "watchlist_merchants": [
     {
       "name": "Myntra",
       "target": "https://www.myntra.com/",
-      "status": 302,
       "tracking": false,
-      "markers": [],
-      "location_preview": "https://www.myntra.com/"
+      "skipped_live_probe": true,
+      "markers": [
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Ajio",
       "target": "https://www.ajio.com/p/460123456",
-      "status": 302,
       "tracking": false,
-      "markers": [],
-      "location_preview": "https://www.ajio.com/p/460123456"
+      "skipped_live_probe": true,
+      "markers": [
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Croma",
       "target": "https://www.croma.com/",
-      "status": 302,
       "tracking": false,
-      "markers": [],
-      "location_preview": "https://www.croma.com/"
+      "skipped_live_probe": true,
+      "markers": [
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Nykaa",
       "target": "https://www.nykaa.com/",
-      "status": 302,
       "tracking": false,
-      "markers": [],
-      "location_preview": "https://www.nykaa.com/"
+      "skipped_live_probe": true,
+      "markers": [
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Reliance Digital",
       "target": "https://www.reliancedigital.in/",
-      "status": 302,
       "tracking": false,
-      "markers": [],
-      "location_preview": "https://www.reliancedigital.in/"
+      "skipped_live_probe": true,
+      "markers": [
+        "skipped_on_push"
+      ]
     },
     {
       "name": "Meesho",
       "target": "https://www.meesho.com/",
-      "status": 302,
       "tracking": false,
-      "markers": [],
-      "location_preview": "https://www.meesho.com/"
+      "skipped_live_probe": true,
+      "markers": [
+        "skipped_on_push"
+      ]
     }
   ],
   "newly_approved": [],

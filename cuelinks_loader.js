@@ -30,6 +30,16 @@
     'oppo.com',
     'realme.com',
     'ajiogram.ajio.com',
+    'bigrock.in',
+    'boat-lifestyle.com',
+    'pepperfry.com',
+    'firstcry.com',
+    'mycard.bobcard.tech',
+    'web.axis.bank.in',
+    'applyonline.hdfc.bank.in',
+    'sbicard.com',
+    'apply.scapia.cards',
+    'promo.worldofwarships.asia',
   ];
   // Campaigns with deeplink_allowed: false on Cuelinks — only monetize homepage URLs, never deep product paths.
   var NO_DEEPLINK_DOMAINS = ['ajiogram.ajio.com'];

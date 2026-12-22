@@ -34,6 +34,7 @@ EXPECTED_ROOT_HTML = (
     "404.html",
     "beauty.html",
     "coupons.html",
+    "credit-cards.html",
     "deals.html",
     "electronics.html",
     "fashion.html",

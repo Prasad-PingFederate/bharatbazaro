@@ -67,6 +67,13 @@ CUELINKS_STORE_DOMAINS: Tuple[Tuple[str, str], ...] = (
     ("mi.com", "Xiaomi"),
     ("samsung.", "Samsung"),
     ("ikea.", "IKEA"),
+    ("bigrock.", "BigRock"),
+    ("bobcard.", "Bank of Baroda Card"),
+    ("axis.bank.in", "Axis Bank Card"),
+    ("hdfc.bank.in", "HDFC Bank Card"),
+    ("sbicard.", "SBI Card"),
+    ("scapia.cards", "Scapia Card"),
+    ("worldofwarships.", "World of Warships"),
 )
 
 
@@ -84,21 +91,26 @@ def get_cuelinks_config() -> Dict[str, str]:
 
 
 def _build_seeded_verified_campaigns(cid: Optional[str] = None) -> List[Dict[str, Any]]:
-    """Return the 5 verified live-tracking Cuelinks partner stores (keyless cid=343988 fallback).
+    """Return the verified live-tracking Cuelinks partner stores (keyless cid=343988 fallback).
 
     Amazon is strictly excluded so direct Amazon Associates tag keeps 100% commission.
     """
     resolved_cid = (cid if cid is not None else get_cuelinks_config()["pub_id"]).strip() or DEFAULT_CUELINKS_CHANNEL_ID
     seed_specs = (
-        (7771, "Plum Goodness", "Plum Goodness", "beauty", "15.00% / Sale", 15.0, True, True, None, "plum_goodness", "https://plumgoodness.com/"),
-        (2589, "Ajio Gram", "Ajio Gram", "fashion", "9.00% / Sale", 9.0, False, False, 46.99, "ajio_gram", "https://ajiogram.ajio.com/"),
-        (4401, "Tata Cliq", "TataCliq", "fashion", "", 0.0, True, True, None, "tata_cliq", "https://www.tatacliq.com/"),
-        (4402, "Oppo India", "Oppo India", "electronics", "2.14% / Sale", 2.14, True, True, None, "oppo_india", "https://www.oppo.com/in/"),
-        (4403, "RealMe", "Realme", "electronics", "1.05% / Sale", 1.05, True, True, None, "realme", "https://www.realme.com/in/"),
+        (7771, "Plum Goodness", "Plum Goodness", "beauty", "15.00% / Sale", 15.0, 0.0, True, True, None, "plum_goodness", "https://plumgoodness.com/", None),
+        (2589, "Ajio Gram", "Ajio Gram", "fashion", "9.00% / Sale", 9.0, 0.0, False, False, 46.99, "ajio_gram", "https://ajiogram.ajio.com/", None),
+        (4401, "Tata Cliq", "TataCliq", "fashion", "", 0.0, 0.0, True, True, None, "tata_cliq", "https://www.tatacliq.com/", None),
+        (4402, "Oppo India", "Oppo India", "electronics", "2.14% / Sale", 2.14, 0.0, True, True, None, "oppo_india", "https://www.oppo.com/in/", None),
+        (4403, "RealMe", "Realme", "electronics", "1.05% / Sale", 1.05, 0.0, True, True, None, "realme", "https://www.realme.com/in/", None),
+        (4404, "BigRock", "BigRock", "services", "Up to 35.62% / Sale", 35.62, 2.79, True, True, None, "bigrock", "https://www.bigrock.in", f"https://linksredirect.com/?cid={resolved_cid}&source=linkkit&url=https%3A%2F%2Fwww.bigrock.in"),
+        (4405, "boAt", "boAt", "electronics", "Official Store Deal", 0.0, 0.0, True, True, None, "boat", "https://www.boat-lifestyle.com/", f"https://linksredirect.com/?cid={resolved_cid}&source=linkkit&url=https%3A%2F%2Fwww.boat-lifestyle.com%2F"),
+        (4406, "Pepperfry", "Pepperfry", "home", "Up to ₹262.50 / Sale", 0.0, 0.14, True, True, None, "pepperfry", "https://www.pepperfry.com/", None),
+        (4407, "Firstcry", "Firstcry", "grocery", "Up to ₹22.50 / Sale", 0.0, 0.24, True, True, None, "firstcry", "https://www.firstcry.com/", None),
+        (4408, "World of Warships", "World of Warships", "gaming", "Free-to-Play PC Game", 0.0, 0.0, True, True, None, "world_of_warships", "https://promo.worldofwarships.asia/glows-34505/asia-en/", f"https://linksredirect.com/?cid={resolved_cid}&source=linkkit&url=https%3A%2F%2Fpromo.worldofwarships.asia%2Fglows-34505%2Fasia-en%2F"),
     )
     rows: List[Dict[str, Any]] = []
-    for camp_id, name, merchant, category, payout, payout_num, deeplink, social, val_rate, slug, target in seed_specs:
-        tracking_url = build_cuelinks_redirect_url(
+    for camp_id, name, merchant, category, payout, payout_num, epc_7d, deeplink, social, val_rate, slug, target, explicit_url in seed_specs:
+        tracking_url = explicit_url or build_cuelinks_redirect_url(
             target,
             cid=resolved_cid,
             subid=f"bb_store_{slug}_{camp_id}",
@@ -113,7 +125,7 @@ def _build_seeded_verified_campaigns(cid: Optional[str] = None) -> List[Dict[str
                 "category": category,
                 "payout": payout,
                 "payout_num": payout_num,
-                "epc_7d": 0.0,
+                "epc_7d": epc_7d,
                 "cookie_duration": None,
                 "deeplink_allowed": deeplink,
                 "social_allowed": social,

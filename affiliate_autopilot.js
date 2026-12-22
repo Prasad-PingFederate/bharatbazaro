@@ -45,6 +45,11 @@
     oppo: true,
     realme: true,
     ajiogram: true,
+    bigrock: true,
+    boat: true,
+    pepperfry: true,
+    firstcry: true,
+    worldofwarships: true,
   };
 
   var PARTNER_DOMAINS = [
@@ -53,6 +58,11 @@
     { id: 'oppo', name: 'Oppo India', domains: ['oppo.com'] },
     { id: 'realme', name: 'RealMe', domains: ['realme.com'] },
     { id: 'ajiogram', name: 'Ajio Gram', domains: ['ajiogram.ajio.com'] },
+    { id: 'bigrock', name: 'BigRock', domains: ['bigrock.in'] },
+    { id: 'boat', name: 'boAt', domains: ['boat-lifestyle.com'] },
+    { id: 'pepperfry', name: 'Pepperfry', domains: ['pepperfry.com'] },
+    { id: 'firstcry', name: 'Firstcry', domains: ['firstcry.com'] },
+    { id: 'worldofwarships', name: 'World of Warships', domains: ['promo.worldofwarships.asia', 'worldofwarships.asia'] },
     { id: 'flipkart', name: 'Flipkart', domains: ['flipkart.com', 'fkrt.it', 'dl.flipkart.com'] },
     { id: 'myntra', name: 'Myntra', domains: ['myntra.com', 'myntr.it'] },
     { id: 'ajio', name: 'AJIO', domains: ['ajio.com', 'ajiio.in'] },
@@ -60,7 +70,6 @@
     { id: 'croma', name: 'Croma', domains: ['croma.com'] },
     { id: 'reliancedigital', name: 'Reliance', domains: ['reliancedigital.in'] },
     { id: 'meesho', name: 'Meesho', domains: ['meesho.com'] },
-    { id: 'boat', name: 'boAt', domains: ['boat-lifestyle.com'] },
     { id: 'mamaearth', name: 'Mamaearth', domains: ['mamaearth.in'] },
     { id: 'makemytrip', name: 'MakeMyTrip', domains: ['makemytrip.com'] },
   ];
@@ -71,6 +80,11 @@
     { id: 'oppo', label: 'Oppo India', icon: '📱', url: 'https://www.oppo.com/in/smartphones/' },
     { id: 'realme', label: 'RealMe', icon: '⚡', url: 'https://www.realme.com/in/realme-phones' },
     { id: 'ajiogram', label: 'Ajio Gram', icon: '👟', url: 'https://ajiogram.ajio.com/' },
+    { id: 'boat', label: 'boAt', icon: '🎧', url: 'https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fwww.boat-lifestyle.com%2F' },
+    { id: 'pepperfry', label: 'Pepperfry', icon: '🛋️', url: 'https://www.pepperfry.com/' },
+    { id: 'firstcry', label: 'Firstcry', icon: '🧸', url: 'https://www.firstcry.com/' },
+    { id: 'bigrock', label: 'BigRock Domains', icon: '🌐', url: 'https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fwww.bigrock.in' },
+    { id: 'worldofwarships', label: 'World of Warships', icon: '⚓', url: 'https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fpromo.worldofwarships.asia%2Fglows-34505%2Fasia-en%2F' },
   ];
 
   var CUEWORDS = [
@@ -565,8 +579,37 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
+  function bindCreditCardsDrawer() {
+    var btn = document.getElementById('btnToggleCreditCards');
+    var panel = document.getElementById('bbCreditCardsPanel');
+    if (btn && panel && !btn.dataset.bbCcBound) {
+      btn.dataset.bbCcBound = '1';
+      btn.addEventListener('click', function () {
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        btn.classList.toggle('active', !expanded);
+        panel.hidden = expanded;
+      });
+    }
+    var iciciBtns = document.querySelectorAll('.bb-cc-toggle-icici');
+    for (var i = 0; i < iciciBtns.length; i++) {
+      (function (b) {
+        if (b.dataset.bbCcBound) return;
+        b.dataset.bbCcBound = '1';
+        b.addEventListener('click', function () {
+          var modeBtn = document.getElementById('btnPriceModeCard');
+          if (modeBtn) {
+            modeBtn.click();
+            modeBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      })(iciciBtns[i]);
+    }
+  }
+
   function runAll() {
     if (!document.body) return;
+    bindCreditCardsDrawer();
     injectInAppEscapeBanner();
     bindUniversalAffiliateTracking();
     // Immediately ensure Amazon direct links carry tag + linkCode=ll1

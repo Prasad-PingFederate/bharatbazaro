@@ -584,19 +584,19 @@
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card loot-stat" id="statCardLoot" role="button" tabindex="0" title="Filter to Loot Alerts">
-          <span class="stat-val" id="statLootCount">145</span>
+          <span class="stat-val" id="statLootCount">0</span>
           <span class="stat-label">🚨 Loot Alerts</span>
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card" id="statCardMaxDiscount" role="button" tabindex="0"
           title="Sort by highest discount percentage">
-          <span class="stat-val" id="statMaxDiscount">91%</span>
+          <span class="stat-val" id="statMaxDiscount">0%</span>
           <span class="stat-label">Max Discount</span>
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card savings-stat" id="statCardSavings" role="button" tabindex="0"
           title="Sort by biggest rupee savings">
-          <span class="stat-val" id="statTotalSavings">₹9.21L</span>
+          <span class="stat-val" id="statTotalSavings">₹0</span>
           <span class="stat-label">Total Savings Live</span>
           <span class="stat-hint">Click to view →</span>
         </div>
@@ -612,8 +612,33 @@
               <span>💳 +Amazon Pay ICICI (Extra 5% Off)</span>
               <span class="discount-pill-tag">5% Flat Cashback</span>
             </button>
+          
+            <!-- BB-CC-CONTROLS-START -->
+            <button type="button" class="card-mode-btn bb-cc-drawer-btn" id="btnToggleCreditCards" aria-expanded="false" aria-controls="bbCreditCardsPanel"><span>🏦 Credit Cards (6)</span><span class="cc-toggle-caret" aria-hidden="true">▾</span></button>
+            <a href="/credit-cards.html" class="card-mode-btn bb-cc-page-link">Compare Cards →</a>
+            <!-- BB-CC-CONTROLS-END -->
           </div>
         </div>
+        <!-- BB-CC-PANEL-START -->
+        <div id="bbCreditCardsPanel" class="bb-cc-panel" hidden>
+          <div class="bb-cc-panel-head">
+            <div>
+              <h2 class="bb-cc-panel-title">💳 Popular Credit Cards for Shopping &amp; Travel</h2>
+              <p class="bb-cc-panel-sub">Stack instant bank discounts &amp; cashback with verified BharatBazaro deals.</p>
+            </div>
+            <a href="/credit-cards.html" class="bb-cc-all-link">Full Comparison →</a>
+          </div>
+          <div class="bb-cc-grid">
+<article class="bb-cc-card" data-card-id="amazon-pay-icici" style="--cc-accent:#10b981;">  <div class="bb-cc-card-top">    <span class="bb-cc-icon" aria-hidden="true">💳</span>    <div class="bb-cc-meta">      <div class="bb-cc-issuer">ICICI Bank</div>      <h3 class="bb-cc-name">Amazon Pay ICICI Card</h3>    </div>  </div>  <div class="bb-cc-badges">    <span class="bb-cc-badge">5% Flat Cashback</span>    <span class="bb-cc-tag">Amazon Shopping</span>  </div>  <p class="bb-cc-desc">5% unlimited cashback on Amazon.in for Prime members (3% non-Prime). Toggle above to preview net prices on every deal.</p>  <div class="bb-cc-footer"><button type="button" class="bb-cc-cta bb-cc-toggle-icici" data-action="activate-icici" style="--cc-accent:#10b981;">Apply 5% Preview</button></div></article>
+<article class="bb-cc-card" data-card-id="hdfc-credit-cards" style="--cc-accent:#38bdf8;">  <div class="bb-cc-card-top">    <span class="bb-cc-icon" aria-hidden="true">🏦</span>    <div class="bb-cc-meta">      <div class="bb-cc-issuer">HDFC Bank</div>      <h3 class="bb-cc-name">HDFC Bank Credit Cards</h3>    </div>  </div>  <div class="bb-cc-badges">    <span class="bb-cc-badge">Sale Instant Discounts</span>    <span class="bb-cc-tag">Shopping &amp; Rewards</span>  </div>  <p class="bb-cc-desc">Popular for 10% instant bank discounts during Amazon &amp; festive sales, SmartBuy vouchers, and dining/travel rewards.</p>  <div class="bb-cc-footer"><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fapplyonline.hdfc.bank.in%2Fcards%2Fcredit-cards.html%23nbb" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-cc-cta" style="--cc-accent:#38bdf8;">Apply HDFC Card ↗</a></div></article>
+<article class="bb-cc-card" data-card-id="sbi-card" style="--cc-accent:#60a5fa;">  <div class="bb-cc-card-top">    <span class="bb-cc-icon" aria-hidden="true">🔷</span>    <div class="bb-cc-meta">      <div class="bb-cc-issuer">State Bank of India</div>      <h3 class="bb-cc-name">SBI Card</h3>    </div>  </div>  <div class="bb-cc-badges">    <span class="bb-cc-badge">Cashback &amp; Festival Sales</span>    <span class="bb-cc-tag">Online Spends</span>  </div>  <p class="bb-cc-desc">Widely accepted for Amazon Great Indian Festival 10% instant discounts plus everyday online cashback card options.</p>  <div class="bb-cc-footer"><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fwww.sbicard.com%2Fcorecards%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-cc-cta" style="--cc-accent:#60a5fa;">Apply SBI Card ↗</a></div></article>
+<article class="bb-cc-card" data-card-id="axis-bank-card" style="--cc-accent:#f43f5e;">  <div class="bb-cc-card-top">    <span class="bb-cc-icon" aria-hidden="true">❤️</span>    <div class="bb-cc-meta">      <div class="bb-cc-issuer">Axis Bank</div>      <h3 class="bb-cc-name">Axis Bank Credit Card</h3>    </div>  </div>  <div class="bb-cc-badges">    <span class="bb-cc-badge">Instant Offers &amp; Rewards</span>    <span class="bb-cc-tag">Everyday &amp; EMI</span>  </div>  <p class="bb-cc-desc">Strong partner bank offers on electronics, no-cost EMI deals, dining discounts, and digital onboarding.</p>  <div class="bb-cc-footer"><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fweb.axis.bank.in%2FDigitalChannel%2FWebForm%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-cc-cta" style="--cc-accent:#f43f5e;">Apply Axis Card ↗</a></div></article>
+<article class="bb-cc-card" data-card-id="bob-credit-card" style="--cc-accent:#fb923c;">  <div class="bb-cc-card-top">    <span class="bb-cc-icon" aria-hidden="true">🟠</span>    <div class="bb-cc-meta">      <div class="bb-cc-issuer">BOBCARD</div>      <h3 class="bb-cc-name">Bank of Baroda Card</h3>    </div>  </div>  <div class="bb-cc-badges">    <span class="bb-cc-badge">Lifetime Free Options</span>    <span class="bb-cc-tag">Value &amp; Cashback</span>  </div>  <p class="bb-cc-desc">Quick digital application for BOBCARD credit cards with festive instant discounts and reward points on essentials.</p>  <div class="bb-cc-footer"><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fmycard.bobcard.tech%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-cc-cta" style="--cc-accent:#fb923c;">Apply BoB Card ↗</a></div></article>
+<article class="bb-cc-card" data-card-id="scapia-credit-card" style="--cc-accent:#a78bfa;">  <div class="bb-cc-card-top">    <span class="bb-cc-icon" aria-hidden="true">✈️</span>    <div class="bb-cc-meta">      <div class="bb-cc-issuer">Federal Bank × Scapia</div>      <h3 class="bb-cc-name">Scapia Credit Card</h3>    </div>  </div>  <div class="bb-cc-badges">    <span class="bb-cc-badge">Zero Forex Markup</span>    <span class="bb-cc-tag">Travel &amp; International</span>  </div>  <p class="bb-cc-desc">Zero forex markup on international spends, Scapia coins on everyday purchases, and travel reward perks.</p>  <div class="bb-cc-footer"><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fapply.scapia.cards%2Flanding_page" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-cc-cta" style="--cc-accent:#a78bfa;">Apply Scapia Card ↗</a></div></article>
+          </div>
+          <p class="bb-cc-disclosure">#ad Affiliate disclosure: Some bank card links above are affiliate partner links. We may earn a referral commission at no extra cost to you. Approval, fees, and cashback terms are set by each bank.</p>
+        </div>
+        <!-- BB-CC-PANEL-END -->
       </section>
 
       <!-- Filter Tabs (Smart Deals Buckets) -->
@@ -633,11 +658,11 @@
           </button>
           <button class="filter-tab drop-tab" data-tab="drops">
             <span>⚡ Today's Price Drops</span>
-            <span class="tab-count" id="countDrops">89</span>
+            <span class="tab-count" id="countDrops">0</span>
           </button>
           <button class="filter-tab loot-tab" data-tab="loot">
             <span>🚨 Loot Alerts</span>
-            <span class="tab-count" id="countLoot">145</span>
+            <span class="tab-count" id="countLoot">0</span>
           </button>
           <button class="filter-tab coupon-tab" data-tab="coupons">
             <span>🎟️ Hidden Coupons</span>
@@ -763,6 +788,8 @@
     
 
     <!-- Deals Grid Container -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
@@ -6326,6 +6353,204 @@
           <tr style="border-bottom: 1px solid var(--border-card);">
             <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
             <td style="padding: 10px;">
+              <a href="/deal/B0G13V6TSR.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Amazon Basics Digital Safe with Electronic Keypad Locker for Home, Gross Capacity - 49L </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Amazon Basics · 21D Avg: ₹4,029</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹4,029</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">56% OFF (Save ₹5,128)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹3,828 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0CSYYQ82J.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes Nonstick Tawa, Fryi</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 21D Avg: ₹1,435</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,435</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">63% OFF (Save ₹2,443)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,363 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#3</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0GKDFR8YS.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W | Touch Control, Digital Display, 6kV S</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Havells · 21D Avg: ₹3,542</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,542</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">40% OFF (Save ₹2,361)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹3,365 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0GKDFR8YS?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#4</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H4Z34V8T.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top Fill Aromatic Air D</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Lifelong · 22D Avg: ₹3,076</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,103</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">67% OFF (Save ₹6,300)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,948 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#5</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0GK6PQ3W8.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Havells · Tracked Price</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,102</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">69% OFF (Save ₹6,904)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,947 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+        <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1797871749" style="margin-top: 36px; margin-bottom: 24px;">
+      <div class="section-header" style="margin-bottom: 16px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+          <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
+          Prices as of 21 Dec, 22:19 IST (oldest in this table) · Prices may change; the price on Amazon at time of purchase applies. Includes tracked price history check &amp; Amazon Pay ICICI 5% cashback net price.
+        </p>
+      </div>
+      <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
+        <table class="quick-compare-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase;">
+              <th style="padding: 10px; text-align: center;">Rank</th>
+              <th style="padding: 10px;">Product &amp; Tracked Avg</th>
+              <th style="padding: 10px;">Today's Price</th>
+              <th style="padding: 10px;">Verified Savings</th>
+              <th style="padding: 10px;">ICICI 5% Net</th>
+              <th style="padding: 10px;">Buy Verdict</th>
+              <th style="padding: 10px; text-align: center;">Amazon Link</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0G13V6TSR.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Amazon Basics Digital Safe with Electronic Keypad Locker for Home, Gross Capacity - 49L </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Amazon Basics · 21D Avg: ₹4,029</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹4,029</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">56% OFF (Save ₹5,128)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹3,828 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0CSYYQ82J.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5 | Includes Nonstick Tawa, Fryi</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Milton · 21D Avg: ₹1,435</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹1,435</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">63% OFF (Save ₹2,443)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹1,363 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#3</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0GKDFR8YS.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W | Touch Control, Digital Display, 6kV S</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Havells · 21D Avg: ₹3,542</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,542</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">40% OFF (Save ₹2,361)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹3,365 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0GKDFR8YS?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#4</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0H4Z34V8T.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Lifelong Cool Mist Ultrasonic Humidifier for Room Moisture 5.5L |Top Fill Aromatic Air D</a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Lifelong · 22D Avg: ₹3,076</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,103</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">67% OFF (Save ₹6,300)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,948 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0H4Z34V8T?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#5</td>
+            <td style="padding: 10px;">
+              <a href="/deal/B0GK6PQ3W8.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air </a>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Havells · Tracked Price</span>
+            </td>
+            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹3,102</td>
+            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">69% OFF (Save ₹6,904)</td>
+            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹2,947 net</td>
+            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
+            <td style="padding: 10px; text-align:center; white-space:nowrap;">
+              <a href="https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+        <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1797871749" style="margin-top: 36px; margin-bottom: 24px;">
+      <div class="section-header" style="margin-bottom: 16px;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+          <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
+          Prices as of 21 Dec, 22:19 IST (oldest in this table) · Prices may change; the price on Amazon at time of purchase applies. Includes tracked price history check &amp; Amazon Pay ICICI 5% cashback net price.
+        </p>
+      </div>
+      <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
+        <table class="quick-compare-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase;">
+              <th style="padding: 10px; text-align: center;">Rank</th>
+              <th style="padding: 10px;">Product &amp; Tracked Avg</th>
+              <th style="padding: 10px;">Today's Price</th>
+              <th style="padding: 10px;">Verified Savings</th>
+              <th style="padding: 10px;">ICICI 5% Net</th>
+              <th style="padding: 10px;">Buy Verdict</th>
+              <th style="padding: 10px; text-align: center;">Amazon Link</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr style="border-bottom: 1px solid var(--border-card);">
+            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
+            <td style="padding: 10px;">
               <a href="/deal/B0H5CT3NR9.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Milton Electric Kettle Multipurpose 1.2L | 600W Multi Cooker Kessel | 4-in-1 with Idli S</a>
               <span style="font-size:0.75rem; color:var(--text-muted);">Milton · Tracked Price</span>
             </td>
@@ -6468,12 +6693,21 @@
         </a>
       </div>
     </section>
-  <section class="bb-partner-stores" id="bbPartnerStores" style="margin:24px auto;max-width:1280px;padding:16px 20px;border-radius:14px;border:1px solid rgba(52,211,153,0.28);background:rgba(15,23,42,0.4);">
+  <section class="bb-featured-ads" id="bbFeaturedAdsStrip" aria-label="Featured Partner Offers">
+  <div class="bb-featured-ads-head">
+    <h2 class="bb-featured-ads-title">✨ Featured Partner Offers &amp; Sponsored Picks</h2>
+    <span class="bb-featured-ads-note">#ad Partner links · No extra cost to you</span>
+  </div>
+  <div class="bb-featured-ads-grid">
+<a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fwww.bigrock.in" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-ad-card" data-promo-id="bigrock" style="--ad-accent:#38bdf8;">  <div class="bb-ad-card-head">    <span class="bb-ad-icon" aria-hidden="true">🌐</span>    <span class="bb-ad-label">#ad · Domains &amp; Web Hosting</span>  </div>  <h3 class="bb-ad-title">BigRock</h3>  <p class="bb-ad-desc">Launch a blog, store, or side project with .com &amp; .in domains, SSL, and reliable web hosting.</p>  <span class="bb-ad-cta">Explore BigRock →</span></a><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fwww.boat-lifestyle.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-ad-card" data-promo-id="boat" style="--ad-accent:#f43f5e;">  <div class="bb-ad-card-head">    <span class="bb-ad-icon" aria-hidden="true">🎧</span>    <span class="bb-ad-label">#ad · Audio &amp; Smartwatches</span>  </div>  <h3 class="bb-ad-title">boAt Official Store</h3>  <p class="bb-ad-desc">Shop Airdopes, wireless headphones, smartwatches, and soundbars straight from boAt Lifestyle.</p>  <span class="bb-ad-cta">Shop boAt →</span></a><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fpromo.worldofwarships.asia%2Fglows-34505%2Fasia-en%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-ad-card" data-promo-id="world-of-warships" style="--ad-accent:#fbbf24;">  <div class="bb-ad-card-head">    <span class="bb-ad-icon" aria-hidden="true">⚓</span>    <span class="bb-ad-label">#ad · Free-to-Play PC Game</span>  </div>  <h3 class="bb-ad-title">World of Warships</h3>  <p class="bb-ad-desc">Command historic naval fleets in tactical 12v12 battles. Free to download &amp; play on PC.</p>  <span class="bb-ad-cta">Play Free Now →</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_pepperfry_4406&amp;url=https%3A%2F%2Fwww.pepperfry.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-ad-card" data-promo-id="pepperfry" style="--ad-accent:#fb923c;">  <div class="bb-ad-card-head">    <span class="bb-ad-icon" aria-hidden="true">🛋️</span>    <span class="bb-ad-label">#ad · Furniture &amp; Home Decor</span>  </div>  <h3 class="bb-ad-title">Pepperfry</h3>  <p class="bb-ad-desc">Upgrade your home with sofas, ergonomic chairs, study desks, lighting, and decor across India.</p>  <span class="bb-ad-cta">Browse Pepperfry →</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_firstcry_4407&amp;url=https%3A%2F%2Fwww.firstcry.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="bb-ad-card" data-promo-id="firstcry" style="--ad-accent:#34d399;">  <div class="bb-ad-card-head">    <span class="bb-ad-icon" aria-hidden="true">🧸</span>    <span class="bb-ad-label">#ad · Baby &amp; Kids Essentials</span>  </div>  <h3 class="bb-ad-title">Firstcry</h3>  <p class="bb-ad-desc">Everyday deals on diapers, baby gear, kids clothing, toys, and maternity essentials.</p>  <span class="bb-ad-cta">Shop Firstcry →</span></a>
+  </div>
+</section>
+<section class="bb-partner-stores" id="bbPartnerStores" style="margin:24px auto;max-width:1280px;padding:16px 20px;border-radius:14px;border:1px solid rgba(52,211,153,0.28);background:rgba(15,23,42,0.4);">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
     <h2 style="margin:0;font-size:16px;font-weight:700;color:#f8fafc;">🛍️ More Verified Partner Stores (via Cuelinks)</h2>
     <span style="font-size:11px;color:#cbd5e1;">Affiliate disclosure: we may earn a commission at no extra cost to you.</span>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;"><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_plum_goodness_7771&amp;url=https%3A%2F%2Fplumgoodness.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Plum Goodness</span><span style="font-size:12px;color:#34d399;font-weight:600;">15.00% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Beauty</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_ajio_gram_2589&amp;url=https%3A%2F%2Fajiogram.ajio.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Ajio Gram</span><span style="font-size:12px;color:#34d399;font-weight:600;">9.00% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Fashion • Homepage only • Web only • Val: 47%</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_oppo_india_4402&amp;url=https%3A%2F%2Fwww.oppo.com%2Fin%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Oppo India</span><span style="font-size:12px;color:#34d399;font-weight:600;">2.14% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Electronics</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_realme_4403&amp;url=https%3A%2F%2Fwww.realme.com%2Fin%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">RealMe</span><span style="font-size:12px;color:#34d399;font-weight:600;">1.05% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Electronics</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_tata_cliq_4401&amp;url=https%3A%2F%2Fwww.tatacliq.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Tata Cliq</span><span style="font-size:12px;color:#34d399;font-weight:600;">Partner Deal</span><span style="font-size:11px;color:#cbd5e1;">Fashion</span></a></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;"><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_firstcry_4407&amp;url=https%3A%2F%2Fwww.firstcry.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Firstcry</span><span style="font-size:12px;color:#34d399;font-weight:600;">Up to ₹22.50 / Sale</span><span style="font-size:11px;color:#cbd5e1;">Grocery</span></a><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fwww.bigrock.in" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">BigRock</span><span style="font-size:12px;color:#34d399;font-weight:600;">Up to 35.62% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Services</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_pepperfry_4406&amp;url=https%3A%2F%2Fwww.pepperfry.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Pepperfry</span><span style="font-size:12px;color:#34d399;font-weight:600;">Up to ₹262.50 / Sale</span><span style="font-size:11px;color:#cbd5e1;">Home</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_plum_goodness_7771&amp;url=https%3A%2F%2Fplumgoodness.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Plum Goodness</span><span style="font-size:12px;color:#34d399;font-weight:600;">15.00% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Beauty</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_ajio_gram_2589&amp;url=https%3A%2F%2Fajiogram.ajio.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Ajio Gram</span><span style="font-size:12px;color:#34d399;font-weight:600;">9.00% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Fashion • Homepage only • Web only • Val: 47%</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_oppo_india_4402&amp;url=https%3A%2F%2Fwww.oppo.com%2Fin%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Oppo India</span><span style="font-size:12px;color:#34d399;font-weight:600;">2.14% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Electronics</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_realme_4403&amp;url=https%3A%2F%2Fwww.realme.com%2Fin%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">RealMe</span><span style="font-size:12px;color:#34d399;font-weight:600;">1.05% / Sale</span><span style="font-size:11px;color:#cbd5e1;">Electronics</span></a><a href="https://linksredirect.com/?cid=343988&amp;subid=bb_store_tata_cliq_4401&amp;url=https%3A%2F%2Fwww.tatacliq.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">Tata Cliq</span><span style="font-size:12px;color:#34d399;font-weight:600;">Partner Deal</span><span style="font-size:11px;color:#cbd5e1;">Fashion</span></a><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fwww.boat-lifestyle.com%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">boAt</span><span style="font-size:12px;color:#34d399;font-weight:600;">Official Store Deal</span><span style="font-size:11px;color:#cbd5e1;">Electronics</span></a><a href="https://linksredirect.com/?cid=343988&amp;source=linkkit&amp;url=https%3A%2F%2Fpromo.worldofwarships.asia%2Fglows-34505%2Fasia-en%2F" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.55);color:#f8fafc;text-decoration:none;min-width:168px;flex:1 1 168px;"><span style="font-weight:700;font-size:14px;">World of Warships</span><span style="font-size:12px;color:#34d399;font-weight:600;">Free-to-Play PC Game</span><span style="font-size:11px;color:#cbd5e1;">Gaming</span></a></div>
 </section>
   </main>
 
@@ -6559,6 +6793,7 @@
           <a href="/under-499.html" class="footer-link">🔥 Under ₹499 Loots</a>
           <a href="/under-999.html" class="footer-link">🎧 Under ₹999 Deals</a>
           <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>
+          <a href="/credit-cards.html" class="footer-link">💳 Credit Cards</a>
           <a href="/about.html" class="footer-link">About Us</a>
           <a href="/editorial-policy.html" class="footer-link">Editorial Policy</a>
           <a href="/affiliate-disclosure.html" class="footer-link">Affiliate Disclosure</a>

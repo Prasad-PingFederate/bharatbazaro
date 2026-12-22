@@ -208,20 +208,33 @@ def test_keyless_defaults_and_seeded_campaigns_file(monkeypatch, tmp_path):
     assert cfg["pub_id"] == "343988"
     assert cfg["channel_id"] == "343988"
 
-    # Missing file falls back safely to 5 verified live-tracking seeds (zero Amazon)
+    # Missing file falls back safely to 10 verified live-tracking seeds (zero Amazon, zero Flipkart)
     seeded = load_or_seed_campaigns(campaigns_path=tmp_path / "missing.json")
-    assert len(seeded) == 5
+    assert len(seeded) == 10
     assert all("amazon" not in c["name"].lower() for c in seeded)
+    assert all("flipkart" not in c["name"].lower() for c in seeded)
     assert all("linksredirect.com/?cid=343988" in c["tracking_url"] for c in seeded)
 
-    # Checked-in data/cuelinks_campaigns.json exists, is valid, has 5 verified stores & zero Amazon
+    # Checked-in data/cuelinks_campaigns.json exists, is valid, has 10 verified stores & zero Amazon/Flipkart
     live_path = Path(__file__).resolve().parent.parent / "data" / "cuelinks_campaigns.json"
     assert live_path.exists()
     live = json.loads(live_path.read_text(encoding="utf-8"))
-    assert len(live) == 5
+    assert len(live) == 10
     names = {c["name"] for c in live}
-    assert names == {"Tata Cliq", "Plum Goodness", "Oppo India", "RealMe", "Ajio Gram"}
+    assert names == {
+        "Tata Cliq",
+        "Plum Goodness",
+        "Oppo India",
+        "RealMe",
+        "Ajio Gram",
+        "BigRock",
+        "boAt",
+        "Pepperfry",
+        "Firstcry",
+        "World of Warships",
+    }
     assert all("amazon" not in c["name"].lower() for c in live)
+    assert all("flipkart" not in c["name"].lower() for c in live)
     ajio_gram = next(c for c in live if c["name"] == "Ajio Gram")
     assert ajio_gram["deeplink_allowed"] is False
     assert ajio_gram["social_allowed"] is False
@@ -338,12 +351,12 @@ def test_verify_script_markers_keyless_mode_and_promotion(monkeypatch, tmp_path)
     # Auto-promotion is idempotent, never drops existing, never adds Amazon
     camp_file = tmp_path / "cuelinks_campaigns.json"
     camp_file.write_text(json.dumps(load_or_seed_campaigns(campaigns_path=tmp_path / "none.json")), encoding="utf-8")
-    promoted_1 = verify_cuelinks_daily.promote_watchlist_to_campaigns(["Flipkart", "Amazon", "Tata Cliq"], "343988", camp_file)
-    assert promoted_1 == ["Flipkart"]
-    promoted_2 = verify_cuelinks_daily.promote_watchlist_to_campaigns(["Flipkart", "Myntra"], "343988", camp_file)
-    assert promoted_2 == ["Myntra"]
+    promoted_1 = verify_cuelinks_daily.promote_watchlist_to_campaigns(["Myntra", "Amazon", "Tata Cliq"], "343988", camp_file)
+    assert promoted_1 == ["Myntra"]
+    promoted_2 = verify_cuelinks_daily.promote_watchlist_to_campaigns(["Myntra", "Croma"], "343988", camp_file)
+    assert promoted_2 == ["Croma"]
     saved = json.loads(camp_file.read_text(encoding="utf-8"))
-    assert len(saved) == 7
+    assert len(saved) == 12
     assert all("amazon" not in c["name"].lower() for c in saved)
 
 

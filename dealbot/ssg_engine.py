@@ -1136,7 +1136,7 @@ def load_cuelinks_campaigns(root_dir: Optional[Path] = None) -> List[Dict[str, A
 def render_partner_stores_strip_html(
     campaigns: List[Dict[str, Any]],
     page_category: Optional[str] = None,
-    max_items: int = 8,
+    max_items: int = 12,
 ) -> str:
     """Render a clean 'Top Verified Partner Stores' affiliate strip from Cuelinks campaigns."""
     if not campaigns:
@@ -1162,11 +1162,13 @@ def render_partner_stores_strip_html(
         name = html_lib.escape(str(c.get("name") or c.get("merchant") or "Partner Store"))
         cat_label = html_lib.escape(str(c.get("category") or "deals").title())
         payout_raw = str(c.get("payout") or "").strip()
-        payout_badge = html_lib.escape(
-            payout_raw
-            if ("%" in payout_raw or "₹" in payout_raw)
-            else (f"Up to {payout_raw}% / Sale" if payout_raw else "Partner Deal")
-        )
+        if not payout_raw:
+            payout_label = "Partner Deal"
+        elif any(tok in payout_raw for tok in ("%", "₹", "$")) or not re.search(r"\d", payout_raw):
+            payout_label = payout_raw
+        else:
+            payout_label = f"Up to {payout_raw}% / Sale"
+        payout_badge = html_lib.escape(payout_label)
         meta_parts = [cat_label]
         if c.get("cookie_duration"):
             meta_parts.append(f"Cookie: {html_lib.escape(str(c['cookie_duration']))}")
@@ -1625,6 +1627,7 @@ def render_seo_crawl_hub_section(
         <a href="/under-999.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎧 Under ₹999</a>
         <a href="/collections/loot-of-the-day.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🚨 Loot of the Day</a>
         <a href="/coupons.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎟️ Hidden Coupons</a>
+        <a href="/credit-cards.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">💳 Credit Cards</a>
 {daily_chip}
 {brand_chips}
       </div>
@@ -1891,6 +1894,13 @@ def generate_page_html(
             '<a href="/grocery.html" class="footer-link">🧴 Grocery</a>',
             '<a href="/grocery.html" class="footer-link">🧴 Grocery</a>\n          <a href="/beauty.html" class="footer-link">💄 Beauty & Grooming</a>'
         )
+    if '/credit-cards.html"' not in html_out or 'footer-link">💳 Credit Cards</a>' not in html_out:
+        html_out = re.sub(
+            r'(<a href="/coupons\.html" class="footer-link">[^<]*Hidden Coupons</a>)',
+            r'\1\n          <a href="/credit-cards.html" class="footer-link">💳 Credit Cards</a>',
+            html_out,
+            count=1,
+        )
 
     if "As an Amazon Associate I earn from qualifying purchases." not in html_out:
         html_out = re.sub(
@@ -1916,14 +1926,37 @@ def generate_page_html(
         injection_code = "  " + "\n  ".join(script_injections) + '\n  <script src="/app.js">'
         html_out = re.sub(r'\s*<script\s+src=["\']/?app\.js["\']>', f'\n{injection_code}', html_out, count=1)
 
-    # 10b. Inject verified Cuelinks partner stores strip idempotently (Ajio, Tata Cliq, Plum Goodness, Flipkart, etc.)
+    # 10a. Inject Credit Cards drawer controls & panel right inside .card-discount-section (idempotent)
+    from dealbot.partner_promos import (
+        render_credit_cards_drawer_controls_html,
+        render_credit_cards_panel_html,
+        render_featured_partner_ads_html,
+    )
+    html_out = re.sub(r'\s*<!-- BB-CC-CONTROLS-START -->.*?<!-- BB-CC-CONTROLS-END -->', '', html_out, flags=re.DOTALL)
+    html_out = re.sub(r'\s*<!-- BB-CC-PANEL-START -->.*?<!-- BB-CC-PANEL-END -->', '', html_out, flags=re.DOTALL)
+    if '<section class="card-discount-section">' in html_out:
+        cc_controls = f"<!-- BB-CC-CONTROLS-START -->\n            {render_credit_cards_drawer_controls_html()}\n            <!-- BB-CC-CONTROLS-END -->"
+        cc_panel = f"<!-- BB-CC-PANEL-START -->\n        {render_credit_cards_panel_html()}\n        <!-- BB-CC-PANEL-END -->"
+        html_out = re.sub(
+            r'(<section class="card-discount-section">.*?<div class="card-discount-buttons">.*?)(</div>\s*</div>\s*</section>)',
+            lambda m: f'{m.group(1)}\n            {cc_controls}\n          </div>\n        </div>\n        {cc_panel}\n      </section>',
+            html_out,
+            count=1,
+            flags=re.DOTALL,
+        )
+
+    # 10b. Inject Sponsored Partner Spotlight (BigRock, boAt, World of Warships, Pepperfry, Firstcry)
+    #      and verified Cuelinks partner stores strip idempotently
+    html_out = re.sub(r'\s*<section\s+class=["\']bb-featured-ads["\'][^>]*>.*?</section>', '', html_out, flags=re.DOTALL)
     html_out = re.sub(r'\s*<section\s+class=["\']bb-partner-stores["\'][^>]*>.*?</section>', '', html_out, flags=re.DOTALL)
+    featured_ads_html = render_featured_partner_ads_html()
     partner_html = render_partner_stores_strip_html(campaigns or [], page_category=cat_slug)
-    if partner_html:
+    combined_partner_html = "\n".join(x for x in (featured_ads_html, partner_html) if x)
+    if combined_partner_html:
         if '</main>' in html_out:
-            html_out = html_out.replace('</main>', f'{partner_html}\n  </main>', 1)
+            html_out = html_out.replace('</main>', f'{combined_partner_html}\n  </main>', 1)
         elif '</body>' in html_out:
-            html_out = html_out.replace('</body>', f'{partner_html}\n</body>', 1)
+            html_out = html_out.replace('</body>', f'{combined_partner_html}\n</body>', 1)
 
     # 10c. Inject "Free Instant Deal Alerts" strip idempotently above the deal grid
     html_out = re.sub(r'\s*<section\s+id=["\']bbJoinAlerts["\'][^>]*>.*?</section>', '', html_out, flags=re.DOTALL)
@@ -2911,6 +2944,7 @@ def update_sitemap_xml(
         ("https://bharatbazaro.com/under-499.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/under-999.html", today, "daily", "0.9"),
         ("https://bharatbazaro.com/coupons.html", today, "hourly", "0.9"),
+        ("https://bharatbazaro.com/credit-cards.html", today, "weekly", "0.85"),
         # 4. E-E-A-T Trust & Legal Pages
         ("https://bharatbazaro.com/about.html", today, "monthly", "0.6"),
         ("https://bharatbazaro.com/editorial-policy.html", today, "monthly", "0.6"),
@@ -3175,6 +3209,13 @@ def pre_render_all_pages(
         extra_urls.extend(generate_trust_pages(root_dir))
     except Exception as e:
         logger.error(f"Failed to generate E-E-A-T trust pages: {e}", exc_info=True)
+
+    # 1c. Generate standalone Credit Cards Hub (/credit-cards.html)
+    try:
+        from dealbot.partner_promos import generate_credit_cards_page
+        extra_urls.append(generate_credit_cards_page(root_dir))
+    except Exception as e:
+        logger.error(f"Failed to generate credit-cards.html: {e}", exc_info=True)
 
     # 2. Pre-render core landing pages (Home + Categories + Price Stores + Collections)
     for page_cfg in PAGE_CONFIGS:

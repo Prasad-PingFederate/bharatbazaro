@@ -1,0 +1,80 @@
+[
+  {
+    "id": "amazon-pay-icici",
+    "name": "Amazon Pay ICICI Card",
+    "issuer": "ICICI Bank",
+    "badge": "5% Flat Cashback",
+    "tag": "Amazon Shopping",
+    "accent": "#10b981",
+    "icon": "💳",
+    "highlight": "5% unlimited cashback on Amazon.in for Prime members (3% non-Prime). Toggle above to preview net prices on every deal.",
+    "action_label": "Apply 5% Preview",
+    "type": "site_toggle",
+    "tracking_url": ""
+  },
+  {
+    "id": "hdfc-credit-cards",
+    "name": "HDFC Bank Credit Cards",
+    "issuer": "HDFC Bank",
+    "badge": "Sale Instant Discounts",
+    "tag": "Shopping & Rewards",
+    "accent": "#38bdf8",
+    "icon": "🏦",
+    "highlight": "Popular for 10% instant bank discounts during Amazon & festive sales, SmartBuy vouchers, and dining/travel rewards.",
+    "action_label": "Apply HDFC Card",
+    "type": "affiliate",
+    "tracking_url": "https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fapplyonline.hdfc.bank.in%2Fcards%2Fcredit-cards.html%23nbb"
+  },
+  {
+    "id": "sbi-card",
+    "name": "SBI Card",
+    "issuer": "State Bank of India",
+    "badge": "Cashback & Festival Sales",
+    "tag": "Online Spends",
+    "accent": "#60a5fa",
+    "icon": "🔷",
+    "highlight": "Widely accepted for Amazon Great Indian Festival 10% instant discounts plus everyday online cashback card options.",
+    "action_label": "Apply SBI Card",
+    "type": "affiliate",
+    "tracking_url": "https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fwww.sbicard.com%2Fcorecards%2F"
+  },
+  {
+    "id": "axis-bank-card",
+    "name": "Axis Bank Credit Card",
+    "issuer": "Axis Bank",
+    "badge": "Instant Offers & Rewards",
+    "tag": "Everyday & EMI",
+    "accent": "#f43f5e",
+    "icon": "❤️",
+    "highlight": "Strong partner bank offers on electronics, no-cost EMI deals, dining discounts, and digital onboarding.",
+    "action_label": "Apply Axis Card",
+    "type": "affiliate",
+    "tracking_url": "https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fweb.axis.bank.in%2FDigitalChannel%2FWebForm%2F"
+  },
+  {
+    "id": "bob-credit-card",
+    "name": "Bank of Baroda Card",
+    "issuer": "BOBCARD",
+    "badge": "Lifetime Free Options",
+    "tag": "Value & Cashback",
+    "accent": "#fb923c",
+    "icon": "🟠",
+    "highlight": "Quick digital application for BOBCARD credit cards with festive instant discounts and reward points on essentials.",
+    "action_label": "Apply BoB Card",
+    "type": "affiliate",
+    "tracking_url": "https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fmycard.bobcard.tech%2F"
+  },
+  {
+    "id": "scapia-credit-card",
+    "name": "Scapia Credit Card",
+    "issuer": "Federal Bank × Scapia",
+    "badge": "Zero Forex Markup",
+    "tag": "Travel & International",
+    "accent": "#a78bfa",
+    "icon": "✈️",
+    "highlight": "Zero forex markup on international spends, Scapia coins on everyday purchases, and travel reward perks.",
+    "action_label": "Apply Scapia Card",
+    "type": "affiliate",
+    "tracking_url": "https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fapply.scapia.cards%2Flanding_page"
+  }
+]

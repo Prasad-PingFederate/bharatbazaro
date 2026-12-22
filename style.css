@@ -9314,6 +9314,423 @@ body:has(.modal-overlay:not(.hidden)) .bb-float-steal-bar {
   }
 }
 
+/* =========================================================================
+   Credit Cards Drawer, Hub (/credit-cards.html) & Featured Partner Spotlight
+   ========================================================================= */
+.bb-cc-drawer-btn {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+}
+.bb-cc-drawer-btn:hover,
+.bb-cc-drawer-btn.active {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+.bb-cc-drawer-btn .cc-toggle-caret {
+  display: inline-block;
+  font-size: 0.72rem;
+  transition: transform 0.2s ease;
+}
+.bb-cc-drawer-btn.active .cc-toggle-caret {
+  transform: rotate(180deg);
+}
+.bb-cc-page-link {
+  text-decoration: none;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+.bb-cc-page-link:hover {
+  border-color: var(--primary, #f59e0b);
+  color: var(--text-primary, #f8fafc);
+}
 
+.bb-cc-panel {
+  margin-top: 12px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
+  scroll-margin-top: 84px;
+}
+.bb-cc-panel[hidden] {
+  display: none !important;
+}
+.bb-cc-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.bb-cc-panel-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.bb-cc-panel-sub {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.bb-cc-all-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #38bdf8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bb-cc-all-link:hover {
+  text-decoration: underline;
+}
 
+.bb-cc-grid,
+.bb-cc-grid-page {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 980px) {
+  .bb-cc-grid,
+  .bb-cc-grid-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.bb-cc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-top: 3px solid var(--cc-accent, #10b981);
+  background: rgba(30, 41, 59, 0.65);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.bb-cc-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cc-accent, #10b981);
+}
+.bb-cc-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bb-cc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.bb-cc-meta {
+  min-width: 0;
+}
+.bb-cc-issuer {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.bb-cc-name {
+  margin: 1px 0 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+.bb-cc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bb-cc-badge {
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+.bb-cc-tag {
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+.bb-cc-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  flex: 1;
+}
+.bb-cc-footer {
+  margin-top: auto;
+}
+.bb-cc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cc-accent, #10b981);
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.bb-cc-cta:hover {
+  background: var(--cc-accent, #10b981);
+  color: #0f172a;
+}
+.bb-cc-disclosure {
+  margin: 12px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #94a3b8;
+}
+
+/* Featured Partner Offers & Sponsored Picks (BigRock, boAt, World of Warships, Pepperfry, Firstcry) */
+.bb-featured-ads {
+  margin: 24px auto;
+  max-width: 1280px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(30, 41, 59, 0.65));
+  scroll-margin-top: 84px;
+}
+.bb-featured-ads-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.bb-featured-ads-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.bb-featured-ads-note {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+.bb-featured-ads-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1120px) {
+  .bb-featured-ads-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+.bb-ad-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-left: 3px solid var(--ad-accent, #fbbf24);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.bb-ad-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ad-accent, #fbbf24);
+}
+.bb-ad-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.bb-ad-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.bb-ad-label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ad-accent, #fbbf24);
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.bb-ad-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.bb-ad-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  flex: 1;
+}
+.bb-ad-cta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ad-accent, #fbbf24);
+}
+
+/* Standalone /credit-cards.html page */
+.bb-cards-page .nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bb-cards-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.bb-cards-nav .footer-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.bb-cards-nav .footer-link:hover,
+.bb-cards-nav .footer-link[aria-current="page"] {
+  color: #38bdf8;
+}
+.bb-cards-main {
+  padding: 28px 16px 40px;
+}
+.bb-cards-hero {
+  max-width: 780px;
+  margin-bottom: 24px;
+}
+.bb-cards-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+.bb-cards-h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--text-primary, #f8fafc);
+}
+.bb-cards-lead {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #cbd5e1);
+}
+.bb-cards-table-wrap {
+  margin: 28px 0;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.6);
+}
+.bb-table-scroll {
+  overflow-x: auto;
+}
+.bb-cards-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  min-width: 520px;
+}
+.bb-cards-table th,
+.bb-cards-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  text-align: left;
+}
+.bb-cards-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+/* Light theme overrides */
+[data-theme="light"] .bb-cc-panel,
+[data-theme="light"] .bb-featured-ads,
+[data-theme="light"] .bb-cards-table-wrap {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+[data-theme="light"] .bb-cc-card,
+[data-theme="light"] .bb-ad-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+[data-theme="light"] .bb-cc-panel-title,
+[data-theme="light"] .bb-cc-name,
+[data-theme="light"] .bb-featured-ads-title,
+[data-theme="light"] .bb-ad-title {
+  color: #0f172a;
+}
+[data-theme="light"] .bb-cc-panel-sub,
+[data-theme="light"] .bb-cc-desc,
+[data-theme="light"] .bb-ad-desc,
+[data-theme="light"] .bb-featured-ads-note,
+[data-theme="light"] .bb-cc-tag,
+[data-theme="light"] .bb-cards-table {
+  color: #334155;
+}
+[data-theme="light"] .bb-cc-cta {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+[data-theme="light"] .bb-cc-tag {
+  background: #e2e8f0;
+}
+[data-theme="light"] .bb-cc-icon {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+[data-theme="light"] .bb-cc-drawer-btn {
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+
+@media (max-width: 640px) {
+  .bb-cc-panel,
+  .bb-featured-ads,
+  .bb-cards-table-wrap {
+    padding: 14px;
+  }
+  .bb-cc-grid,
+  .bb-featured-ads-grid {
+    grid-template-columns: 1fr;
+  }
+}
 

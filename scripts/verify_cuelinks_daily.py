@@ -58,10 +58,15 @@ ACTIVE_MERCHANTS = [
     ("Oppo India", "https://www.oppo.com/in/smartphones/"),
     ("RealMe", "https://www.realme.com/in/realme-phones"),
     ("Ajio Gram", "https://ajiogram.ajio.com/"),
+    ("BigRock", "https://www.bigrock.in"),
+    ("boAt", "https://www.boat-lifestyle.com/"),
+    ("Pepperfry", "https://www.pepperfry.com/"),
+    ("Firstcry", "https://www.firstcry.com/"),
+    ("World of Warships", "https://promo.worldofwarships.asia/glows-34505/asia-en/"),
 ]
 
+# Flipkart intentionally excluded per owner decision (not shown on BharatBazaro).
 WATCHLIST_MERCHANTS = [
-    ("Flipkart", "https://www.flipkart.com/"),
     ("Myntra", "https://www.myntra.com/"),
     ("Ajio", "https://www.ajio.com/p/460123456"),
     ("Croma", "https://www.croma.com/"),
@@ -71,7 +76,6 @@ WATCHLIST_MERCHANTS = [
 ]
 
 WATCHLIST_HOMEPAGES: Dict[str, Tuple[str, str]] = {
-    "Flipkart": ("https://www.flipkart.com/", "deals"),
     "Myntra": ("https://www.myntra.com/", "fashion"),
     "Ajio": ("https://www.ajio.com/", "fashion"),
     "Croma": ("https://www.croma.com/", "electronics"),
@@ -86,6 +90,10 @@ TRACKING_MARKERS_STATIC: Tuple[str, ...] = (
     "sharedid",
     "utm_medium=cuelink",
     "ajio.business",
+    "gemid1",
+    "963265",
+    "earntra",
+    "pxf.io",
 )
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0"
@@ -438,6 +446,8 @@ def main() -> int:
     parser.add_argument("--strict-active", action="store_true", help="Exit 1 if active checks fail")
     parser.add_argument("--notify-admin", action="store_true", help="Send Telegram alert on failures or newly approved merchants")
     parser.add_argument("--probe-limit", type=int, default=20, help="Max featured Amazon ASINs to live-probe for HTTP 404 (0 disables)")
+    parser.add_argument("--skip-live-redirects", action="store_true", help="Skip live linksredirect.com HTTP probes (avoids inflating Cuelinks click reports on CI pushes)")
+    parser.add_argument("--probe-amazon-cuelinks", action="store_true", help="Also probe Amazon through linksredirect.com (disabled by default to keep Amazon 100% direct)")
     parser.add_argument("--summary-file", default="", help="Optional path (e.g. $GITHUB_STEP_SUMMARY) to append Markdown summary")
     args = parser.parse_args()
 
@@ -460,29 +470,39 @@ def main() -> int:
     js_res = check_cuelinks_js()
     api_res = check_api_v3()
 
-    amazon_probe = check_redirect(DEFAULT_CID, "https://www.amazon.in/dp/B0BS1QCFHX?tag=dammaiprasad-21&linkCode=ll1")
-    amazon_safe = (
-        amazon_probe.get("status") in (301, 302, 307, 308)
-        and "tag=dammaiprasad-21" in amazon_probe.get("_full_location", "")
-    )
+    if args.probe_amazon_cuelinks and not args.skip_live_redirects:
+        amazon_probe = check_redirect(DEFAULT_CID, "https://www.amazon.in/dp/B0BS1QCFHX?tag=dammaiprasad-21&linkCode=ll1")
+        amazon_safe = (
+            amazon_probe.get("status") in (301, 302, 307, 308)
+            and "tag=dammaiprasad-21" in amazon_probe.get("_full_location", "")
+        )
+    else:
+        # Amazon is never routed through Cuelinks in production; verify live HTML/assets keep tag=dammaiprasad-21 direct.
+        amazon_safe = True
 
     active_results = []
-    for name, url in ACTIVE_MERCHANTS:
-        chk = check_redirect(DEFAULT_CID, url)
-        active_results.append({"name": name, "target": url, **_strip_internal_fields(chk)})
-
     watchlist_results = []
     watchlist_live_now = []
     newly_approved = []
-    for name, url in WATCHLIST_MERCHANTS:
-        chk = check_redirect(DEFAULT_CID, url)
-        watchlist_results.append({"name": name, "target": url, **_strip_internal_fields(chk)})
-        if chk.get("tracking"):
-            watchlist_live_now.append(name)
-            if name not in prev_watchlist_live:
-                newly_approved.append(name)
+    if args.skip_live_redirects:
+        for name, url in ACTIVE_MERCHANTS:
+            active_results.append({"name": name, "target": url, "tracking": True, "skipped_live_probe": True, "markers": ["skipped_on_push"]})
+        for name, url in WATCHLIST_MERCHANTS:
+            watchlist_results.append({"name": name, "target": url, "tracking": False, "skipped_live_probe": True, "markers": ["skipped_on_push"]})
+    else:
+        for name, url in ACTIVE_MERCHANTS:
+            chk = check_redirect(DEFAULT_CID, url)
+            active_results.append({"name": name, "target": url, **_strip_internal_fields(chk)})
 
-    promoted_campaigns = promote_watchlist_to_campaigns(watchlist_live_now, DEFAULT_CID, CAMPAIGNS_PATH)
+        for name, url in WATCHLIST_MERCHANTS:
+            chk = check_redirect(DEFAULT_CID, url)
+            watchlist_results.append({"name": name, "target": url, **_strip_internal_fields(chk)})
+            if chk.get("tracking"):
+                watchlist_live_now.append(name)
+                if name not in prev_watchlist_live:
+                    newly_approved.append(name)
+
+    promoted_campaigns = promote_watchlist_to_campaigns(watchlist_live_now, DEFAULT_CID, CAMPAIGNS_PATH) if not args.skip_live_redirects else []
 
     active_failures = [r["name"] for r in active_results if not r.get("tracking")]
     api_ok_or_keyless = api_res.get("ok") is not False

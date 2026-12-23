@@ -1,6 +1,6 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-23T18:12:52.706607+00:00",
+  "updated_at": "2026-12-23T20:56:20.291797+00:00",
   "tracked_asins": 190,
   "drops_detected": 6,
   "drops": [
@@ -18,7 +18,7 @@
       "is_all_time_low": true,
       "tracked_days": 22,
       "affiliate_url": "https://www.amazon.in/dp/B0GM2KVRZS?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T18:12:52.706577+00:00"
+      "detected_at": "2026-12-23T20:56:20.291774+00:00"
     },
     {
       "asin": "B0GHXYQ318",
@@ -34,7 +34,7 @@
       "is_all_time_low": true,
       "tracked_days": 23,
       "affiliate_url": "https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T18:12:52.706492+00:00"
+      "detected_at": "2026-12-23T20:56:20.291698+00:00"
     },
     {
       "asin": "B0D9YVTQH5",
@@ -50,7 +50,7 @@
       "is_all_time_low": true,
       "tracked_days": 20,
       "affiliate_url": "https://www.amazon.in/dp/B0D9YVTQH5?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T18:12:52.706551+00:00"
+      "detected_at": "2026-12-23T20:56:20.291731+00:00"
     },
     {
       "asin": "B0CVV45V8N",
@@ -66,7 +66,7 @@
       "is_all_time_low": false,
       "tracked_days": 21,
       "affiliate_url": "https://www.amazon.in/dp/B0CVV45V8N?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T18:12:52.706546+00:00"
+      "detected_at": "2026-12-23T20:56:20.291727+00:00"
     },
     {
       "asin": "B0DMJRJMD6",
@@ -82,7 +82,7 @@
       "is_all_time_low": false,
       "tracked_days": 22,
       "affiliate_url": "https://www.amazon.in/dp/B0DMJRJMD6?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T18:12:52.706416+00:00"
+      "detected_at": "2026-12-23T20:56:20.291612+00:00"
     },
     {
       "asin": "B0DFYKMR8T",
@@ -98,7 +98,7 @@
       "is_all_time_low": false,
       "tracked_days": 21,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T18:12:52.706539+00:00"
+      "detected_at": "2026-12-23T20:56:20.291723+00:00"
     }
   ]
 }

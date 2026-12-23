@@ -138,5 +138,19 @@
     "social_allowed": true,
     "validation_rate": null,
     "tracking_url": "https://linksredirect.com/?cid=343988&source=linkkit&url=https%3A%2F%2Fpromo.worldofwarships.asia%2Fglows-34505%2Fasia-en%2F"
+  },
+  {
+    "id": "watch-nykaa",
+    "name": "Nykaa",
+    "merchant": "Nykaa",
+    "category": "beauty",
+    "payout": "",
+    "payout_num": 0.0,
+    "epc_7d": 0.0,
+    "cookie_duration": null,
+    "deeplink_allowed": true,
+    "social_allowed": true,
+    "validation_rate": null,
+    "tracking_url": "https://linksredirect.com/?cid=343988&subid=bb_store_nykaa&url=https%3A%2F%2Fwww.nykaa.com%2F"
   }
 ]

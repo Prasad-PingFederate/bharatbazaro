@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-23T07:54:41.213978+00:00",
+  "updated_at": "2026-12-23T13:03:23.765941+00:00",
   "tracked_asins": 190,
-  "drops_detected": 3,
+  "drops_detected": 4,
   "drops": [
     {
       "asin": "B0D9YVTQH5",
@@ -18,7 +18,23 @@
       "is_all_time_low": true,
       "tracked_days": 20,
       "affiliate_url": "https://www.amazon.in/dp/B0D9YVTQH5?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T07:54:41.213938+00:00"
+      "detected_at": "2026-12-23T13:03:23.765909+00:00"
+    },
+    {
+      "asin": "B0CVV45V8N",
+      "title": "Cello Plastic Garbage Swing-Lid Dustbin 48 Ltr, GREY/GREY (COMBO)",
+      "category": "other",
+      "current_price": 1751,
+      "previous_price": 3310,
+      "tracked_median": 3310,
+      "tracked_min": 1106,
+      "mrp": 3602,
+      "drop_vs_tracked_pct": 47,
+      "discount_pct": 51,
+      "is_all_time_low": false,
+      "tracked_days": 21,
+      "affiliate_url": "https://www.amazon.in/dp/B0CVV45V8N?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-23T13:03:23.765906+00:00"
     },
     {
       "asin": "B0DMJRJMD6",
@@ -34,7 +50,7 @@
       "is_all_time_low": false,
       "tracked_days": 22,
       "affiliate_url": "https://www.amazon.in/dp/B0DMJRJMD6?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T07:54:41.213851+00:00"
+      "detected_at": "2026-12-23T13:03:23.765844+00:00"
     },
     {
       "asin": "B0DFYKMR8T",
@@ -50,7 +66,7 @@
       "is_all_time_low": false,
       "tracked_days": 21,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T07:54:41.213931+00:00"
+      "detected_at": "2026-12-23T13:03:23.765901+00:00"
     }
   ]
 }

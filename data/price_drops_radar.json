@@ -1,9 +1,41 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-23T13:03:23.765941+00:00",
+  "updated_at": "2026-12-23T15:41:46.360655+00:00",
   "tracked_asins": 190,
-  "drops_detected": 4,
+  "drops_detected": 6,
   "drops": [
+    {
+      "asin": "B0GM2KVRZS",
+      "title": "Niku 750 ml Holi Pichkari Water Gun Water Tank for Kids Boys Girls | Micky Mouse Backpack ",
+      "category": "Laptops & Computing",
+      "current_price": 195,
+      "previous_price": 347,
+      "tracked_median": 347,
+      "tracked_min": 195,
+      "mrp": 551,
+      "drop_vs_tracked_pct": 44,
+      "discount_pct": 65,
+      "is_all_time_low": true,
+      "tracked_days": 22,
+      "affiliate_url": "https://www.amazon.in/dp/B0GM2KVRZS?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-23T15:41:46.360632+00:00"
+    },
+    {
+      "asin": "B0GHXYQ318",
+      "title": "Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moisturizer for Normal & Dry",
+      "category": "beauty",
+      "current_price": 99,
+      "previous_price": 150,
+      "tracked_median": 150,
+      "tracked_min": 99,
+      "mrp": 390,
+      "drop_vs_tracked_pct": 34,
+      "discount_pct": 75,
+      "is_all_time_low": true,
+      "tracked_days": 23,
+      "affiliate_url": "https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-23T15:41:46.360576+00:00"
+    },
     {
       "asin": "B0D9YVTQH5",
       "title": "Redmi Pad Pro Cover",
@@ -18,7 +50,7 @@
       "is_all_time_low": true,
       "tracked_days": 20,
       "affiliate_url": "https://www.amazon.in/dp/B0D9YVTQH5?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T13:03:23.765909+00:00"
+      "detected_at": "2026-12-23T15:41:46.360608+00:00"
     },
     {
       "asin": "B0CVV45V8N",
@@ -34,7 +66,7 @@
       "is_all_time_low": false,
       "tracked_days": 21,
       "affiliate_url": "https://www.amazon.in/dp/B0CVV45V8N?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T13:03:23.765906+00:00"
+      "detected_at": "2026-12-23T15:41:46.360603+00:00"
     },
     {
       "asin": "B0DMJRJMD6",
@@ -50,7 +82,7 @@
       "is_all_time_low": false,
       "tracked_days": 22,
       "affiliate_url": "https://www.amazon.in/dp/B0DMJRJMD6?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T13:03:23.765844+00:00"
+      "detected_at": "2026-12-23T15:41:46.360512+00:00"
     },
     {
       "asin": "B0DFYKMR8T",
@@ -66,7 +98,7 @@
       "is_all_time_low": false,
       "tracked_days": 21,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-23T13:03:23.765901+00:00"
+      "detected_at": "2026-12-23T15:41:46.360599+00:00"
     }
   ]
 }

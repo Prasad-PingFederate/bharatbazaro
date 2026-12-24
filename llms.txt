@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against recorded historical price logs, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
 
-Last Updated: 2026-12-23T20:56:23Z
+Last Updated: 2026-12-24T01:20:19Z
 
 ## Machine-Readable Feeds for AI Shopping Agents
 - Structured Agent JSON Feed (80 verified deals, zero noise): https://bharatbazaro.com/data/agent_deals.json
@@ -45,21 +45,21 @@ Last Updated: 2026-12-23T20:56:23Z
 - [Amazon Hidden Coupons & Price Error Tricks](https://bharatbazaro.com/guides/amazon-india-hidden-coupon-price-error-tricks.html)
 - [Amazon Deals Under ₹99, ₹299 & ₹499 Strategy](https://bharatbazaro.com/guides/best-amazon-deals-under-99-299-499-india.html)
 
-## Top 15 Steepest Verified Amazon India Drops Today (2026-12-23)
+## Top 15 Steepest Verified Amazon India Drops Today (2026-12-24)
 | Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Girls  | Acer | ₹880 | ₹7,333 | 88% off | ₹836 | Buy Now (22D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
-| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | ₹7,593 | 86% off | ₹1,010 | Buy Now (22D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
-| Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique Tra | Crompton | ₹549 | ₹2,889 | 81% off | ₹522 | Buy Now (22D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GYRQWLB5.html) |
+| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Girls  | Acer | ₹880 | ₹7,333 | 88% off | ₹836 | Buy Now (23D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | ₹7,593 | 86% off | ₹1,010 | Buy Now (23D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique Tra | Crompton | ₹549 | ₹2,889 | 81% off | ₹522 | Buy Now (23D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GYRQWLB5.html) |
 | U.S. Polo ASSN. Men Lace Up Sneaker Shoes | U.S. Polo | ₹860 | ₹4,300 | 80% off | ₹817 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CPFMW1FL.html) |
 | HP v236w USB 2.0 64GB Pen Drive, Metal | HP | ₹787 | ₹3,577 | 78% off | ₹748 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B01L8ZNWN2.html) |
 | Beardo Fire & Smoke Edition Perfume Combo for Men- Whiskey Smoke & F | Beardo | ₹167 | ₹759 | 78% off | ₹159 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0FLK6RVHS.html) |
 | Puma Mens Pacer Fire Sneaker | Puma | ₹1,124 | ₹4,496 | 75% off | ₹1,068 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B09CH8F5XJ.html) |
-| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | ₹1,998 | 75% off | ₹480 | Buy Now (22D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FDKJB556.html) |
-| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹479 | ₹1,652 | 71% off | ₹455 | Buy Now (22D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
-| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm    | Cetaphil | ₹418 | ₹1,441 | 71% off | ₹397 | Buy Now (22D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
+| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | ₹1,998 | 75% off | ₹480 | Buy Now (23D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FDKJB556.html) |
+| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹479 | ₹1,652 | 71% off | ₹455 | Buy Now (23D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
+| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm    | Cetaphil | ₹418 | ₹1,441 | 71% off | ₹397 | Buy Now (23D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
 | Bata mule Slippers for Women | Bata | ₹449 | ₹1,497 | 70% off | ₹427 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0DX24LN4C.html) |
 | Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remote C | Havells | ₹3,102 | ₹10,006 | 69% off | ₹2,947 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
 | Havells Cook Pro TC-20  Up to 9 Cooking Modes  Digital Display for T | Havells | ₹3,060 | ₹9,871 | 69% off | ₹2,907 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GKDR88L4.html) |
-| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹4,341 | ₹12,978 | 67% off | ₹4,124 | Buy Now (22D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
+| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹4,341 | ₹12,978 | 67% off | ₹4,124 | Buy Now (23D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
 | TIMEX Mens 43 mm Fashion Silver Dial Stainless Steel Chronograph Wat | Timex | ₹4,226 | ₹12,806 | 67% off | ₹4,015 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0B6C4Z14M.html) |

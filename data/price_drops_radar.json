@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-24T01:20:15.742949+00:00",
+  "updated_at": "2026-12-24T07:49:33.363325+00:00",
   "tracked_asins": 190,
-  "drops_detected": 2,
+  "drops_detected": 3,
   "drops": [
     {
       "asin": "B0DFYKMR8T",
@@ -18,7 +18,23 @@
       "is_all_time_low": true,
       "tracked_days": 22,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-24T01:20:15.742897+00:00"
+      "detected_at": "2026-12-24T07:49:33.363240+00:00"
+    },
+    {
+      "asin": "B0F24RW9D2",
+      "title": "Caprese Maree Sling Small Bag for Women|Adjustable Strap for Comfortable Wear|Versatile Ha",
+      "category": "fashion",
+      "current_price": 325,
+      "previous_price": 696,
+      "tracked_median": 696,
+      "tracked_min": 299,
+      "mrp": 6960,
+      "drop_vs_tracked_pct": 53,
+      "discount_pct": 95,
+      "is_all_time_low": false,
+      "tracked_days": 23,
+      "affiliate_url": "https://www.amazon.in/dp/B0F24RW9D2?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-24T07:49:33.363130+00:00"
     },
     {
       "asin": "B0DMJRJMD6",
@@ -34,7 +50,7 @@
       "is_all_time_low": false,
       "tracked_days": 23,
       "affiliate_url": "https://www.amazon.in/dp/B0DMJRJMD6?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-24T01:20:15.742800+00:00"
+      "detected_at": "2026-12-24T07:49:33.363155+00:00"
     }
   ]
 }

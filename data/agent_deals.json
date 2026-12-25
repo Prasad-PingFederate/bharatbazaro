@@ -4,7 +4,7 @@
   "name": "BharatBazaro — Amazon India Verified Price Drops & Deals Feed",
   "marketplace": "Amazon India (amazon.in)",
   "currency": "INR",
-  "updated_at": "2026-12-24T20:54:57Z",
+  "updated_at": "2026-12-25T01:14:11Z",
   "refresh_interval_minutes": 15,
   "total_verified_deals": 80,
   "bank_offer_guidance": {
@@ -37,7 +37,7 @@
       "historical_avg_inr": 880,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0FGPTK1N8.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0FGPTK1N8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -55,7 +55,7 @@
       "historical_avg_inr": 1063,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0F9F8D46V.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0F9F8D46V?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -73,7 +73,7 @@
       "historical_avg_inr": 549,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0GYRQWLB5.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0GYRQWLB5?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -160,10 +160,10 @@
       "savings_inr": 1493,
       "icici_5pct_net_inr": 480,
       "historical_min_inr": 505,
-      "historical_avg_inr": 548,
+      "historical_avg_inr": 546,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0FDKJB556.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0FDKJB556?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -181,7 +181,7 @@
       "historical_avg_inr": 479,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0866B1P6B.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0866B1P6B?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -199,7 +199,7 @@
       "historical_avg_inr": 418,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0HG97GN9R.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0HG97GN9R?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -268,10 +268,10 @@
       "savings_inr": 8637,
       "icici_5pct_net_inr": 4124,
       "historical_min_inr": 4341,
-      "historical_avg_inr": 4528,
+      "historical_avg_inr": 4520,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0FCLPQG26.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0FCLPQG26?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -379,7 +379,7 @@
       "historical_avg_inr": 379,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0B176J8V5.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0B176J8V5?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -397,7 +397,7 @@
       "historical_avg_inr": 284,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0CMQMBNBC.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0CMQMBNBC?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -415,7 +415,7 @@
       "historical_avg_inr": 229,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0FLK7K4RM.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0FLK7K4RM?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -451,7 +451,7 @@
       "historical_avg_inr": 6848,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0F8QC2Z7C.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0F8QC2Z7C?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -487,7 +487,7 @@
       "historical_avg_inr": 1435,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0CSYYQ82J.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0CSYYQ82J?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -505,7 +505,7 @@
       "historical_avg_inr": 5227,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0FS17S4WK.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0FS17S4WK?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -559,7 +559,7 @@
       "historical_avg_inr": 799,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0C85T9PXW.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0C85T9PXW?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -595,7 +595,7 @@
       "historical_avg_inr": 305,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0BZZ5H8XG.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0BZZ5H8XG?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -613,7 +613,7 @@
       "historical_avg_inr": 7704,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B00UJRSM40.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B00UJRSM40?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -631,7 +631,7 @@
       "historical_avg_inr": 318,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (22D Low)",
+      "verdict_label": "Buy Now (23D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B094RYJQ1K.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B094RYJQ1K?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -664,10 +664,10 @@
       "savings_inr": 397,
       "icici_5pct_net_inr": 287,
       "historical_min_inr": 302,
-      "historical_avg_inr": 321,
+      "historical_avg_inr": 320,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0GWMLDVJF.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0GWMLDVJF?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -685,7 +685,7 @@
       "historical_avg_inr": 8289,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0CKVLCMJZ.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0CKVLCMJZ?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -721,7 +721,7 @@
       "historical_avg_inr": 299,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B09NK29KCP.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B09NK29KCP?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -739,7 +739,7 @@
       "historical_avg_inr": 3382,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (22D Low)",
+      "verdict_label": "Buy Now (23D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B08X3Q32H6.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B08X3Q32H6?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -757,7 +757,7 @@
       "historical_avg_inr": 312,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B07KY9BR2P.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B07KY9BR2P?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -790,10 +790,10 @@
       "savings_inr": 29515,
       "icici_5pct_net_inr": 26353,
       "historical_min_inr": 27740,
-      "historical_avg_inr": 28066,
+      "historical_avg_inr": 28052,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0D41L64NR.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0D41L64NR?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -811,7 +811,7 @@
       "historical_avg_inr": 402,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0CG239B3T.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0CG239B3T?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -829,7 +829,7 @@
       "historical_avg_inr": 289,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B07KT52WZ2.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B07KT52WZ2?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -847,7 +847,7 @@
       "historical_avg_inr": 849,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0DDKMR1LT.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0DDKMR1LT?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -865,7 +865,7 @@
       "historical_avg_inr": 37999,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0G6LTHMLF.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0G6LTHMLF?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -883,7 +883,7 @@
       "historical_avg_inr": 16951,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (24D Low)",
+      "verdict_label": "Buy Now (25D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0HBBTV4J4.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0HBBTV4J4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -901,7 +901,7 @@
       "historical_avg_inr": 3542,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0GKDFR8YS.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0GKDFR8YS?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -919,7 +919,7 @@
       "historical_avg_inr": 2308,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0CM3K6H57.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0CM3K6H57?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -955,7 +955,7 @@
       "historical_avg_inr": 1765,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B097PG9JPD.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B097PG9JPD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -973,7 +973,7 @@
       "historical_avg_inr": 260,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B07S356G82.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B07S356G82?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -991,7 +991,7 @@
       "historical_avg_inr": 69,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0DN6FVPZ8.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0DN6FVPZ8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1009,7 +1009,7 @@
       "historical_avg_inr": 13121,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0GW2YHFCX.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0GW2YHFCX?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1027,7 +1027,7 @@
       "historical_avg_inr": 12813,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B01BM9V2K4.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B01BM9V2K4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1060,7 +1060,7 @@
       "savings_inr": 0,
       "icici_5pct_net_inr": 2462,
       "historical_min_inr": 2592,
-      "historical_avg_inr": 2626,
+      "historical_avg_inr": 2624,
       "coupon_discount_inr": 0,
       "verdict": "verified_live_drop",
       "verdict_label": "Verified Drop",
@@ -1078,10 +1078,10 @@
       "savings_inr": 29242,
       "icici_5pct_net_inr": 2784,
       "historical_min_inr": 2930,
-      "historical_avg_inr": 3179,
+      "historical_avg_inr": 3168,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0BGT9TWL6.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0BGT9TWL6?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1096,10 +1096,10 @@
       "savings_inr": 4868,
       "icici_5pct_net_inr": 474,
       "historical_min_inr": 499,
-      "historical_avg_inr": 540,
+      "historical_avg_inr": 538,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0D4QWY4S4.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1171,7 +1171,7 @@
       "historical_avg_inr": 119,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0HFN5PGJZ.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0HFN5PGJZ?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1189,7 +1189,7 @@
       "historical_avg_inr": 112,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0H99FDYF1.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1279,7 +1279,7 @@
       "historical_avg_inr": 89,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0CDPJ565Q.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1333,7 +1333,7 @@
       "historical_avg_inr": 936,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B07TBX8ZV2.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B07TBX8ZV2?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1387,7 +1387,7 @@
       "historical_avg_inr": 3159,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (24D Low)",
+      "verdict_label": "Buy Now (25D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0GPQKGRYC.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0GPQKGRYC?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1420,10 +1420,10 @@
       "savings_inr": 34616,
       "icici_5pct_net_inr": 7011,
       "historical_min_inr": 7380,
-      "historical_avg_inr": 7651,
+      "historical_avg_inr": 7640,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0FN4K4MPY.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0FN4K4MPY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
@@ -1459,7 +1459,7 @@
       "historical_avg_inr": 77,
       "coupon_discount_inr": 0,
       "verdict": "buy_now_lowest",
-      "verdict_label": "Buy Now (23D Low)",
+      "verdict_label": "Buy Now (24D Low)",
       "deal_page_url": "https://bharatbazaro.com/deal/B0C9M9K6LD.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     }

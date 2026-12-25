@@ -1,56 +1,40 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-24T20:54:52.346196+00:00",
+  "updated_at": "2026-12-25T01:14:06.183921+00:00",
   "tracked_asins": 190,
-  "drops_detected": 3,
+  "drops_detected": 2,
   "drops": [
     {
       "asin": "B0DFYKMR8T",
       "title": "boAt Lunar Discovery – 2026 Edition w/ 1.39\" (3.5 cm) HD Display, Bluetooth Calling, Emerg",
       "category": "electronics",
       "current_price": 1299,
-      "previous_price": 1399,
+      "previous_price": 1299,
       "tracked_median": 1599,
       "tracked_min": 1299,
       "mrp": 8499,
       "drop_vs_tracked_pct": 19,
       "discount_pct": 85,
       "is_all_time_low": true,
-      "tracked_days": 22,
-      "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-24T20:54:52.346136+00:00"
-    },
-    {
-      "asin": "B0F24RW9D2",
-      "title": "Caprese Maree Sling Small Bag for Women|Adjustable Strap for Comfortable Wear|Versatile Ha",
-      "category": "fashion",
-      "current_price": 325,
-      "previous_price": 696,
-      "tracked_median": 696,
-      "tracked_min": 299,
-      "mrp": 6960,
-      "drop_vs_tracked_pct": 53,
-      "discount_pct": 95,
-      "is_all_time_low": false,
       "tracked_days": 23,
-      "affiliate_url": "https://www.amazon.in/dp/B0F24RW9D2?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-24T20:54:52.345994+00:00"
+      "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-25T01:14:06.183869+00:00"
     },
     {
       "asin": "B0DMJRJMD6",
       "title": "Impakto Flex Onyx Men Casual Sneaker Classic Rounded to Pampering Cushioned Extra Comfort ",
       "category": "fashion",
-      "current_price": 769,
+      "current_price": 713,
       "previous_price": 769,
       "tracked_median": 1170,
       "tracked_min": 599,
       "mrp": 9000,
-      "drop_vs_tracked_pct": 34,
-      "discount_pct": 91,
+      "drop_vs_tracked_pct": 39,
+      "discount_pct": 92,
       "is_all_time_low": false,
-      "tracked_days": 23,
+      "tracked_days": 24,
       "affiliate_url": "https://www.amazon.in/dp/B0DMJRJMD6?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-24T20:54:52.346025+00:00"
+      "detected_at": "2026-12-25T01:14:06.183774+00:00"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-25T01:14:06.183921+00:00",
+  "updated_at": "2026-12-25T07:44:00.622544+00:00",
   "tracked_asins": 190,
-  "drops_detected": 2,
+  "drops_detected": 3,
   "drops": [
     {
       "asin": "B0DFYKMR8T",
@@ -18,7 +18,7 @@
       "is_all_time_low": true,
       "tracked_days": 23,
       "affiliate_url": "https://www.amazon.in/dp/B0DFYKMR8T?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-25T01:14:06.183869+00:00"
+      "detected_at": "2026-12-25T07:44:00.622491+00:00"
     },
     {
       "asin": "B0DMJRJMD6",
@@ -34,7 +34,23 @@
       "is_all_time_low": false,
       "tracked_days": 24,
       "affiliate_url": "https://www.amazon.in/dp/B0DMJRJMD6?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-25T01:14:06.183774+00:00"
+      "detected_at": "2026-12-25T07:44:00.622384+00:00"
+    },
+    {
+      "asin": "B0DZGZ472K",
+      "title": "Crystal Marbo Plus Induction Bottom 4 Pc Nonstick cookware Set | Tawa 250 mm + Fry Pan 225",
+      "category": "home",
+      "current_price": 1329,
+      "previous_price": 1981,
+      "tracked_median": 1981,
+      "tracked_min": 1060,
+      "mrp": 4000,
+      "drop_vs_tracked_pct": 33,
+      "discount_pct": 67,
+      "is_all_time_low": false,
+      "tracked_days": 25,
+      "affiliate_url": "https://www.amazon.in/dp/B0DZGZ472K?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-25T07:44:00.622368+00:00"
     }
   ]
 }

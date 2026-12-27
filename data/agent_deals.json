@@ -4,7 +4,7 @@
   "name": "BharatBazaro — Amazon India Verified Price Drops & Deals Feed",
   "marketplace": "Amazon India (amazon.in)",
   "currency": "INR",
-  "updated_at": "2026-12-27T21:35:35Z",
+  "updated_at": "2026-12-27T23:59:51Z",
   "refresh_interval_minutes": 15,
   "total_verified_deals": 80,
   "bank_offer_guidance": {
@@ -1348,7 +1348,7 @@
       "savings_inr": 1034,
       "icici_5pct_net_inr": 187,
       "historical_min_inr": 189,
-      "historical_avg_inr": 197,
+      "historical_avg_inr": 196,
       "coupon_discount_inr": 0,
       "verdict": "verified_live_drop",
       "verdict_label": "Verified Drop",

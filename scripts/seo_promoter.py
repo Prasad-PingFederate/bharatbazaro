@@ -263,16 +263,41 @@ def generate_agent_deals_json(root_dir: Path, deals: List[Dict[str, Any]]) -> Pa
             "rss_feed": f"https://{HOST}/feed.xml",
             "sitemap_xml": f"https://{HOST}/sitemap.xml",
         },
-        "festival_hubs": [
-            f"https://{HOST}/sales/amazon-great-republic-day-sale-2027.html",
-            f"https://{HOST}/sales/sankranti-pongal-lohri-deals-2027.html",
-            f"https://{HOST}/sales/new-year-winter-clearance-sale-2027.html",
-        ],
+        "festival_hubs": _get_dynamic_festival_urls(HOST),
         "deals": agent_deals,
     }
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     logger.info(f"Generated AI agent feed at {out_path} ({len(agent_deals)} clean verified deals)")
     return out_path
+
+
+def _get_dynamic_festival_urls(host: str) -> List[str]:
+    try:
+        from dealbot.festival_pages import get_festival_hub_links
+        return [f"https://{host}/sales/index.html"] + [f["canonical"] for f in get_festival_hub_links()]
+    except Exception:
+        return [
+            f"https://{host}/sales/index.html",
+            f"https://{host}/sales/amazon-great-republic-day-sale-2027.html",
+            f"https://{host}/sales/sankranti-pongal-lohri-deals-2027.html",
+            f"https://{host}/sales/new-year-winter-clearance-sale-2027.html",
+        ]
+
+
+def _get_dynamic_festival_md_lines(host: str) -> str:
+    try:
+        from dealbot.festival_pages import get_festival_hub_links
+        lines = [f"- [India Festival Sale Calendar 2027 (All Hubs)](https://{host}/sales/index.html)"]
+        for f in get_festival_hub_links():
+            lines.append(f"- [{f['title']}]({f['canonical']})")
+        return "\n".join(lines)
+    except Exception:
+        return "\n".join([
+            f"- [India Festival Sale Calendar 2027](https://{host}/sales/index.html)",
+            f"- [Amazon Great Republic Day Sale 2027 — Dates, SBI Offers & Live Deals](https://{host}/sales/amazon-great-republic-day-sale-2027.html)",
+            f"- [Makar Sankranti, Pongal & Lohri 2027 Deals](https://{host}/sales/sankranti-pongal-lohri-deals-2027.html)",
+            f"- [New Year 2027 Winter Clearance Deals](https://{host}/sales/new-year-winter-clearance-sale-2027.html)",
+        ])
 
 
 def generate_llms_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
@@ -293,6 +318,8 @@ def generate_llms_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
         table_rows.append(
             f"| {short_t} | {d['brand']} | ₹{d['price_inr']:,} | {mrp_cell} | {disc_cell} | ₹{d['icici_5pct_net_inr']:,} | {d['verdict_label']} | [Price History & Deal]({d['deal_page_url']}) |"
         )
+
+    festival_md = _get_dynamic_festival_md_lines(HOST)
 
     content = f"""# BharatBazaro — Verified Amazon India Price Drops & Deal Radar
 
@@ -329,10 +356,8 @@ Last Updated: {now_iso}
 - [Best Gadgets Under ₹999](https://{HOST}/under-999.html)
 - [Hidden Checkbox Coupons Finder](https://{HOST}/coupons.html)
 
-## Upcoming India Festival Sale Hubs (Dec 2026 – Jan 2027)
-- [Amazon Great Republic Day Sale 2027 — Dates, SBI Offers & Live Deals](https://{HOST}/sales/amazon-great-republic-day-sale-2027.html)
-- [Makar Sankranti, Pongal & Lohri 2027 Amazon India Deals](https://{HOST}/sales/sankranti-pongal-lohri-deals-2027.html)
-- [Christmas, Year-End & New Year 2027 Winter Clearance Deals](https://{HOST}/sales/new-year-winter-clearance-sale-2027.html)
+## India Festival Sale Calendar 2027 (All Seasonal Hubs)
+{festival_md}
 
 ## Evergreen Buying Guides
 - [Best Earbuds & Headphones Deals India](https://{HOST}/guides/best-earbuds-headphones-deals-india.html)

@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against recorded historical price logs, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
 
-Last Updated: 2026-12-28T22:58:25Z
+Last Updated: 2026-12-28T23:42:17Z
 
 ## Machine-Readable Feeds for AI Shopping Agents
 - Structured Agent JSON Feed (80 verified deals, zero noise): https://bharatbazaro.com/data/agent_deals.json
@@ -33,10 +33,23 @@ Last Updated: 2026-12-28T22:58:25Z
 - [Best Gadgets Under ₹999](https://bharatbazaro.com/under-999.html)
 - [Hidden Checkbox Coupons Finder](https://bharatbazaro.com/coupons.html)
 
-## Upcoming India Festival Sale Hubs (Dec 2026 – Jan 2027)
-- [Amazon Great Republic Day Sale 2027 — Dates, SBI Offers & Live Deals](https://bharatbazaro.com/sales/amazon-great-republic-day-sale-2027.html)
-- [Makar Sankranti, Pongal & Lohri 2027 Amazon India Deals](https://bharatbazaro.com/sales/sankranti-pongal-lohri-deals-2027.html)
-- [Christmas, Year-End & New Year 2027 Winter Clearance Deals](https://bharatbazaro.com/sales/new-year-winter-clearance-sale-2027.html)
+## India Festival Sale Calendar 2027 (All Seasonal Hubs)
+- [India Festival Sale Calendar 2027 (All Hubs)](https://bharatbazaro.com/sales/index.html)
+- [Christmas & Secret Santa Gifts Under ₹499 & ₹999 India 2026 | BharatBazaro](https://bharatbazaro.com/sales/christmas-secret-santa-gifts-india-2026.html)
+- [Best Winter Geyser, Humidifier & Electric Blanket Deals India 2026–27 | BharatBazaro](https://bharatbazaro.com/sales/winter-appliances-clearance-deals-2026.html)
+- [New Year 2027 Sale & Year-End Winter Clearance Deals India | BharatBazaro](https://bharatbazaro.com/sales/new-year-winter-clearance-sale-2027.html)
+- [Makar Sankranti, Pongal & Lohri Sale Offers 2027 India | BharatBazaro](https://bharatbazaro.com/sales/sankranti-pongal-lohri-deals-2027.html)
+- [Amazon Great Republic Day Sale 2027 Deals, Dates & SBI Offers | BharatBazaro](https://bharatbazaro.com/sales/amazon-great-republic-day-sale-2027.html)
+- [Valentine's Day Gifts Under ₹499 & ₹999 India 2027 — Verified Deals | BharatBazaro](https://bharatbazaro.com/sales/valentines-day-gifts-india-2027.html)
+- [Holi Sale 2027 India — Skincare, Waterproof Audio, Ethnic & Home Deals | BharatBazaro](https://bharatbazaro.com/sales/holi-sale-offers-india-2027.html)
+- [Ugadi, Gudi Padwa, Vishu & Baisakhi Deals 2027 India | BharatBazaro](https://bharatbazaro.com/sales/ugadi-gudi-padwa-vishu-baisakhi-deals-2027.html)
+- [Summer Sale & Akshaya Tritiya Offers 2027 India — Fans, Coolers & Home | BharatBazaro](https://bharatbazaro.com/sales/summer-cooling-akshaya-tritiya-sale-2027.html)
+- [Independence Day Freedom Sale 2027 India — Expected Dates & Deals | BharatBazaro](https://bharatbazaro.com/sales/independence-day-freedom-sale-2027.html)
+- [Raksha Bandhan (Rakhi) Gift Ideas Under ₹499 & ₹999 India 2027 | BharatBazaro](https://bharatbazaro.com/sales/raksha-bandhan-rakhi-gifts-india-2027.html)
+- [Ganesh Chaturthi & Onam Offers 2027 India — Kitchen, Home & Fashion | BharatBazaro](https://bharatbazaro.com/sales/onam-ganesh-chaturthi-deals-2027.html)
+- [Navratri, Durga Puja & Dussehra Sale 2027 India — Deals & Bank Offers | BharatBazaro](https://bharatbazaro.com/sales/navratri-durga-puja-dussehra-sale-2027.html)
+- [Diwali Offers & Dhanteras Sale 2027 India — Gifts, Decor & Price Drops | BharatBazaro](https://bharatbazaro.com/sales/diwali-dhanteras-festive-sale-2027.html)
+- [Indian Wedding Season, Black Friday & Winter Clearance Deals 2027 | BharatBazaro](https://bharatbazaro.com/sales/wedding-season-black-friday-year-end-2027.html)
 
 ## Evergreen Buying Guides
 - [Best Earbuds & Headphones Deals India](https://bharatbazaro.com/guides/best-earbuds-headphones-deals-india.html)

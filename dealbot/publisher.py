@@ -1041,7 +1041,7 @@ def format_caption(deal: Deal, copywriter: Optional[AICopywriter] = None) -> str
     x_link = os.getenv("X_ACCOUNT_LINK", "https://x.com/PrasadDammai")
     rd_link = os.getenv("REDDIT_COMMUNITY_LINK", "https://www.reddit.com/r/Indiashopping/")
     lines.append(f'👉 <b>Follow BharatBazaro:</b> <a href="{tg_link}">Telegram</a> · <a href="{wa_link}">WhatsApp</a> · <a href="{x_link}">X</a> · <a href="{rd_link}">Reddit</a>')
-    lines.append('🎄 <a href="https://bharatbazaro.com/sales/christmas-secret-santa-gifts-india-2026.html">Christmas Gift Hub</a> · ⚖️ <a href="https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html">Buyer Comparisons</a> · ⚡ <a href="https://bharatbazaro.com">Live Deals</a>')
+    lines.append('🎉 <a href="https://bharatbazaro.com/sales/index.html">2027 Festival Sale Calendar</a> · ⚖️ <a href="https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html">Buyer Comparisons</a> · ⚡ <a href="https://bharatbazaro.com">Live Deals</a>')
     lines.append("")
     if "amazon" in (deal.retailer or "").lower():
         lines.append("<i>#ad Affiliate link. As an Amazon Associate I earn from qualifying purchases.</i>")
@@ -1289,7 +1289,7 @@ def send_top_live_deals_digest(
     lines.append("👉 <b>Follow BharatBazaro Everywhere:</b>")
     lines.append(f'📲 <a href="{tg_link}">Telegram Channel</a> | 💬 <a href="{wa_link}">WhatsApp Group</a>')
     lines.append(f'🐦 <a href="{x_link}">X (Twitter)</a> | 🌐 <a href="{rd_link}">Reddit</a> | ⚡ <a href="https://bharatbazaro.com">Live 24x7 Radar</a>')
-    lines.append('🎄 <a href="https://bharatbazaro.com/sales/christmas-secret-santa-gifts-india-2026.html">Christmas &amp; Secret Santa Gifts Hub</a> | ⚖️ <a href="https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html">Top Buyer Comparisons</a>')
+    lines.append('🎉 <a href="https://bharatbazaro.com/sales/index.html">2027 India Festival Sale Calendar</a> | ⚖️ <a href="https://bharatbazaro.com/compare/best-water-heaters-geysers-india-2026.html">Top Buyer Comparisons</a>')
     lines.append("")
     lines.append("<i>⚡ Prices and coupons fluctuate rapidly. Forward to friends before these deals expire!</i>")
     lines.append("")

@@ -287,6 +287,34 @@ def render_featured_partner_ads_html() -> str:
             f'</a>'
         )
 
+    verified_offer_links = [
+        (
+            "Tata CLiQ Offers",
+            "https://linksredirect.com/?cid=343988&subid=bb_offer_tatacliq_4401&url=https%3A%2F%2Fwww.tatacliq.com%2Foffers",
+        ),
+        (
+            "boAt Earbuds",
+            "https://linksredirect.com/?cid=343988&subid=bb_offer_boat_tws_4405&url=https%3A%2F%2Fwww.boat-lifestyle.com%2Fcollections%2Ftrue-wireless-earbuds",
+        ),
+        (
+            "Firstcry Offers",
+            "https://linksredirect.com/?cid=343988&subid=bb_offer_firstcry_4407&url=https%3A%2F%2Fwww.firstcry.com%2Foffers",
+        ),
+        (
+            "OPPO India Store",
+            "https://linksredirect.com/?cid=343988&subid=bb_offer_oppo_4402&url=https%3A%2F%2Fwww.oppo.com%2Fin%2Fstore%2F",
+        ),
+    ]
+    quick_chips = "".join(
+        f'<a href="{html_lib.escape(u)}" target="_blank" '
+        f'rel="sponsored nofollow noopener" data-bb-cuelinks="1" '
+        f'style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;'
+        f'background:rgba(30,41,59,0.8);border:1px solid rgba(148,163,184,0.24);'
+        f'color:#e2e8f0;font-size:0.82rem;font-weight:600;text-decoration:none;">'
+        f'{html_lib.escape(lbl)} ↗</a>'
+        for lbl, u in verified_offer_links
+    )
+
     return (
         '<section class="bb-featured-ads" id="bbFeaturedAdsStrip" aria-label="Featured Partner Offers">\n'
         '  <div class="bb-featured-ads-head">\n'
@@ -294,6 +322,9 @@ def render_featured_partner_ads_html() -> str:
         '    <span class="bb-featured-ads-note">#ad Partner links · No extra cost to you</span>\n'
         '  </div>\n'
         f'  <div class="bb-featured-ads-grid">\n{"".join(cards)}\n  </div>\n'
+        f'  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;">'
+        f'<span style="font-size:0.78rem;color:#94a3b8;font-weight:600;">More live partner offers:</span>'
+        f'{quick_chips}</div>\n'
         '</section>'
     )
 

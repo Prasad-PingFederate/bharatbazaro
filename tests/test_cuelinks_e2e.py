@@ -370,7 +370,10 @@ def test_live_cuelinks_js_and_api_endpoints():
         assert r.status_code == 200, f"API {path} failed with key: HTTP {r.status_code} {r.text[:160]}"
 
 
-@pytest.mark.skipif(not RUN_LIVE, reason="Set RUN_LIVE_CUELINKS_TESTS=1 to run live network checks")
+@pytest.mark.skipif(
+    os.getenv("RUN_LIVE_AMAZON_CUELINKS") != "1",
+    reason="Disabled by default to avoid polluting Cuelinks reports with Amazon India bot clicks",
+)
 def test_live_amazon_direct_tag_not_hijacked_by_cuelinks():
     target = "https://www.amazon.in/dp/B0BS1QCFHX?tag=dammaiprasad-21&linkCode=ll1"
     enc = urllib.parse.quote(target, safe="")

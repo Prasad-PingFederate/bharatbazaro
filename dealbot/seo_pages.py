@@ -28,6 +28,17 @@ BRAND_PAGES = (
     ("pigeon", "Pigeon", ("pigeon", "stovekraft"), "Verified Pigeon by Stovekraft cookware, stainless bottles, kettles & kitchen essentials on Amazon India at lowest tracked prices."),
     ("wonderchef", "Wonderchef", ("wonderchef",), "Top Wonderchef Nutri-Blend mixer grinders, cookware sets & kitchen appliances on Amazon India with verified live price drops."),
     ("zebronics", "Zebronics", ("zebronics",), "Verified Zebronics soundbars, keyboards, speakers & PC accessories on Amazon India with live price drop tracking."),
+    ("amazon-basics", "Amazon Basics", ("amazon basics", "amazonbasics"), "Verified Amazon Basics cables, home safes, kitchenware & everyday essentials on Amazon India with tracked price drops."),
+    ("fire-boltt", "Fire-Boltt", ("fire-boltt", "fire boltt", "fireboltt"), "Today's verified Fire-Boltt smartwatch deals on Amazon India with Bluetooth calling, AMOLED displays & tracked lowest prices."),
+    ("beardo", "Beardo", ("beardo",), "Verified Beardo grooming kits, perfumes, trimmers & men's skincare deals on Amazon India with live discounts & coupons."),
+    ("hp", "HP", ("hp", "hewlett"), "Live Amazon India price drops on HP laptops, printers, keyboards, mice & accessories with bank offer and MRP verification."),
+    ("timex", "Timex", ("timex",), "Verified Timex analog & chronograph watch deals for men and women on Amazon India with tracked historical price drops."),
+    ("bata", "Bata", ("bata",), "Best Bata formal shoes, sneakers, sandals & footwear discounts on Amazon India updated live with verified price checks."),
+    ("cello", "Cello", ("cello",), "Verified Cello water bottles, casserole sets, lunch boxes & home storage deals on Amazon India with live price drops."),
+    ("cetaphil", "Cetaphil", ("cetaphil",), "Verified Cetaphil gentle cleansers, moisturisers & skincare deals on Amazon India with tracked lowest prices & coupons."),
+    ("van-heusen", "Van Heusen", ("van heusen",), "Verified Van Heusen shirts, trousers, innerwear & fashion deals on Amazon India updated live with discount checks."),
+    ("acer", "Acer", ("acer",), "Live Amazon India price drops on Acer laptops, monitors & gaming accessories with verified discounts and bank offers."),
+    ("ant-esports", "Ant Esports", ("ant esports",), "Verified Ant Esports gaming keyboards, mice, cabinets & PC gear on Amazon India with tracked historical price drops."),
 )
 
 SITE = "https://bharatbazaro.com"

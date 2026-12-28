@@ -1,9 +1,25 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-28T14:37:24.943417+00:00",
+  "updated_at": "2026-12-28T16:15:48.515620+00:00",
   "tracked_asins": 190,
-  "drops_detected": 1,
+  "drops_detected": 2,
   "drops": [
+    {
+      "asin": "B09K7RLCPL",
+      "title": "PHILIPS Essential Air Fryer (Slate Grey, HD9200/60, 4.1L, 0.80 kilograms), 1400 Watts",
+      "category": "home",
+      "current_price": 4451,
+      "previous_price": 8495,
+      "tracked_median": 8495,
+      "tracked_min": 4401,
+      "mrp": 18074,
+      "drop_vs_tracked_pct": 48,
+      "discount_pct": 75,
+      "is_all_time_low": true,
+      "tracked_days": 27,
+      "affiliate_url": "https://www.amazon.in/dp/B09K7RLCPL?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2026-12-28T16:15:48.515496+00:00"
+    },
     {
       "asin": "B0BD3ZPYP7",
       "title": "Crompton Galaxy Decoration Copper USB Powered String Fairy Lights with 100 Led Light (10 M",
@@ -18,7 +34,7 @@
       "is_all_time_low": false,
       "tracked_days": 6,
       "affiliate_url": "https://www.amazon.in/dp/B0BD3ZPYP7?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-28T14:37:24.943300+00:00"
+      "detected_at": "2026-12-28T16:15:48.515473+00:00"
     }
   ]
 }

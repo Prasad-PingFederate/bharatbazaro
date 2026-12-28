@@ -1071,14 +1071,17 @@ def filter_deals_for_page(page_cfg: dict, all_deals: List[Dict[str, Any]]) -> Li
 
 
 def analytics_tags() -> str:
-    """Emit Search Console + GA4 + Clarity only when real IDs are configured. Never ship placeholder IDs."""
+    """Emit Search Console + Google Ads / GA4 + Clarity only when real IDs are configured. Never ship placeholder IDs."""
     verify = os.getenv("GOOGLE_SITE_VERIFICATION", "").strip()
     ga = os.getenv("GA_MEASUREMENT_ID", "").strip()
+    aw_id = os.getenv("GOOGLE_ADS_TAG_ID", "AW-953303116").strip()
     clarity = os.getenv("CLARITY_PROJECT_ID", "").strip()
     parts = ['<!-- BB-ANALYTICS-START -->']
     if verify and re.fullmatch(r"[A-Za-z0-9_-]{8,128}", verify) and "search-console-verify" not in verify:
         parts.append(f'<meta name="google-site-verification" content="{html_lib.escape(verify)}" />')
-    if re.fullmatch(r"G-[A-Z0-9]{4,16}", ga) and ga != "G-BHARATBAZARO":
+    has_ga = bool(re.fullmatch(r"G-[A-Z0-9]{4,16}", ga) and ga != "G-BHARATBAZARO")
+    has_aw = bool(re.fullmatch(r"AW-[0-9]{6,14}", aw_id))
+    if has_ga:
         parts.append(
             f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
             "<script>\n"
@@ -1086,12 +1089,22 @@ def analytics_tags() -> str:
             "function gtag(){dataLayer.push(arguments);}\n"
             "gtag('js', new Date());\n"
             f"gtag('config', '{ga}', {{ 'anonymize_ip': true }});\n"
-            "document.addEventListener('click', function(e) {\n"
+            + (f"gtag('config', '{aw_id}');\n" if has_aw else "")
+            + "document.addEventListener('click', function(e) {\n"
             "  var a = e.target.closest('a[href*=\"amazon.\"],a[href*=\"linksredirect.com\"],a[href*=\"clnk.in\"],a[href*=\"flipkart.\"],a[href*=\"myntra.\"],a[href*=\"ajio.\"],a[href*=\"croma.\"],a[href*=\"nykaa.\"],a[href*=\"tatacliq.\"],a[href*=\"plumgoodness.\"],a[href*=\"oppo.\"],a[href*=\"realme.\"]');\n"
             "  if (a && typeof gtag === 'function') {\n"
             "    gtag('event', 'affiliate_click', { 'event_category': 'outbound', 'event_label': a.href });\n"
             "  }\n"
             "});\n"
+            "</script>"
+        )
+    elif has_aw:
+        parts.append(
+            f'<script async src="https://www.googletagmanager.com/gtm.js?id={aw_id}"></script>\n'
+            "<script>\n"
+            "  window.dataLayer = window.dataLayer || [];\n"
+            "  function gtag(){dataLayer.push(arguments);}\n"
+            "  gtag('js', new Date());\n"
             "</script>"
         )
     if re.fullmatch(r"[a-z0-9]{6,20}", clarity):

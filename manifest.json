@@ -1,12 +1,17 @@
 {
-  "name": "BharatBazaro \u2014 24/7 AI Deal & Price Drop Radar",
+  "id": "/",
+  "name": "BharatBazaro — 24/7 AI Deal & Price Drop Radar",
   "short_name": "BharatBazaro",
   "description": "Discover verified Amazon India price drops, hidden coupons, and loot deals autonomously 24/7.",
+  "lang": "en-IN",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "orientation": "portrait",
+  "categories": ["shopping", "utilities"],
   "icons": [
     {
       "src": "/favicon.ico",
@@ -17,18 +22,60 @@
       "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live Deals",
+      "short_name": "Deals",
+      "description": "Browse verified live price drops and loot deals.",
+      "url": "/deals.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Compare Guides",
+      "short_name": "Compare",
+      "description": "Side-by-side product comparisons for Indian shoppers.",
+      "url": "/compare/index.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Savings Calculators",
+      "short_name": "Calculators",
+      "description": "Estimate net prices, bank discounts, and real savings.",
+      "url": "/tools/savings-calculators.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Deals Under ₹199",
+      "short_name": "Under ₹199",
+      "description": "Verified everyday steals priced under ₹199.",
+      "url": "/under-199.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

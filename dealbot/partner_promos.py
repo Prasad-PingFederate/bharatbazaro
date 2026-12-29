@@ -337,6 +337,37 @@ def generate_credit_cards_page(root_dir: Path) -> str:
     cards_html = render_credit_card_items_html(cards, context="page")
     today_human = datetime.now(timezone.utc).strftime("%d %B %Y")
     canonical = "https://bharatbazaro.com/credit-cards.html"
+    schema_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebPage",
+                    "name": "Best Shopping Credit Cards India 2027 | BharatBazaro",
+                    "url": canonical,
+                    "description": "Compare top Indian credit cards for shopping cashback, 10% festive bank offers & zero-forex travel: ICICI, HDFC, SBI, Axis, BoB & Scapia.",
+                    "inLanguage": "en-IN",
+                    "publisher": {"@type": "Organization", "name": "BharatBazaro", "url": "https://bharatbazaro.com/"},
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bharatbazaro.com/"},
+                        {"@type": "ListItem", "position": 2, "name": "Credit Cards", "item": canonical},
+                    ],
+                },
+                {
+                    "@type": "ItemList",
+                    "name": "Top Shopping Credit Cards in India (2027)",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": idx + 1, "name": str(c.get("name") or c.get("title") or c.get("id"))}
+                        for idx, c in enumerate(cards)
+                    ],
+                },
+            ],
+        },
+        ensure_ascii=False,
+    )
 
     page_html = f"""<!DOCTYPE html>
 <html lang="en-IN" data-theme="dark">
@@ -365,8 +396,10 @@ def generate_credit_cards_page(root_dir: Path) -> str:
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{schema_ld}</script>
 </head>
 <body class="bb-cards-page">
   <header class="navbar">

@@ -552,8 +552,8 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
         for i, (q, a) in enumerate(hub["faqs"])
     )
 
-    # Cross-links to other comparison hubs
-    other_hubs = [h for h in COMPARISON_HUBS if h["slug"] != slug][:6]
+    # Cross-links to ALL sibling comparison hubs (eliminates orphan hubs in topic cluster)
+    other_hubs = [h for h in COMPARISON_HUBS if h["slug"] != slug]
     other_links_html = "\n".join(
         f'<a href="/compare/{h["slug"]}.html" class="cmp-related-chip">{html_lib.escape(h["short_label"])} →</a>'
         for h in other_hubs
@@ -643,7 +643,8 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
   {PRICE_GUARD_SNIPPET}

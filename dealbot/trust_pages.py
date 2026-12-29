@@ -126,7 +126,8 @@ def _render_trust_shell(
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
   <style>
@@ -348,6 +349,15 @@ def generate_trust_pages(root_dir: Path) -> List[str]:
     <section class="trust-card">
       <h2>Response Time &amp; Order Support Note</h2>
       <p>We typically respond to editorial emails and correction requests within <strong>24–48 business hours (IST)</strong>. Please note that BharatBazaro does not ship products or process refunds—for order tracking, returns, or warranty claims, please contact <strong>Amazon.in Customer Service</strong> directly through your Amazon account.</p>
+    </section>
+
+    <section class="trust-card">
+      <h2>What to Include When Reporting a Deal or Price Change</h2>
+      <ul>
+        <li><strong>Page URL or ASIN:</strong> Share the BharatBazaro link (for example, a <code>/deal/</code> or <code>/compare/</code> URL) so we can verify the exact listing immediately.</li>
+        <li><strong>Observed Price &amp; Store:</strong> Tell us the live checkout price, any clip-on coupon shown on Amazon.in or a partner store, and whether the item went out of stock.</li>
+        <li><strong>Comparison Requests:</strong> Let us know your budget in ₹, household size or use case, and the two models you are deciding between—popular reader requests are added to our buyer comparison hubs.</li>
+      </ul>
     </section>
             """.format(email=SUPPORT_EMAIL, tg=TELEGRAM_URL, wa=WHATSAPP_URL),
         ),

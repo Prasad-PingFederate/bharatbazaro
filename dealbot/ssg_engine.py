@@ -1340,9 +1340,11 @@ def build_head_html(page_cfg: dict, page_deals: list) -> str:
   {ld_json}
 
   <!-- Fonts & Stylesheet -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/src/assets/images/hero_deals_showcase_1796750471190.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
 <script src="/bb-fix.js"></script>{PRICE_GUARD_SNIPPET}</head>'''
 
@@ -1780,6 +1782,9 @@ CORE_PAGE_EDITORIAL: Dict[str, Dict[str, Any]] = {
             ("/compare/best-water-heaters-geysers-india-2026.html", "10L vs 15L Geysers Compared"),
             ("/compare/best-ro-water-purifiers-india-2026.html", "RO Water Purifiers Compared"),
             ("/compare/best-mixer-grinders-kitchen-appliances-india.html", "Mixer Grinders Compared"),
+            ("/compare/best-dry-irons-home-appliances-under-1500-india.html", "Dry Irons Under ₹1,500"),
+            ("/compare/best-electric-kettles-cookware-under-1500-india.html", "Kettles & Cookware Under ₹1,500"),
+            ("/compare/best-winter-room-heaters-blankets-india-2026.html", "Electric Blankets & Humidifiers"),
         ],
         "faqs": [
             ("What should I check before buying a kitchen appliance online in India?", "Verify motor wattage (750W copper motors handle Indian spices best), stainless-steel jar quality, local brand service-center availability, and installation inclusion."),
@@ -1795,6 +1800,7 @@ CORE_PAGE_EDITORIAL: Dict[str, Dict[str, Any]] = {
         ),
         "links": [
             ("/guides/best-earbuds-headphones-deals-india.html", "Earbuds & Headphones Guide"),
+            ("/compare/best-smart-home-led-bulbs-security-safes-india.html", "Smart Bulbs & Safes Compared"),
             ("/brand/sony.html", "Sony Price Drops"),
             ("/brand/zebronics.html", "Zebronics Deals"),
         ],
@@ -2798,7 +2804,8 @@ def render_product_page_html(
   <!-- Google Fonts & Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
 <script src="/bb-fix.js"></script>{PRICE_GUARD_SNIPPET}</head>
 <body{body_scope}>

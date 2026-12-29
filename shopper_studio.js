@@ -17,7 +17,7 @@
     {
       id: 'kitchen',
       label: 'Indian Kitchen',
-      src: '/src/assets/images/scene_indian_kitchen_1796751287170.jpg',
+      src: '/src/assets/images/scene_indian_kitchen_1796751287170.webp',
       defaultX: 0.5,
       defaultY: 0.54,
       defaultScale: 0.9,
@@ -25,7 +25,7 @@
     {
       id: 'living',
       label: 'Living Room',
-      src: '/src/assets/images/scene_indian_living_room_1796751285665.jpg',
+      src: '/src/assets/images/scene_indian_living_room_1796751285665.webp',
       defaultX: 0.5,
       defaultY: 0.44,
       defaultScale: 0.86,
@@ -33,7 +33,7 @@
     {
       id: 'desk',
       label: 'Study Desk',
-      src: '/src/assets/images/scene_modern_desk_1796751289073.jpg',
+      src: '/src/assets/images/scene_modern_desk_1796751289073.webp',
       defaultX: 0.54,
       defaultY: 0.48,
       defaultScale: 0.82,
@@ -310,7 +310,7 @@
             <div class="bb-room-layout">
               <div class="bb-room-stage-col">
                 <div class="bb-room-stage" id="bbRoomStage" title="Drag product to reposition">
-                  <img id="bbRoomBgImg" src="/src/assets/images/scene_indian_kitchen_1796751287170.jpg" alt="Room scene backdrop" class="bb-room-bg-img" referrerpolicy="no-referrer">
+                  <img id="bbRoomBgImg" src="/src/assets/images/scene_indian_kitchen_1796751287170.webp" alt="Room scene backdrop" class="bb-room-bg-img" width="1376" height="768" referrerpolicy="no-referrer">
                   <div class="bb-room-light-overlay" id="bbRoomLightOverlay"></div>
                   <div class="bb-room-product-wrap" id="bbRoomProductWrap" style="left:50%;top:54%;">
                     <div class="bb-room-shadow" aria-hidden="true"></div>

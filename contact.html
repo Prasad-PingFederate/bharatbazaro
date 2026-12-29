@@ -42,7 +42,8 @@ document.addEventListener('click', function(e) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://bharatbazaro.com/#organization", "name": "BharatBazaro", "url": "https://bharatbazaro.com/", "logo": "https://bharatbazaro.com/icon-512.png", "email": "prasadpc2512@gmail.com", "areaServed": "IN", "sameAs": ["https://t.me/Flash_Deals_Flipkart_Amazon", "https://x.com/PrasadDammai", "https://www.reddit.com/r/Indiashopping/"], "founder": {"@type": "Person", "name": "Prasad D.", "jobTitle": "Founder & Lead Deal Editor", "worksFor": {"@id": "https://bharatbazaro.com/#organization"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bharatbazaro.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact BharatBazaro", "item": "https://bharatbazaro.com/contact.html"}]}, {"@type": "ContactPage", "@id": "https://bharatbazaro.com/contact.html#webpage", "url": "https://bharatbazaro.com/contact.html", "name": "Contact BharatBazaro — Deal Tips, Corrections & Support", "description": "Contact the BharatBazaro editorial team in India to report expired deals, request product comparisons, or share feedback.", "dateModified": "2026-12-29", "inLanguage": "en-IN", "isPartOf": {"@id": "https://bharatbazaro.com/#website"}}]}</script>
   <style>
@@ -123,6 +124,15 @@ document.addEventListener('click', function(e) {
     <section class="trust-card">
       <h2>Response Time &amp; Order Support Note</h2>
       <p>We typically respond to editorial emails and correction requests within <strong>24–48 business hours (IST)</strong>. Please note that BharatBazaro does not ship products or process refunds—for order tracking, returns, or warranty claims, please contact <strong>Amazon.in Customer Service</strong> directly through your Amazon account.</p>
+    </section>
+
+    <section class="trust-card">
+      <h2>What to Include When Reporting a Deal or Price Change</h2>
+      <ul>
+        <li><strong>Page URL or ASIN:</strong> Share the BharatBazaro link (for example, a <code>/deal/</code> or <code>/compare/</code> URL) so we can verify the exact listing immediately.</li>
+        <li><strong>Observed Price &amp; Store:</strong> Tell us the live checkout price, any clip-on coupon shown on Amazon.in or a partner store, and whether the item went out of stock.</li>
+        <li><strong>Comparison Requests:</strong> Let us know your budget in ₹, household size or use case, and the two models you are deciding between—popular reader requests are added to our buyer comparison hubs.</li>
+      </ul>
     </section>
             
 

@@ -16,27 +16,27 @@
     {
       "id": "kw_82d541a80b8d",
       "keyword": "xiaomi amazon deal india",
-      "targetPath": "/deal/B0H2BYVZWM.html",
+      "targetPath": "/electronics.html",
       "intent": "Commercial",
       "searchVolume": null,
       "difficulty": null,
       "currentRank": null,
       "previousRank": null,
       "source": "manual",
-      "notes": "",
+      "notes": "[Repointed from noindex /deal/B0H2BYVZWM.html]",
       "updatedAt": "2026-12-03T09:41:37.279Z"
     },
     {
       "id": "kw_392ed43ab2b4",
       "keyword": "faber 3in1 chimney with amazon deal india",
-      "targetPath": "/deal/B08THV7ZKD.html",
+      "targetPath": "/home.html",
       "intent": "Commercial",
       "searchVolume": null,
       "difficulty": null,
       "currentRank": null,
       "previousRank": null,
       "source": "manual",
-      "notes": "",
+      "notes": "[Repointed from noindex /deal/B08THV7ZKD.html]",
       "updatedAt": "2026-12-03T09:41:31.425Z"
     },
     {
@@ -218,7 +218,7 @@
       "currentRank": null,
       "previousRank": null,
       "source": "festival-2027-seed",
-      "notes": "[Ads-Safe] Thai Pongal Fri Jan 15, 2027 — cookware, mixer & ethnic focus",
+      "notes": "[Ads-Safe] Thai Pongal Fri Jan 15, 2027 \u2014 cookware, mixer & ethnic focus",
       "updatedAt": "2026-12-28T23:40:45.273Z"
     },
     {
@@ -361,7 +361,7 @@
       "currentRank": null,
       "previousRank": null,
       "source": "festival-2027-seed",
-      "notes": "[Ads-Safe] Sun May 9, 2027 — auspicious kitchen/home upgrades",
+      "notes": "[Ads-Safe] Sun May 9, 2027 \u2014 auspicious kitchen/home upgrades",
       "updatedAt": "2026-12-28T23:40:45.273Z"
     },
     {
@@ -387,7 +387,7 @@
       "currentRank": null,
       "previousRank": null,
       "source": "festival-2027-seed",
-      "notes": "[Ads-Safe] Raksha Bandhan Tue Aug 17, 2027 — overlaps Freedom Sale!",
+      "notes": "[Ads-Safe] Raksha Bandhan Tue Aug 17, 2027 \u2014 overlaps Freedom Sale!",
       "updatedAt": "2026-12-28T23:40:45.273Z"
     },
     {
@@ -400,7 +400,7 @@
       "currentRank": null,
       "previousRank": null,
       "source": "festival-2027-seed",
-      "notes": "[Ads-Safe] Grooming, perfumes, earbuds & watches under ₹1,000",
+      "notes": "[Ads-Safe] Grooming, perfumes, earbuds & watches under \u20b91,000",
       "updatedAt": "2026-12-28T23:40:45.273Z"
     },
     {
@@ -413,7 +413,7 @@
       "currentRank": null,
       "previousRank": null,
       "source": "festival-2027-seed",
-      "notes": "[Ads-Safe] Thiruvonam Sun Sep 12, 2027 — kitchenware & appliances",
+      "notes": "[Ads-Safe] Thiruvonam Sun Sep 12, 2027 \u2014 kitchenware & appliances",
       "updatedAt": "2026-12-28T23:40:45.273Z"
     },
     {
@@ -426,7 +426,7 @@
       "currentRank": null,
       "previousRank": null,
       "source": "festival-2027-seed",
-      "notes": "[Ads-Safe] Sat Sep 4, 2027 — smart LED lights, decor & cookware",
+      "notes": "[Ads-Safe] Sat Sep 4, 2027 \u2014 smart LED lights, decor & cookware",
       "updatedAt": "2026-12-28T23:40:45.273Z"
     },
     {
@@ -478,7 +478,7 @@
       "currentRank": null,
       "previousRank": null,
       "source": "festival-2027-seed",
-      "notes": "[Ads-Safe] Wed Oct 27, 2027 — steel cookware, purifiers & appliances",
+      "notes": "[Ads-Safe] Wed Oct 27, 2027 \u2014 steel cookware, purifiers & appliances",
       "updatedAt": "2026-12-28T23:40:45.273Z"
     },
     {
@@ -491,7 +491,7 @@
       "currentRank": null,
       "previousRank": null,
       "source": "festival-2027-seed",
-      "notes": "[Ads-Safe] Fri Nov 26, 2027 — beauty, luggage & electronics",
+      "notes": "[Ads-Safe] Fri Nov 26, 2027 \u2014 beauty, luggage & electronics",
       "updatedAt": "2026-12-28T23:40:45.273Z"
     },
     {
@@ -636,7 +636,7 @@
           "ok": true
         }
       ],
-      "detail": "IndexNow.org: HTTP 403 · Bing IndexNow: HTTP 403 · Yandex IndexNow: HTTP 200",
+      "detail": "IndexNow.org: HTTP 403 \u00b7 Bing IndexNow: HTTP 403 \u00b7 Yandex IndexNow: HTTP 200",
       "createdAt": "2026-12-03T09:32:35.375Z"
     },
     {
@@ -666,7 +666,7 @@
           "ok": true
         }
       ],
-      "detail": "IndexNow.org: HTTP 403 · Bing IndexNow: HTTP 403 · Yandex IndexNow: HTTP 200",
+      "detail": "IndexNow.org: HTTP 403 \u00b7 Bing IndexNow: HTTP 403 \u00b7 Yandex IndexNow: HTTP 200",
       "createdAt": "2026-12-03T09:32:32.397Z"
     },
     {
@@ -702,7 +702,7 @@
           "ok": true
         }
       ],
-      "detail": "IndexNow.org: HTTP 403 · Bing IndexNow: HTTP 403 · Yandex IndexNow: HTTP 200",
+      "detail": "IndexNow.org: HTTP 403 \u00b7 Bing IndexNow: HTTP 403 \u00b7 Yandex IndexNow: HTTP 200",
       "createdAt": "2026-12-03T09:32:03.184Z"
     }
   ],
@@ -908,7 +908,7 @@
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 146,
           "hasCanonical": true,
@@ -1176,7 +1176,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Flash Deals | BharatBazaro",
           "titleLength": 56,
           "metaDescLength": 123,
           "hasCanonical": true,
@@ -1200,7 +1200,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Amazon India Deals Under ₹199 Today | BharatBazaro",
+          "title": "Best Amazon India Deals Under \u20b9199 Today | BharatBazaro",
           "titleLength": 55,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -1224,7 +1224,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Amazon Deals Under ₹499 — Tech & Fashion | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 \u2014 Tech & Fashion | BharatBazaro",
           "titleLength": 59,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -1248,7 +1248,7 @@
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Curated Amazon Deals Under ₹99 & Cart Fillers | BharatBazaro",
+          "title": "Curated Amazon Deals Under \u20b999 & Cart Fillers | BharatBazaro",
           "titleLength": 60,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -1296,7 +1296,7 @@
         {
           "path": "/deal/B000I6IY2W.html",
           "section": "Deal",
-          "title": "Beurer German Engineering UB 33 (80% Off) ₹1,122 | BharatBazaro",
+          "title": "Beurer German Engineering UB 33 (80% Off) \u20b91,122 | BharatBazaro",
           "titleLength": 63,
           "metaDescLength": 157,
           "hasCanonical": true,
@@ -1320,7 +1320,7 @@
         {
           "path": "/deal/B00416Q5KI.html",
           "section": "Deal",
-          "title": "TP-Link USB WiFi Dongle 300Mbps (72% Off) ₹689 | BharatBazaro",
+          "title": "TP-Link USB WiFi Dongle 300Mbps (72% Off) \u20b9689 | BharatBazaro",
           "titleLength": 61,
           "metaDescLength": 155,
           "hasCanonical": true,
@@ -1344,7 +1344,7 @@
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L'Oreal Paris Total Repair 5 (37% Off) ₹207 | BharatBazaro",
+          "title": "L'Oreal Paris Total Repair 5 (37% Off) \u20b9207 | BharatBazaro",
           "titleLength": 58,
           "metaDescLength": 138,
           "hasCanonical": true,
@@ -1368,7 +1368,7 @@
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame (58% Off) ₹7,704 | BharatBazaro",
+          "title": "Sony E Mount Full-Frame (58% Off) \u20b97,704 | BharatBazaro",
           "titleLength": 55,
           "metaDescLength": 149,
           "hasCanonical": true,
@@ -1392,7 +1392,7 @@
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men's Maroon Sandals - 7 UK — ₹299 | BharatBazaro",
+          "title": "Bata F.Lite Men's Maroon Sandals - 7 UK \u2014 \u20b9299 | BharatBazaro",
           "titleLength": 61,
           "metaDescLength": 140,
           "hasCanonical": true,
@@ -1416,7 +1416,7 @@
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric (54% Off) ₹74 | BharatBazaro",
+          "title": "Himalaya Herbals Neem and Turmeric (54% Off) \u20b974 | BharatBazaro",
           "titleLength": 63,
           "metaDescLength": 153,
           "hasCanonical": true,
@@ -1440,7 +1440,7 @@
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) (26% Off) ₹12,813 | BharatBazaro",
+          "title": "JBL Control One PRO (Pair) (26% Off) \u20b912,813 | BharatBazaro",
           "titleLength": 59,
           "metaDescLength": 154,
           "hasCanonical": true,
@@ -1464,7 +1464,7 @@
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive (78% Off) ₹787 | BharatBazaro",
+          "title": "HP v236w USB 2.0 64GB Pen Drive (78% Off) \u20b9787 | BharatBazaro",
           "titleLength": 61,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -1488,7 +1488,7 @@
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima (50% Off) ₹999 | BharatBazaro",
+          "title": "Van Heusen Men Briefs - 100% Pima (50% Off) \u20b9999 | BharatBazaro",
           "titleLength": 63,
           "metaDescLength": 153,
           "hasCanonical": true,
@@ -1512,7 +1512,7 @@
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream (12% Off) ₹46 | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream (12% Off) \u20b946 | BharatBazaro",
           "titleLength": 58,
           "metaDescLength": 119,
           "hasCanonical": true,
@@ -1536,7 +1536,7 @@
         {
           "path": "/deal/B01N0U17R4.html",
           "section": "Deal",
-          "title": "Prestige 1.8 Litres Electric (54% Off) ₹712 | BharatBazaro",
+          "title": "Prestige 1.8 Litres Electric (54% Off) \u20b9712 | BharatBazaro",
           "titleLength": 58,
           "metaDescLength": 153,
           "hasCanonical": true,
@@ -1560,7 +1560,7 @@
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila & Honey (50% Off) ₹999 | BharatBazaro",
+          "title": "Herbigiri Herbal Vanila & Honey (50% Off) \u20b9999 | BharatBazaro",
           "titleLength": 61,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -1704,7 +1704,7 @@
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon India Deals Under ₹99, ₹299 & ₹499 | BharatBazaro",
+          "title": "Best Amazon India Deals Under \u20b999, \u20b9299 & \u20b9499 | BharatBazaro",
           "titleLength": 61,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -1824,7 +1824,7 @@
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Daily Essentials & Value Deals Under ₹299 | BharatBazaro",
+          "title": "Daily Essentials & Value Deals Under \u20b9299 | BharatBazaro",
           "titleLength": 56,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -1848,7 +1848,7 @@
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon India Deals Under ₹499 (85% Off) | BharatBazaro",
+          "title": "Top Amazon India Deals Under \u20b9499 (85% Off) | BharatBazaro",
           "titleLength": 58,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -1872,7 +1872,7 @@
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Loot Deals Under ₹99 | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Loot Deals Under \u20b999 | BharatBazaro",
           "titleLength": 60,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -1896,7 +1896,7 @@
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Watches & Gadgets Under ₹999 | BharatBazaro",
+          "title": "Best Earbuds, Watches & Gadgets Under \u20b9999 | BharatBazaro",
           "titleLength": 57,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -2120,7 +2120,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -2140,7 +2140,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -2148,7 +2148,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -2168,7 +2168,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -2176,7 +2176,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -2196,14 +2196,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -2223,7 +2223,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -2250,8 +2250,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -2277,14 +2277,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -2304,14 +2304,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -2331,14 +2331,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -2358,14 +2358,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -2385,14 +2385,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -2412,14 +2412,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -2439,8 +2439,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -2466,14 +2466,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -2493,8 +2493,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -2520,14 +2520,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -2573,7 +2573,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -2775,13 +2775,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -2801,13 +2801,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -2827,7 +2827,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -2853,13 +2853,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -2879,7 +2879,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -2905,13 +2905,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -2931,13 +2931,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -2957,13 +2957,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -2983,13 +2983,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -3009,13 +3009,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -3035,7 +3035,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {
@@ -3125,7 +3125,7 @@
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon India Deals Under ₹99, ₹299 & ₹499 | BharatBazaro",
+          "title": "Best Amazon India Deals Under \u20b999, \u20b9299 & \u20b9499 | BharatBazaro",
           "titleLength": 61,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -3421,7 +3421,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -3441,7 +3441,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -3449,7 +3449,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -3469,7 +3469,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -3477,7 +3477,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -3497,14 +3497,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -3524,7 +3524,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -3551,8 +3551,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -3578,14 +3578,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -3605,14 +3605,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -3632,14 +3632,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -3659,14 +3659,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -3686,14 +3686,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -3713,14 +3713,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -3740,8 +3740,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -3767,14 +3767,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -3794,8 +3794,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -3821,14 +3821,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -3874,7 +3874,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -4076,13 +4076,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -4102,13 +4102,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -4128,7 +4128,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -4154,13 +4154,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -4180,7 +4180,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -4206,13 +4206,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
           "section": "Guide",
-          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%\u201390% Off Legally) | BharatBazaro",
           "titleLength": 96,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -4232,13 +4232,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (96 chars, target ≤65)"
+            "Title long (96 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "title": "Best Amazon Deals Under \u20b999, \u20b9299 & \u20b9499 Today \u2014 Daily Essentials, Fashion & Gadgets | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -4258,7 +4258,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
@@ -4284,7 +4284,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (102 chars, target ≤65)"
+            "Title long (102 chars, target \u226465)"
           ]
         },
         {
@@ -4310,13 +4310,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (104 chars, target ≤65)"
+            "Title long (104 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-mobile-smartphone-price-drops-india.html",
           "section": "Guide",
-          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today \u2014 5G Phones Under \u20b910k, \u20b915k & \u20b920k | BharatBazaro",
           "titleLength": 101,
           "metaDescLength": 131,
           "hasCanonical": true,
@@ -4336,13 +4336,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (101 chars, target ≤65)"
+            "Title long (101 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -4362,13 +4362,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -4388,13 +4388,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -4414,13 +4414,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -4440,13 +4440,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -4466,7 +4466,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {
@@ -4732,7 +4732,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -4752,7 +4752,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -4760,7 +4760,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -4780,7 +4780,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -4788,7 +4788,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -4808,14 +4808,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -4835,7 +4835,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -4862,8 +4862,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -4889,14 +4889,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -4916,14 +4916,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -4943,14 +4943,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -4970,14 +4970,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -4997,14 +4997,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -5024,14 +5024,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -5051,8 +5051,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -5078,14 +5078,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -5105,8 +5105,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -5132,14 +5132,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -5185,7 +5185,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -5387,13 +5387,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -5413,13 +5413,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -5439,7 +5439,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -5465,13 +5465,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -5491,7 +5491,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -5517,13 +5517,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
           "section": "Guide",
-          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%\u201390% Off Legally) | BharatBazaro",
           "titleLength": 96,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -5543,13 +5543,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (96 chars, target ≤65)"
+            "Title long (96 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "title": "Best Amazon Deals Under \u20b999, \u20b9299 & \u20b9499 Today \u2014 Daily Essentials, Fashion & Gadgets | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -5569,7 +5569,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
@@ -5595,7 +5595,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (102 chars, target ≤65)"
+            "Title long (102 chars, target \u226465)"
           ]
         },
         {
@@ -5621,13 +5621,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (104 chars, target ≤65)"
+            "Title long (104 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-mobile-smartphone-price-drops-india.html",
           "section": "Guide",
-          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today \u2014 5G Phones Under \u20b910k, \u20b915k & \u20b920k | BharatBazaro",
           "titleLength": 101,
           "metaDescLength": 131,
           "hasCanonical": true,
@@ -5647,13 +5647,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (101 chars, target ≤65)"
+            "Title long (101 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -5673,13 +5673,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -5699,13 +5699,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -5725,13 +5725,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -5751,13 +5751,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -5777,7 +5777,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {
@@ -6043,7 +6043,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -6063,7 +6063,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -6071,7 +6071,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -6091,7 +6091,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -6099,7 +6099,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -6119,14 +6119,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -6146,7 +6146,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -6173,8 +6173,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -6200,14 +6200,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -6227,14 +6227,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -6254,14 +6254,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -6281,14 +6281,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -6308,14 +6308,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -6335,14 +6335,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -6362,8 +6362,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -6389,14 +6389,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -6416,8 +6416,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -6443,14 +6443,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -6496,7 +6496,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -6698,13 +6698,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -6724,13 +6724,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -6750,7 +6750,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -6776,13 +6776,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -6802,7 +6802,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -6828,13 +6828,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
           "section": "Guide",
-          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%\u201390% Off Legally) | BharatBazaro",
           "titleLength": 96,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -6854,13 +6854,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (96 chars, target ≤65)"
+            "Title long (96 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "title": "Best Amazon Deals Under \u20b999, \u20b9299 & \u20b9499 Today \u2014 Daily Essentials, Fashion & Gadgets | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -6880,7 +6880,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
@@ -6906,7 +6906,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (102 chars, target ≤65)"
+            "Title long (102 chars, target \u226465)"
           ]
         },
         {
@@ -6932,13 +6932,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (104 chars, target ≤65)"
+            "Title long (104 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-mobile-smartphone-price-drops-india.html",
           "section": "Guide",
-          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today \u2014 5G Phones Under \u20b910k, \u20b915k & \u20b920k | BharatBazaro",
           "titleLength": 101,
           "metaDescLength": 131,
           "hasCanonical": true,
@@ -6958,13 +6958,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (101 chars, target ≤65)"
+            "Title long (101 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -6984,13 +6984,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -7010,13 +7010,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -7036,13 +7036,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -7062,13 +7062,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -7088,7 +7088,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {
@@ -7354,7 +7354,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -7374,7 +7374,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -7382,7 +7382,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -7402,7 +7402,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -7410,7 +7410,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -7430,14 +7430,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -7457,7 +7457,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -7484,8 +7484,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -7511,14 +7511,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -7538,14 +7538,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -7565,14 +7565,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -7592,14 +7592,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -7619,14 +7619,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -7646,14 +7646,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -7673,8 +7673,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -7700,14 +7700,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -7727,8 +7727,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -7754,14 +7754,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -7807,7 +7807,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -8009,13 +8009,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -8035,13 +8035,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -8061,7 +8061,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -8087,13 +8087,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -8113,7 +8113,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -8139,13 +8139,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
           "section": "Guide",
-          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%\u201390% Off Legally) | BharatBazaro",
           "titleLength": 96,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -8165,13 +8165,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (96 chars, target ≤65)"
+            "Title long (96 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "title": "Best Amazon Deals Under \u20b999, \u20b9299 & \u20b9499 Today \u2014 Daily Essentials, Fashion & Gadgets | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -8191,7 +8191,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
@@ -8217,7 +8217,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (102 chars, target ≤65)"
+            "Title long (102 chars, target \u226465)"
           ]
         },
         {
@@ -8243,13 +8243,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (104 chars, target ≤65)"
+            "Title long (104 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-mobile-smartphone-price-drops-india.html",
           "section": "Guide",
-          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today \u2014 5G Phones Under \u20b910k, \u20b915k & \u20b920k | BharatBazaro",
           "titleLength": 101,
           "metaDescLength": 131,
           "hasCanonical": true,
@@ -8269,13 +8269,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (101 chars, target ≤65)"
+            "Title long (101 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -8295,13 +8295,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -8321,13 +8321,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -8347,13 +8347,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -8373,13 +8373,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -8399,7 +8399,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {
@@ -8665,7 +8665,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -8685,7 +8685,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -8693,7 +8693,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -8713,7 +8713,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -8721,7 +8721,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -8741,14 +8741,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -8768,7 +8768,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -8795,8 +8795,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -8822,14 +8822,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -8849,14 +8849,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -8876,14 +8876,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -8903,14 +8903,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -8930,14 +8930,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -8957,14 +8957,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -8984,8 +8984,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -9011,14 +9011,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -9038,8 +9038,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -9065,14 +9065,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -9118,7 +9118,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -9320,13 +9320,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -9346,13 +9346,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -9372,7 +9372,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -9398,13 +9398,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -9424,7 +9424,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -9450,13 +9450,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
           "section": "Guide",
-          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%\u201390% Off Legally) | BharatBazaro",
           "titleLength": 96,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -9476,13 +9476,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (96 chars, target ≤65)"
+            "Title long (96 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "title": "Best Amazon Deals Under \u20b999, \u20b9299 & \u20b9499 Today \u2014 Daily Essentials, Fashion & Gadgets | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -9502,7 +9502,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
@@ -9528,7 +9528,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (102 chars, target ≤65)"
+            "Title long (102 chars, target \u226465)"
           ]
         },
         {
@@ -9554,13 +9554,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (104 chars, target ≤65)"
+            "Title long (104 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-mobile-smartphone-price-drops-india.html",
           "section": "Guide",
-          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today \u2014 5G Phones Under \u20b910k, \u20b915k & \u20b920k | BharatBazaro",
           "titleLength": 101,
           "metaDescLength": 131,
           "hasCanonical": true,
@@ -9580,13 +9580,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (101 chars, target ≤65)"
+            "Title long (101 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -9606,13 +9606,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -9632,13 +9632,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -9658,13 +9658,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -9684,13 +9684,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -9710,7 +9710,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {
@@ -9976,7 +9976,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -9996,7 +9996,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -10004,7 +10004,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -10024,7 +10024,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -10032,7 +10032,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -10052,14 +10052,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -10079,7 +10079,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -10106,8 +10106,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -10133,14 +10133,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -10160,14 +10160,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -10187,14 +10187,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -10214,14 +10214,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -10241,14 +10241,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -10268,14 +10268,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -10295,8 +10295,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -10322,14 +10322,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -10349,8 +10349,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -10376,14 +10376,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -10429,7 +10429,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -10631,13 +10631,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -10657,13 +10657,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -10683,7 +10683,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -10709,13 +10709,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -10735,7 +10735,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -10761,13 +10761,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
           "section": "Guide",
-          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%\u201390% Off Legally) | BharatBazaro",
           "titleLength": 96,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -10787,13 +10787,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (96 chars, target ≤65)"
+            "Title long (96 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "title": "Best Amazon Deals Under \u20b999, \u20b9299 & \u20b9499 Today \u2014 Daily Essentials, Fashion & Gadgets | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -10813,7 +10813,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
@@ -10839,7 +10839,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (102 chars, target ≤65)"
+            "Title long (102 chars, target \u226465)"
           ]
         },
         {
@@ -10865,13 +10865,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (104 chars, target ≤65)"
+            "Title long (104 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-mobile-smartphone-price-drops-india.html",
           "section": "Guide",
-          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today \u2014 5G Phones Under \u20b910k, \u20b915k & \u20b920k | BharatBazaro",
           "titleLength": 101,
           "metaDescLength": 131,
           "hasCanonical": true,
@@ -10891,13 +10891,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (101 chars, target ≤65)"
+            "Title long (101 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -10917,13 +10917,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -10943,13 +10943,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -10969,13 +10969,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -10995,13 +10995,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -11021,7 +11021,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {
@@ -11287,7 +11287,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -11307,7 +11307,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -11315,7 +11315,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -11335,7 +11335,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -11343,7 +11343,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -11363,14 +11363,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -11390,7 +11390,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -11417,8 +11417,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -11444,14 +11444,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -11471,14 +11471,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -11498,14 +11498,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -11525,14 +11525,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -11552,14 +11552,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -11579,14 +11579,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -11606,8 +11606,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -11633,14 +11633,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -11660,8 +11660,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -11687,14 +11687,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -11740,7 +11740,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -11942,13 +11942,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -11968,13 +11968,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -11994,7 +11994,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -12020,13 +12020,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -12046,7 +12046,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -12072,13 +12072,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
           "section": "Guide",
-          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%\u201390% Off Legally) | BharatBazaro",
           "titleLength": 96,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -12098,13 +12098,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (96 chars, target ≤65)"
+            "Title long (96 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "title": "Best Amazon Deals Under \u20b999, \u20b9299 & \u20b9499 Today \u2014 Daily Essentials, Fashion & Gadgets | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -12124,7 +12124,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
@@ -12150,7 +12150,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (102 chars, target ≤65)"
+            "Title long (102 chars, target \u226465)"
           ]
         },
         {
@@ -12176,13 +12176,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (104 chars, target ≤65)"
+            "Title long (104 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-mobile-smartphone-price-drops-india.html",
           "section": "Guide",
-          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today \u2014 5G Phones Under \u20b910k, \u20b915k & \u20b920k | BharatBazaro",
           "titleLength": 101,
           "metaDescLength": 131,
           "hasCanonical": true,
@@ -12202,13 +12202,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (101 chars, target ≤65)"
+            "Title long (101 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -12228,13 +12228,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -12254,13 +12254,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -12280,13 +12280,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -12306,13 +12306,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -12332,7 +12332,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {
@@ -12598,7 +12598,7 @@
         {
           "path": "/collections/loot-of-the-day.html",
           "section": "Collection",
-          "title": "Loot of the Day — 70%–90% Off Screaming Price Errors & Flash Deals | BharatBazaro",
+          "title": "Loot of the Day \u2014 70%\u201390% Off Screaming Price Errors & Flash Deals | BharatBazaro",
           "titleLength": 81,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -12618,7 +12618,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (81 chars, target ≤65)",
+            "Title long (81 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -12626,7 +12626,7 @@
         {
           "path": "/collections/under-199.html",
           "section": "Collection",
-          "title": "Best Deals Under ₹199 on Amazon India — Daily Steals & Cart Fillers | BharatBazaro",
+          "title": "Best Deals Under \u20b9199 on Amazon India \u2014 Daily Steals & Cart Fillers | BharatBazaro",
           "titleLength": 82,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -12646,7 +12646,7 @@
           "inSitemap": false,
           "issueCount": 3,
           "issues": [
-            "Title long (82 chars, target ≤65)",
+            "Title long (82 chars, target \u226465)",
             "Meta description short (5 chars)",
             "Not listed in sitemap.xml"
           ]
@@ -12654,7 +12654,7 @@
         {
           "path": "/collections/under-499.html",
           "section": "Collection",
-          "title": "Top Deals Under ₹499 Today — Earbuds, Branded Fashion & Tech | BharatBazaro",
+          "title": "Top Deals Under \u20b9499 Today \u2014 Earbuds, Branded Fashion & Tech | BharatBazaro",
           "titleLength": 75,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -12674,14 +12674,14 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (75 chars, target ≤65)",
+            "Title long (75 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
         {
           "path": "/collections/under-99.html",
           "section": "Collection",
-          "title": "Amazon Deals Under ₹99 — Best Budget Loot & Cart Fillers India | BharatBazaro",
+          "title": "Amazon Deals Under \u20b999 \u2014 Best Budget Loot & Cart Fillers India | BharatBazaro",
           "titleLength": 77,
           "metaDescLength": 129,
           "hasCanonical": true,
@@ -12701,7 +12701,7 @@
           "inSitemap": false,
           "issueCount": 2,
           "issues": [
-            "Title long (77 chars, target ≤65)",
+            "Title long (77 chars, target \u226465)",
             "Not listed in sitemap.xml"
           ]
         },
@@ -12728,8 +12728,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (322 chars, target ≤65)",
-            "Meta description long (375 chars, target ≤160)"
+            "Title long (322 chars, target \u226465)",
+            "Meta description long (375 chars, target \u2264160)"
           ]
         },
         {
@@ -12755,14 +12755,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (255 chars, target ≤65)",
-            "Meta description long (308 chars, target ≤160)"
+            "Title long (255 chars, target \u226465)",
+            "Meta description long (308 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B004W5NT8O.html",
           "section": "Deal",
-          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml — ₹207 (37% OFF) Lowest Price &amp; Keepa Price History I",
+          "title": "L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml \u2014 \u20b9207 (37% OFF) Lowest Price &amp; Keepa Price History I",
           "titleLength": 129,
           "metaDescLength": 182,
           "hasCanonical": true,
@@ -12782,14 +12782,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (129 chars, target ≤65)",
-            "Meta description long (182 chars, target ≤160)"
+            "Title long (129 chars, target \u226465)",
+            "Meta description long (182 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00UJRSM40.html",
           "section": "Deal",
-          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens — ₹7,704 (58% OFF) Low",
+          "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens \u2014 \u20b97,704 (58% OFF) Low",
           "titleLength": 166,
           "metaDescLength": 219,
           "hasCanonical": true,
@@ -12809,14 +12809,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (166 chars, target ≤65)",
-            "Meta description long (219 chars, target ≤160)"
+            "Title long (166 chars, target \u226465)",
+            "Meta description long (219 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B00WUDU4FG.html",
           "section": "Deal",
-          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) — ₹299 Lowest Price &amp; Keepa Price History India | B",
+          "title": "Bata F.Lite Men&#x27;s Maroon Sandals - 7 UK (8765479) \u2014 \u20b9299 Lowest Price &amp; Keepa Price History India | B",
           "titleLength": 121,
           "metaDescLength": 184,
           "hasCanonical": true,
@@ -12836,14 +12836,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (121 chars, target ≤65)",
-            "Meta description long (184 chars, target ≤160)"
+            "Title long (121 chars, target \u226465)",
+            "Meta description long (184 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B011C1B2XY.html",
           "section": "Deal",
-          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online — ₹74 (54% OFF) L",
+          "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20 Online \u2014 \u20b974 (54% OFF) L",
           "titleLength": 168,
           "metaDescLength": 221,
           "hasCanonical": true,
@@ -12863,14 +12863,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (168 chars, target ≤65)",
-            "Meta description long (221 chars, target ≤160)"
+            "Title long (168 chars, target \u226465)",
+            "Meta description long (221 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01BM9V2K4.html",
           "section": "Deal",
-          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) — ₹12,813 (26% OFF) Lowest Price",
+          "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black) \u2014 \u20b912,813 (26% OFF) Lowest Price",
           "titleLength": 157,
           "metaDescLength": 210,
           "hasCanonical": true,
@@ -12890,14 +12890,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (157 chars, target ≤65)",
-            "Meta description long (210 chars, target ≤160)"
+            "Title long (157 chars, target \u226465)",
+            "Meta description long (210 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B01M0GS016.html",
           "section": "Deal",
-          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S — ₹999 (50% O",
+          "title": "Van Heusen Men Briefs - 100% Pima Cotton - Colour Fresh, Ultra Soft, Solid_20001_Sodalite Blue_S \u2014 \u20b9999 (50% O",
           "titleLength": 173,
           "metaDescLength": 226,
           "hasCanonical": true,
@@ -12917,8 +12917,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (173 chars, target ≤65)",
-            "Meta description long (226 chars, target ≤160)"
+            "Title long (173 chars, target \u226465)",
+            "Meta description long (226 chars, target \u2264160)"
           ]
         },
         {
@@ -12944,14 +12944,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (246 chars, target ≤65)",
-            "Meta description long (299 chars, target ≤160)"
+            "Title long (246 chars, target \u226465)",
+            "Meta description long (299 chars, target \u2264160)"
           ]
         },
         {
           "path": "/deal/B07874GHW2.html",
           "section": "Deal",
-          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML — ₹999 (50% OFF) Lowest Price &amp; Keepa Price H",
+          "title": "Herbigiri Herbal Vanila &amp; Honey Hair Conditioner - 840ML \u2014 \u20b9999 (50% OFF) Lowest Price &amp; Keepa Price H",
           "titleLength": 137,
           "metaDescLength": 190,
           "hasCanonical": true,
@@ -12971,8 +12971,8 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (137 chars, target ≤65)",
-            "Meta description long (190 chars, target ≤160)"
+            "Title long (137 chars, target \u226465)",
+            "Meta description long (190 chars, target \u2264160)"
           ]
         },
         {
@@ -12998,14 +12998,14 @@
           "inSitemap": true,
           "issueCount": 2,
           "issues": [
-            "Title long (85 chars, target ≤65)",
+            "Title long (85 chars, target \u226465)",
             "Meta description short (5 chars)"
           ]
         },
         {
           "path": "/",
           "section": "Core",
-          "title": "BharatBazaro — Amazon India deals today, verified price drops",
+          "title": "BharatBazaro \u2014 Amazon India deals today, verified price drops",
           "titleLength": 61,
           "metaDescLength": 5,
           "hasCanonical": true,
@@ -13051,7 +13051,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (123 chars, target ≤65)"
+            "Title long (123 chars, target \u226465)"
           ]
         },
         {
@@ -13253,13 +13253,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (95 chars, target ≤65)"
+            "Title long (95 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01L8ZNWN2.html",
           "section": "Deal",
-          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal — ₹787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
+          "title": "HP v236w USB 2.0 64GB Pen Drive, Metal \u2014 \u20b9787 (78% OFF) Lowest Price &amp; Keepa Price History India | BharatB",
           "titleLength": 115,
           "metaDescLength": 168,
           "hasCanonical": true,
@@ -13279,13 +13279,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (115 chars, target ≤65)"
+            "Title long (115 chars, target \u226465)"
           ]
         },
         {
           "path": "/deal/B01MQ0K2DW.html",
           "section": "Deal",
-          "title": "Himalaya Anti-Hair Fall Cream — ₹46 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
+          "title": "Himalaya Anti-Hair Fall Cream \u2014 \u20b946 (12% OFF) Lowest Price &amp; Keepa Price History India | BharatBazaro",
           "titleLength": 105,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -13305,7 +13305,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (105 chars, target ≤65)"
+            "Title long (105 chars, target \u226465)"
           ]
         },
         {
@@ -13331,13 +13331,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (82 chars, target ≤65)"
+            "Title long (82 chars, target \u226465)"
           ]
         },
         {
           "path": "/fashion.html",
           "section": "Core",
-          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%–85% Off) | BharatBazaro",
+          "title": "Branded Fashion, Footwear & Watch Loot Deals Today (50%\u201385% Off) | BharatBazaro",
           "titleLength": 79,
           "metaDescLength": 121,
           "hasCanonical": true,
@@ -13357,7 +13357,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (79 chars, target ≤65)"
+            "Title long (79 chars, target \u226465)"
           ]
         },
         {
@@ -13383,13 +13383,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/amazon-india-hidden-coupon-price-error-tricks.html",
           "section": "Guide",
-          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%–90% Off Legally) | BharatBazaro",
+          "title": "Amazon India Hidden Coupons & Price Error Tricks (How to Get 70%\u201390% Off Legally) | BharatBazaro",
           "titleLength": 96,
           "metaDescLength": 137,
           "hasCanonical": true,
@@ -13409,13 +13409,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (96 chars, target ≤65)"
+            "Title long (96 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-amazon-deals-under-99-299-499-india.html",
           "section": "Guide",
-          "title": "Best Amazon Deals Under ₹99, ₹299 & ₹499 Today — Daily Essentials, Fashion & Gadgets | BharatBazaro",
+          "title": "Best Amazon Deals Under \u20b999, \u20b9299 & \u20b9499 Today \u2014 Daily Essentials, Fashion & Gadgets | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 151,
           "hasCanonical": true,
@@ -13435,7 +13435,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
@@ -13461,7 +13461,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (102 chars, target ≤65)"
+            "Title long (102 chars, target \u226465)"
           ]
         },
         {
@@ -13487,13 +13487,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (104 chars, target ≤65)"
+            "Title long (104 chars, target \u226465)"
           ]
         },
         {
           "path": "/guides/best-mobile-smartphone-price-drops-india.html",
           "section": "Guide",
-          "title": "Amazon India Mobile & Smartphone Price Drops Today — 5G Phones Under ₹10k, ₹15k & ₹20k | BharatBazaro",
+          "title": "Amazon India Mobile & Smartphone Price Drops Today \u2014 5G Phones Under \u20b910k, \u20b915k & \u20b920k | BharatBazaro",
           "titleLength": 101,
           "metaDescLength": 131,
           "hasCanonical": true,
@@ -13513,13 +13513,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (101 chars, target ≤65)"
+            "Title long (101 chars, target \u226465)"
           ]
         },
         {
           "path": "/home.html",
           "section": "Core",
-          "title": "Home & Kitchen Appliances Loot Deals — Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
+          "title": "Home & Kitchen Appliances Loot Deals \u2014 Air Fryers, Mixer Grinders & Daily Essentials | BharatBazaro",
           "titleLength": 99,
           "metaDescLength": 150,
           "hasCanonical": true,
@@ -13539,13 +13539,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (99 chars, target ≤65)"
+            "Title long (99 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-299.html",
           "section": "Core",
-          "title": "Viral Daily Essentials & Value Pack Steals Under ₹299 on Amazon India | BharatBazaro",
+          "title": "Viral Daily Essentials & Value Pack Steals Under \u20b9299 on Amazon India | BharatBazaro",
           "titleLength": 84,
           "metaDescLength": 147,
           "hasCanonical": true,
@@ -13565,13 +13565,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (84 chars, target ≤65)"
+            "Title long (84 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-499.html",
           "section": "Core",
-          "title": "Top Amazon Deals Under ₹499 Today in India (50%–85% Off Verified Drops) | BharatBazaro",
+          "title": "Top Amazon Deals Under \u20b9499 Today in India (50%\u201385% Off Verified Drops) | BharatBazaro",
           "titleLength": 86,
           "metaDescLength": 117,
           "hasCanonical": true,
@@ -13591,13 +13591,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (86 chars, target ≤65)"
+            "Title long (86 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-99.html",
           "section": "Core",
-          "title": "Amazon ₹99 Store India — Best Daily Essentials & Loot Deals Under ₹99 Today | BharatBazaro",
+          "title": "Amazon \u20b999 Store India \u2014 Best Daily Essentials & Loot Deals Under \u20b999 Today | BharatBazaro",
           "titleLength": 90,
           "metaDescLength": 158,
           "hasCanonical": true,
@@ -13617,13 +13617,13 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (90 chars, target ≤65)"
+            "Title long (90 chars, target \u226465)"
           ]
         },
         {
           "path": "/under-999.html",
           "section": "Core",
-          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under ₹999 on Amazon India Today | BharatBazaro",
+          "title": "Best Earbuds, Smartwatches, Shoes & Gadgets Under \u20b9999 on Amazon India Today | BharatBazaro",
           "titleLength": 91,
           "metaDescLength": 126,
           "hasCanonical": true,
@@ -13643,7 +13643,7 @@
           "inSitemap": true,
           "issueCount": 1,
           "issues": [
-            "Title long (91 chars, target ≤65)"
+            "Title long (91 chars, target \u226465)"
           ]
         },
         {

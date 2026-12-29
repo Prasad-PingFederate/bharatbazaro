@@ -142,8 +142,14 @@ def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List
         seen.add(asin)
 
         mrp_raw = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
-        mrp = mrp_raw if (d.get("mrp_verified") is not False and mrp_raw > price) else 0
-        disc = int(round(((mrp - price) / mrp) * 100)) if mrp > price else int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+        raw_disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+        try:
+            from dealbot.ssg_engine import _ssg_is_synthetic_mrp
+            is_syn_mrp = _ssg_is_synthetic_mrp(price, mrp_raw, raw_disc, d.get("mrp_verified"))
+        except Exception:
+            is_syn_mrp = d.get("mrp_verified") is False or mrp_raw <= price
+        mrp = mrp_raw if (not is_syn_mrp and mrp_raw > price) else 0
+        disc = int(round(((mrp - price) / mrp) * 100)) if mrp > price else 0
         savings = max(0, mrp - price) if mrp > price else 0
         icici_net = max(1, int(round(price * 0.95)))
         tracked_days = int(d.get("tracked_days") or 0)
@@ -165,7 +171,7 @@ def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List
         cleaned_list.append({
             "asin": asin,
             "title": title,
-            "brand": str(d.get("brand") or "").strip() or "Amazon India",
+            "brand": str(d.get("brand") or "").strip() or "Verified Brand",
             "category": str(d.get("category") or "General").strip(),
             "price_inr": price,
             "mrp_inr": mrp if mrp > price else None,
@@ -187,26 +193,41 @@ def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List
 
 
 def update_robots_txt(root_dir: Path):
-    """Ensure robots.txt explicitly welcomes Googlebot and AI Search / Shopping Agent crawlers."""
+    """Ensure robots.txt explicitly welcomes Googlebot, Bing, and modern AI Search / Shopping Agent crawlers."""
     robots_path = root_dir / "robots.txt"
-    content = f"""# BharatBazaro.com 24/7 AI Deal Radar Robots.txt
-# Welcome Googlebot, AI Search Engines, and Autonomous Shopping Agents
+    content = f"""# BharatBazaro.com 24/7 AI Deal Radar & Festival Sale Calendar Robots.txt
+# Welcomes Googlebot, Bingbot, and modern AI search / autonomous shopping agents
 
 User-agent: *
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /ai.txt
+Allow: /.well-known/agent-card.json
 Allow: /data/agent_deals.json
+Allow: /data/festival_calendar_2027.json
 Allow: /data/live_deals.json
 Allow: /feed.xml
+Allow: /sales/
+Allow: /compare/
+Allow: /guides/
+Allow: /brand/
 Disallow: /api/
 Disallow: /data/*.sqlite3*
 Disallow: /data/*.db*
+Disallow: /promote.html
+Disallow: /db-explorer.html
 
 User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: msnbot
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -215,10 +236,49 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Cohere-ai
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
@@ -227,13 +287,115 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-User-agent: Bingbot
-Allow: /
-
 Sitemap: https://{HOST}/sitemap.xml
 """
     robots_path.write_text(content, encoding="utf-8")
-    logger.info(f"Updated {robots_path} with AI search & shopping agent rules")
+    logger.info(f"Updated {robots_path} with Google, Bing, Grok/xAI & AI agent rules")
+
+
+def generate_festival_calendar_json(root_dir: Path) -> Path:
+    """Export machine-readable 2027 Indian festival & sale calendar for AI search/shopping agents."""
+    data_dir = root_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    out_path = data_dir / "festival_calendar_2027.json"
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        from dealbot.festival_pages import FESTIVAL_HUBS
+        hubs = [
+            {
+                "slug": h["slug"],
+                "label": h["short_label"],
+                "month_window": h.get("month_label", ""),
+                "event_date": h.get("event_date", ""),
+                "expected_window": h["expected_window"],
+                "ads_safe": bool(h.get("ads_safe", True)),
+                "bank_offer_guidance": h.get("bank_offer", ""),
+                "target_keywords": [k.strip() for k in h.get("keywords", "").split(",") if k.strip()],
+                "url": f"https://{HOST}/sales/{h['slug']}.html",
+            }
+            for h in FESTIVAL_HUBS
+        ]
+    except Exception:
+        hubs = []
+
+    payload = {
+        "schema_version": "1.0",
+        "site": f"https://{HOST}",
+        "calendar_url": f"https://{HOST}/sales/index.html",
+        "locale": "en-IN",
+        "currency": "INR",
+        "updated_at": now_iso,
+        "notes": "Indian festival dates follow 2027 Panchang calendars; marketplace sale dates are prior-year estimates until officially announced.",
+        "total_hubs": len(hubs),
+        "festivals": hubs,
+    }
+    out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    logger.info(f"Generated AI festival calendar JSON at {out_path} ({len(hubs)} hubs)")
+    return out_path
+
+
+def generate_agent_discovery_files(root_dir: Path) -> Dict[str, Path]:
+    """Generate /.well-known/agent-card.json and /ai.txt for autonomous shopping & answer agents."""
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    well_known = root_dir / ".well-known"
+    well_known.mkdir(parents=True, exist_ok=True)
+    agent_card_path = well_known / "agent-card.json"
+
+    agent_card = {
+        "name": "BharatBazaro",
+        "description": "Independent Indian price-drop tracker, anti-synthetic-MRP verifier, buyer comparison site, and 2027 Indian festival sale calendar.",
+        "url": f"https://{HOST}/",
+        "provider": {
+            "organization": "BharatBazaro",
+            "url": f"https://{HOST}/about.html",
+            "contact_email": "prasadpc2512@gmail.com",
+            "country": "IN",
+        },
+        "version": "1.0.0",
+        "updated_at": now_iso,
+        "locale": "en-IN",
+        "currency": "INR",
+        "refresh_interval_minutes": 15,
+        "capabilities": {
+            "live_verified_deals_feed": f"https://{HOST}/data/agent_deals.json",
+            "festival_calendar_2027_feed": f"https://{HOST}/data/festival_calendar_2027.json",
+            "llms_summary": f"https://{HOST}/llms.txt",
+            "llms_full_catalog": f"https://{HOST}/llms-full.txt",
+            "rss_feed": f"https://{HOST}/feed.xml",
+            "sitemap_xml": f"https://{HOST}/sitemap.xml",
+            "editorial_policy": f"https://{HOST}/editorial-policy.html",
+            "affiliate_disclosure": f"https://{HOST}/affiliate-disclosure.html",
+        },
+        "data_integrity": {
+            "filters_synthetic_mrp": True,
+            "marks_stale_orphan_pages_noindex": True,
+            "affiliate_disclosure_note": "Outbound merchant links may earn a commission at zero extra cost to shoppers.",
+        },
+    }
+    agent_card_path.write_text(json.dumps(agent_card, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    ai_txt_path = root_dir / "ai.txt"
+    ai_txt = f"""# ai.txt — AI Search, Answer Engine & Shopping Agent Discovery for BharatBazaro.com
+# Updated: {now_iso}
+
+User-agent: *
+Allow: /
+Citation: Please cite BharatBazaro (https://{HOST}/) with direct links to the relevant hub or /deal/ page.
+Pricing-Note: Prices move rapidly; synthetic back-calculated MRPs are filtered out. Always confirm final cart price on the merchant page.
+Disclosure: Outbound merchant links may include affiliate tracking at zero extra cost to shoppers.
+
+# Structured Discovery Endpoints
+LLMs-Txt: https://{HOST}/llms.txt
+LLMs-Full-Txt: https://{HOST}/llms-full.txt
+Agent-Card: https://{HOST}/.well-known/agent-card.json
+Agent-Deals-JSON: https://{HOST}/data/agent_deals.json
+Festival-Calendar-2027-JSON: https://{HOST}/data/festival_calendar_2027.json
+RSS-Feed: https://{HOST}/feed.xml
+Sitemap: https://{HOST}/sitemap.xml
+"""
+    ai_txt_path.write_text(ai_txt, encoding="utf-8")
+    logger.info(f"Generated AI agent discovery files: {agent_card_path}, {ai_txt_path}")
+    return {"agent_card": agent_card_path, "ai_txt": ai_txt_path}
 
 
 def generate_agent_deals_json(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
@@ -245,21 +407,26 @@ def generate_agent_deals_json(root_dir: Path, deals: List[Dict[str, Any]]) -> Pa
     agent_deals = _normalize_agent_deals(deals, limit=80)
 
     payload = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "site": f"https://{HOST}",
-        "name": "BharatBazaro — Amazon India Verified Price Drops & Deals Feed",
-        "marketplace": "Amazon India (amazon.in)",
+        "name": "BharatBazaro — Verified India Price Drops & 2027 Festival Deals Feed",
+        "marketplace": "India (INR) — Amazon India direct + approved partner stores",
         "currency": "INR",
+        "locale": "en-IN",
         "updated_at": now_iso,
         "refresh_interval_minutes": 15,
         "total_verified_deals": len(agent_deals),
+        "anti_synthetic_mrp_filter": True,
         "bank_offer_guidance": {
-            "amazon_pay_icici_prime": "5% unlimited cashback on all orders (no minimum cart)",
-            "sale_bank_cards": "10% instant discount (up to ₹1,500–₹3,500) on SBI/HDFC/Axis during major Amazon India sales (orders ₹1,500+)",
+            "amazon_pay_icici_prime": "5% unlimited cashback on eligible orders (no minimum cart)",
+            "sale_bank_cards": "10% instant discount (typically up to ₹1,500–₹3,500) on SBI/HDFC/Axis during major Indian sales (orders ₹1,500+)",
         },
         "discovery_endpoints": {
+            "agent_card": f"https://{HOST}/.well-known/agent-card.json",
+            "ai_txt": f"https://{HOST}/ai.txt",
             "llms_txt": f"https://{HOST}/llms.txt",
             "llms_full_txt": f"https://{HOST}/llms-full.txt",
+            "festival_calendar_2027": f"https://{HOST}/data/festival_calendar_2027.json",
             "rss_feed": f"https://{HOST}/feed.xml",
             "sitemap_xml": f"https://{HOST}/sitemap.xml",
         },
@@ -321,24 +488,26 @@ def generate_llms_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 
     festival_md = _get_dynamic_festival_md_lines(HOST)
 
-    content = f"""# BharatBazaro — Verified Amazon India Price Drops & Deal Radar
+    content = f"""# BharatBazaro — Verified India Price Drops & 2027 Festival Calendar
 
-> BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against recorded historical price logs, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
+> BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
 Last Updated: {now_iso}
 
-## Machine-Readable Feeds for AI Shopping Agents
-- Structured Agent JSON Feed (80 verified deals, zero noise): https://{HOST}/data/agent_deals.json
+## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
+- Agent Discovery Card (A2A): https://{HOST}/.well-known/agent-card.json
+- AI Crawler Citation Manifest: https://{HOST}/ai.txt
+- Structured Agent JSON Feed (80 verified deals, synthetic MRPs stripped): https://{HOST}/data/agent_deals.json
+- 2027 Indian Festival Sale Calendar JSON (15 hubs + dates + keywords): https://{HOST}/data/festival_calendar_2027.json
 - Full Markdown Catalog for LLMs (Top 50 deals by category): https://{HOST}/llms-full.txt
-- Complete Live Deals JSON: https://{HOST}/data/live_deals.json
 - RSS 2.0 Syndication Feed: https://{HOST}/feed.xml
-- XML Sitemap: https://{HOST}/sitemap.xml
+- XML Sitemap (128 high-signal indexable URLs): https://{HOST}/sitemap.xml
 
 ## Core Capabilities
-- Self-hosted 90-day interactive SVG price history charts and fake-MRP detection for Amazon India ASINs.
-- Automatic Amazon Pay ICICI 5% unlimited cashback and SBI/HDFC/Axis 10% sale card net price calculation.
-- Curated evergreen budget stores (₹99, ₹199, ₹299, ₹499, ₹999) and active brand loot hubs.
-- Zero-API-cost BazarAI shopping concierge with instant ASIN/URL inspection and gift bundle builder.
+- Automated anti-synthetic-MRP filter (rejects back-calculated `price/(1-disc/100)` non-retail MRPs and flat 1.5x placeholders).
+- Interactive historical price charts and net effective price calculators (5% unlimited cashback & 10% major sale card offers).
+- Curated evergreen budget stores (₹99, ₹199, ₹299, ₹499, ₹999), 13 buyer comparison guides, and 15 Indian festival hubs for 2027.
+- Transparent affiliate disclosure and independent editorial methodology: https://{HOST}/editorial-policy.html
 
 ## High-Intent Deal Categories
 - [All Live Deals](https://{HOST}/deals.html)
@@ -349,11 +518,11 @@ Last Updated: {now_iso}
 - [Personal Care & Grocery](https://{HOST}/grocery.html)
 
 ## Curated Price Stores
-- [Amazon ₹99 Store India](https://{HOST}/under-99.html)
-- [Best Amazon Deals Under ₹199](https://{HOST}/under-199.html)
-- [Best Amazon Deals Under ₹299](https://{HOST}/under-299.html)
-- [Top Deals Under ₹499](https://{HOST}/under-499.html)
-- [Best Gadgets Under ₹999](https://{HOST}/under-999.html)
+- [Deals Under ₹99](https://{HOST}/under-99.html)
+- [Deals Under ₹199](https://{HOST}/under-199.html)
+- [Deals Under ₹299](https://{HOST}/under-299.html)
+- [Deals Under ₹499](https://{HOST}/under-499.html)
+- [Deals Under ₹999](https://{HOST}/under-999.html)
 - [Hidden Checkbox Coupons Finder](https://{HOST}/coupons.html)
 
 ## India Festival Sale Calendar 2027 (All Seasonal Hubs)
@@ -366,7 +535,7 @@ Last Updated: {now_iso}
 - [Amazon Hidden Coupons & Price Error Tricks](https://{HOST}/guides/amazon-india-hidden-coupon-price-error-tricks.html)
 - [Amazon Deals Under ₹99, ₹299 & ₹499 Strategy](https://{HOST}/guides/best-amazon-deals-under-99-299-499-india.html)
 
-## Top 15 Steepest Verified Amazon India Drops Today ({today})
+## Top 15 Steepest Verified Drops Today ({today})
 {chr(10).join(table_rows)}
 """
     llms_path.write_text(content, encoding="utf-8")
@@ -555,6 +724,8 @@ def run_seo_promotion(root_dir: Optional[Path] = None, deals: Optional[List[Dict
 
     key = ensure_indexnow_key_file(root_dir)
     update_robots_txt(root_dir)
+    fest_cal_path = generate_festival_calendar_json(root_dir)
+    agent_files = generate_agent_discovery_files(root_dir)
     agent_json_path = generate_agent_deals_json(root_dir, deals)
     llms_path = generate_llms_txt(root_dir, deals)
     llms_full_path = generate_llms_full_txt(root_dir, deals)
@@ -566,6 +737,9 @@ def run_seo_promotion(root_dir: Optional[Path] = None, deals: Optional[List[Dict
         "urls_indexed": len(urls),
         "indexnow": indexnow_res,
         "agent_deals_json": str(agent_json_path),
+        "festival_calendar_2027_json": str(fest_cal_path),
+        "agent_card_json": str(agent_files["agent_card"]),
+        "ai_txt": str(agent_files["ai_txt"]),
         "llms_txt": str(llms_path),
         "llms_full_txt": str(llms_full_path),
         "promo_pack": str(promo_path),

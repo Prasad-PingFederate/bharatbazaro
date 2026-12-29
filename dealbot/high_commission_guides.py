@@ -61,9 +61,9 @@ def _build_guide_configs() -> List[Dict[str, Any]]:
         {
             "slug": "best-ro-water-purifiers-india-2026",
             "nav_label": "RO Purifiers",
-            "eyebrow": "Home & Kitchen Buying Guide · India 2026",
-            "title": "Best RO Water Purifiers in India (2026) — Aquaguard & Havells Compared",
-            "h1": "Best RO Water Purifiers in India (2026)",
+            "eyebrow": "Home & Kitchen Buying Guide · India 2027",
+            "title": "Best RO Water Purifiers India 2027 | BharatBazaro",
+            "h1": "Best RO Water Purifiers in India (2027)",
             "subtitle": (
                 "Side-by-side comparison of top RO+UV and RO+UF water purifiers for Indian borewell, "
                 "tanker, and municipal water — checked against real 90-day price history."
@@ -134,9 +134,9 @@ def _build_guide_configs() -> List[Dict[str, Any]]:
         {
             "slug": "best-sofas-home-furniture-india-2026",
             "nav_label": "Sofas & Furniture",
-            "eyebrow": "Living Room & Home Office Guide · India 2026",
-            "title": "Best Sofas & Home Furniture Deals in India (2026) — Verified Guide",
-            "h1": "Best Sofas & Home Furniture in India (2026)",
+            "eyebrow": "Living Room & Home Office Guide · India 2027",
+            "title": "Best Sofas & Furniture Deals India 2027 | BharatBazaro",
+            "h1": "Best Sofas & Home Furniture in India (2027)",
             "subtitle": (
                 "Curated living room sofas, solid-wood beds, study desks, and ergonomic chairs "
                 "compared on materials, room fit, and verified price drops."
@@ -214,9 +214,9 @@ def _build_guide_configs() -> List[Dict[str, Any]]:
         {
             "slug": "best-plum-skincare-beauty-india-2026",
             "nav_label": "Skincare & Beauty",
-            "eyebrow": "Skincare & Daily Grooming Guide · India 2026",
-            "title": "Best Plum Goodness Skincare & Daily Beauty Picks in India (2026)",
-            "h1": "Best Skincare & Beauty Picks in India (2026)",
+            "eyebrow": "Skincare & Daily Grooming Guide · India 2027",
+            "title": "Best Plum Skincare & Beauty Picks 2027 | BharatBazaro",
+            "h1": "Best Skincare & Beauty Picks in India (2027)",
             "subtitle": (
                 "Clean, dermatologist-friendly skincare routines featuring Plum Goodness (vegan & cruelty-free) "
                 "plus verified daily serum, cleanser, and fragrance deals."
@@ -518,12 +518,17 @@ def _render_guide_html(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{html_lib.escape(cfg['title'])} | BharatBazaro</title>
+  <title>{html_lib.escape(cfg['title'])}</title>
   <meta name="description" content="{html_lib.escape(cfg['subtitle'])}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="geo.region" content="IN">
   <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="en-IN" href="{canonical}">
+  <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt">
   {analytics_tags()}
   <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="BharatBazaro">
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{html_lib.escape(cfg['title'])}">

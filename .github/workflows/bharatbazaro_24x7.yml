@@ -115,8 +115,8 @@ jobs:
           bash -c '
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add -A data/ deal/ deals/ brand/ guides/ collections/ sales/ compare/ reports/ 2>/dev/null || true
-            git add *.html *.svg feed.xml sitemap.xml robots.txt llms.txt og-banner.png *.txt 2>/dev/null || true
+            git add -A data/ deal/ deals/ brand/ guides/ collections/ sales/ compare/ reports/ .well-known/ 2>/dev/null || true
+            git add *.html *.svg feed.xml sitemap.xml robots.txt llms.txt ai.txt og-banner.png *.txt 2>/dev/null || true
             if ! git diff --staged --quiet; then
               git commit -m "chore(radar): update live deals, programmatic SEO pages and sitemap [skip ci]" || true
               if git pull --rebase -X theirs origin main; then

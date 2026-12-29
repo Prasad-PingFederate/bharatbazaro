@@ -250,7 +250,7 @@ PAGE_CONFIGS = [
         "filename": "beauty.html",
         "title": "Best Beauty, Skincare & Grooming Deals India | BharatBazaro",
         "canonical": "https://bharatbazaro.com/beauty.html",
-        "meta_description": "Best beauty, skincare, and grooming deals on Amazon India. Live verified price drops and value pack steals on Dove, Minimalist, Cetaphil, L'Oreal, Nivea, and Colgate.",
+        "meta_description": "Verified beauty, skincare & grooming deals on Amazon India: live price drops on Dove, Minimalist, Cetaphil, Plum, L'Oreal & Nivea with price history.",
         "meta_keywords": "skincare deals india, beauty combo offers india, mens grooming kit discount, cetaphil plum minimalist offers, perfume gift set deals india, sunscreen deals india",
         "hero_title": 'Best Beauty, Skincare & <span class="gradient-text">Grooming Deals on Amazon India</span>',
         "hero_subtitle": "Autonomous radar tracking verified discounts on Dove, Minimalist, Cetaphil, L'Oreal, Nivea, Colgate & top personal care brands.",
@@ -566,7 +566,7 @@ def _ssg_is_synthetic_mrp(eff_price: int, mrp: int, disc_pct: int, mrp_verified:
     check_disc = disc_pct if 10 <= disc_pct < 95 else calc_disc
     if 10 <= check_disc < 95:
         back_calc = int(round(eff_price / (1.0 - check_disc / 100.0)))
-        odd_ending = (mrp % 5 != 0) and (mrp % 50 != 49)
+        odd_ending = (mrp % 10 != 0) and (mrp % 50 != 49) and (mrp % 100 != 95)
         if odd_ending and (abs(mrp - back_calc) <= 2 or abs(((mrp - eff_price) / mrp) * 100 - check_disc) <= 0.6):
             return True
     return False
@@ -1287,29 +1287,40 @@ def render_partner_stores_strip_html(
 
 
 def build_head_html(page_cfg: dict, page_deals: list) -> str:
-    """Build a clean, standard, Google-compliant head block for any page."""
+    """Build a clean, standard, Google + AI-agent compliant head block for any page."""
     ld_json = build_structured_data(page_cfg, page_deals)
+    title_esc = html_lib.escape(str(page_cfg["title"]))
+    desc_esc = html_lib.escape(str(page_cfg["meta_description"]))
+    canon = html_lib.escape(str(page_cfg["canonical"]), quote=True)
     return f'''<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="geo.region" content="IN">
+  <meta name="geo.country" content="IN">
   {analytics_tags()}
-  <title>{page_cfg["title"]}</title>
-  <meta name="description" content="{page_cfg["meta_description"]}">
+  <title>{title_esc}</title>
+  <meta name="description" content="{desc_esc}">
   <meta name="keywords" content="{html_lib.escape(page_cfg.get('meta_keywords') or 'india deals today, verified price drops india, daily offers and coupons india, festival sale deals 2027, bharatbazaro')}">
-  <link rel="canonical" href="{page_cfg["canonical"]}">
+  <link rel="canonical" href="{canon}">
+  <link rel="alternate" hreflang="en-IN" href="{canon}">
+  <link rel="alternate" hreflang="x-default" href="{canon}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals Feed" href="https://bharatbazaro.com/feed.xml">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
+  <link rel="alternate" type="application/json" title="BharatBazaro Agent Deals Feed" href="https://bharatbazaro.com/data/agent_deals.json">
 
   <!-- OpenGraph / Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{page_cfg["canonical"]}">
-  <meta property="og:title" content="{page_cfg["title"]}">
-  <meta property="og:description" content="{page_cfg["meta_description"]}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="{canon}">
+  <meta property="og:title" content="{title_esc}">
+  <meta property="og:description" content="{desc_esc}">
   <meta property="og:image" content="https://bharatbazaro.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{page_cfg["title"]}">
-  <meta name="twitter:description" content="{page_cfg["meta_description"]}">
+  <meta name="twitter:title" content="{title_esc}">
+  <meta name="twitter:description" content="{desc_esc}">
   <meta name="twitter:image" content="https://bharatbazaro.com/og-banner.png">
 
   <!-- Favicons, Touch Icons & PWA Manifest -->
@@ -2752,10 +2763,14 @@ def render_product_page_html(
   {analytics_tags()}
   <title>{html_lib.escape(page_title)}</title>
   <meta name="description" content="{html_lib.escape(meta_desc)}">
+  <meta name="geo.region" content="IN">
   <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="en-IN" href="{canonical}">
+  <link rel="alternate" hreflang="x-default" href="{canonical}">
 
   <!-- OpenGraph / Social Sharing -->
   <meta property="og:type" content="product">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{html_lib.escape(page_title)}">
   <meta property="og:description" content="{html_lib.escape(meta_desc)}">
@@ -2771,6 +2786,8 @@ def render_product_page_html(
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Amazon India Loot Deals RSS" href="https://bharatbazaro.com/feed.xml">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
+  <link rel="alternate" type="application/json" title="BharatBazaro Verified Agent Deals JSON" href="https://bharatbazaro.com/data/agent_deals.json">
   <meta name="theme-color" content="#0b1120">
 
   <!-- Schema.org Product Structured Data -->

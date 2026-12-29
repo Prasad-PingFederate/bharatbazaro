@@ -61,9 +61,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2026-12-25",
         "active_until": "2026-12-31",
         "ads_safe": True,
-        "title": "Christmas & Secret Santa Gifts Under ₹499 & ₹999 India 2026 | BharatBazaro",
+        "title": "Christmas & Secret Santa Gifts India 2026 | BharatBazaro",
         "h1": "Christmas & Secret Santa Gift Ideas India (2026) — Post-Christmas & Year-End Gift Deals Under ₹499 & ₹999",
-        "meta_desc": "Post-Christmas clearance & year-end gift ideas under ₹299, ₹499 & ₹999 in India. Track verified 90-day price drops on flasks, watches, audio, skincare & home gifts.",
+        "meta_desc": "Post-Christmas & year-end gift ideas under ₹299, ₹499 & ₹999 in India with verified 90-day price history on flasks, watches & skincare.",
         "keywords": "secret santa gifts under 500 india, christmas gifts under 1000 india, office secret santa gift ideas 2026, year end gift clearance india",
         "expected_window": "Christmas concluded Dec 25, 2026 — Year-end clearance deals active through Dec 31, 2026 (Next: New Year & Republic Day Sale 2027)",
         "bank_offer": "Year-End Clearance Markdowns + 5% Co-Branded Card Cashback + Clip-on Gift Coupons",
@@ -109,9 +109,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2026-12-28",
         "active_until": "2027-01-31",
         "ads_safe": True,
-        "title": "Best Winter Geyser, Humidifier & Electric Blanket Deals India 2026–27 | BharatBazaro",
+        "title": "Winter Geyser & Heater Deals India 2026–27 | BharatBazaro",
         "h1": "Best Winter Appliance Deals in India (2026–27) — Geysers, Electric Blankets, Kettles & Humidifiers",
-        "meta_desc": "Compare verified winter deals (45%–80% off) on 15L geysers, electric underblankets, electric kettles & ultrasonic humidifiers across India with 90-day price history.",
+        "meta_desc": "Compare verified winter deals (45%–80% off) on 15L geysers, electric blankets, kettles & humidifiers in India with 90-day price history.",
         "keywords": "geyser price drop india, havells 15l geyser lowest price, electric blanket deal india, room heater price comparison india, milton electric kettle offer, ultrasonic humidifier india",
         "expected_window": "Active Now: Dec 2026 – Jan 2027 Peak Cold-Wave Clearance (Updated continuously)",
         "bank_offer": "No-Cost EMI + 5% Cashback Cards + Instant Bank Discounts on Home Appliances",
@@ -153,9 +153,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-01-01",
         "active_until": "2027-01-07",
         "ads_safe": True,
-        "title": "New Year 2027 Sale & Year-End Winter Clearance Deals India | BharatBazaro",
+        "title": "New Year 2027 Sale & Clearance Deals India | BharatBazaro",
         "h1": "New Year 2027 & Year-End Clearance Sale India — Verified Deals on Geysers, Skincare, Fashion & Home",
-        "meta_desc": "Shop live New Year 2027 & year-end clearance deals in India on winter geysers, electric blankets, skincare combos, sneakers & kitchen upgrades verified by 90-day price logs.",
+        "meta_desc": "Live New Year 2027 & year-end clearance deals in India on geysers, blankets, skincare, sneakers & kitchenware verified by 90-day price logs.",
         "keywords": "new year sale 2027 india, year end clearance sale india, winter sale online india 2027, new year gift ideas under 500 india, geyser offers january 2027",
         "expected_window": "Active Now: Dec 26, 2026 – Jan 7, 2027 (Year-End & New Year Clearance)",
         "bank_offer": "Instant Clip-on Coupons + 5% Unlimited Card Cashback + Winter Appliance Exchange Offers",
@@ -197,9 +197,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-01-15",
         "active_until": "2027-01-17",
         "ads_safe": True,
-        "title": "Makar Sankranti, Pongal & Lohri Sale Offers 2027 India | BharatBazaro",
+        "title": "Sankranti, Pongal & Lohri Offers 2027 | BharatBazaro",
         "h1": "Makar Sankranti, Pongal & Lohri Sale 2027 — Best Kitchen, Ethnic Fashion & Gift Deals India",
-        "meta_desc": "Verified Makar Sankranti, Thai Pongal & Lohri 2027 deals in India (Jan 13–15) on cookware, mixer grinders, ethnic fashion, beauty & gifts with 90-day price history.",
+        "meta_desc": "Makar Sankranti, Pongal & Lohri 2027 deals in India (Jan 13–15) on cookware, mixer grinders, ethnic wear & gifts with 90-day price history.",
         "keywords": "makar sankranti offers 2027, pongal sale 2027 india, lohri deals 2027, sankranti kitchen appliance offers, pongal ethnic wear deals, bhogi sale offers india 2027",
         "expected_window": "Peak Festive Window: Jan 5 – Jan 16, 2027 (Lohri Wed Jan 13 • Bhogi Thu Jan 14 • Sankranti & Thai Pongal Fri Jan 15)",
         "bank_offer": "5% Card Cashback + Clip-on Kitchen & Fashion Checkbox Coupons (Stackable with Mid-Jan Sale Offers)",
@@ -241,9 +241,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-01-26",
         "active_until": "2027-01-28",
         "ads_safe": False,
-        "title": "Amazon Great Republic Day Sale 2027 Deals, Dates & SBI Offers | BharatBazaro",
+        "title": "Amazon Republic Day Sale 2027 Dates & Deals | BharatBazaro",
         "h1": "Amazon Great Republic Day Sale 2027 — Expected Dates, SBI Bank Offers & Live Price Drops",
-        "meta_desc": "Track Republic Day Sale 2027 dates (expected mid-Jan through Jan 26), early access tips, SBI 10% instant bank discounts & verified live price drops on BharatBazaro.",
+        "meta_desc": "Track Republic Day Sale 2027 dates (expected mid-Jan to Jan 26), early access tips, SBI 10% card offers & verified live price drops in India.",
         "keywords": "republic day sale 2027, amazon great republic day sale 2027 dates, republic day sale bank offers sbi, january sale 2027 india deals, republic day mobile home appliance offers",
         "expected_window": "Expected Start: Mid-January (~Jan 15–16, 2027) through Republic Day Tue Jan 26, 2027 (Early access 24 hrs prior)",
         "bank_offer": "Expected 10% Instant Discount on SBI Credit Cards & EMI + 5% Unlimited Cashback on Co-Branded ICICI Card",
@@ -289,9 +289,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-02-14",
         "active_until": "2027-02-15",
         "ads_safe": True,
-        "title": "Valentine's Day Gifts Under ₹499 & ₹999 India 2027 — Verified Deals | BharatBazaro",
+        "title": "Valentine's Day Gifts India 2027 | BharatBazaro",
         "h1": "Valentine's Day Gift Ideas in India (2027) — Curated Picks Under ₹499, ₹999 & ₹1,999",
-        "meta_desc": "Find thoughtful Valentine's Day 2027 gifts in India for him & her under ₹499, ₹999 & ₹1,999: perfumes, watches, skincare hampers, sling bags & wireless earbuds with price history.",
+        "meta_desc": "Valentine's Day 2027 gifts for him & her under ₹499, ₹999 & ₹1,999: perfumes, watches, skincare hampers, sling bags & earbuds with price history.",
         "keywords": "valentines day gifts india 2027, valentine gifts under 500 india, valentine gifts under 1000 for boyfriend girlfriend, perfume gift set deals india, skincare combo gift india, valentine week sale 2027",
         "expected_window": "Valentine Week: Feb 7 – Feb 14, 2027 (Order before Feb 10 for guaranteed delivery)",
         "bank_offer": "Extra Combo Coupons on Skincare & Fragrances + 5% Card Cashback + Free Gift Wrap on Eligible Items",
@@ -333,9 +333,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-03-22",
         "active_until": "2027-03-24",
         "ads_safe": True,
-        "title": "Holi Sale 2027 India — Skincare, Waterproof Audio, Ethnic & Home Deals | BharatBazaro",
+        "title": "Holi Sale 2027 India — Dates & Deals | BharatBazaro",
         "h1": "Holi Sale & Festive Offers 2027 India — Skin Care, Waterproof Speakers, Kurtas & Cleaning Essentials",
-        "meta_desc": "Track Holi 2027 offers in India (Holika Dahan Mar 21, Holi Mar 22) on sunscreen, waterproof earbuds & speakers, white kurtas, washing machines & home essentials with price history.",
+        "meta_desc": "Track Holi 2027 offers (Mar 21–22) on sunscreen, waterproof audio, white kurtas & home cleaning essentials in India with 90-day price history.",
         "keywords": "holi sale 2027 india, holi offers online shopping 2027, holi skincare sunscreen deals india, waterproof bluetooth speaker deals, holi ethnic wear white kurta offers, march sale india 2027",
         "expected_window": "Holika Dahan: Sun Mar 21 • Rangwali Holi: Mon Mar 22, 2027 (Festive Offers: Mar 8 – Mar 23)",
         "bank_offer": "Instant Bank Card Discounts on Large Appliances + Beauty Combo Coupons + 5% Cashback Cards",
@@ -377,9 +377,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-04-07",
         "active_until": "2027-04-16",
         "ads_safe": True,
-        "title": "Ugadi, Gudi Padwa, Vishu & Baisakhi Deals 2027 India | BharatBazaro",
+        "title": "Ugadi, Gudi Padwa & Vishu Deals 2027 | BharatBazaro",
         "h1": "Ugadi, Gudi Padwa, Vishu & Baisakhi Sale 2027 — Auspicious Home, Kitchen & Fashion Deals",
-        "meta_desc": "Compare verified 2027 festive deals for Ugadi & Gudi Padwa (Apr 7), Vishu, Baisakhi & Bihu (Apr 14) on kitchenware, home appliances, ethnic wear & gifting in India.",
+        "meta_desc": "Verified 2027 deals for Ugadi & Gudi Padwa (Apr 7), Vishu, Baisakhi & Bihu (Apr 14) on kitchenware, appliances & ethnic wear in India.",
         "keywords": "ugadi offers 2027, gudi padwa sale deals 2027, vishu kani offers kerala 2027, baisakhi shopping deals 2027, april festival sale india 2027, home appliance auspicious buying deals",
         "expected_window": "Ugadi, Gudi Padwa & Cheti Chand: Wed Apr 7 • Vishu, Baisakhi & Bihu: Wed Apr 14, 2027",
         "bank_offer": "No-Cost EMI on Appliances + Regional Festive Brand Coupons + 5% Card Cashback",
@@ -422,9 +422,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-05-09",
         "active_until": "2027-05-20",
         "ads_safe": True,
-        "title": "Summer Sale & Akshaya Tritiya Offers 2027 India — Fans, Coolers & Home | BharatBazaro",
+        "title": "Summer Sale & Akshaya Tritiya 2027 Deals | BharatBazaro",
         "h1": "Great Summer Sale & Akshaya Tritiya 2027 — BLDC Fans, Purifiers, Bottles & Cooling Appliances",
-        "meta_desc": "Track India's May 2027 Summer Sale & Akshaya Tritiya (May 9) price drops on BLDC ceiling fans, water purifiers, insulated flasks, cooling appliances & cotton essentials.",
+        "meta_desc": "India May 2027 Summer Sale & Akshaya Tritiya (May 9) deals on BLDC fans, water purifiers, steel flasks & cooling essentials with price checks.",
         "keywords": "summer sale 2027 india, akshaya tritiya offers 2027, bldc fan lowest price india, ro water purifier summer deals, insulated steel bottle offers india, may home appliance sale 2027",
         "expected_window": "Expected Summer Sales: Early–Mid May 2027 • Akshaya Tritiya: Sun May 9, 2027",
         "bank_offer": "No-Cost EMI + Exchange Bonus on Cooling Appliances + 10% Major Card Sale Offers (Expected)",
@@ -466,9 +466,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-08-15",
         "active_until": "2027-08-16",
         "ads_safe": True,
-        "title": "Independence Day Freedom Sale 2027 India — Expected Dates & Deals | BharatBazaro",
+        "title": "Freedom Sale 2027 India — Dates & Deals | BharatBazaro",
         "h1": "Independence Day Freedom Sale 2027 — Expected Dates, Bank Offers & Live Price Drop Tracker",
-        "meta_desc": "Prepare for India's August 2027 Independence Day Freedom Sale (expected Aug 7–15). Track historical lows on electronics, home appliances, laptops, audio & fashion.",
+        "meta_desc": "Independence Day Freedom Sale 2027 (expected Aug 7–15) price tracker across electronics, appliances, laptops, audio & fashion in India.",
         "keywords": "independence day sale 2027 india, freedom sale 2027 dates, august online sale india 2027, freedom sale bank offers, monsoon appliance sale india 2027",
         "expected_window": "Expected Window: Aug 7 – Aug 15, 2027 (Independence Day: Sun Aug 15, 2027)",
         "bank_offer": "Expected 10% Instant Bank Card Discounts + No-Cost EMI + Exchange Bonuses",
@@ -510,9 +510,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-08-17",
         "active_until": "2027-08-18",
         "ads_safe": True,
-        "title": "Raksha Bandhan (Rakhi) Gift Ideas Under ₹499 & ₹999 India 2027 | BharatBazaro",
+        "title": "Raksha Bandhan (Rakhi) Gifts 2027 India | BharatBazaro",
         "h1": "Raksha Bandhan (Rakhi) Gifts 2027 India — Best Sibling Gift Deals Under ₹499, ₹999 & ₹1,999",
-        "meta_desc": "Curated Raksha Bandhan 2027 (Tue Aug 17) gift ideas for sisters & brothers under ₹499 & ₹999: watches, skincare hampers, perfumes, earbuds, sling bags & grooming kits.",
+        "meta_desc": "Raksha Bandhan 2027 (Aug 17) gifts for sisters & brothers under ₹499 & ₹999: watches, skincare, perfumes, earbuds & grooming kits.",
         "keywords": "raksha bandhan gifts 2027 india, rakhi gift for sister under 500, rakhi gift for brother under 1000, rakhi sale offers 2027, sibling gift hampers india, raksha bandhan 2027 date",
         "expected_window": "Raksha Bandhan: Tue Aug 17, 2027 (Peak Gifting Window: Aug 5 – Aug 16; overlaps Freedom Sale!)",
         "bank_offer": "Freedom Sale Bank Offers + Skincare/Grooming Combo Coupons + 5% Card Cashback",
@@ -554,9 +554,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-09-04",
         "active_until": "2027-09-14",
         "ads_safe": True,
-        "title": "Ganesh Chaturthi & Onam Offers 2027 India — Kitchen, Home & Fashion | BharatBazaro",
+        "title": "Ganesh Chaturthi & Onam Offers 2027 | BharatBazaro",
         "h1": "Ganesh Chaturthi & Onam Sale 2027 — Verified Festive Kitchen, Decor & Ethnic Wear Deals",
-        "meta_desc": "Track Ganesh Chaturthi (Sep 4) & Onam (Sep 12) 2027 offers in India on mixer grinders, pressure cookers, home decor, smart lighting & festive ethnic wear with real price checks.",
+        "meta_desc": "Ganesh Chaturthi (Sep 4) & Onam (Sep 12) 2027 offers on mixer grinders, cookware, smart lighting & ethnic wear with 90-day price history.",
         "keywords": "onam offers 2027 kerala, ganesh chaturthi sale 2027 india, onam kitchen appliance deals, ganpati decoration lights offers, september festive sale india 2027, festive cookware offers",
         "expected_window": "Ganesh Chaturthi: Sat Sep 4 • Onam (Thiruvonam): Sun Sep 12, 2027 (Early Festive Deals: Aug 25 – Sep 13)",
         "bank_offer": "Early Festive Bank Offers + No-Cost EMI on Kitchen Appliances + Home Decor Combo Coupons",
@@ -598,9 +598,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-10-09",
         "active_until": "2027-10-11",
         "ads_safe": True,
-        "title": "Navratri, Durga Puja & Dussehra Sale 2027 India — Deals & Bank Offers | BharatBazaro",
+        "title": "Navratri, Durga Puja & Dussehra Sale 2027 | BharatBazaro",
         "h1": "Navratri, Durga Puja & Dussehra Festive Sale 2027 — Ethnic Wear, Appliances & Audio Deals",
-        "meta_desc": "Track India's Navratri (Sep 30), Durga Puja (Oct 5–9) & Dussehra (Oct 9) 2027 festive deals with verified 90-day price history across fashion, home appliances & electronics.",
+        "meta_desc": "Navratri (Sep 30), Durga Puja (Oct 5–9) & Dussehra (Oct 9) 2027 deals in India across fashion, appliances & audio with price history.",
         "keywords": "navratri sale 2027 india, durga puja offers 2027, dussehra sale 2027 india, festive ethnic wear deals 2027, karwa chauth gifts 2027, october mega sale india 2027",
         "expected_window": "Sharad Navratri: Sep 30 – Oct 8 • Durga Puja: Oct 5–9 • Dussehra: Sat Oct 9, 2027 (Karwa Chauth: Oct 18)",
         "bank_offer": "Expected 10% Instant Bank Card Discounts + Exchange Bonuses + No-Cost EMI (Peak Festive Wave 1)",
@@ -642,9 +642,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-10-29",
         "active_until": "2027-11-06",
         "ads_safe": True,
-        "title": "Diwali Offers & Dhanteras Sale 2027 India — Gifts, Decor & Price Drops | BharatBazaro",
+        "title": "Diwali & Dhanteras Sale 2027 India Deals | BharatBazaro",
         "h1": "Diwali & Dhanteras Festive Sale 2027 — Dates, Corporate Gifts Under ₹499, Home Appliances & Bank Offers",
-        "meta_desc": "Plan ahead for Diwali 2027 (Fri Oct 29), Dhanteras (Oct 27), Bhai Dooj (Oct 31) & Chhath Puja (Nov 4). Track verified festive deals, gifts under ₹499, decor & bank offers.",
+        "meta_desc": "Diwali 2027 (Oct 29), Dhanteras (Oct 27), Bhai Dooj (Oct 31) & Chhath Puja (Nov 4) deals, corporate gifts under ₹499, decor & bank offers.",
         "keywords": "diwali offers 2027 india, diwali sale 2027 dates, dhanteras 2027 appliance kitchen deals, corporate diwali gifts under 500 india, diwali gift ideas under 1000, bhai dooj gifts 2027, chhath puja offers 2027",
         "expected_window": "Dhanteras: Wed Oct 27 • Choti Diwali: Thu Oct 28 • Diwali: Fri Oct 29 • Bhai Dooj: Sun Oct 31 • Chhath Puja: Thu Nov 4, 2027",
         "bank_offer": "Expected 10% Instant Discounts on Major Credit/Debit Cards + 5% Unlimited Cashback + Zero-Cost EMI",
@@ -691,9 +691,9 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "event_date": "2027-11-26",
         "active_until": "2027-12-31",
         "ads_safe": True,
-        "title": "Indian Wedding Season, Black Friday & Winter Clearance Deals 2027 | BharatBazaro",
+        "title": "Wedding Season & Black Friday Deals 2027 | BharatBazaro",
         "h1": "Indian Wedding Season, Black Friday & Year-End Sale 2027 — Trolleys, Appliances, Skincare & Winter Deals",
-        "meta_desc": "Track India's Nov–Dec 2027 wedding season gifting, Black Friday electronics & beauty offers, and winter appliance clearance deals verified by real 90-day price history.",
+        "meta_desc": "Nov–Dec 2027 wedding gifting, Black Friday (Nov 26) tech & beauty offers, and winter appliance clearance verified by 90-day price history.",
         "keywords": "black friday sale india 2027, indian wedding gift ideas online, trolley bag luggage offers india, winter clearance sale 2027, wedding season skincare grooming deals, cyber monday india 2027",
         "expected_window": "Black Friday: Fri Nov 26, 2027 • Peak Indian Wedding & Winter Season: Nov – Dec 2027",
         "bank_offer": "International Card & Beauty Sale Discounts + Luggage/Appliance Combo Coupons + 5% Cashback Cards",
@@ -887,11 +887,11 @@ def _generate_calendar_index_page(sales_dir: Path, today_human: str, now_iso: st
     from dealbot.ssg_engine import analytics_tags, cuelinks_tags
 
     canonical = f"{SITE}/sales/index.html"
-    page_title = "India Festival Sale Calendar 2027 — Dates, Offers & Live Price Tracker | BharatBazaro"
+    page_title = "India Festival Sale Calendar 2027 — Dates | BharatBazaro"
     page_h1 = "India Festival Sale Calendar 2027 — Every Major Shopping Event, Dates & Verified Price Drops"
     meta_desc = (
-        "Complete 2027 Indian festival & online sale calendar: Republic Day, Sankranti, Valentine's Day, Holi, Ugadi, Summer Sale, "
-        "Freedom Sale, Rakhi, Onam, Navratri, Diwali & Black Friday with 90-day price tracking."
+        "2027 Indian festival sale calendar: Republic Day, Sankranti, Valentine's, Holi, Ugadi, Summer, Freedom, Rakhi, Onam, Navratri, "
+        "Diwali & Black Friday."
     )
     meta_kw = (
         "indian festival sale calendar 2027, upcoming online sales india 2027, republic day sale 2027, holi sale 2027, "
@@ -1004,10 +1004,16 @@ def _generate_calendar_index_page(sales_dir: Path, today_human: str, now_iso: st
   <title>{html_lib.escape(page_title)}</title>
   <meta name="description" content="{html_lib.escape(meta_desc)}" />
   <meta name="keywords" content="{html_lib.escape(meta_kw)}" />
+  <meta name="geo.region" content="IN" />
   <link rel="canonical" href="{canonical}" />
+  <link rel="alternate" hreflang="en-IN" href="{canonical}" />
+  <link rel="alternate" hreflang="x-default" href="{canonical}" />
+  <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="{SITE}/data/festival_calendar_2027.json" />
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   {analytics_tags()}
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="{canonical}" />
   <meta property="og:title" content="{html_lib.escape(page_title)}" />
   <meta property="og:description" content="{html_lib.escape(meta_desc)}" />
@@ -1245,10 +1251,16 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
   <title>{html_lib.escape(hub["title"])}</title>
   <meta name="description" content="{html_lib.escape(hub["meta_desc"])}" />
   <meta name="keywords" content="{html_lib.escape(hub["keywords"])}" />
+  <meta name="geo.region" content="IN" />
   <link rel="canonical" href="{canonical}" />
+  <link rel="alternate" hreflang="en-IN" href="{canonical}" />
+  <link rel="alternate" hreflang="x-default" href="{canonical}" />
+  <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="{SITE}/data/festival_calendar_2027.json" />
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   {analytics_tags()}
   <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:url" content="{canonical}" />
   <meta property="og:title" content="{html_lib.escape(hub["title"])}" />
   <meta property="og:description" content="{html_lib.escape(hub["meta_desc"])}" />

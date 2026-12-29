@@ -1,0 +1,31 @@
+{
+  "name": "BharatBazaro",
+  "description": "Independent Indian price-drop tracker, anti-synthetic-MRP verifier, buyer comparison site, and 2027 Indian festival sale calendar.",
+  "url": "https://bharatbazaro.com/",
+  "provider": {
+    "organization": "BharatBazaro",
+    "url": "https://bharatbazaro.com/about.html",
+    "contact_email": "prasadpc2512@gmail.com",
+    "country": "IN"
+  },
+  "version": "1.0.0",
+  "updated_at": "2026-12-29T00:29:24Z",
+  "locale": "en-IN",
+  "currency": "INR",
+  "refresh_interval_minutes": 15,
+  "capabilities": {
+    "live_verified_deals_feed": "https://bharatbazaro.com/data/agent_deals.json",
+    "festival_calendar_2027_feed": "https://bharatbazaro.com/data/festival_calendar_2027.json",
+    "llms_summary": "https://bharatbazaro.com/llms.txt",
+    "llms_full_catalog": "https://bharatbazaro.com/llms-full.txt",
+    "rss_feed": "https://bharatbazaro.com/feed.xml",
+    "sitemap_xml": "https://bharatbazaro.com/sitemap.xml",
+    "editorial_policy": "https://bharatbazaro.com/editorial-policy.html",
+    "affiliate_disclosure": "https://bharatbazaro.com/affiliate-disclosure.html"
+  },
+  "data_integrity": {
+    "filters_synthetic_mrp": true,
+    "marks_stale_orphan_pages_noindex": true,
+    "affiliate_disclosure_note": "Outbound merchant links may earn a commission at zero extra cost to shoppers."
+  }
+}

@@ -105,8 +105,13 @@ def _render_trust_shell(
   {_get_analytics_tags()}
   <title>{html_lib.escape(title)}</title>
   <meta name="description" content="{html_lib.escape(description)}">
+  <meta name="geo.region" content="IN">
   <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="en-IN" href="{canonical}">
+  <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="BharatBazaro">
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{html_lib.escape(title)}">
@@ -211,8 +216,8 @@ def generate_trust_pages(root_dir: Path) -> List[str]:
     pages = [
         (
             "about.html",
-            "About BharatBazaro — Independent Amazon India Price Tracker & Buying Guides",
-            "Meet the team behind BharatBazaro.com. Learn how we verify Amazon India discounts, track 90-day price history, and write honest buyer comparisons for Indian shoppers.",
+            "About BharatBazaro — India Price Tracker & Guides",
+            "Meet BharatBazaro.com: see how we filter synthetic MRPs, track historical prices in India, and publish independent buying guides.",
             "About Us · Transparency & Mission",
             "About BharatBazaro India",
             "BharatBazaro is an independent Indian deal verification platform and buying guide publication built to help everyday shoppers avoid fake MRP markups and find genuinely good Amazon India deals.",

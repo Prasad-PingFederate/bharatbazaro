@@ -1,21 +1,36 @@
-# BharatBazaro.com 24/7 AI Deal Radar Robots.txt
-# Welcome Googlebot, AI Search Engines, and Autonomous Shopping Agents
+# BharatBazaro.com 24/7 AI Deal Radar & Festival Sale Calendar Robots.txt
+# Welcomes Googlebot, Bingbot, and modern AI search / autonomous shopping agents
 
 User-agent: *
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /ai.txt
+Allow: /.well-known/agent-card.json
 Allow: /data/agent_deals.json
+Allow: /data/festival_calendar_2027.json
 Allow: /data/live_deals.json
 Allow: /feed.xml
+Allow: /sales/
+Allow: /compare/
+Allow: /guides/
+Allow: /brand/
 Disallow: /api/
 Disallow: /data/*.sqlite3*
 Disallow: /data/*.db*
+Disallow: /promote.html
+Disallow: /db-explorer.html
 
 User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: msnbot
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -24,19 +39,55 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Cohere-ai
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
 
 User-agent: Amazonbot
-Allow: /
-
-User-agent: Bingbot
 Allow: /
 
 Sitemap: https://bharatbazaro.com/sitemap.xml

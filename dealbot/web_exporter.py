@@ -473,7 +473,7 @@ def is_synthetic_mrp(price: int, mrp: int, disc_pct: int = 0) -> bool:
     check_disc = disc_pct if 10 <= disc_pct < 95 else calc_disc
     if 10 <= check_disc < 95:
         back_calc = int(round(price / (1.0 - check_disc / 100.0)))
-        odd_ending = (mrp % 5 != 0) and (mrp % 50 != 49)
+        odd_ending = (mrp % 10 != 0) and (mrp % 50 != 49) and (mrp % 100 != 95)
         if odd_ending and abs(mrp - back_calc) <= 2:
             return True
     return False

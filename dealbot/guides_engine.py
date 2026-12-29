@@ -19,7 +19,7 @@ GUIDES_SPEC = [
     {
         "slug": "best-earbuds-headphones-deals-india",
         "title": "Best Earbuds & Headphones Deals on Amazon India | BharatBazaro",
-        "h1": "Best Earbuds & Headphones Deals on Amazon India (2026 Price Drop Radar)",
+        "h1": "Best Earbuds & Headphones Deals on Amazon India (2027 Price Drop Radar)",
         "meta_desc": "Find verified discounts on boAt, Sony, JBL & Noise TWS earbuds, neckbands and ANC headphones on Amazon India. Live price comparison and historical lows.",
         "keywords": "best earbuds under 1000, boat airdopes deals, amazon headphones sale, sony anc discounts",
         "category_filter": ["audio", "headphone", "earbud", "soundbar", "speaker", "electronics"],
@@ -290,7 +290,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
             }
         },
         "datePublished": "2026-10-28T00:00:00+05:30",
-        "dateModified": "2026-10-28T20:00:00+05:30"
+        "dateModified": datetime.now().strftime("%Y-%m-%dT%H:%M:%S+05:30")
     }
 
     schema_breadcrumb = {
@@ -352,10 +352,16 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
   <title>{spec['title']}</title>
   <meta name="description" content="{spec['meta_desc']}">
   <meta name="keywords" content="{spec['keywords']}">
+  <meta name="geo.region" content="IN">
   <link rel="canonical" href="{canonical_url}">
+  <link rel="alternate" hreflang="en-IN" href="{canonical_url}">
+  <link rel="alternate" hreflang="x-default" href="{canonical_url}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="https://bharatbazaro.com/feed.xml">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
 
   <!-- OpenGraph -->
   <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="{spec['title']}">
   <meta property="og:description" content="{spec['meta_desc']}">
   <meta property="og:url" content="{canonical_url}">

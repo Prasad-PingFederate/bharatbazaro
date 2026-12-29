@@ -268,12 +268,18 @@ def _shell(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{html_lib.escape(title)}</title>
   <meta name="description" content="{html_lib.escape(subtitle)}" />
+  <meta name="geo.region" content="IN" />
   <link rel="canonical" href="{canonical}" />
+  <link rel="alternate" hreflang="en-IN" href="{canonical}" />
+  <link rel="alternate" hreflang="x-default" href="{canonical}" />
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml" />
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt" />
   <meta name="robots" content="{robots}" />
   {analytics_tags()}
   <meta property="og:title" content="{html_lib.escape(title)}" />
   <meta property="og:description" content="{html_lib.escape(subtitle)}" />
   <meta property="og:url" content="{canonical}" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:image" content="{SITE}/og-banner.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />

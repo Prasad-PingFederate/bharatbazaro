@@ -345,14 +345,20 @@ def generate_credit_cards_page(root_dir: Path) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   {analytics_tags()}
-  <title>Best Credit Cards in India (2026) — Amazon Pay ICICI, HDFC, SBI, Axis, BoB &amp; Scapia | BharatBazaro</title>
-  <meta name="description" content="Compare top Indian credit cards for Amazon shopping, festive 10% instant bank discounts, cashback, and zero forex travel: ICICI, HDFC, SBI, Axis, BOBCARD, and Scapia.">
+  <title>Best Shopping Credit Cards India 2027 | BharatBazaro</title>
+  <meta name="description" content="Compare top Indian credit cards for shopping cashback, 10% festive bank offers &amp; zero-forex travel: ICICI, HDFC, SBI, Axis, BoB &amp; Scapia.">
+  <meta name="geo.region" content="IN">
   <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="en-IN" href="{canonical}">
+  <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
+  <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="https://bharatbazaro.com/data/festival_calendar_2027.json">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="BharatBazaro">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:title" content="Best Credit Cards in India (2026) — Compare &amp; Apply | BharatBazaro">
-  <meta property="og:description" content="Compare Amazon Pay ICICI, HDFC, SBI Card, Axis Bank, Bank of Baroda, and Scapia credit cards for shopping cashback, instant sale discounts, and zero-forex travel.">
+  <meta property="og:title" content="Best Shopping Credit Cards India 2027 | BharatBazaro">
+  <meta property="og:description" content="Compare ICICI, HDFC, SBI, Axis, BoB &amp; Scapia cards for cashback, festive instant discounts &amp; zero-forex travel in India.">
   <meta property="og:image" content="https://bharatbazaro.com/og-banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="48x48">

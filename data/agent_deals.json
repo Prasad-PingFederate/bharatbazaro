@@ -4,7 +4,7 @@
   "name": "BharatBazaro — Amazon India Verified Price Drops & Deals Feed",
   "marketplace": "Amazon India (amazon.in)",
   "currency": "INR",
-  "updated_at": "2026-12-28T23:51:45Z",
+  "updated_at": "2026-12-29T00:12:03Z",
   "refresh_interval_minutes": 15,
   "total_verified_deals": 80,
   "bank_offer_guidance": {
@@ -1460,7 +1460,7 @@
     },
     {
       "asin": "B0C9M9K6LD",
-      "title": "LOOT DEAL: Sorath 4-in-1 Storage Container!",
+      "title": "Sorath 4-in-1 Storage Container!",
       "brand": "Amazon",
       "category": "Home & Kitchen",
       "price_inr": 70,

@@ -461,13 +461,21 @@ def is_placeholder_deal_title(title: Optional[str]) -> bool:
 
 
 def is_synthetic_mrp(price: int, mrp: int, disc_pct: int = 0) -> bool:
-    """Return True if MRP is an unverified synthetic 1.5x calculation (33% OFF)."""
+    """Return True if MRP is an unverified synthetic 1.5x or back-calculated price/(1-disc/100) value."""
     if price <= 0 or mrp <= price:
         return True
     synthetic_15x = int(round(price * 1.5))
     calc_disc = int(round(((mrp - price) / mrp) * 100)) if mrp > 0 else 0
     if abs(mrp - synthetic_15x) <= 2 and (disc_pct in (33, 34) or calc_disc in (33, 34)):
         return True
+    # Reject back-calculated MRPs like round(price / (1 - disc/100)) that produce non-retail endings
+    # (genuine Indian printed MRPs overwhelmingly end in multiples of 5 or ...49/...99).
+    check_disc = disc_pct if 10 <= disc_pct < 95 else calc_disc
+    if 10 <= check_disc < 95:
+        back_calc = int(round(price / (1.0 - check_disc / 100.0)))
+        odd_ending = (mrp % 5 != 0) and (mrp % 50 != 49)
+        if odd_ending and abs(mrp - back_calc) <= 2:
+            return True
     return False
 
 

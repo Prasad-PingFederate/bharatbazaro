@@ -557,12 +557,18 @@ def _ssg_is_synthetic_mrp(eff_price: int, mrp: int, disc_pct: int, mrp_verified:
         return True
     if eff_price <= 0 or mrp <= eff_price:
         return True
-    if mrp_verified is True:
-        return False
     synthetic_15x = int(round(eff_price * 1.5))
     calc_disc = int(round(((mrp - eff_price) / mrp) * 100)) if mrp > 0 else 0
     if abs(mrp - synthetic_15x) <= 2 and (disc_pct in (33, 34) or calc_disc in (33, 34)):
         return True
+    # Catch back-calculated MRPs (round(price / (1 - disc/100))) producing non-retail endings
+    # even when upstream feeds mark mrp_verified=True (e.g. ₹2,889 vs real ₹1,650, ₹10,006 vs ₹5,090).
+    check_disc = disc_pct if 10 <= disc_pct < 95 else calc_disc
+    if 10 <= check_disc < 95:
+        back_calc = int(round(eff_price / (1.0 - check_disc / 100.0)))
+        odd_ending = (mrp % 5 != 0) and (mrp % 50 != 49)
+        if odd_ending and (abs(mrp - back_calc) <= 2 or abs(((mrp - eff_price) / mrp) * 100 - check_disc) <= 0.6):
+            return True
     return False
 
 
@@ -846,6 +852,13 @@ def build_structured_data(page_cfg: dict, page_deals: list) -> str:
             "@id": "https://bharatbazaro.com/#organization",
             "name": "BharatBazaro",
             "url": "https://bharatbazaro.com/",
+            "email": "prasadpc2512@gmail.com",
+            "areaServed": "IN",
+            "founder": {
+                "@type": "Person",
+                "name": "Prasad D.",
+                "jobTitle": "Founder & Lead Deal Editor"
+            },
             "logo": {
                 "@type": "ImageObject",
                 "url": "https://bharatbazaro.com/icon-512.png",
@@ -854,7 +867,8 @@ def build_structured_data(page_cfg: dict, page_deals: list) -> str:
             },
             "sameAs": [
                 "https://t.me/Flash_Deals_Flipkart_Amazon",
-                "https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2"
+                "https://x.com/PrasadDammai",
+                "https://www.reddit.com/r/Indiashopping/"
             ]
         }
     ]
@@ -1025,7 +1039,13 @@ def filter_deals_for_page(page_cfg: dict, all_deals: List[Dict[str, Any]]) -> Li
         combined = loots + [d for d in steep if d not in loots]
         if len(combined) < 15:
             combined += [d for d in all_deals if d not in combined and not is_low_roi_or_zero_commission(d)]
-        combined.sort(key=visitor_rank, reverse=True)
+        def _loot_key(d):
+            eff_p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
+            raw_m = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
+            raw_d = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+            has_real_mrp = not _ssg_is_synthetic_mrp(eff_p, raw_m, raw_d, d.get("mrp_verified"))
+            return (1 if has_real_mrp else 0, 1 if d.get("is_loot") else 0, raw_d if has_real_mrp else 0, visitor_rank(d))
+        combined.sort(key=_loot_key, reverse=True)
         return combined[:30]
 
     if filt == "coupons":
@@ -1054,9 +1074,30 @@ def filter_deals_for_page(page_cfg: dict, all_deals: List[Dict[str, Any]]) -> Li
         return matched[:30]
 
     if not slug or slug == "all":
-        filtered = [d for d in all_deals if not is_low_roi_or_zero_commission(d)]
-        ranked = sorted(filtered or all_deals, key=visitor_rank, reverse=True)
-        return ranked[:30]
+        filtered = [d for d in all_deals if not is_low_roi_or_zero_commission(d)] or list(all_deals)
+        # Round-robin across categories so index.html showcases diverse deals instead of mirroring home.html
+        buckets: Dict[str, List[Dict[str, Any]]] = {}
+        for d in sorted(filtered, key=visitor_rank, reverse=True):
+            c = str(d.get("category") or "Other").strip()
+            buckets.setdefault(c, []).append(d)
+        cat_order = [
+            c for c in ("Electronics & Audio", "Fashion & Footwear", "Personal Care & Grocery", "Laptops & Computing", "Audio & Headphones", "Mobiles & Accessories", "Home & Kitchen")
+            if c in buckets
+        ] + [c for c in sorted(buckets) if c not in ("Electronics & Audio", "Fashion & Footwear", "Personal Care & Grocery", "Laptops & Computing", "Audio & Headphones", "Mobiles & Accessories", "Home & Kitchen")]
+        mixed: List[Dict[str, Any]] = []
+        round_idx = 0
+        while len(mixed) < 30:
+            added = False
+            for c in cat_order:
+                if round_idx < len(buckets[c]):
+                    mixed.append(buckets[c][round_idx])
+                    added = True
+                    if len(mixed) >= 30:
+                        break
+            if not added:
+                break
+            round_idx += 1
+        return mixed
 
     matched = []
     for d in all_deals:
@@ -1117,11 +1158,18 @@ def analytics_tags() -> str:
         )
     elif has_aw:
         parts.append(
-            f'<script async src="https://www.googletagmanager.com/gtm.js?id={aw_id}"></script>\n'
+            f'<script async src="https://www.googletagmanager.com/gtag/js?id={aw_id}"></script>\n'
             "<script>\n"
-            "  window.dataLayer = window.dataLayer || [];\n"
-            "  function gtag(){dataLayer.push(arguments);}\n"
-            "  gtag('js', new Date());\n"
+            "window.dataLayer = window.dataLayer || [];\n"
+            "function gtag(){dataLayer.push(arguments);}\n"
+            "gtag('js', new Date());\n"
+            f"gtag('config', '{aw_id}');\n"
+            "document.addEventListener('click', function(e) {\n"
+            "  var a = e.target.closest('a[href*=\"amazon.\"],a[href*=\"linksredirect.com\"],a[href*=\"clnk.in\"],a[href*=\"flipkart.\"],a[href*=\"myntra.\"],a[href*=\"ajio.\"],a[href*=\"croma.\"],a[href*=\"nykaa.\"],a[href*=\"tatacliq.\"],a[href*=\"plumgoodness.\"],a[href*=\"oppo.\"],a[href*=\"realme.\"]');\n"
+            "  if (a && typeof gtag === 'function') {\n"
+            "    gtag('event', 'affiliate_click', { 'event_category': 'outbound', 'event_label': a.href });\n"
+            "  }\n"
+            "});\n"
             "</script>"
         )
     if re.fullmatch(r"[a-z0-9]{6,20}", clarity):
@@ -1692,6 +1740,238 @@ def render_join_alerts_strip_html() -> str:
     </section>'''
 
 
+CORE_PAGE_EDITORIAL: Dict[str, Dict[str, Any]] = {
+    "deals.html": {
+        "heading": "How BharatBazaro Ranks Today's Steepest Verified Loot Deals",
+        "intro": (
+            "Our loot feed filters out synthetic back-calculated MRPs and unverified coupon spam so genuinely sharp drops rise first. "
+            "Compare each listing's tracked low against historical averages, tick any green clip-on coupon checkbox on the merchant page, "
+            "and stack eligible 5%–10% bank card offers before flash inventory sells out."
+        ),
+        "links": [
+            ("/sales/index.html", "2027 Festival Sale Calendar"),
+            ("/coupons.html", "Hidden Coupon Finder"),
+            ("/editorial-policy.html", "How We Reject Fake MRPs"),
+        ],
+        "faqs": [
+            ("How often are loot deals on this page refreshed?", "Our automated radar scans and refreshes active listings roughly every 15 minutes, rotating expired or out-of-stock offers out automatically."),
+            ("Why do some deals omit a percentage-off badge?", "Whenever an upstream feed sends a mathematically back-calculated MRP with a non-retail ending, we suppress the strikethrough MRP rather than showing an inflated fake discount."),
+        ],
+    },
+    "home.html": {
+        "heading": "Smart Home & Kitchen Buying Guide for Indian Households",
+        "intro": (
+            "Home & Kitchen upgrades—storage geysers, RO+UV water purifiers, BLDC ceiling fans, mixer grinders, and multi-cooker kettles—"
+            "deliver the biggest real rupee savings across Indian winter, Sankranti, Pongal, Ugadi, and Diwali sales. Check 8-bar pressure ratings "
+            "for high-rise flats, BEE 5-Star power savings, and tank/motor warranty terms before checkout."
+        ),
+        "links": [
+            ("/compare/best-water-heaters-geysers-india-2026.html", "10L vs 15L Geysers Compared"),
+            ("/compare/best-ro-water-purifiers-india-2026.html", "RO Water Purifiers Compared"),
+            ("/compare/best-mixer-grinders-kitchen-appliances-india.html", "Mixer Grinders Compared"),
+        ],
+        "faqs": [
+            ("What should I check before buying a kitchen appliance online in India?", "Verify motor wattage (750W copper motors handle Indian spices best), stainless-steel jar quality, local brand service-center availability, and installation inclusion."),
+            ("When are home appliances cheapest in India?", "Major drops cluster around mid-January Republic Day sales, early May Summer Cooling sales, early September Onam/Ganesh Chaturthi, and late September–October Navratri/Diwali waves."),
+        ],
+    },
+    "electronics.html": {
+        "heading": "Electronics, Audio & Laptop Gear Buying Checklist (India)",
+        "intro": (
+            "From ANC wireless earbuds and soundbars to laptop backpacks, metal drives, and gaming peripherals, electronics prices swing rapidly "
+            "around product refreshes and quarterly sales. Always verify warranty coverage, codec/connectivity specs, and logged historical lows "
+            "so you never overpay right before a price cut."
+        ),
+        "links": [
+            ("/guides/best-earbuds-headphones-deals-india.html", "Earbuds & Headphones Guide"),
+            ("/brand/sony.html", "Sony Price Drops"),
+            ("/brand/zebronics.html", "Zebronics Deals"),
+        ],
+        "faqs": [
+            ("How do I tell if an earbuds or headphones discount is real?", "Compare today's selling price with the 30-to-90-day tracked low on its BharatBazaro chart rather than relying on the printed MRP."),
+            ("Are bank card offers worth stacking on electronics?", "Yes—during major Indian sales, instant 10% credit/debit card discounts and no-cost EMI frequently cut another ₹1,000–₹3,500 off mid-range and flagship electronics."),
+        ],
+    },
+    "fashion.html": {
+        "heading": "Branded Footwear, Watches & Ethnic Fashion Savings Guide",
+        "intro": (
+            "Fashion, running shoes, analog watches, sling bags, and travel luggage routinely post steep clearance markdowns during end-of-season "
+            "windows (late December–January, June, and October festive waves). Check seller authenticity, size exchange windows, and fabric/sole specs "
+            "before placing orders."
+        ),
+        "links": [
+            ("/compare/best-running-shoes-sneakers-under-2000-india.html", "Running Shoes Under ₹2,000"),
+            ("/sales/wedding-season-black-friday-year-end-2027.html", "Wedding & Trolley Deals"),
+            ("/brand/puma.html", "Puma Deals"),
+        ],
+        "faqs": [
+            ("When do branded sneakers and watches hit their lowest prices in India?", "End-of-season clearance (late December to mid-January and late May to June) plus Navratri/Diwali fashion waves generally offer the deepest genuine markdowns."),
+            ("Should I check return policies on discounted footwear and ethnic wear?", "Always confirm free size exchange or 7–10 day return eligibility on the merchant page—especially on heavy clearance discounts."),
+        ],
+    },
+    "grocery.html": {
+        "heading": "Daily Essentials & Pantry Value-Pack Stacking Guide",
+        "intro": (
+            "Household staples, dry fruits, soaps, oral care, and personal essentials reward quantity-pack comparisons and recurring-delivery coupons. "
+            "Calculate the effective per-100g or per-unit price before ordering, and stack clip-on checkbox coupons with 5% cashback cards."
+        ),
+        "links": [
+            ("/coupons.html", "Hidden Clip-On Coupons"),
+            ("/under-299.html", "Value Packs Under ₹299"),
+            ("/beauty.html", "Beauty & Skincare Deals"),
+        ],
+        "faqs": [
+            ("How can I lower monthly grocery bills on online orders?", "Buy multipack combos during the first week of the month, enable Subscribe & Save only on repeat staples you definitely use, and verify price per gram."),
+            ("Can coupons stack with Subscribe & Save discounts?", "In many categories, first-delivery clip-on checkbox coupons stack directly on top of the 5%–10% Subscribe & Save discount—verify in checkout before paying."),
+        ],
+    },
+    "beauty.html": {
+        "heading": "Skincare, Grooming & Fragrance Deals Checklist (India)",
+        "intro": (
+            "Save meaningfully on dermatologist-favourite cleansers, sunscreens, serums, body lotions, and men's grooming combos across verified "
+            "marketplaces and official brand partners (including Plum Goodness). Always verify manufacturing/expiry dates on delivery and compare "
+            "price per ml across single bottles versus combo packs."
+        ),
+        "links": [
+            ("/compare/best-plum-skincare-beauty-india-2026.html", "Plum Skincare Guide"),
+            ("/brand/cetaphil.html", "Cetaphil Deals"),
+            ("/brand/beardo.html", "Beardo Grooming Deals"),
+        ],
+        "faqs": [
+            ("How do I avoid counterfeit skincare when buying online?", "Stick to authorized brand storefronts or top-rated fulfilled sellers, inspect sealed tamper bands on arrival, and cross-check batch codes."),
+            ("Which Indian festivals bring the best skincare gift hamper offers?", "Valentine's Week (Feb), Holi skin-prep (Mar), Raksha Bandhan (Aug), Diwali gifting (Oct), and Black Friday (Nov) deliver the deepest beauty combo savings."),
+        ],
+    },
+    "under-99.html": {
+        "heading": "Smart Budget Finds & Cart Fillers Under ₹99",
+        "intro": (
+            "Under-₹99 picks are ideal for topping up an order past free-delivery thresholds, picking up spare kitchen helpers, cables, "
+            "stationery, and personal-care minis. Check shipping fees on standalone single orders below ₹499 so delivery charges do not erase your savings."
+        ),
+        "links": [
+            ("/under-199.html", "Deals Under ₹199"),
+            ("/under-299.html", "Deals Under ₹299"),
+            ("/guides/best-amazon-deals-under-99-299-499-india.html", "Budget Strategy Guide"),
+        ],
+        "faqs": [
+            ("Why do standalone orders under ₹99 sometimes show delivery charges?", "Non-member carts below free-shipping thresholds (typically ₹499) often incur ₹40 delivery—pair items or use member free delivery to keep the real price under ₹99."),
+        ],
+    },
+    "under-199.html": {
+        "heading": "Curated Daily Essentials & Mini Gifts Under ₹199",
+        "intro": (
+            "Find practical kitchen gadgets, grooming refills, travel pouches, and everyday essentials priced strictly under ₹199—handy for "
+            "college hostels, office desk kits, and bulk festival return gifting."
+        ),
+        "links": [
+            ("/under-99.html", "Deals Under ₹99"),
+            ("/under-499.html", "Deals Under ₹499"),
+            ("/sales/index.html", "Festival Gift Calendar"),
+        ],
+        "faqs": [
+            ("What are the best practical items to grab under ₹199?", "Perfume discovery packs, durable cables, pantry jars, microfiber cleaning cloths, and grooming refills consistently deliver the best quality-per-rupee under ₹199."),
+        ],
+    },
+    "under-299.html": {
+        "heading": "Value Packs, Skincare & Home Helpers Under ₹299",
+        "intro": (
+            "The ₹199–₹299 sweet spot captures full-sized personal care combos, stainless utensils, insulated tumblers, and budget accessories "
+            "with far better build quality than rock-bottom novelty items."
+        ),
+        "links": [
+            ("/under-199.html", "Deals Under ₹199"),
+            ("/under-499.html", "Deals Under ₹499"),
+            ("/coupons.html", "Clip-On Coupons"),
+        ],
+        "faqs": [
+            ("Is ₹299 better than ₹99 for everyday essentials?", "Yes—per-gram value and build durability jump noticeably between ₹199 and ₹299, making this the best tier for regular home restocks and return gifts."),
+        ],
+    },
+    "under-499.html": {
+        "heading": "Best Gifts & Everyday Upgrades Under ₹499 (₹500 Budget)",
+        "intro": (
+            "Whether you need office Secret Santa gifts, Rakhi/Diwali return gifts under ₹500, or reliable home upgrades like dry irons, "
+            "smart LED bulbs, and stainless flasks, this hub surfaces verified deals priced under ₹499 with historical context."
+        ),
+        "links": [
+            ("/compare/best-secret-santa-christmas-gifts-under-500-1000-india.html", "Gifts Under ₹500 vs ₹1,000"),
+            ("/sales/valentines-day-gifts-india-2027.html", "Valentine's Gifts 2027"),
+            ("/sales/diwali-dhanteras-festive-sale-2027.html", "Diwali Corporate Gifts"),
+        ],
+        "faqs": [
+            ("What are the most popular gifts under ₹500 in India?", "Insulated stainless bottles, smart Wi-Fi LED bulbs, leak-proof tiffins, grooming kits, perfume combos, and skincare sets consistently outperform generic gift boxes."),
+        ],
+    },
+    "under-999.html": {
+        "heading": "Top Gadgets, Audio, Watches & Footwear Under ₹999",
+        "intro": (
+            "Sub-₹1,000 deals unlock wireless earbuds, calling smartwatches, percussion massagers, sling bags, non-stick cookware, and branded "
+            "sneakers. Check warranty duration and tracked price logs to separate genuine markdowns from routine ₹999 listings."
+        ),
+        "links": [
+            ("/under-499.html", "Deals Under ₹499"),
+            ("/guides/best-earbuds-headphones-deals-india.html", "Earbuds Guide"),
+            ("/compare/best-lunch-boxes-thermosteel-flasks-india.html", "Flasks & Lunch Boxes"),
+        ],
+        "faqs": [
+            ("Can I find durable branded tech and footwear under ₹999?", "Yes—during major seasonal clearances and flash coupon windows, entry-level TWS earbuds, laptop backpacks, dry irons, and casual sneakers regularly drop under ₹999."),
+        ],
+    },
+    "coupons.html": {
+        "heading": "How to Stack Hidden Checkbox Coupons & Bank Offers in India",
+        "intro": (
+            "Hidden on-page checkbox coupons (₹50 to ₹1,000+ off) do not show up inside sitewide banners. Tick the green coupon box right below "
+            "the price before adding to cart, then combine eligible bank instant discounts or 5% co-branded cashback cards at checkout."
+        ),
+        "links": [
+            ("/guides/amazon-india-hidden-coupon-price-error-tricks.html", "Hidden Coupon Tricks Guide"),
+            ("/credit-cards.html", "Best Cashback Cards India"),
+            ("/sales/index.html", "2027 Festival Bank Offers"),
+        ],
+        "faqs": [
+            ("Why didn't my clipped coupon apply at checkout?", "Coupons are typically single-use per account, expire quickly when budgets run out, or apply only to the specific fulfilled seller listed on the product page."),
+            ("Do clip-on coupons stack with instant bank card discounts?", "Often yes—the coupon reduces the cart subtotal first, and the bank instant discount checks whether the remaining cart value still meets the minimum spend threshold."),
+        ],
+    },
+}
+
+
+def render_page_editorial_section(page_cfg: dict) -> str:
+    """Return unique editorial copy + visible FAQs + FAQPage JSON-LD for core category/budget hubs."""
+    fn = page_cfg.get("filename", "")
+    spec = CORE_PAGE_EDITORIAL.get(fn)
+    if not spec:
+        return ""
+    links_html = "".join(
+        f'<a href="{href}" style="display:inline-flex;padding:6px 12px;border-radius:8px;background:rgba(30,41,59,0.85);border:1px solid rgba(56,189,248,0.32);color:#38bdf8;font-size:0.82rem;font-weight:700;text-decoration:none;">{html_lib.escape(label)} →</a>'
+        for href, label in spec.get("links", [])
+    )
+    faqs_html = "".join(
+        f'<details open style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:12px 14px;">'
+        f'<summary style="font-weight:700;color:#f8fafc;cursor:pointer;font-size:0.9rem;">{html_lib.escape(q)}</summary>'
+        f'<p style="color:#cbd5e1;font-size:0.86rem;line-height:1.6;margin:8px 0 0;">{html_lib.escape(a)}</p>'
+        f'</details>'
+        for q, a in spec.get("faqs", [])
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in spec.get("faqs", [])
+        ],
+    }
+    return (
+        f'<section id="pageEditorialFaq" style="margin:28px 0 12px;padding:22px;border-radius:16px;background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.2);">'
+        f'<h2 style="font-size:1.15rem;font-weight:800;color:#f8fafc;margin:0 0 10px;">{html_lib.escape(spec["heading"])}</h2>'
+        f'<p style="color:#cbd5e1;font-size:0.92rem;line-height:1.68;margin:0 0 14px;">{html_lib.escape(spec["intro"])}</p>'
+        f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">{links_html}</div>'
+        f'<div style="display:grid;gap:10px;">{faqs_html}</div>'
+        f'<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>'
+        f'</section>'
+    )
+
+
 def generate_page_html(
     base_html: str,
     page_cfg: dict,
@@ -1885,6 +2165,22 @@ def generate_page_html(
             html_out = html_out.replace('</main>', f'{crawl_hub_html}\n  </main>', 1)
     else:
         html_out = re.sub(r'\s*<section\s+id=["\']seoCrawlHub["\'][^>]*>.*?</section>', '', html_out, flags=re.DOTALL)
+
+    # Inject unique per-page editorial guide & FAQPage JSON-LD so core hubs are not duplicate shells
+    editorial_html = render_page_editorial_section(page_cfg)
+    if editorial_html:
+        if '<section id="pageEditorialFaq"' in html_out:
+            html_out = re.sub(
+                r'<section\s+id=["\']pageEditorialFaq["\'][^>]*>.*?</section>',
+                editorial_html.strip(),
+                html_out,
+                count=1,
+                flags=re.DOTALL,
+            )
+        elif '</main>' in html_out:
+            html_out = html_out.replace('</main>', f'\n    {editorial_html}\n  </main>', 1)
+    else:
+        html_out = re.sub(r'\s*<section\s+id=["\']pageEditorialFaq["\'][^>]*>.*?</section>', '', html_out, flags=re.DOTALL)
 
     # 7. Visible count
     html_out = re.sub(r'(<span\s+id=["\']visibleCount["\']\s+class=["\']font-bold["\']>)[^<]*(</span>)', f'\\g<1>{len(deduped_grid_deals)}\\g<2>', html_out)
@@ -2138,7 +2434,11 @@ def render_product_page_html(
     hist_min = int(round(float(deal.get("historical_min") or eff_price)))
     raw_hist_avg = float(deal.get("historical_avg") or 0)
     hist_avg = int(round(raw_hist_avg)) if (tracked_days >= 2 and raw_hist_avg > 0) else 0
-    hist_max = int(round(float(deal.get("historical_max") or (mrp if mrp > eff_price else eff_price))))
+    raw_hist_max = int(round(float(deal.get("historical_max") or 0)))
+    if raw_hist_max > 0 and raw_hist_max == raw_mrp and mrp == 0:
+        hist_max = eff_price
+    else:
+        hist_max = raw_hist_max or (mrp if mrp > eff_price else eff_price)
     coupon_disc = int(deal.get("coupon_discount") or 0)
     window_label = f"{tracked_days}-day" if tracked_days >= 2 else "tracked"
 
@@ -2955,7 +3255,7 @@ def update_sitemap_xml(
     root_dir: Path,
     deal_asins: Optional[List[str]] = None,
     extra_urls: Optional[List[str]] = None,
-    max_deal_urls: int = 500,
+    max_deal_urls: int = 60,
 ):
     """
     Build a high-signal sitemap.xml where:
@@ -3182,13 +3482,25 @@ def rerender_orphan_deal_pages(
             and '"reviewRating"' not in old_html
             and '<html lang="en-IN"' in old_html
             and 'bb-ssr-disclosure' in old_html
+            and 'noindex' in old_html[:2500].lower()
         ):
-            continue  # already re-rendered in an earlier cycle with clean schema & disclosure
+            continue  # already re-rendered as noindex orphan with clean schema & disclosure
         deal = _orphan_deal_from_page(old_html, asin)
         if not deal:
+            if 'noindex' not in old_html[:2500].lower():
+                patched = re.sub(
+                    r'<meta[^>]+name=["\']robots["\'][^>]*>',
+                    '<meta name="robots" content="noindex, follow">',
+                    old_html,
+                    count=1,
+                    flags=re.I,
+                )
+                if patched == old_html and "</head>" in patched:
+                    patched = patched.replace("</head>", '  <meta name="robots" content="noindex, follow">\n</head>', 1)
+                page.write_text(patched, encoding="utf-8")
+                count += 1
             continue
-        was_indexable = not re.search(r'<meta name="robots" content="[^"]*noindex', old_html, re.I)
-        new_html = render_product_page_html(deal, related, stats, is_indexable=was_indexable)
+        new_html = render_product_page_html(deal, related, stats, is_indexable=False)
         ref_price = int(round(float(deal.get("effective_price") or 0)))
         new_html = new_html.replace("<body>", f'<body data-bb-orphan="1" data-bb-ref-price="{ref_price}">', 1)
         page.write_text(new_html, encoding="utf-8")
@@ -3281,7 +3593,7 @@ def pre_render_all_pages(
     # (prevents Google Search Console "Discovered - currently not indexed" crawl-budget dilution)
     top_sitemap_asins = [
         str(d.get("asin") or "").strip().upper()
-        for d in select_sitemap_top_deals(deals, limit=500)
+        for d in select_sitemap_top_deals(deals, limit=60)
     ]
     top_sitemap_asin_set = set(top_sitemap_asins)
 

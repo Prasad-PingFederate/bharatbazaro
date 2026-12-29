@@ -414,7 +414,9 @@ def generate_llms_full_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 
 
 def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
-    """Generate daily copy-paste viral social media promo pack for WhatsApp, X, and Reddit."""
+    """Generate daily copy-paste viral social media & off-site mention pack for WhatsApp, X, Reddit & Shorts/Reels."""
+    from dealbot.ssg_engine import _ssg_clean_title, _ssg_is_synthetic_mrp
+
     reports_dir = root_dir / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     promo_path = reports_dir / "daily_promo_pack.md"
@@ -422,73 +424,90 @@ def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
     partner_tag = os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21"
 
     top_loots = sorted(
-        [d for d in deals if d.get("is_loot") or (d.get("effective_discount_pct") or 0) >= 60],
+        [d for d in deals if d.get("is_loot") or (d.get("effective_discount_pct") or 0) >= 50],
         key=lambda d: ((d.get("effective_discount_pct") or 0), (d.get("savings_inr") or 0)),
         reverse=True,
     )[:5]
     if len(top_loots) < 3:
         top_loots = deals[:5]
 
+    def _safe_mrp_disc(d: Dict[str, Any]):
+        p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
+        raw_mrp = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
+        raw_disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+        if _ssg_is_synthetic_mrp(p, raw_mrp, raw_disc, d.get("mrp_verified")):
+            return p, 0, 0
+        return p, raw_mrp, raw_disc
+
     # WhatsApp/Telegram Post
     tg_lines = [
-        f"🚨 *TOP AMAZON INDIA LOOT DEALS ({today})* 🚨",
-        "⚡ *Verified Price Drops & Hidden Coupons by BharatBazaro Radar*\n"
+        f"🚨 *TODAY'S TRACKED INDIA PRICE DROPS ({today})* 🚨",
+        "⚡ *Checked against logged price history by BharatBazaro.com*\n"
     ]
     for idx, d in enumerate(top_loots, 1):
-        t = _clean_promo_title(d.get("title") or "Amazon Product")[:60]
-        p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
-        mrp = d.get("mrp") or d.get("original_price")
-        disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
+        t = _ssg_clean_title(_clean_promo_title(d.get("title") or "Verified Product"))[:60]
+        p, mrp, disc = _safe_mrp_disc(d)
         asin = d.get("asin")
         deal_url = f"https://{HOST}/deal/{asin}.html"
         from dealbot.amazon_link_guard import resolve_deal_affiliate_url
         aff_url = resolve_deal_affiliate_url(d, subtag="bb-social", tag=partner_tag)
-        mrp_str = f" | MRP: ~₹{int(mrp):,}~" if mrp and isinstance(mrp, (int, float)) and mrp > p else ""
+        if mrp > p and disc > 0:
+            price_line = f"💰 Deal Price: *₹{p:,}* ({disc}% OFF | MRP: ~₹{mrp:,}~)"
+        else:
+            price_line = f"💰 Tracked Price: *₹{p:,}* (check live price on merchant page)"
         tg_lines.append(f"{idx}️⃣ *{t}*")
-        tg_lines.append(f"💰 Deal Price: *₹{p:,}* ({disc}% OFF{mrp_str})")
+        tg_lines.append(price_line)
         if d.get("coupon_discount"):
             tg_lines.append(f"🎟️ Tick on-page coupon: *-₹{d.get('coupon_discount')}*")
-        tg_lines.append(f"👉 Full price history: {deal_url}")
-        tg_lines.append(f"🛒 Buy on Amazon: {aff_url}\n")
-    tg_lines.append("🔥 *More live loots refreshed every 15 mins:* https://bharatbazaro.com")
+        tg_lines.append(f"👉 Price chart: {deal_url}")
+        tg_lines.append(f"🛒 Check live price: {aff_url}\n")
+    tg_lines.append(f"🎉 *2027 Festival Sale Calendar:* https://{HOST}/sales/index.html")
+    tg_lines.append(f"🔥 *More live drops:* https://{HOST}/")
 
-    # X / Twitter Post
+    # X / Twitter Thread (links hubs + brand mention to earn natural signals)
     x_lines = [
-        f"⚡ 5 VERIFIED AMAZON INDIA PRICE DROPS TODAY ({today})\n",
-        "Checked against 90-day price history (zero fake MRP hikes).\n",
-        "Here are today's steepest verified drops 👇 🧵\n"
+        f"⚡ 3 VERIFIED INDIA PRICE DROPS TODAY ({today})\n",
+        "We filter out suspicious back-calculated MRPs and track real historical prices at BharatBazaro.com.\n",
+        "Today's checks 👇 🧵\n"
     ]
     for idx, d in enumerate(top_loots[:3], 1):
-        t = _clean_promo_title(d.get("title") or "Amazon Product")[:50]
-        p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
-        disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
+        t = _ssg_clean_title(_clean_promo_title(d.get("title") or "Verified Product"))[:50]
+        p, mrp, disc = _safe_mrp_disc(d)
         asin = d.get("asin")
         deal_url = f"https://{HOST}/deal/{asin}.html"
+        disc_txt = f" ({disc}% off verified MRP)" if (mrp > p and disc > 0) else ""
         x_lines.append(f"{idx}/ {t}")
-        x_lines.append(f"📉 ₹{p:,} ({disc}% Off)")
+        x_lines.append(f"📉 ₹{p:,}{disc_txt}")
         x_lines.append(f"🔗 {deal_url}\n")
-    x_lines.append("Explore all verified drops: https://bharatbazaro.com")
+    x_lines.append(f"Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://{HOST}/sales/index.html")
 
-    # Reddit Post
+    # Reddit / DesiDime Value-First Post
     reddit_lines = [
-        f"### [Verified Deals] Top Amazon India Price Drops & Hidden Coupons for {today}\n",
-        "Curated list of verified price drops on Amazon India today, cross-checked against 90-day price history:\n",
-        "| Product | Deal Price | MRP | Discount | ICICI 5% Net | Link |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- |"
+        f"### Price-Check Roundup ({today}): Verified Drops + 2027 Indian Sale Calendar\n",
+        "Tracked prices below exclude synthetic/back-calculated MRPs (always double-check live cart price & clip-on coupons):\n",
+        "| Product | Tracked Price | Card 5% Net | Verified MRP | Chart & Details |",
+        "| :--- | :--- | :--- | :--- | :--- |"
     ]
     for d in top_loots:
-        t = _clean_promo_title(d.get("title") or "Amazon Product")[:45].replace("|", " ")
-        p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
-        mrp = d.get("mrp") or d.get("original_price") or p
-        disc = d.get("effective_discount_pct") or d.get("discount_pct") or 0
+        t = _ssg_clean_title(_clean_promo_title(d.get("title") or "Verified Product"))[:45].replace("|", " ")
+        p, mrp, disc = _safe_mrp_disc(d)
         icici_net = max(1, int(round(p * 0.95)))
         asin = d.get("asin")
         deal_url = f"https://{HOST}/deal/{asin}.html"
-        mrp_val = f"₹{int(mrp):,}" if isinstance(mrp, (int, float)) else str(mrp)
-        reddit_lines.append(f"| {t} | ₹{p:,} | {mrp_val} | {disc}% Off | ₹{icici_net:,} | [Price history]({deal_url}) |")
-    reddit_lines.append(f"\n*Full live radar and 90-day price tracker:* [BharatBazaro.com](https://bharatbazaro.com)")
+        mrp_cell = f"₹{mrp:,} ({disc}% off)" if (mrp > p and disc > 0) else "Check live MRP"
+        reddit_lines.append(f"| {t} | ₹{p:,} | ₹{icici_net:,} | {mrp_cell} | [Price history]({deal_url}) |")
+    reddit_lines.append(f"\nUpcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://{HOST}/sales/index.html)")
+    reddit_lines.append("\n*Disclosure: links may include affiliate tracking at zero extra cost to shoppers.*")
 
-    content = f"""# Daily Viral Social Media Promo Pack — {today}
+    # YouTube Shorts / Instagram Reels Script (earns brand searches for "BharatBazaro")
+    lead_t = _ssg_clean_title(_clean_promo_title(top_loots[0].get("title") or "Today's Top Drop"))[:48] if top_loots else "Today's Top Price Drop"
+    lead_p, _, _ = _safe_mrp_disc(top_loots[0]) if top_loots else (499, 0, 0)
+    reels_script = f"""Hook (0–3s): "Stop paying fake sale MRPs in India! Check this before Republic Day Sale 2027."
+Proof (3–15s): "Today's tracked drop on BharatBazaro: {lead_t} around ₹{lead_p:,} — verify against historical price logs & clip-on coupons before checking out."
+CTA (15–22s): "Search 'BharatBazaro 2027 Festival Calendar' or open bharatbazaro.com/sales/index.html to track Sankranti, Republic Day, Holi & Diwali prices early."
+Description link: https://{HOST}/sales/index.html?utm_source=youtube&utm_medium=shorts&utm_campaign=fest2027"""
+
+    content = f"""# Daily Viral Social Media & Off-Site Mention Pack — {today}
 
 ## 1. 📲 WhatsApp & Telegram Channel Broadcast
 ```text
@@ -504,9 +523,16 @@ def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 
 ---
 
-## 3. 🤖 Reddit / DesiDime Markdown Post (/r/dealsindia, /r/IndianShoppingDeals)
+## 3. 🤖 Reddit / DesiDime Value-First Post (/r/dealsindia, /r/IndianShoppingDeals)
 ```markdown
 {chr(10).join(reddit_lines)}
+```
+
+---
+
+## 4. 🎬 YouTube Shorts / Instagram Reels Script (Drives Branded Google Searches)
+```text
+{reels_script}
 ```
 """
     promo_path.write_text(content, encoding="utf-8")

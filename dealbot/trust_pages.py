@@ -24,6 +24,8 @@ def _cuelinks_tags() -> str:
 
 TELEGRAM_URL = "https://t.me/Flash_Deals_Flipkart_Amazon"
 WHATSAPP_URL = "https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2"
+X_URL = "https://x.com/PrasadDammai"
+REDDIT_URL = "https://www.reddit.com/r/Indiashopping/"
 SUPPORT_EMAIL = "prasadpc2512@gmail.com"
 
 
@@ -75,7 +77,7 @@ def _render_trust_shell(
                 "logo": "https://bharatbazaro.com/icon-512.png",
                 "email": SUPPORT_EMAIL,
                 "areaServed": "IN",
-                "sameAs": [TELEGRAM_URL],
+                "sameAs": [TELEGRAM_URL, X_URL, REDDIT_URL],
                 "founder": {
                     "@type": "Person",
                     "name": "Prasad D.",
@@ -151,10 +153,11 @@ def _render_trust_shell(
         <span class="brand-icon">⚡</span>
         <div class="brand-text">
           <span class="brand-name">Bharat<span class="brand-accent">Bazaro</span></span>
-          <span class="brand-badge">AMAZON INDIA</span>
+          <span class="brand-badge">VERIFIED DEALS</span>
         </div>
       </a>
       <div class="header-actions">
+        <a href="/sales/index.html" class="btn" style="background:rgba(30,41,59,0.9);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🎉 2027 Calendar</a>
         <a href="/deals.html" class="btn" style="background:rgba(30,41,59,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.28);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🔥 Live Deals</a>
         <a href="/under-499.html" class="btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🔥 Top Deals</a>
       </div>
@@ -242,26 +245,27 @@ def generate_trust_pages(root_dir: Path) -> List[str]:
       <h2>Editorial Leadership &amp; Community</h2>
       <p><strong>Founder &amp; Lead Deal Editor:</strong> Prasad D. (India)<br>
       <strong>Focus Categories:</strong> Home &amp; Kitchen Appliances, Winter Essentials, Audio &amp; Electronics, Everyday Footwear, Grooming, and Festive Gifting.</p>
-      <p style="margin-top:10px;">Shoppers also follow our real-time price-drop alerts on <a href="{tg}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Telegram</a> and <a href="{wa}" target="_blank" rel="noopener noreferrer" style="color:#34d399;">WhatsApp</a>.</p>
+      <p style="margin-top:10px;">Follow real-time alerts and price-check threads on <a href="{tg}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Telegram</a>, <a href="{wa}" target="_blank" rel="noopener noreferrer" style="color:#34d399;">WhatsApp</a>, <a href="{x_url}" target="_blank" rel="noopener noreferrer" style="color:#e2e8f0;">X (@PrasadDammai)</a>, and <a href="{rd_url}" target="_blank" rel="noopener noreferrer" style="color:#fb923c;">Reddit (r/Indiashopping)</a>.</p>
     </section>
-            """.format(tg=TELEGRAM_URL, wa=WHATSAPP_URL),
+            """.format(tg=TELEGRAM_URL, wa=WHATSAPP_URL, x_url=X_URL, rd_url=REDDIT_URL),
         ),
         (
             "editorial-policy.html",
             "Editorial & Price Verification Policy | BharatBazaro India",
-            "Read BharatBazaro's 4-step editorial and price verification methodology for Amazon India deals, comparison tables, and seasonal buyer guides.",
+            "Read BharatBazaro's 4-step editorial and price verification methodology for online deals, synthetic-MRP filtering, comparison tables, and seasonal buyer guides.",
             "Editorial Standards · How We Verify",
             "Editorial & Price Verification Policy",
             "Our editorial independence is the foundation of BharatBazaro. Here is exactly how we research, compare, and verify every product and discount published on our site.",
             "WebPage",
             """
     <section class="trust-card">
-      <h2>Our 4-Step Deal &amp; Comparison Verification Process</h2>
+      <h2>Our 5-Step Deal &amp; Comparison Verification Process</h2>
       <ol>
-        <li><strong>Live Amazon.in Verification:</strong> We check the live ASIN listing on Amazon India for active stock, actual checkout price, verified MRP, and clip-on coupon availability.</li>
-        <li><strong>Historical Price Context:</strong> We compare the current listing price against historical price records so shoppers can tell whether a deal is a genuine drop or a routine price.</li>
+        <li><strong>Live Merchant Verification:</strong> We check active product listings for stock availability, actual checkout price, verified MRP, and clip-on coupon availability.</li>
+        <li><strong>Automated Anti-Synthetic-MRP Filter:</strong> Whenever an upstream feed supplies a mathematically back-calculated MRP (such as <code>price / (1 - discount)</code> producing non-retail endings or flat 1.5x placeholders), our renderer suppresses the strikethrough MRP and fake percentage badge rather than displaying an unverified discount.</li>
+        <li><strong>Historical Price Context:</strong> We compare the current listing price against logged historical records so shoppers can tell whether a deal is a genuine drop or a routine price.</li>
         <li><strong>Side-by-Side Specification Comparison:</strong> In our <a href="/compare/best-water-heaters-geysers-india-2026.html" style="color:#38bdf8;">Buyer Comparison Guides</a>, we evaluate competing products across wattage, capacity, warranty terms, build materials, and long-term running costs—clearly calling out both pros and limitations.</li>
-        <li><strong>Ongoing Refresh &amp; Corrections:</strong> Prices on Amazon India move hourly. Our catalog refreshes continuously throughout the day, and expired or out-of-stock listings are automatically rotated out.</li>
+        <li><strong>Ongoing Refresh &amp; Corrections:</strong> Prices move hourly. Expired or stale product pages are automatically flagged <code>noindex</code> without deleting bookmarked URLs, and only live deals remain in active rankings.</li>
       </ol>
     </section>
 

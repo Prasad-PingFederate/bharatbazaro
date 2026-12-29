@@ -13,6 +13,7 @@ NOISE_PATTERNS = [
     re.compile(r"\b(?:Rs\.?|INR|₹)\s*\d[\d,]*(?:\.\d+)?\s*$", re.IGNORECASE),
     re.compile(r"\s*@\s*Amazon(?:\.in)?\b", re.IGNORECASE),
     re.compile(r"^\s*(?:\[[^\]]+\]\s*)+"),
+    re.compile(r"^\s*(?:epic|loot|hot|flash|mega|steal|crazy|best|super|lightning|bumper|exclusive|lowest\s+price)\s+(?:deal|offer|alert|drop)s?\s*[:\-–—!|]+\s*", re.IGNORECASE),
     re.compile(r"\s*-\s*Amazon(?:\.in)?\s*$", re.IGNORECASE),
     re.compile(r"\s+(?:Buy\s+)?Online\s*$", re.IGNORECASE),
 ]

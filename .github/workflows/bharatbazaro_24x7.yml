@@ -152,9 +152,10 @@ jobs:
           fi
           TOP_PAYLOAD=$(python -c '
           import json
+          from dealbot.price_freshness import price_is_fresh
           with open("data/live_deals.json", "r", encoding="utf-8") as f:
               deals = json.load(f)
-          active = [d for d in deals if d and not d.get("expired") and not d.get("price_spiked") and d.get("asin") and (d.get("effective_price") or 0) > 0]
+          active = [d for d in deals if d and not d.get("expired") and not d.get("price_spiked") and d.get("asin") and (d.get("effective_price") or 0) > 0 and price_is_fresh(d)]
           if not active:
               print("")
           else:
@@ -170,7 +171,7 @@ jobs:
               }))
           ')
           if [ -z "$TOP_PAYLOAD" ]; then
-            echo "No active deal found for dispatch."
+            echo "No deal with a confirmed price; nothing to dispatch."
             exit 0
           fi
           TOP_DEAL_ASIN=$(echo "$TOP_PAYLOAD" | python -c 'import json,sys; print(json.load(sys.stdin)["asin"])')

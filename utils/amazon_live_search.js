@@ -16,12 +16,13 @@ import { fileURLToPath } from 'node:url';
 import { ThinkingLevel } from '@google/genai';
 import { buildAmazonAffiliateUrl, PRIMARY_AFFILIATE_TAG } from './affiliate_tags.js';
 import { BAZARAI_MODEL, getGeminiClient, isGeminiConfigured } from './gemini_client.js';
+import { priceIsFresh } from './price_freshness.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const LIVE_DEALS_PATH = path.join(ROOT_DIR, 'data', 'live_deals.json');
-const PRICE_HISTORY_PATH = path.join(ROOT_DIR, 'data', 'price_history_db.json');
+const PRICE_HISTORY_PATH = path.join(ROOT_DIR, 'data', 'confirmed_price_history.json');
 
 const LIVE_SEARCH_CACHE = new Map();
 const LIVE_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -239,10 +240,12 @@ export function buildAmazonSearchAffiliateUrl(query, options = {}) {
 
 function formatNormalizedDeal(d, source = 'verified_radar', subtag = 'bb-bazarai') {
   const asin = String(d.asin || '').trim().toUpperCase();
-  const price = Math.round(Number(d.effective_price || d.price || d.list_price || 0));
-  const rawMrp = Math.round(Number(d.mrp || d.original_price || 0));
+  // No price, discount or coupon without a price check on Amazon in the last 24 hours
+  const fresh = priceIsFresh(d.price_verified_at_epoch);
+  const price = fresh ? Math.round(Number(d.effective_price || d.price || d.list_price || 0)) : 0;
+  const rawMrp = fresh ? Math.round(Number(d.mrp || d.original_price || 0)) : 0;
   const mrp = rawMrp > price ? rawMrp : 0;
-  let disc = Math.round(Number(d.effective_discount_pct || d.discount_pct || 0));
+  let disc = mrp > 0 ? Math.round(Number(d.effective_discount_pct || d.discount_pct || 0)) : 0;
   if (disc <= 0 && mrp > price && price > 0) {
     disc = Math.round(((mrp - price) / mrp) * 100);
   }
@@ -262,12 +265,13 @@ function formatNormalizedDeal(d, source = 'verified_radar', subtag = 'bb-bazarai
     effective_discount_pct: disc,
     rating: Number(d.rating || 0) || null,
     review_count: Number(d.review_count || d.reviews || 0) || null,
-    coupon_text: d.coupon_text || (d.promo_code ? `Use code ${d.promo_code}` : ''),
+    coupon_text: fresh ? d.coupon_text || (d.promo_code ? `Use code ${d.promo_code}` : '') : '',
+    price_verified_at_epoch: fresh ? Number(d.price_verified_at_epoch) : 0,
     image_url: imageUrl,
     affiliate_url: buildAmazonAffiliateUrl(asin, subtag, d.affiliate_tag || null),
     deal_page: hasStaticDealPage ? `/deal/${asin}.html` : '',
-    price_context: d.price_context || (d.is_all_time_low ? 'all_time_low' : ''),
-    is_loot: Boolean(d.is_loot),
+    price_context: fresh ? d.price_context || '' : '',
+    is_loot: fresh && Boolean(d.is_loot),
     buy_confidence: Number(d.buy_confidence || (disc >= 50 ? 90 : disc >= 30 ? 82 : 76)),
     source,
     match_score: Number(d._matchScore || 0),
@@ -454,6 +458,7 @@ function parseAmazonSearchHtml(html, maxPrice, minPrice, limit) {
       category: 'Amazon India Live',
       price,
       effective_price: price,
+      price_verified_at_epoch: price > 0 ? Math.floor(Date.now() / 1000) : 0, // read on Amazon's results page just now
       mrp: mrp > price ? mrp : 0,
       discount_pct: disc,
       effective_discount_pct: disc,
@@ -664,6 +669,7 @@ function searchTrackedLedger(rawQuery, { maxPrice, minPrice, limit = 4 } = {}) {
       category: entry.c || 'Amazon India',
       effective_price: price,
       mrp,
+      price_verified_at_epoch: Number(entry.ts || 0),
       _matchScore: score,
     });
   }
@@ -680,7 +686,7 @@ function searchTrackedLedger(rawQuery, { maxPrice, minPrice, limit = 4 } = {}) {
  * 1. Direct Amazon.in live search HTML (non-sponsored)
  * 2. Gemini 4 Hydrogen Google Search Grounding (real google-indexed amazon.in/dp/{ASIN} URLs)
  * 3. DuckDuckGo site:amazon.in/dp discovery
- * 4. Self-hosted tracked price_history_db.json ledger (strict relevance)
+ * 4. Self-hosted tracked ledger of confirmed prices (strict relevance)
  */
 export async function searchAmazonIndiaLive(rawQuery, options = {}) {
   const parsedBudget = parseBudgetConstraints(rawQuery);
@@ -738,7 +744,7 @@ export async function searchAmazonIndiaLive(rawQuery, options = {}) {
     items = await searchViaDuckDuckGoAmazon(`${searchTerm}${budgetHint}`, limit);
   }
 
-  // Tier 4: Tracked price_history_db.json ledger (strict relevance)
+  // Tier 4: ledger of confirmed prices (strict relevance)
   if (items.length === 0) {
     items = searchTrackedLedger(searchTerm, { maxPrice, minPrice, limit });
   }
@@ -816,22 +822,18 @@ export async function inspectAsinOrUrl(input) {
   const deals = readActiveDeals();
   const localDeal = deals.find((d) => String(d.asin || '').toUpperCase() === asin);
   const histDb = readPriceHistoryDb();
-  const seriesMap = histDb && typeof histDb.series === 'object' ? histDb.series : histDb;
-  const histEntry = seriesMap[asin] || null;
+  const histEntry = histDb.series?.[asin] || null;
 
   let normalized = localDeal ? formatNormalizedDeal(localDeal, 'verified_radar', 'bb-bazarai-inspect') : null;
 
   if (!normalized) {
     // Lightweight metadata lookup for untracked ASIN
     let title = `Amazon India Product (${asin})`;
-    let price = 0;
-    let mrp = 0;
     let imageUrl = '';
-    if (histEntry) {
-      title = histEntry.t || histEntry.title || title;
-      price = Math.round(Number(histEntry.last || histEntry.last_price || histEntry.min || histEntry.min_price || 0));
-      mrp = Math.round(Number(histEntry.mrp || 0));
+    if (histEntry?.t) {
+      title = histEntry.t;
     } else {
+      // Title and photo only: the first price on this page can belong to a sponsored product.
       try {
         const resp = await fetch(`https://www.amazon.in/dp/${asin}`, {
           method: 'GET',
@@ -841,48 +843,58 @@ export async function inspectAsinOrUrl(input) {
             'Accept-Language': 'en-IN,en;q=0.9',
           },
         });
-        if (resp.ok) {
-          const html = await resp.text();
-          if (!/Enter the characters you see below/i.test(html)) {
-            const tm = html.match(/id="productTitle"[^>]*>([\s\S]*?)<\/span>/i);
-            if (tm) title = decodeHtmlEntities(tm[1]);
-            const pm = html.match(/class="a-price-whole"[^>]*>([\d,]+)/i);
-            if (pm) price = Number(pm[1].replace(/,/g, ''));
-            const im = html.match(/"hiRes":"(https:\/\/m\.media-amazon\.com\/images\/I\/[^"]+)"/i);
-            if (im) imageUrl = im[1];
-          }
-        }
+        const html = resp.ok ? await resp.text() : '';
+        const tm = html.match(/id="productTitle"[^>]*>([\s\S]*?)<\/span>/i);
+        if (tm) title = decodeHtmlEntities(tm[1]);
+        const im = html.match(/"hiRes":"(https:\/\/m\.media-amazon\.com\/images\/I\/[^"]+)"/i);
+        if (im) imageUrl = im[1];
       } catch {
         // Keep clean fallback
       }
     }
     normalized = formatNormalizedDeal(
-      { asin, title, effective_price: price, mrp, image_url: imageUrl },
-      histEntry ? 'price_history_db' : 'amazon_direct',
+      {
+        asin,
+        title,
+        image_url: imageUrl,
+        effective_price: Number(histEntry?.last || 0),
+        mrp: Number(histEntry?.mrp || 0),
+        price_verified_at_epoch: Number(histEntry?.ts || 0),
+      },
+      histEntry ? 'price_ledger' : 'amazon_direct',
       'bb-bazarai-inspect'
     );
   }
 
   const price = normalized.price;
-  const histMin = Number(histEntry?.min || histEntry?.min_price || localDeal?.historical_min || price || 0);
-  const histAvg = Number(histEntry?.avg || histEntry?.avg_price || localDeal?.historical_avg || (normalized.mrp || price || 0));
-  const histMax = Number(histEntry?.max || histEntry?.max_price || localDeal?.historical_max || normalized.mrp || price || 0);
+  // Low and average need at least two days of confirmed prices
+  const days = Number(histEntry?.days || 0);
+  const histMin = days >= 2 ? Number(histEntry.min || 0) : 0;
+  const histAvg = days >= 2 ? Number(histEntry.avg || 0) : 0;
+  const histMax = days >= 2 ? Number(histEntry.max || 0) : 0;
+  const inr = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 
-  let verdictTitle = '🟡 Fair Price — Inspect Chart';
-  let verdictText = 'Compare the live selling price against tracked lows and check for clip-on coupons on Amazon.';
-  if (price > 0 && histMin > 0 && price <= histMin * 1.03) {
-    verdictTitle = '🟢 Strong Buy — At or Near 90-Day Low';
-    verdictText = `Current price ₹${price.toLocaleString('en-IN')} is right at its lowest tracked price (₹${histMin.toLocaleString('en-IN')}).`;
-  } else if (price > 0 && histAvg > 0 && price < histAvg * 0.92) {
-    verdictTitle = '🟢 Good Deal — Below Tracked Average';
-    verdictText = `₹${price.toLocaleString('en-IN')} beats its tracked average of ₹${Math.round(histAvg).toLocaleString('en-IN')}.`;
-  } else if (price > 0 && histMin > 0 && price > histMin * 1.15) {
-    verdictTitle = '🟠 Wait / Set Drop Alert';
-    verdictText = `This item has dropped to ₹${histMin.toLocaleString('en-IN')} previously. Set a target alert to save ₹${(price - histMin).toLocaleString('en-IN')}.`;
+  let verdictTitle = "Check today's price on Amazon";
+  let verdictText = 'We have not confirmed this price on Amazon in the last 24 hours.';
+  if (price > 0 && days < 2) {
+    verdictTitle = 'Price checked today';
+    verdictText = 'There are not enough days of confirmed prices yet to say if this is a good price.';
+  } else if (price > 0 && days >= 14 && price <= histMin && histMin < histMax) {
+    verdictTitle = '🟢 Lowest price we have seen';
+    verdictText = `${inr(price)} is the lowest price we read on Amazon in ${days} days of checks.`;
+  } else if (price > 0 && price < histAvg * 0.92) {
+    verdictTitle = '🟢 Below its average';
+    verdictText = `${inr(price)} is below the average of ${inr(histAvg)} over ${days} days of checks.`;
+  } else if (price > 0 && price > histMin * 1.15) {
+    verdictTitle = '🟠 It has been cheaper';
+    verdictText = `We have seen this product for ${inr(histMin)}. You can set a price alert.`;
+  } else if (price > 0) {
+    verdictTitle = '🟡 Close to its usual price';
+    verdictText = `The average is ${inr(histAvg)} over ${days} days of checks.`;
   }
 
   const iciciNet = price > 0 ? Math.round(price * 0.95) : 0;
-  const pointsList = Array.isArray(histEntry?.p) ? histEntry.p : Array.isArray(histEntry?.points) ? histEntry.points : [];
+  const pointsList = Array.isArray(histEntry?.p) ? histEntry.p : [];
 
   return {
     deal: normalized,

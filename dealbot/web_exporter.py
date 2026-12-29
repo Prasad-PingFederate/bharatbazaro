@@ -30,6 +30,8 @@ from dealbot.agent import (
     classify_category,
     compute_buy_confidence,
 )
+from dealbot.price_freshness import finalize_price_claims, price_is_fresh
+from dealbot.self_hosted_keepa import load_ledger
 
 logger = logging.getLogger(__name__)
 
@@ -158,11 +160,13 @@ def sync_telegram_deals_from_dealdash(root_dir: Optional[Path] = None, timeout: 
             src_conn.close()
             return 0
 
+        src_cols = {row[1] for row in src_cur.execute("PRAGMA table_info(posted_deals)")}
+        optional = ", ".join(c if c in src_cols else f"NULL AS {c}" for c in ("price_verified_at", "verified_mrp", "posted_price"))
         src_cur.execute(
-            """
+            f"""
             SELECT deal_id, retailer, chat_id, message_id, caption, status, posted_at,
                    last_checked_at, category, discount, agent_score, agent_reason,
-                   canonical_product_id, price, consecutive_oos_count, consecutive_spike_count
+                   canonical_product_id, price, consecutive_oos_count, consecutive_spike_count, {optional}
             FROM posted_deals
             """
         )
@@ -235,6 +239,10 @@ def sync_telegram_deals_from_dealdash(root_dir: Optional[Path] = None, timeout: 
                     dst_cur = dst_conn.cursor()
                     dst_cur.execute(ddl_posted_deals)
                     dst_cur.execute(ddl_sightings)
+                    dst_cols = {row[1] for row in dst_cur.execute("PRAGMA table_info(posted_deals)")}
+                    for col in ("price_verified_at TIMESTAMP", "verified_mrp INTEGER", "posted_price INTEGER"):
+                        if col.split()[0] not in dst_cols:
+                            dst_cur.execute(f"ALTER TABLE posted_deals ADD COLUMN {col}")
 
                     for r in deals_rows:
                         raw_did = str(r["deal_id"] if isinstance(r, sqlite3.Row) else r[0]).replace("amz-", "").strip().upper()
@@ -245,12 +253,20 @@ def sync_telegram_deals_from_dealdash(root_dir: Optional[Path] = None, timeout: 
                             INSERT INTO posted_deals (
                                 deal_id, retailer, chat_id, message_id, caption, status, posted_at,
                                 last_checked_at, category, discount, agent_score, agent_reason,
-                                canonical_product_id, price, consecutive_oos_count, consecutive_spike_count
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                canonical_product_id, price, consecutive_oos_count, consecutive_spike_count,
+                                price_verified_at, verified_mrp, posted_price
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                             ON CONFLICT(deal_id) DO UPDATE SET
-                                status = excluded.status,
-                                last_checked_at = excluded.last_checked_at,
-                                price = COALESCE(excluded.price, posted_deals.price),
+                                -- Our own newer Amazon check wins over DealDash's older price and status.
+                                status = CASE WHEN posted_deals.price_verified_at > COALESCE(excluded.price_verified_at, '')
+                                    THEN posted_deals.status ELSE excluded.status END,
+                                price = CASE WHEN posted_deals.price_verified_at > COALESCE(excluded.price_verified_at, '')
+                                    THEN posted_deals.price ELSE COALESCE(excluded.price, posted_deals.price) END,
+                                verified_mrp = CASE WHEN posted_deals.price_verified_at > COALESCE(excluded.price_verified_at, '')
+                                    THEN posted_deals.verified_mrp ELSE excluded.verified_mrp END,
+                                price_verified_at = NULLIF(MAX(COALESCE(posted_deals.price_verified_at, ''), COALESCE(excluded.price_verified_at, '')), ''),
+                                posted_price = COALESCE(excluded.posted_price, posted_deals.posted_price),
+                                last_checked_at = NULLIF(MAX(COALESCE(posted_deals.last_checked_at, ''), COALESCE(excluded.last_checked_at, '')), ''),
                                 message_id = COALESCE(excluded.message_id, posted_deals.message_id),
                                 chat_id = COALESCE(excluded.chat_id, posted_deals.chat_id)
                             """,
@@ -267,9 +283,10 @@ def sync_telegram_deals_from_dealdash(root_dir: Optional[Path] = None, timeout: 
                             ON CONFLICT(canonical_id) DO UPDATE SET
                                 min_price = MIN(price_sightings.min_price, excluded.min_price),
                                 max_price = MAX(price_sightings.max_price, excluded.max_price),
-                                avg_price = (price_sightings.avg_price + excluded.avg_price) / 2.0,
+                                -- The same rows are synced on every run, so counts must not be added up.
+                                avg_price = excluded.avg_price,
                                 last_price = excluded.last_price,
-                                sighting_count = price_sightings.sighting_count + excluded.sighting_count,
+                                sighting_count = MAX(price_sightings.sighting_count, excluded.sighting_count),
                                 last_seen_at = MAX(price_sightings.last_seen_at, excluded.last_seen_at)
                             """,
                             tuple(s),
@@ -622,10 +639,12 @@ def process_remote_deals_feed(
         eff_price = int(round(float(item.get("effective_price") or live_price or 0)))
         raw_mrp = int(round(float(item.get("mrp") or 0)))
         raw_disc_pct = int(round(float(item.get("discount_pct") or item.get("effective_discount_pct") or 0)))
+        # When this price was read on Amazon; 0 = never. `updated_at` in the feed is only its file time.
+        price_verified_epoch = int(item.get("price_verified_at_epoch") or 0)
 
         # Repair corrupted upstream ₹999 (and dummy ₹1,999 MRP) fallback prices using verified seed prices
         verified_seed_price = int(meta.get("verified_price") or 0)
-        is_dummy_999 = (eff_price == 999 or live_price == 999)
+        is_dummy_999 = not price_verified_epoch and (eff_price == 999 or live_price == 999)
         if is_dummy_999 and verified_seed_price > 0 and verified_seed_price != 999:
             if verified_seed_price < 49:
                 # Skip scraping glitch items (e.g. ₹18 pot) that were masked as ₹999
@@ -644,7 +663,11 @@ def process_remote_deals_feed(
 
         # Strip synthetic 1.5x MRP (33% OFF) and fake 999/1999 pairs; mark mrp_verified=True only when verified
         mrp_verified = False
-        if meta.get("mrp_verified") and meta.get("mrp") and int(meta["mrp"]) > eff_price:
+        if price_verified_epoch:
+            # The MRP must come from the same Amazon page as the price, not from our old seed file.
+            mrp = raw_mrp if raw_mrp > eff_price else 0
+            mrp_verified = mrp > 0
+        elif meta.get("mrp_verified") and meta.get("mrp") and int(meta["mrp"]) > eff_price:
             mrp = int(meta["mrp"])
             mrp_verified = True
         elif raw_mrp > eff_price and not is_synthetic_mrp(eff_price, raw_mrp, raw_disc_pct) and not (eff_price == 999 and raw_mrp == 1999):
@@ -775,8 +798,8 @@ def process_remote_deals_feed(
             "effective_price": eff_price,
             "coupon_discount": coupon_disc,
             "coupon_text": f"Apply ₹{coupon_disc:,} coupon" if coupon_disc else None,
-            "promo_code": meta.get("coupon_code") or None,
-            "bank_offer": meta.get("bank_offer") or item.get("bank_offer") or None,
+            "promo_code": item.get("promo_code") or None,
+            "bank_offer": item.get("bank_offer") or None,
             "discount_pct": disc_pct,
             "effective_discount_pct": eff_disc_pct,
             "savings_inr": savings,
@@ -805,6 +828,7 @@ def process_remote_deals_feed(
             "posted_to_telegram": True,
             "video_eligible": bool(item.get("video_eligible")),
             "posted_at_epoch": verified_epoch,
+            "price_verified_at_epoch": price_verified_epoch,
             "last_verified_at_epoch": verified_epoch,
             "last_verified_at_ist": now_ist_str,
             "age_hours": round(max(0.1, (now_epoch - verified_epoch) / 3600.0), 1),
@@ -915,6 +939,7 @@ def process_remote_deals_feed(
                         "posted_to_telegram": True,
                         "video_eligible": False,
                         "posted_at_epoch": now_epoch,
+                        "price_verified_at_epoch": 0,
                         "last_verified_at_epoch": now_epoch,
                         "last_verified_at_ist": now_ist_str,
                         "age_hours": 0.2,
@@ -1275,6 +1300,7 @@ def deal_to_web_json(
     price_spiked: bool = False,
     posted_epoch: Optional[int] = None,
     last_verified_epoch: Optional[int] = None,
+    price_verified_epoch: Optional[int] = None,
     img_cache: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Transform an internal Deal object into the standard BharatBazaro live_deals.json item."""
@@ -1332,7 +1358,9 @@ def deal_to_web_json(
     brand_tier = tier_map.get(b_tier_int, "unbranded")
 
     # Sanity cap for discount percentage to eliminate fake-MRP unbranded outliers (Requirement 5)
-    if brand_tier == "unbranded" and (eff_disc_pct or 0) > 85:
+    if price_verified_epoch:
+        pass  # discount and MRP were read on the Amazon page: never replace them with estimates
+    elif brand_tier == "unbranded" and (eff_disc_pct or 0) > 85:
         eff_disc_pct = 85
         if mrp and eff_p:
             mrp = int(round(eff_p / (1 - 0.85)))
@@ -1341,7 +1369,7 @@ def deal_to_web_json(
         if mrp and eff_p:
             mrp = int(round(eff_p / (1 - 0.89)))
 
-    if disc_pct and disc_pct > 89 and brand_tier == "unbranded":
+    if not price_verified_epoch and disc_pct and disc_pct > 89 and brand_tier == "unbranded":
         disc_pct = 85
 
     savings_inr = (mrp - eff_p) if (mrp and eff_p and mrp > eff_p) else 0
@@ -1456,9 +1484,13 @@ def deal_to_web_json(
 
     # Verify MRP & strip synthetic 1.5x (33% OFF)
     mrp_verified = False
-    if mrp and eff_p and mrp > eff_p and not is_synthetic_mrp(eff_p, mrp, eff_disc_pct or disc_pct or 0):
+    if price_verified_epoch and mrp and eff_p and mrp > eff_p:
         mrp_verified = True
-    elif cached_entry.get("mrp_verified") and cached_entry.get("mrp") and int(cached_entry["mrp"]) > eff_p:
+        disc_pct = int(round((mrp - (list_p or eff_p)) / mrp * 100))
+        eff_disc_pct = int(round((mrp - eff_p) / mrp * 100))
+    elif not price_verified_epoch and mrp and eff_p and mrp > eff_p and not is_synthetic_mrp(eff_p, mrp, eff_disc_pct or disc_pct or 0):
+        mrp_verified = True
+    elif not price_verified_epoch and cached_entry.get("mrp_verified") and cached_entry.get("mrp") and int(cached_entry["mrp"]) > eff_p:
         mrp = int(cached_entry["mrp"])
         mrp_verified = True
         disc_pct = int(round(((mrp - (list_p or eff_p)) / mrp) * 100))
@@ -1545,6 +1577,8 @@ def deal_to_web_json(
         "price_spiked": price_spiked,
         "posted_to_telegram": posted_to_telegram,
         "posted_at_epoch": post_time,
+        # When this price was read on Amazon; 0 = never. The only time that allows showing the price.
+        "price_verified_at_epoch": int(price_verified_epoch or 0),
         "last_verified_at_epoch": verified_time,
         "last_verified_at_ist": updated_at_ist,
         "age_hours": age_hours,
@@ -1614,6 +1648,12 @@ def export_ai_briefing(
     """Generate hourly AI market briefing at data/ai_briefing.json for BazarAI."""
     now_ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
 
+    # Prices and savings only when they were confirmed on Amazon in the last 24 h
+    confirmed = [d for d in deals if price_is_fresh(d)]
+
+    def _shown_price(d: Dict[str, Any]) -> Optional[int]:
+        return (d.get("effective_price") or d.get("list_price")) if price_is_fresh(d) else None
+
     # 1. Top loot summary (top 5 loots)
     loots = [d for d in deals if d.get("is_loot")]
     top_loots = loots[:5] if loots else deals[:5]
@@ -1621,7 +1661,8 @@ def export_ai_briefing(
         {
             "asin": d.get("asin"),
             "title": d.get("title"),
-            "effective_price": d.get("effective_price") or d.get("list_price"),
+            "effective_price": _shown_price(d),
+            "price_verified_at_epoch": d.get("price_verified_at_epoch") or 0,
             "mrp": d.get("mrp"),
             "discount_pct": d.get("effective_discount_pct") or d.get("discount_pct"),
             "savings_inr": d.get("savings_inr"),
@@ -1644,7 +1685,7 @@ def export_ai_briefing(
     best_coupon = coupon_deals[0] if coupon_deals else None
 
     # 3. Best deal under ₹299
-    under_299_deals = [d for d in deals if (d.get("effective_price") or d.get("list_price") or 999999) <= 299]
+    under_299_deals = [d for d in confirmed if (d.get("effective_price") or d.get("list_price") or 999999) <= 299]
     best_under_299 = under_299_deals[0] if under_299_deals else None
 
     # 4. Best Tier 1 brand deal
@@ -1661,7 +1702,8 @@ def export_ai_briefing(
                 category_highlights[cat] = {
                     "asin": d.get("asin"),
                     "title": d.get("title"),
-                    "effective_price": d.get("effective_price") or d.get("list_price"),
+                    "effective_price": _shown_price(d),
+                    "price_verified_at_epoch": d.get("price_verified_at_epoch") or 0,
                     "discount_pct": d.get("effective_discount_pct") or d.get("discount_pct"),
                     "deal_url": f"https://bharatbazaro.com/deal/{d.get('asin')}.html",
                 }
@@ -1715,7 +1757,7 @@ def export_web_feed(
             try:
                 processed_deals = process_remote_deals_feed(remote_data, max_items=max_items, root_dir=root_dir)
                 if processed_deals:
-                    final_deals = processed_deals
+                    final_deals = finalize_price_claims(processed_deals, load_ledger()["series"])
 
                     # Write data/live_deals.json
                     live_deals_path = output_dir / "live_deals.json"
@@ -1821,7 +1863,7 @@ def export_web_feed(
         conn.row_factory = sqlite3.Row
         cur = conn.execute(
             """
-            SELECT deal_id, retailer, chat_id, message_id, caption, status, posted_at, last_verified_at,
+            SELECT deal_id, retailer, chat_id, message_id, caption, status, posted_at, last_verified_at, price_verified_at, verified_mrp,
                    category, discount, agent_score, agent_reason, canonical_product_id, price, rating, review_count
             FROM posted_deals
             WHERE status = 'active'
@@ -1890,6 +1932,13 @@ def export_web_feed(
             mrp_price = extract_mrp(caption)
             discount_pct = d_dict.get("discount") or extract_discount_pct(caption, final_price, mrp_price)
             bank_offer = extract_bank_offer(f"{title}\n{caption}")
+            verified_at = d_dict.get("price_verified_at")
+            if verified_at:
+                mrp_price = d_dict.get("verified_mrp")  # from the same Amazon page as the price
+            if verified_at and verified_at > (d_dict.get("posted_at") or ""):
+                # Price was rechecked after posting: the caption's coupon and discount belong to the old price.
+                c_disc = c_text = p_code = bank_offer = None
+                discount_pct = extract_discount_pct("", final_price, mrp_price)
 
             post_epoch = parse_posted_epoch(d_dict.get("posted_at"))
             verif_epoch = parse_posted_epoch(d_dict.get("last_verified_at")) if d_dict.get("last_verified_at") else post_epoch
@@ -1939,6 +1988,7 @@ def export_web_feed(
                 price_spiked=(d_dict.get("status") == "price_spiked"),
                 posted_epoch=post_epoch,
                 last_verified_epoch=verif_epoch,
+                price_verified_epoch=parse_posted_epoch(verified_at) if verified_at else 0,
                 img_cache=img_cache,
             )
             if (
@@ -1955,6 +2005,8 @@ def export_web_feed(
             asin = extract_asin(d)
             if not asin or len(asin) != 10 or asin in BLOCKED_ASINS:
                 continue
+            if not d.price_verified and price_is_fresh(deals_by_asin.get(asin) or {}):
+                continue  # a feed price must not replace the price we confirmed on Amazon
             s_ctx = sightings.get(f"amazon:{asin}") or sightings.get(d.id)
             score = getattr(d, "agent_score", None) or 75
             w_json = deal_to_web_json(
@@ -1964,6 +2016,7 @@ def export_web_feed(
                 partner_tag=partner_tag,
                 posted_to_telegram=False,
                 posted_epoch=int(time.time()),
+                price_verified_epoch=int(time.time()) if d.price_verified else 0,
                 img_cache=img_cache,
             )
             if (
@@ -2080,6 +2133,8 @@ def export_web_feed(
         final_deals = resolve_deal_images(final_deals, root_dir=root_dir)
     except Exception as e:
         logger.warning(f"resolve_deal_images error: {e}")
+
+    final_deals = finalize_price_claims(final_deals, load_ledger()["series"])
 
     # Write data/live_deals.json
     live_deals_path = output_dir / "live_deals.json"

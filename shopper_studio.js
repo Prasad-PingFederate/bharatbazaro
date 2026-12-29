@@ -90,8 +90,7 @@
   function priceEpochOf(d) {
     const pc = window.BBPriceCompliance;
     if (pc && typeof pc.priceEpoch === 'function') return pc.priceEpoch(d);
-    const n = Number(d && (d.last_verified_at_epoch || d.updated_at_epoch)) || 0;
-    return n > 1e11 ? Math.floor(n / 1000) : n;
+    return Math.max(0, Math.floor(Number(d && d.price_verified_at_epoch) || 0));
   }
   function asOfLabel(d) {
     const pc = window.BBPriceCompliance;
@@ -110,7 +109,8 @@
     if (fresh) return Object.assign({}, d, { _priceAsOf: asOfLabel(d) });
     return Object.assign({}, d, {
       effective_price: 0, list_price: 0, price: 0, mrp: 0,
-      discount_pct: 0, effective_discount_pct: 0, savings_inr: 0, _priceAsOf: '',
+      discount_pct: 0, effective_discount_pct: 0, savings_inr: 0,
+      coupon_text: null, coupon_discount: 0, price_context: 'normal', is_loot: false, _priceAsOf: '',
     });
   }
   const PRICE_NOTE = 'Prices may change; the price on Amazon at time of purchase applies.';
@@ -149,8 +149,9 @@
       const parsePrice = (el) => el ? Number(String(el.textContent || '').replace(/[^0-9.]/g, '')) || 0 : 0;
       const eff = parsePrice(priceEl);
       const mrp = parsePrice(mrpEl);
-      return {
+      return maskStalePrice({
         asin: norm,
+        price_verified_at_epoch: Number(card.getAttribute('data-price-ts')) || 0,
         title: (titleEl && (titleEl.getAttribute('title') || titleEl.textContent)) || `Amazon Deal (${norm})`,
         image_url: (imgEl && imgEl.src) || '',
         effective_price: eff,
@@ -158,7 +159,7 @@
         effective_discount_pct: mrp > eff ? Math.round(((mrp - eff) / mrp) * 100) : 0,
         brand: '',
         category: '',
-      };
+      });
     }
     return null;
   }
@@ -937,7 +938,7 @@
           <a href="${escapeHtml(affiliateUrl(d, tagSuffix))}" target="_blank" rel="sponsored nofollow noopener" class="bb-cmp-title">${escapeHtml(cleanTitle(d.title, 74))}</a>
           <div class="bb-cmp-metrics">
             <div class="bb-cmp-row"><span>Deal Price</span><strong class="bb-cmp-price">${escapeHtml(formatInr(eff))}</strong></div>
-            <div class="bb-cmp-row"><span>MRP / Savings</span><span>${mrp > eff ? `${escapeHtml(formatInr(mrp))} · Save ${escapeHtml(formatInr(sav))}` : 'Verified Live'}</span></div>
+            <div class="bb-cmp-row"><span>MRP / Savings</span><span>${mrp > eff ? `${escapeHtml(formatInr(mrp))} · Save ${escapeHtml(formatInr(sav))}` : 'See Amazon'}</span></div>
             <div class="bb-cmp-row"><span>Discount</span><strong>${disc > 0 ? `${disc}% OFF` : '—'}</strong></div>
             <div class="bb-cmp-row"><span>Amazon Pay 5% Net</span><strong>${escapeHtml(formatInr(net))}</strong></div>
             <div class="bb-cmp-row"><span>Rating</span><span>${d.rating ? `${d.rating}★` : 'Verified Seller'}</span></div>

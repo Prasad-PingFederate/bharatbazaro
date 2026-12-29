@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import time
 from pathlib import Path
 import pytest
 
@@ -250,6 +251,7 @@ def test_web_to_telegram_tracking_and_mobile_sticky_bar():
         "image_url": "https://m.media-amazon.com/images/I/xyz.jpg",
         "is_expired": False,
         "price_context": "all_time_low",
+        "price_verified_at_epoch": int(time.time()),
     }
 
     # 1. Product Page
@@ -258,7 +260,9 @@ def test_web_to_telegram_tracking_and_mobile_sticky_bar():
     # Site is static (GitHub Pages): no beacon to /api routes, which would 404.
     assert "/api/track-click" not in html
     assert "t.me/DealDash_ai_Bot?start=track_electronics_17549_sony-wh-1000xm5-wireless" in html
-    assert "🔥 ALL-TIME LOW" in html
+    assert "LOWEST PRICE WE HAVE SEEN" in html
+    unchecked = render_product_page_html(dict(loot_deal, price_verified_at_epoch=0), related_deals=[], stats={})
+    assert "LOWEST PRICE WE HAVE SEEN" not in unchecked and "19,499" not in unchecked
 
     # 2. Deal Card: the redesigned card has no Telegram button; it must still carry
     # the tagged Amazon buy link.

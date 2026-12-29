@@ -660,26 +660,26 @@ export function formatBroadcastSnippets({ merchant, title, price, mrp, shortTrac
       ? numMrp > numPrice
         ? `💰 Deal Price: ₹${numPrice.toLocaleString('en-IN')} (MRP ₹${numMrp.toLocaleString('en-IN')} · ${discPct}% OFF)`
         : `💰 Deal Price: ₹${numPrice.toLocaleString('en-IN')}`
-      : `🔥 Live Discounted Offer on ${storeName}`;
+      : `👉 Check today's price on ${storeName}`;
 
   const linkToShare = shortTrackUrl || monetizedUrl;
 
   const whatsapp = [
-    `🔥 *${storeName} Loot Alert!*`,
+    numPrice > 0 ? `🔥 *${storeName} Deal*` : `🛍️ *On ${storeName}*`,
     `*${headline}*`,
     priceLine,
     `👉 Grab Offer: ${linkToShare}`,
-    `#ad · Verified by BharatBazaro.com`,
+    `#ad · BharatBazaro.com`,
   ].join('\n');
 
   const telegram = [
-    `⚡ ${storeName.toUpperCase()} PRICE DROP`,
+    numPrice > 0 && numMrp > numPrice ? `⚡ ${storeName.toUpperCase()} PRICE DROP` : `🛍️ ON ${storeName.toUpperCase()}`,
     ``,
     `${headline}`,
     priceLine,
     ``,
     `🛒 Direct Link: ${linkToShare}`,
-    `📊 More Live Loots: https://bharatbazaro.com`,
+    `📊 More deals: https://bharatbazaro.com`,
     `#ad`,
   ].join('\n');
 

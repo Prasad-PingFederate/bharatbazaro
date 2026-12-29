@@ -35,24 +35,8 @@
   // only when fetched within 24h; otherwise a neutral "Check price on Amazon".
   const PRICE_NOTE = 'Prices may change; the price on Amazon at time of purchase applies.';
   function priceEpoch(d) {
-    if (!d) return 0;
-    const keys = ['price_fetched_at_epoch', 'last_verified_at_epoch', 'updated_at_epoch', 'last_verified_at_ist', 'updated_at'];
-    for (const k of keys) {
-      const raw = d[k];
-      if (raw === null || raw === undefined || raw === '') continue;
-      let n = Number(raw);
-      if (!Number.isFinite(n) || n <= 0) {
-        const m = String(raw).trim().match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?\s*IST$/i);
-        if (m) n = Math.floor((Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) - 5.5 * 3600 * 1000) / 1000);
-        else {
-          const p = Date.parse(String(raw));
-          n = Number.isFinite(p) ? Math.floor(p / 1000) : 0;
-        }
-      }
-      if (n > 1e11) n = Math.floor(n / 1000);
-      if (n > 0) return n;
-    }
-    return 0;
+    // Only the time this price was read on Amazon counts, never post, export or page-load times.
+    return Math.max(0, Math.floor(Number(d && d.price_verified_at_epoch) || 0));
   }
   function isPriceFresh(d) {
     const ep = priceEpoch(d);
@@ -1077,10 +1061,10 @@
     const inspectFresh = isPriceFresh(deal) || isPriceFresh(hist);
     const price = inspectFresh ? Math.round(Number(deal.price || hist.price || 0)) : 0;
     const mrp = Math.round(Number(deal.mrp || hist.mrp || 0));
-    const histMin = Math.round(Number(hist.historical_min || price || 0));
-    const histAvg = Math.round(Number(hist.historical_avg || mrp || price || 0));
-    const histMax = Math.round(Number(hist.historical_max || mrp || price || 0));
-    const iciciNet = Math.round(Number(hist.icici_net_price || (price > 0 ? price * 0.95 : 0)));
+    const histMin = Math.round(Number(hist.historical_min || 0));
+    const histAvg = Math.round(Number(hist.historical_avg || 0));
+    const histMax = Math.round(Number(hist.historical_max || 0));
+    const iciciNet = price > 0 ? Math.round(price * 0.95) : 0;
     const directAffUrl = deal.affiliate_url || toSafeAffiliateUrl(asin, 'bb-bazarai-inspect');
     const dealPageUrl = deal.deal_page || '';
 
@@ -1093,13 +1077,13 @@
       </div>
       <div class="bazar-inspect-stats">
         <div class="bazar-stat-box"><span>${price > 0 ? `As of ${escapeHtml(priceAsOfLabel(isPriceFresh(deal) ? deal : hist))}` : 'Today'}</span><strong>${price > 0 ? `₹${price.toLocaleString('en-IN')}` : 'Check on Amazon'}</strong></div>
-        <div class="bazar-stat-box"><span>90D Low</span><strong>${histMin > 0 ? `₹${histMin.toLocaleString('en-IN')}` : '—'}</strong></div>
-        <div class="bazar-stat-box"><span>90D Avg</span><strong>${histAvg > 0 ? `₹${histAvg.toLocaleString('en-IN')}` : '—'}</strong></div>
+        <div class="bazar-stat-box"><span>Lowest seen</span><strong>${histMin > 0 ? `₹${histMin.toLocaleString('en-IN')}` : '—'}</strong></div>
+        <div class="bazar-stat-box"><span>Average seen</span><strong>${histAvg > 0 ? `₹${histAvg.toLocaleString('en-IN')}` : '—'}</strong></div>
         <div class="bazar-stat-box highlight"><span>ICICI 5%</span><strong>${iciciNet > 0 ? `₹${iciciNet.toLocaleString('en-IN')}` : '—'}</strong></div>
       </div>
       <div class="bazar-inline-chart-host"></div>
       <div class="keepa-verdict">
-        <div class="verdict-title">${escapeHtml(hist.verdictTitle || '🟢 Verified Price Inspection')}</div>
+        <div class="verdict-title">${escapeHtml(hist.verdictTitle || 'Price history')}</div>
         <div class="verdict-desc">${escapeHtml(hist.verdictText || 'Hover or tap the chart above to inspect historical pricing before buying.')}</div>
       </div>
       <div class="keepa-actions">
@@ -1186,9 +1170,10 @@
   }
 
   function reasonLine(deal) {
+    if (!isPriceFresh(deal)) return '';
     const bits = [];
-    if (deal.price_context === 'all_time_low') bits.push('All-time low');
-    else if (deal.price_context === 'real_drop') bits.push('Real drop');
+    if (deal.price_context === 'all_time_low') bits.push('Lowest price we have seen');
+    else if (deal.price_context === 'real_drop') bits.push('Below its average');
     if (deal.is_loot) bits.push('Loot');
     if (deal.coupon_text || deal.promo_code) bits.push('Coupon');
     const disc = Number(deal.effective_discount_pct || deal.discount_pct || 0);
@@ -1249,7 +1234,7 @@
         if (chatHistory.some((m) => m.text && m.text.includes(ctx.asin))) return;
         const deal = liveDealsCache.find((d) => String(d.asin || '').toUpperCase() === ctx.asin);
         const title = (deal && deal.title) || ctx.title || `Product (${ctx.asin})`;
-        const price = deal ? Number(deal.effective_price || deal.list_price || 0) : 0;
+        const price = deal && isPriceFresh(deal) ? Number(deal.effective_price || deal.list_price || 0) : 0;
         const aff = toSafeAffiliateUrl(ctx.asin, 'bb-bazarai-page');
         addBotMessage(
           `👋 Viewing **${title}** (\`${ctx.asin}\`)!\nInspect its **90-day chart**, set a **1-tap drop alert**, or grab its **viral share post** below.`,
@@ -1259,6 +1244,7 @@
                 asin: ctx.asin,
                 title,
                 price,
+                price_verified_at_epoch: priceEpoch(deal),
                 mrp: deal ? Number(deal.mrp || 0) : 0,
                 affiliate_url: aff,
                 deal_page: `/deal/${ctx.asin}.html`,
@@ -1267,9 +1253,9 @@
                 asin: ctx.asin,
                 price,
                 mrp: deal ? Number(deal.mrp || 0) : 0,
-                historical_min: deal ? Number(deal.historical_min || price) : price,
-                historical_avg: deal ? Number(deal.historical_avg || price) : price,
-                verdictTitle: '🟢 Live Deal Page Companion',
+                historical_min: deal ? Number(deal.historical_min || 0) : 0,
+                historical_avg: deal ? Number(deal.historical_avg || 0) : 0,
+                verdictTitle: 'Price history of this product',
                 verdictText: 'Interactive 90-day trend chart & ICICI 5% net calculation ready.',
               },
             },
@@ -1532,14 +1518,14 @@
 
       addBotMessage(`🔍 **Analyzed Amazon ASIN: \`${asin}\`**\nInspect the interactive 90-day chart and 1-tap affiliate share kit below:`, {
         inspection: {
-          deal: { asin, title, price, mrp: found ? Math.round(Number(found.mrp || 0)) : 0, last_verified_at_epoch: found ? priceEpoch(found) : 0, affiliate_url: aff, deal_page: found ? `/deal/${asin}.html` : '' },
+          deal: { asin, title, price, mrp: found ? Math.round(Number(found.mrp || 0)) : 0, price_verified_at_epoch: priceEpoch(found), affiliate_url: aff, deal_page: found ? `/deal/${asin}.html` : '' },
           history: {
             asin,
             price,
             mrp: found ? Math.round(Number(found.mrp || 0)) : 0,
-            historical_min: found ? Number(found.historical_min || price) : price,
-            historical_avg: found ? Number(found.historical_avg || price) : price,
-            verdictTitle: found ? '🟢 Verified in Live Radar' : '📊 90-Day Price Trend Analysis',
+            historical_min: found ? Number(found.historical_min || 0) : 0,
+            historical_avg: found ? Number(found.historical_avg || 0) : 0,
+            verdictTitle: price > 0 ? 'Price checked in the last 24 hours' : "Check today's price on Amazon",
             verdictText: 'Compare live price against tracked lows and check for clip-on coupons on Amazon.',
           },
         },

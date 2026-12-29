@@ -137,7 +137,7 @@ def test_product_page_schema_honesty_fresh_vs_stale():
         "tracked_days": 10,
         "historical_min": 22990,
         "historical_avg": 26500,
-        "last_verified_at_epoch": now_ep,
+        "price_verified_at_epoch": now_ep,
     }
     html_fresh = render_product_page_html(fresh_deal, [], {"total_live_deals": 1})
     assert '<html lang="en-IN"' in html_fresh
@@ -151,7 +151,7 @@ def test_product_page_schema_honesty_fresh_vs_stale():
     assert "10-Day" in html_fresh
     assert 'href="/style.css"' in html_fresh
 
-    stale_deal = dict(fresh_deal, last_verified_at_epoch=now_ep - (48 * 3600))
+    stale_deal = dict(fresh_deal, price_verified_at_epoch=now_ep - (48 * 3600))
     html_stale = render_product_page_html(stale_deal, [], {"total_live_deals": 1})
     assert '"@type": "Offer"' not in html_stale
     assert '"reviewRating"' not in html_stale

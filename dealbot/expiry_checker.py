@@ -72,6 +72,26 @@ def _strip_affiliate_params(url: str) -> str:
         return url
 
 
+_PRICE_BLOCK_RE = re.compile(
+    r'id="(?:corePriceDisplay_desktop_feature_div|corePriceDisplay_mobile_feature_div|apex_desktop|corePrice_feature_div)"'
+)
+
+
+def product_price_html(text: str) -> str:
+    """The part of an Amazon page that holds this product's own price.
+
+    Sponsored products use the same price tags. Without the product's price block, the page
+    is only trusted when it shows one single price.
+    """
+    block = _PRICE_BLOCK_RE.search(text or "")
+    if block:
+        part = text[block.start():block.start() + 8000]
+        next_block = re.search(r'id="(?!corePrice|apex)\w+_feature_div"', part)
+        return part[:next_block.start()] if next_block else part
+    prices = set(re.findall(r'class="a-price-whole"[^>]*>([\d,]+)', text or ""))
+    return text if len(prices) <= 1 else ""
+
+
 def inspect_stock(url: str, timeout: int = 8) -> str:
     """
     Return in_stock, out_of_stock, or unknown.
@@ -353,6 +373,7 @@ def enrich_amazon_deal(url: str, timeout: int = 8) -> dict:
 
         # 1. Live Price
         from dealbot.models import parse_rupees
+        price_html = product_price_html(text)
         price_patterns = [
             r'class="a-price-whole"[^>]*>([\d,]+)',
             r'class="priceToPay"[^>]*>.*?class="a-offscreen"[^>]*>₹?\s*([\d,]+(?:\.\d+)?)',
@@ -362,7 +383,7 @@ def enrich_amazon_deal(url: str, timeout: int = 8) -> dict:
             r'id="priceblock_ourprice"[^>]*>₹?\s*([\d,]+(?:\.\d+)?)',
         ]
         for pattern in price_patterns:
-            m = re.search(pattern, text, re.IGNORECASE | re.DOTALL)
+            m = re.search(pattern, price_html, re.IGNORECASE | re.DOTALL)
             if m:
                 p = parse_rupees(m.group(1))
                 if p and p > 0:
@@ -371,16 +392,17 @@ def enrich_amazon_deal(url: str, timeout: int = 8) -> dict:
 
         # 2. MRP / Original Price
         mrp_patterns = [
+            r'M\.R\.P\.?:.*?class="a-offscreen"[^>]*>₹?\s*([\d,]+(?:\.\d+)?)',
             r'class="basisPrice"[^>]*>.*?class="a-offscreen"[^>]*>₹?\s*([\d,]+(?:\.\d+)?)',
             r'class="a-price a-text-price"[^>]*>.*?class="a-offscreen"[^>]*>₹?\s*([\d,]+(?:\.\d+)?)',
             r'id="corePriceDisplay_desktop_feature_div".*?class="a-text-price"[^>]*>.*?class="a-offscreen"[^>]*>₹?\s*([\d,]+(?:\.\d+)?)',
-            r'M\.R\.P\.:.*?class="a-offscreen"[^>]*>₹?\s*([\d,]+(?:\.\d+)?)',
         ]
         for pattern in mrp_patterns:
-            m = re.search(pattern, text, re.IGNORECASE | re.DOTALL)
+            m = re.search(pattern, price_html, re.IGNORECASE | re.DOTALL)
             if m:
                 p = parse_rupees(m.group(1))
-                if p and p > 0:
+                # A smaller amount here is the unit price ("₹349.80 / count"), not the MRP
+                if p and p >= (result["live_price"] or 1):
                     result["mrp"] = p
                     break
 
@@ -705,8 +727,10 @@ def reverify_active_deals(store, max_checks: int = 25, sleep_sec: float = 1.0) -
                 live_price = enrichment.get("live_price")
                 live_effective = enrichment.get("effective_price") or live_price
                 live_mrp = enrichment.get("mrp")
+                # Save the page price, not the coupon price, together with its MRP and check time.
+                page = {"price": live_price, "mrp": live_mrp}
 
-                if live_effective and live_effective > 0:
+                if live_price and live_effective > 0:
                     # Check price spike or discount drop
                     if posted_price and posted_price > 0 and live_effective >= int(posted_price * 1.15):
                         # Price increased by > 15%!
@@ -716,19 +740,19 @@ def reverify_active_deals(store, max_checks: int = 25, sleep_sec: float = 1.0) -
                                 f"[REVERIFY] Deal {deal_id} ({asin}) PRICE JUMPED from ₹{posted_price:,} to ₹{live_effective:,} "
                                 f"(discount dropped to {new_disc}%). Marking deal EXPIRED / INACTIVE."
                             )
-                            store.update_verified_deal(deal_id, price=live_effective, discount=new_disc, status="expired")
+                            store.update_verified_deal(deal_id, **page, discount=new_disc, status="expired")
                             stats["price_spiked"] += 1
                         else:
                             logger.info(
                                 f"[REVERIFY] Deal {deal_id} ({asin}) price increased from ₹{posted_price:,} to ₹{live_effective:,} "
                                 f"but still {new_disc}% off. Updating verified price."
                             )
-                            store.update_verified_deal(deal_id, price=live_effective, discount=new_disc, status="active")
+                            store.update_verified_deal(deal_id, **page, discount=new_disc, status="active")
                             stats["price_updated"] += 1
                     else:
                         # Price is verified at or below original deal price!
-                        new_disc = int(round((live_mrp - live_effective) / live_mrp * 100)) if (live_mrp and live_mrp > live_effective) else row.get("discount")
-                        store.update_verified_deal(deal_id, price=live_effective, discount=new_disc, status="active")
+                        new_disc = int(round((live_mrp - live_effective) / live_mrp * 100)) if (live_mrp and live_mrp > live_effective) else 0
+                        store.update_verified_deal(deal_id, **page, discount=new_disc, status="active")
                         stats["verified"] += 1
                         logger.info(f"[REVERIFY] Deal {deal_id} ({asin}) successfully re-verified at ₹{live_effective:,} ({new_disc}% off).")
                 else:

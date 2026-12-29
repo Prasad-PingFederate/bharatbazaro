@@ -28,7 +28,6 @@
     alertsEnabled: JSON.parse(localStorage.getItem('bb_alerts') ?? 'true'),
     activeModalRange: 90,
     activeInspectorRange: 90,
-    lastSyncEpoch: Date.now(),
     knownAsins: new Set(),
     originalTitle: document.title,
     titleFlashTimer: null,
@@ -533,6 +532,16 @@
       }
     }
 
+    // Discount, coupon and "low price" claims belong to a confirmed price; drop them once it is unconfirmed or older than 24h
+    if (!isPriceFresh(d)) {
+      Object.assign(d, {
+        mrp: null, mrp_verified: false, discount_pct: 0, effective_discount_pct: 0, savings_inr: 0,
+        coupon_discount: null, coupon_text: null, promo_code: null, bank_offer: null,
+        historical_min: null, historical_avg: null, historical_max: null, tracked_days: 0,
+        price_context: 'normal', is_loot: false, is_price_drop: false, is_further_drop: false,
+      });
+    }
+
     // Parse timestamp safely so last_verified_at_epoch is always valid or null
     const rawTs = d.last_verified_at_epoch || d.updated_at_epoch || d.posted_at_epoch || d.last_verified_at_ist || d.updated_at;
     if (window.BBDealHelpers && typeof window.BBDealHelpers.parseTimestampToEpochSec === 'function') {
@@ -595,7 +604,6 @@
         state.stats = await statsRes.json();
       }
 
-      state.lastSyncEpoch = Date.now();
       updateRadarStatusPill();
       updateStatsUI();
       updateTabCounts();
@@ -616,13 +624,8 @@
 
   function updateRadarStatusPill() {
     if (!el.statusText) return;
-    const diffSec = Math.max(0, Math.floor((Date.now() - state.lastSyncEpoch) / 1000));
-    let timeStr = 'just now';
-    if (diffSec >= 60) {
-      const m = Math.floor(diffSec / 60);
-      timeStr = `${m}m ago`;
-    }
-    el.statusText.textContent = `Live Radar • ${state.allDeals.length} Deals • Synced ${timeStr}`;
+    const updated = state.stats.last_updated_ist;
+    el.statusText.textContent = `${state.allDeals.length} Amazon deals${updated ? ` • List updated ${updated}` : ''}`;
   }
 
   function startLiveSyncTimer() {
@@ -633,22 +636,6 @@
   }
 
   // ── 7. UI UPDATES (STATS, COUNTERS, TICKER) ────────────────────────────────
-  function formatLiveIstTimestamp(timestampStr) {
-    if (timestampStr) return timestampStr;
-    const now = new Date();
-    const istOffset = 5.5 * 60 * 60 * 1000;
-    const istDate = new Date(now.getTime() + istOffset + (now.getTimezoneOffset() * 60 * 1000));
-    const day = String(istDate.getDate()).padStart(2, '0');
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const month = months[istDate.getMonth()];
-    const year = istDate.getFullYear();
-    let hours = istDate.getHours();
-    const minutes = String(istDate.getMinutes()).padStart(2, '0');
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12 || 12;
-    return `${day} ${month} ${year}, ${hours}:${minutes} ${ampm} IST`;
-  }
-
   function updateStatsUI() {
     const freshDeals = state.allDeals.filter(d => (d.is_fresh !== false && (d.age_hours === undefined || d.age_hours <= 24.0)));
     const freshCount = state.stats.fresh_deals_count !== undefined ? state.stats.fresh_deals_count : freshDeals.length;
@@ -664,13 +651,16 @@
       const savings = state.stats.total_savings_available || totalSavings;
       el.statTotalSavings.textContent = formatCurrencyShort(savings);
     }
+    // Hide a card that has nothing confirmed to show
+    [[el.statCardLoot, state.stats.loot_count || lootCount], [el.statCardMaxDiscount, state.stats.max_discount_pct || maxDiscount],
+      [el.statCardSavings, state.stats.total_savings_available || totalSavings]].forEach(([card, value]) => {
+      if (card) card.hidden = !value;
+    });
 
-    if (el.feedLiveTimestamp) {
-      el.feedLiveTimestamp.textContent = formatLiveIstTimestamp(state.stats.last_updated_ist);
+    if (el.feedLiveTimestamp && state.stats.last_updated_ist) {
+      el.feedLiveTimestamp.textContent = state.stats.last_updated_ist;
     }
-    if (el.statusText) {
-      el.statusText.textContent = "Latest Amazon Deals: Live";
-    }
+    updateRadarStatusPill();
 
     // Dynamic binding of real Telegram URL
     const tgUrl = state.stats.telegram_url || DEFAULT_TELEGRAM_URL;
@@ -859,7 +849,7 @@
     if (!el.asinInspectorCard) return;
     const deal = state.allDeals.find(d => d.asin === asin);
     const partnerUrl = customAffiliateUrl || toSafeAffiliateUrl(asin, 'bb-analyzer');
-    const titleText = deal ? deal.title : `Amazon India Verified Product: ${asin}`;
+    const titleText = deal ? deal.title : `Amazon India product: ${asin}`;
 
     // Lazy-render ASIN Inspector DOM so placeholder "B0XXXXXXXX" never exists in initial HTML
     el.asinInspectorCard.innerHTML = `
@@ -909,7 +899,7 @@
     const waBtn = el.asinInspectorCard.querySelector('#inspectorWhatsAppBtn');
     if (waBtn) {
       waBtn.onclick = () => {
-        const text = `Check out this verified Amazon deal: ${partnerUrl}`;
+        const text = `Check out this Amazon product: ${partnerUrl}`;
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
       };
     }
@@ -919,7 +909,7 @@
       window.BharatBazaroPriceChart.mount(chartHost, {
         asin,
         days: state.activeInspectorRange || 90,
-        price: deal ? (deal.effective_price || deal.list_price || 0) : 0,
+        price: deal && isPriceFresh(deal) ? (deal.effective_price || deal.list_price || 0) : 0,
         mrp: deal ? (deal.mrp || 0) : 0,
         historicalMin: deal ? (deal.historical_min || 0) : 0,
         historicalAvg: deal ? (deal.historical_avg || 0) : 0,
@@ -1320,14 +1310,12 @@
       pick3 = rem2.sort((a, b) => (b.effective_discount_pct || 0) - (a.effective_discount_pct || 0))[0] || scopedPool[2];
     }
 
-    const p2Price = pick2 ? (pick2.effective_price || pick2.list_price || 0) : 0;
-    const p2Ribbon = p2Price <= 199 ? '🪙 #1 STEAL UNDER ₹199' : (p2Price <= 499 ? '🪙 #1 STEAL UNDER ₹499' : '🔥 #1 SMART VALUE PICK');
     const p3HasCoupon = pick3 && ((pick3.coupon_discount || 0) > 0 || pick3.coupon_text);
-    const p3Ribbon = p3HasCoupon ? '🎟️ #1 HIDDEN COUPON PICK' : '📉 #1 BIGGEST % DROP';
+    const p3Ribbon = p3HasCoupon ? '🎟️ PICK 3 · COUPON' : 'PICK 3';
 
     const picks = [
-      { ribbon: '🏆 #1 TOP VALUE DEAL', deal: pick1 },
-      { ribbon: p2Ribbon, deal: pick2 },
+      { ribbon: 'PICK 1', deal: pick1 },
+      { ribbon: 'PICK 2', deal: pick2 },
       { ribbon: p3Ribbon, deal: pick3 },
     ].filter(x => x && x.deal);
 
@@ -1336,8 +1324,8 @@
     });
 
     const catHeading = (activeCat && activeCat !== 'all')
-      ? `⚡ TOP 3 MUST-BUY PICKS — ${escapeHtml(activeCat.toUpperCase())}`
-      : `⚡ TODAY'S TOP 3 MUST-BUY PICKS`;
+      ? `⚡ 3 PICKS TO CHECK — ${escapeHtml(activeCat.toUpperCase())}`
+      : `⚡ 3 PICKS TO CHECK TODAY`;
 
     const cardsHtml = picks.map(({ ribbon, deal }) => {
       const effPrice = deal.effective_price || deal.list_price || 0;
@@ -1378,7 +1366,7 @@
         <h2 class="spotlight-title">
           <span>${catHeading}</span>
         </h2>
-        <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Updated Live from 24/7 AI Radar</span>
+        <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">See today's price on Amazon</span>
       </div>
       <div class="spotlight-cards-grid">
         ${cardsHtml}
@@ -1563,7 +1551,7 @@
           imgEl.onerror = function () { this.onerror = null; this.src = SVG_FALLBACK_DATA_URI; };
         }
         if (brandEl) {
-          const parts = [best.brand || 'Amazon India', best.category || 'Verified Drop'].filter(Boolean);
+          const parts = [best.brand || 'Amazon India', best.category || 'Amazon'].filter(Boolean);
           brandEl.textContent = parts.join(' · ');
         }
         if (titleEl) {
@@ -1604,10 +1592,10 @@
       if (matches.length > 0) {
         const topDisc = Math.max(...matches.map(d => Number(d.effective_discount_pct || d.discount_pct || 0)));
         metaEl.textContent = topDisc > 0
-          ? `${matches.length} live drops · Up to ${Math.round(topDisc)}% off`
-          : `${matches.length} verified drops live`;
+          ? `${matches.length} deals · Up to ${Math.round(topDisc)}% off`
+          : `${matches.length} products`;
       } else {
-        metaEl.textContent = `${fallback} · Verified on Amazon`;
+        metaEl.textContent = fallback;
       }
     });
 
@@ -1734,10 +1722,8 @@
   }
 
   function isStrictAllTimeLow(d) {
-    const effPrice = Number(d.effective_price || d.list_price || d.price) || 0;
-    const histLow = Number(d.historical_min || effPrice);
-    if (effPrice <= 0 || histLow <= 0) return false;
-    return effPrice <= (histLow * 1.03);
+    // Set by the exporter from 14+ days of confirmed prices
+    return d.price_context === 'all_time_low' && isPriceFresh(d);
   }
 
   function computeDynamicDealScore(d) {
@@ -1826,8 +1812,8 @@
 
     if (matchedKw) {
       badgesHtml.push('<span class="badge-tag badge-keyword-match">🔔 MATCHES YOUR ALERT</span>');
-    } else if (strictATL && discPct >= 40) {
-      badgesHtml.push('<span class="badge-tag badge-loot" style="background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; font-weight: 800;">🔥 ALL-TIME LOW LOOT</span>');
+    } else if (strictATL) {
+      badgesHtml.push('<span class="badge-tag badge-loot" style="background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; font-weight: 800;">📉 LOWEST PRICE WE HAVE SEEN</span>');
     } else if (d.is_loot || discPct >= 50) {
       badgesHtml.push('<span class="badge-tag badge-loot">🚨 LOOT ALERT</span>');
     } else if ((d.coupon_discount && d.coupon_discount > 0) || d.coupon_text) {
@@ -1835,7 +1821,7 @@
     } else if (d.brand_tier === 'tier1') {
       badgesHtml.push('<span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>');
     } else {
-      badgesHtml.push('<span class="badge-tag badge-drop">⚡ VERIFIED DROP</span>');
+      badgesHtml.push(`<span class="badge-tag badge-new">${priceFresh ? '✓ PRICE CHECKED' : '🛍️ ON AMAZON'}</span>`);
     }
 
     // Coupon Claim Checklist Banner
@@ -1882,7 +1868,7 @@
 
     // BuyHatke Price Range Slider Bar (Only rendered when verified MRP > effPrice)
     let buyhatkeBarHtml = '';
-    if (mrpVerified && mrp > effPrice) {
+    if (mrpVerified && mrp > effPrice && Number(d.tracked_days) >= 2) {
       const lowRef = Math.min(effPrice, d.historical_min || effPrice);
       const highRef = Math.max(mrp, d.historical_max || mrp);
       const spread = Math.max(1, highRef - lowRef);
@@ -1907,13 +1893,13 @@
     const currentDegrees = baseDegrees + (isUpvoted ? 1 : 0);
 
     // GrabOn Trust Line
-    let whyBuySummary = "Lowest tracked price + verified seller";
+    let whyBuySummary = "Compare today's price on Amazon";
     if (d.coupon_discount && d.coupon_discount > 0) {
       whyBuySummary = `Extra ₹${formatNumber(d.coupon_discount)} Amazon Coupon`;
     } else if (priceFresh && mrpVerified && savingsInr >= 500) {
       whyBuySummary = `Save ₹${formatNumber(savingsInr)} below MRP (${discPct}% OFF)`;
     } else if (d.brand_tier === 'tier1') {
-      whyBuySummary = `Genuine Tier-1 ${d.brand || 'brand'} at verified low`;
+      whyBuySummary = `${d.brand || 'Known brand'}: well-known brand`;
     }
     const trustBadgeHtml = `<span class="trust-check">Price subject to change on Amazon</span>`;
 
@@ -1921,7 +1907,7 @@
       <div class="grabon-trust-line">
         ${trustBadgeHtml}
         <span class="trust-sep">•</span>
-        <span class="trust-reason">💡 <b>Why Buy:</b> ${escapeHtml(whyBuySummary)}</span>
+        <span class="trust-reason">💡 ${escapeHtml(whyBuySummary)}</span>
       </div>
     `;
 
@@ -2056,7 +2042,7 @@
         buy_confidence: 85,
         claim_steps: [
           "Click 'View Deal on Amazon ↗' to open the official Amazon India product page.",
-          "Complete checkout at the verified price on Amazon!"
+          "Check today's price on Amazon before you pay."
         ]
       };
     }
@@ -2157,7 +2143,7 @@
       window.BharatBazaroPriceChart.mount(chartHost, {
         asin,
         days: state.activeModalRange || 90,
-        price: effPrice,
+        price: isPriceFresh(deal) ? effPrice : 0,
         mrp: mrpVerified ? deal.mrp : 0,
         historicalMin: deal.historical_min || 0,
         historicalAvg: deal.historical_avg || 0,
@@ -2192,41 +2178,25 @@
     if (!modalVerdictBox || !modalVerdictText) return;
     const mrpVerified = deal.mrp_verified !== false && deal.mrp && deal.mrp > effPrice;
     const discPct = mrpVerified ? (deal.effective_discount_pct || deal.discount_pct || 0) : 0;
-    const rawConf = deal.buy_confidence || 75;
-    const buyConf = (discPct < 25 && rawConf >= 90) ? 84 : rawConf;
-    const isAllTimeLow = deal.price_context === 'all_time_low' || (deal.historical_min && effPrice <= deal.historical_min);
-    const belowAvg = deal.historical_avg && effPrice < deal.historical_avg;
+    const fresh = isPriceFresh(deal);
+    const isLowest = isStrictAllTimeLow(deal);
+    const belowAvg = fresh && deal.historical_avg && effPrice < deal.historical_avg;
 
     if (modalVerdictPill) {
-      if (isAllTimeLow || deal.is_loot) {
-        modalVerdictPill.textContent = 'ALL-TIME LOW (PRIME BUY)';
-        modalVerdictPill.style.color = '#10b981';
-      } else if (buyConf >= 85) {
-        modalVerdictPill.textContent = 'HIGH CONFIDENCE BUY';
-        modalVerdictPill.style.color = '#38bdf8';
-      } else {
-        modalVerdictPill.textContent = 'STRONG VALUE';
-        modalVerdictPill.style.color = '#f59e0b';
-      }
+      modalVerdictPill.textContent = isLowest ? 'LOWEST PRICE WE HAVE SEEN' : (belowAvg ? 'BELOW AVERAGE' : (fresh ? 'PRICE CHECKED' : 'CHECK ON AMAZON'));
+      modalVerdictPill.style.color = isLowest ? '#10b981' : (fresh ? '#38bdf8' : '#f59e0b');
     }
 
-    let verdictStr = '';
-    if (isAllTimeLow) {
-      verdictStr = `🎯 <b>UNMATCHED DEAL: ALL-TIME LOW!</b> Current price (₹${formatNumber(effPrice)}) matches or beats the lowest recorded price in tracking history. Buy confidence is rated at <b>${buyConf}%</b>.`;
+    let verdictStr = `ℹ️ <b>CHECK TODAY'S PRICE ON AMAZON:</b> we have not confirmed this price on Amazon in the last 24 hours.`;
+    if (isLowest) {
+      verdictStr = `📉 <b>LOWEST PRICE WE HAVE SEEN:</b> ₹${formatNumber(effPrice)} is the lowest price we read on Amazon in ${deal.tracked_days} days of checks.`;
     } else if (belowAvg) {
       const diff = deal.historical_avg - effPrice;
-      const pctDrop = Math.round((diff / deal.historical_avg) * 100);
-      verdictStr = `📉 <b>PRICED BELOW HISTORICAL AVERAGE:</b> Trading <b>₹${formatNumber(diff)}</b> below its tracked average of ₹${formatNumber(deal.historical_avg)} (${pctDrop}% extra discount). Strong buying window.`;
-    } else if (deal.coupon_discount) {
-      verdictStr = `🎟️ <b>STACKABLE COUPON SAVINGS:</b> Includes a ₹${formatNumber(deal.coupon_discount)} on-page discount bringing effective price to ₹${formatNumber(effPrice)}.`;
-    } else if (mrpVerified) {
-      verdictStr = `✅ <b>VERIFIED VALUE:</b> Priced at ₹${formatNumber(effPrice)} with ${discPct}% discount from verified MRP (₹${formatNumber(deal.mrp)}). AI value score rated at ${deal.score || 70}/100.`;
-    } else {
-      verdictStr = `✅ <b>VERIFIED LIVE PRICE:</b> Currently available at ₹${formatNumber(effPrice)} on Amazon India.`;
-    }
-
-    if (!isPriceFresh(deal)) {
-      verdictStr = `ℹ️ <b>CHECK TODAY'S PRICE ON AMAZON:</b> our last price check is older than 24 hours. Compare the live Amazon price with the tracked average${deal.historical_avg ? ` (₹${formatNumber(deal.historical_avg)})` : ''} before buying.`;
+      verdictStr = `📉 <b>BELOW ITS AVERAGE:</b> ₹${formatNumber(diff)} (${Math.round((diff / deal.historical_avg) * 100)}%) below the average of ₹${formatNumber(deal.historical_avg)} over ${deal.tracked_days} days of checks.`;
+    } else if (fresh && deal.coupon_discount) {
+      verdictStr = `🎟️ <b>COUPON ON THE AMAZON PAGE:</b> a ₹${formatNumber(deal.coupon_discount)} coupon brings the price to ₹${formatNumber(effPrice)}.`;
+    } else if (fresh) {
+      verdictStr = `✅ <b>PRICE CHECKED:</b> ₹${formatNumber(effPrice)} on Amazon India${mrpVerified ? `, ${discPct}% below the MRP shown there (₹${formatNumber(deal.mrp)})` : ''}.`;
     }
     modalVerdictText.innerHTML = verdictStr;
   }
@@ -2252,7 +2222,7 @@
 
     const effPrice = deal.effective_price || deal.list_price || 1000;
     const existing = state.priceAlerts[deal.asin] || {};
-    const defaultTarget = existing.target_price || Math.max(49, Math.round(effPrice * 0.90));
+    const defaultTarget = existing.target_price || (isPriceFresh(deal) ? Math.max(49, Math.round(effPrice * 0.90)) : '');
     const defaultChannel = existing.channel || 'browser';
     const defaultContact = existing.contact && existing.contact !== 'local-browser' ? existing.contact : '';
     const p10 = Math.max(49, Math.round(effPrice * 0.90));
@@ -2284,7 +2254,7 @@
             <div class="price-alert-form-group">
               <label class="price-alert-label" for="priceAlertTargetInput">Your Target Buy Price (₹)</label>
               <input type="number" id="priceAlertTargetInput" class="price-alert-input" min="1" max="10000000" step="1" value="${defaultTarget}" required>
-              <div class="price-alert-presets">
+              <div class="price-alert-presets"${isPriceFresh(deal) ? '' : ' hidden'}>
                 <button type="button" class="btn-price-preset" data-target="${p10}">-10% (₹${formatNumber(p10)})</button>
                 <button type="button" class="btn-price-preset" data-target="${p20}">-20% (₹${formatNumber(p20)})</button>
                 <button type="button" class="btn-price-preset" data-target="${pAtl}">Target Low (₹${formatNumber(pAtl)})</button>
@@ -2508,7 +2478,7 @@
     dealsList.forEach(d => {
       const alertObj = state.priceAlerts[d.asin];
       if (!alertObj) return;
-      const eff = d.effective_price || d.list_price || 0;
+      const eff = isPriceFresh(d) ? (d.effective_price || d.list_price || 0) : 0;
       if (eff > 0 && eff <= alertObj.target_price && alertObj.last_notified_price !== eff) {
         alertObj.last_notified_price = eff;
         updated = true;
@@ -3642,13 +3612,8 @@
     return n > 0 ? n : 0;
   }
   function priceEpoch(d) {
-    if (!d) return 0;
-    const keys = ['price_fetched_at_epoch', 'last_verified_at_epoch', 'updated_at_epoch', 'last_verified_at_ist', 'updated_at'];
-    for (const k of keys) {
-      const ep = parseEpochSec(d[k]);
-      if (ep > 0) return ep;
-    }
-    return 0;
+    // Only the time this price was read on Amazon counts, never post, export or page-load times.
+    return d ? parseEpochSec(d.price_verified_at_epoch) : 0;
   }
   function isPriceFresh(d) {
     const ep = priceEpoch(d);
@@ -3763,7 +3728,7 @@
       bar = document.createElement('aside');
       bar.id = 'bbFloatStealBar';
       bar.className = 'bb-float-steal-bar';
-      bar.setAttribute('aria-label', "Today's Steepest Verified Price Drop");
+      bar.setAttribute('aria-label', "Deal with a price checked today");
       bar.setAttribute('data-nosnippet', '');
       document.body.appendChild(bar);
     }
@@ -3771,7 +3736,7 @@
     bar.innerHTML = `
       <img src="${escapeHtml(topDeal.image_url)}" alt="${escapeHtml(shortTitle)}" class="bb-fs-img" loading="lazy" onerror="this.onerror=null;this.src='${SVG_FALLBACK_DATA_URI}';">
       <div class="bb-fs-info">
-        <div class="bb-fs-kicker">🔥 Today's Steepest Drop · ${discPct}% OFF</div>
+        <div class="bb-fs-kicker">${discPct}% OFF · price as of ${escapeHtml(priceAsOfLabel(topDeal))}</div>
         <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored nofollow noopener" class="bb-fs-title">${escapeHtml(shortTitle)}</a>
         <div class="bb-fs-price"><strong>₹${formatNumber(effPrice)}</strong> <span>· ₹${formatNumber(iciciNet)} net w/ ICICI</span></div>
       </div>

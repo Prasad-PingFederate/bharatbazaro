@@ -11,6 +11,8 @@ Combines:
 
 from typing import Dict, Any
 
+from dealbot.price_freshness import price_is_fresh
+
 
 def calculate_dynamic_deal_score(deal: Dict[str, Any]) -> int:
     eff_price = float(deal.get("effective_price") or deal.get("list_price") or deal.get("price") or 0)
@@ -96,11 +98,7 @@ def calculate_dynamic_deal_score(deal: Dict[str, Any]) -> int:
 
 
 def is_strict_all_time_low(deal: Dict[str, Any]) -> bool:
-    """Enforce strict mathematical gatekeeping for the All-Time Low badge:
-    current_price <= historical_low * 1.03
+    """True only when the exporter found the lowest price in 14+ days of confirmed prices
+    (see price_freshness.finalize_price_claims) and today's price is confirmed too.
     """
-    eff_price = float(deal.get("effective_price") or deal.get("list_price") or deal.get("price") or 0)
-    hist_low = float(deal.get("historical_min") or eff_price)
-    if eff_price <= 0 or hist_low <= 0:
-        return False
-    return eff_price <= (hist_low * 1.03)
+    return deal.get("price_context") == "all_time_low" and price_is_fresh(deal)

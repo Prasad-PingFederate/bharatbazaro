@@ -26,6 +26,7 @@ import {
   searchVerifiedRadar,
 } from '../utils/amazon_live_search.js';
 import { buildCrossStoreCompareLinks, formatBroadcastSnippets } from '../utils/multi_affiliate.js';
+import { priceIsFresh } from '../utils/price_freshness.js';
 
 const DISCLOSURE = 'As an Amazon Associate I earn from qualifying purchases.';
 
@@ -161,8 +162,10 @@ function parseBody(req) {
 
 function enrichDealForCro(deal) {
   const asin = String(deal.asin || '').trim().toUpperCase();
-  const price = Math.round(Number(deal.price || deal.effective_price || deal.list_price || 0));
-  const mrp = Math.round(Number(deal.mrp || 0));
+  // No price, discount or coupon without a price check on Amazon in the last 24 hours
+  const fresh = priceIsFresh(deal.price_verified_at_epoch);
+  const price = fresh ? Math.round(Number(deal.price || deal.effective_price || deal.list_price || 0)) : 0;
+  const mrp = fresh ? Math.round(Number(deal.mrp || 0)) : 0;
   const savings = mrp > price && price > 0 ? mrp - price : 0;
   const emiMonthly = price >= 3000 ? Math.round(price / 6) : 0;
   return {
@@ -170,7 +173,12 @@ function enrichDealForCro(deal) {
     asin,
     price,
     effective_price: price,
+    price_verified_at_epoch: fresh ? Number(deal.price_verified_at_epoch) : 0,
     mrp,
+    discount_pct: savings > 0 ? Math.round(Number(deal.discount_pct || deal.effective_discount_pct || 0)) : 0,
+    effective_discount_pct: savings > 0 ? Math.round(Number(deal.effective_discount_pct || deal.discount_pct || 0)) : 0,
+    coupon_text: fresh ? deal.coupon_text || '' : '',
+    price_context: fresh ? deal.price_context || '' : '',
     savings_inr: savings,
     icici_net_price: price > 0 ? Math.round(price * 0.95) : 0,
     emi_monthly_6m: emiMonthly,
@@ -215,7 +223,7 @@ function buildComparisonTable(items) {
       const badges = [];
       if (price > 0 && price === minPrice) badges.push('Lowest Price');
       if (disc > 0 && disc === maxDisc && disc >= 25) badges.push('Biggest % Off');
-      if (d.price_context === 'all_time_low') badges.push('All-Time Low');
+      if (d.price_context === 'all_time_low') badges.push('Lowest We Have Seen');
       if (d.coupon_text) badges.push('Coupon');
 
       return {
@@ -223,6 +231,7 @@ function buildComparisonTable(items) {
         title: d.title,
         shortTitle: d.title.length > 46 ? `${d.title.slice(0, 43)}...` : d.title,
         price,
+        price_verified_at_epoch: d.price_verified_at_epoch,
         mrp,
         discount_pct: disc,
         icici_net_price: iciciNet,
@@ -279,12 +288,13 @@ export function buildSmartBundle(message) {
 
   const picked = [];
   const usedAsins = new Set();
+  let spent = 0; // from the last known prices; only confirmed prices are ever shown
 
   // Reserve budget proportionally across 3 slots when a total cap is given
   const maxPerSlot = totalBudget > 0 ? Math.max(250, Math.round(totalBudget * 0.55)) : Infinity;
 
   for (const pat of theme.patterns) {
-    const remainingBudget = totalBudget > 0 ? totalBudget - picked.reduce((s, d) => s + d.price, 0) : Infinity;
+    const remainingBudget = totalBudget > 0 ? totalBudget - spent : Infinity;
     const candidates = active
       .filter((d) => {
         const asin = String(d.asin || '').toUpperCase();
@@ -308,6 +318,7 @@ export function buildSmartBundle(message) {
         brand: c.brand || '',
         category: c.category || 'Amazon India',
         price: Math.round(Number(c.effective_price || c.list_price || 0)),
+        price_verified_at_epoch: c.price_verified_at_epoch,
         mrp: Math.round(Number(c.mrp || 0)),
         discount_pct: Math.round(Number(c.effective_discount_pct || c.discount_pct || 0)),
         image_url: c.image_url && !String(c.image_url).includes('/images/P/') ? c.image_url : '',
@@ -318,12 +329,13 @@ export function buildSmartBundle(message) {
       });
       usedAsins.add(norm.asin);
       picked.push(norm);
+      spent += Math.round(Number(c.effective_price || c.list_price || 0));
     }
   }
 
   // If fewer than 2 matched tightly inside budget, top up with high-discount budget items
   if (picked.length < 2 && totalBudget > 0) {
-    const remaining = totalBudget - picked.reduce((s, d) => s + d.price, 0);
+    const remaining = totalBudget - spent;
     const extra = active
       .filter((d) => {
         const asin = String(d.asin || '').toUpperCase();
@@ -335,14 +347,14 @@ export function buildSmartBundle(message) {
     for (const c of extra) {
       if (picked.length >= 3) break;
       const p = Math.round(Number(c.effective_price || c.list_price || 0));
-      const curTotal = picked.reduce((s, d) => s + d.price, 0);
-      if (curTotal + p > totalBudget) continue;
+      if (spent + p > totalBudget) continue;
       const norm = enrichDealForCro({
         asin: c.asin,
         title: c.title,
         brand: c.brand || '',
         category: c.category || 'Amazon India',
         price: p,
+        price_verified_at_epoch: c.price_verified_at_epoch,
         mrp: Math.round(Number(c.mrp || 0)),
         discount_pct: Math.round(Number(c.effective_discount_pct || c.discount_pct || 0)),
         image_url: c.image_url && !String(c.image_url).includes('/images/P/') ? c.image_url : '',
@@ -352,13 +364,15 @@ export function buildSmartBundle(message) {
       });
       usedAsins.add(norm.asin);
       picked.push(norm);
+      spent += p;
     }
   }
 
   if (picked.length < 2) return null;
 
-  const totalPrice = picked.reduce((s, d) => s + d.price, 0);
-  const totalMrp = picked.reduce((s, d) => s + (d.mrp > d.price ? d.mrp : d.price), 0);
+  const allConfirmed = picked.every((d) => d.price > 0);
+  const totalPrice = allConfirmed ? picked.reduce((s, d) => s + d.price, 0) : 0;
+  const totalMrp = allConfirmed ? picked.reduce((s, d) => s + Math.max(d.mrp, d.price), 0) : 0;
   const totalSavings = Math.max(0, totalMrp - totalPrice);
 
   return {
@@ -437,7 +451,7 @@ function buildCalendarReply(lower) {
       `1. **[Year-End & Winter Clearance](/sales/new-year-winter-clearance-sale-2027.html)** — *Dec 25 – Jan 5*: Up to 70% off geysers, heaters, fashion & kitchen.\n` +
       `2. **[Sankranti / Pongal / Lohri Deals](/sales/sankranti-pongal-lohri-deals-2027.html)** — *Jan 10 – Jan 15*: Festive home, cookware & gifting drops.\n` +
       `3. **[Great Republic Day Sale 2027](/sales/amazon-great-republic-day-sale-2027.html)** — *Jan 15 – Jan 20*: Biggest Q1 electronics, laptops & 10% SBI card offers.\n\n` +
-      `💡 If a deal already shows **All-Time Low** or **50%+ OFF**, buy immediately instead of waiting!`,
+      `💡 Prices change during sales: compare the price on Amazon with other sellers before you pay.`,
     followUps: ['🎁 Winter essentials bundle under ₹3000', '💳 How to stack bank card offers?', '🎟️ Live coupon deals today'],
   };
 }
@@ -465,6 +479,7 @@ function collectKnownDealsFromHistory(history, pageContext) {
           asin: key,
           title: d.title,
           price: Math.round(Number(d.effective_price || d.list_price || 0)),
+          price_verified_at_epoch: d.price_verified_at_epoch,
           mrp: Math.round(Number(d.mrp || 0)),
           discount_pct: Math.round(Number(d.effective_discount_pct || d.discount_pct || 0)),
           rating: Number(d.rating || 0) || null,
@@ -835,9 +850,9 @@ async function runSmartAgent({ message, history, pageContext, ctx }) {
     if (res.found && ctx.inspection) {
       const d = ctx.inspection.deal;
       const h = ctx.inspection.history;
-      const priceLine = d.price > 0 ? `₹${d.price.toLocaleString('en-IN')}` : 'Check live on Amazon';
+      const priceLine = d.price > 0 ? `₹${d.price.toLocaleString('en-IN')}` : 'Check on Amazon';
       const iciciLine = h.icici_net_price > 0 ? ` (₹${h.icici_net_price.toLocaleString('en-IN')} w/ ICICI 5%)` : '';
-      return `🔍 **Inspected ${d.title}** (\`${d.asin}\`)\n• **Live Price:** ${priceLine}${iciciLine}\n• **Verdict:** ${h.verdictTitle}\n• **1-Tap Share Kit:** Clean affiliate link + WhatsApp/Telegram deal post ready below!`;
+      return `🔍 **Inspected ${d.title}** (\`${d.asin}\`)\n• **Price:** ${priceLine}${iciciLine}\n• **Verdict:** ${h.verdictTitle}\n• **1-Tap Share Kit:** Clean affiliate link + WhatsApp/Telegram deal post ready below!`;
     }
     return `I couldn't resolve an Amazon India ASIN from that link. Paste the full \`amazon.in/dp/...\` link or 10-character ASIN (like \`B09K7RLCPL\`) and I'll analyze its 90-day chart & generate your shareable affiliate link.`;
   }
@@ -850,7 +865,7 @@ async function runSmartAgent({ message, history, pageContext, ctx }) {
       ctx.collectedDeals.push(item);
       ctx.knownDealsMap.set(item.asin, item);
     }
-    return `🎁 **Built Your ${bundle.title}** (${bundle.items.length} verified deals)\nTotal Bundle: **₹${bundle.totalPrice.toLocaleString('en-IN')}**${bundle.totalSavings > 0 ? ` (You save **₹${bundle.totalSavings.toLocaleString('en-IN')}** off MRP!)` : ''} · **₹${bundle.iciciNetTotal.toLocaleString('en-IN')}** with Amazon Pay ICICI 5% card.`;
+    return `🎁 **Built Your ${bundle.title}** (${bundle.items.length} products)\n${bundle.totalPrice > 0 ? `Total: **₹${bundle.totalPrice.toLocaleString('en-IN')}**${bundle.totalSavings > 0 ? ` (**₹${bundle.totalSavings.toLocaleString('en-IN')}** below MRP)` : ''} · **₹${bundle.iciciNetTotal.toLocaleString('en-IN')}** with Amazon Pay ICICI 5% card.` : "Check today's price of each item on Amazon."}`;
   }
 
   // 5. Compare intent ("compare top 2", "vs", "which is better")
@@ -873,7 +888,7 @@ async function runSmartAgent({ message, history, pageContext, ctx }) {
       await executeAgentTool('compare_products', { asins: targetAsins }, ctx);
       if (ctx.comparison) {
         const best = ctx.comparison.items[0];
-        return `⚖️ **Side-by-Side Comparison Ready** (${ctx.comparison.items.length} products)\nCompare live INR prices, discounts, and **Amazon Pay ICICI 5% net prices** below — **${best.shortTitle}** leads on value.`;
+        return `⚖️ **Side-by-Side Comparison Ready** (${ctx.comparison.items.length} products)\n${best.price > 0 ? `**${best.shortTitle}** is first in the list below.` : "Check today's prices on Amazon with the buttons below."}`;
       }
     }
     return `Search any product category first (e.g. *"havells geyser"* or *"water purifier"*), and I'll compare the top picks side-by-side!`;
@@ -938,14 +953,14 @@ async function runSmartAgent({ message, history, pageContext, ctx }) {
     const radarCount = finalDeals.length - liveCount;
     const heading = cleanQuery
       ? `Found **${finalDeals.length} relevant "${cleanQuery}" option${finalDeals.length > 1 ? 's' : ''}**${budgetLabel}`
-      : `🔥 **Top ${finalDeals.length} Verified Deals**${budgetLabel}`;
+      : `🔥 **${finalDeals.length} Deals to Check**${budgetLabel}`;
 
     const sourceNote =
       liveCount > 0 && radarCount > 0
-        ? ` (${radarCount} verified drop radar + ${liveCount} live Amazon.in)`
+        ? ` (${radarCount} from our list + ${liveCount} from Amazon.in)`
         : liveCount > 0
-          ? ` fetched live from Amazon India with verified affiliate links`
-          : ` verified live on BharatBazaro`;
+          ? ` from Amazon India`
+          : ` from our list`;
 
     return `${heading}${sourceNote}. Tap **Buy on Amazon**, **Copy**, or **🔔 Alert** on any item below!`;
   }

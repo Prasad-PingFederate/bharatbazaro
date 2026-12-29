@@ -138,7 +138,7 @@ body {
 }
 
 /* Helpers */
-.hidden { display: none !important; }
+.hidden, [hidden] { display: none !important; }
 .font-bold { font-weight: 700; }
 .font-emerald { color: var(--color-emerald) !important; }
 .text-muted { color: var(--text-muted); }

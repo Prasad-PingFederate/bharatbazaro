@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import time
 from pathlib import Path
 import pytest
 
@@ -120,7 +121,9 @@ def test_export_web_feed(tmp_path, monkeypatch):
     with open(out_dir / "stats.json", "r", encoding="utf-8") as f:
         stats = json.load(f)
     assert stats["total_live_deals"] == 3
-    assert stats["max_discount_pct"] >= 40
+    # None of the three prices was read on Amazon, so no discount may be claimed
+    assert stats["max_discount_pct"] == 0
+    assert all(d["price_verified_at_epoch"] == 0 and d["discount_pct"] == 0 for d in live_deals)
 
 
 def test_freshness_time_decay_and_pruning():
@@ -264,6 +267,7 @@ def test_bazar_ai_briefing_and_widget_export(tmp_path):
             "category": "Electronics & Audio",
             "is_loot": True,
             "buy_confidence": 92,
+            "price_verified_at_epoch": int(time.time()),
             "affiliate_url": "https://www.amazon.in/dp/B0BAZAR001?tag=dammaiprasad-21&linkCode=ll1",
         },
         {
@@ -279,6 +283,7 @@ def test_bazar_ai_briefing_and_widget_export(tmp_path):
             "coupon_text": "Apply ₹20 coupon",
             "is_loot": False,
             "buy_confidence": 88,
+            "price_verified_at_epoch": int(time.time()),
             "affiliate_url": "https://www.amazon.in/dp/B0BAZAR002?tag=dammaiprasad-21&linkCode=ll1",
         }
     ]

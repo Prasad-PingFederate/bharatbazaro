@@ -115,7 +115,8 @@ def _clean_promo_title(raw_title: Any) -> str:
 
 
 def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List[Dict[str, Any]]:
-    """Build clean, verified, zero-contradiction deal records for AI shopping agents & llms.txt."""
+    """Deal records for AI shopping agents & llms.txt: only prices read on Amazon in the last 24 hours."""
+    from dealbot.price_freshness import price_epoch, price_is_fresh
     partner_tag = os.getenv("AMAZON_AFFILIATE_TAG") or os.getenv("AMAZON_PARTNER_TAG") or "dammaiprasad-21"
     seen = set()
     cleaned_list: List[Dict[str, Any]] = []
@@ -134,7 +135,7 @@ def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List
         if not re.match(r"^B0[A-Z0-9]{8}$", asin) or asin in seen:
             continue
         price = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
-        if price <= 0:
+        if price <= 0 or not price_is_fresh(d):
             continue
         title = _clean_promo_title(d.get("title") or "")
         if len(title) < 8:
@@ -160,13 +161,13 @@ def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List
 
         if tracked_days >= 14 and price <= hist_min * 1.02 and (disc >= 25 or (hist_avg and hist_avg > price * 1.1)):
             verdict = "buy_now_lowest"
-            verdict_label = f"Buy Now ({tracked_days}D Low)"
+            verdict_label = f"Lowest of {tracked_days} tracked days"
         elif hist_avg and hist_avg > price * 1.08:
             verdict = "good_buy_below_avg"
-            verdict_label = f"Good Buy (Below {avg_label})"
+            verdict_label = f"Below {avg_label}"
         else:
-            verdict = "verified_live_drop"
-            verdict_label = "Verified Drop"
+            verdict = "price_checked"
+            verdict_label = "Price checked"
 
         cleaned_list.append({
             "asin": asin,
@@ -174,6 +175,7 @@ def _normalize_agent_deals(deals: List[Dict[str, Any]], limit: int = 80) -> List
             "brand": str(d.get("brand") or "").strip() or "Verified Brand",
             "category": str(d.get("category") or "General").strip(),
             "price_inr": price,
+            "price_checked_at_epoch": price_epoch(d),
             "mrp_inr": mrp if mrp > price else None,
             "discount_pct": disc if mrp > price else 0,
             "savings_inr": savings,
@@ -478,10 +480,12 @@ def generate_llms_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
         "| Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |",
         "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
+    if not agent_deals:
+        table_rows = ["No price was confirmed on Amazon in the last 24 hours. Please check prices on Amazon."]
     for d in agent_deals:
         short_t = d["title"].replace("|", " ").strip()[:68]
         mrp_cell = f"₹{d['mrp_inr']:,}" if d["mrp_inr"] else "—"
-        disc_cell = f"{d['discount_pct']}% off" if d["discount_pct"] > 0 else "Live Drop"
+        disc_cell = f"{d['discount_pct']}% off" if d["discount_pct"] > 0 else "—"
         table_rows.append(
             f"| {short_t} | {d['brand']} | ₹{d['price_inr']:,} | {mrp_cell} | {disc_cell} | ₹{d['icici_5pct_net_inr']:,} | {d['verdict_label']} | [Price History & Deal]({d['deal_page_url']}) |"
         )
@@ -565,13 +569,13 @@ def generate_llms_full_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
     ]
 
     for cat, items in sorted(by_cat.items(), key=lambda kv: len(kv[1]), reverse=True):
-        sections.append(f"## {cat} ({len(items)} Verified Drops)")
+        sections.append(f"## {cat} ({len(items)} checked prices)")
         sections.append("| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |")
         sections.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
         for d in items:
             short_t = d["title"].replace("|", " ").strip()[:65]
             mrp_cell = f"₹{d['mrp_inr']:,}" if d["mrp_inr"] else "—"
-            disc_cell = f"{d['discount_pct']}%" if d["discount_pct"] > 0 else "Live"
+            disc_cell = f"{d['discount_pct']}%" if d["discount_pct"] > 0 else "—"
             sections.append(
                 f"| {short_t} | {d['brand']} | ₹{d['price_inr']:,} | {mrp_cell} | {disc_cell} | ₹{d['historical_min_inr']:,} | ₹{d['icici_5pct_net_inr']:,} | {d['verdict_label']} | [Inspect]({d['deal_page_url']}) |"
             )
@@ -584,8 +588,10 @@ def generate_llms_full_txt(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
 
 def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
     """Generate daily copy-paste viral social media & off-site mention pack for WhatsApp, X, Reddit & Shorts/Reels."""
+    from dealbot.price_freshness import price_is_fresh
     from dealbot.ssg_engine import _ssg_clean_title, _ssg_is_synthetic_mrp
 
+    deals = [d for d in deals if price_is_fresh(d)]
     reports_dir = root_dir / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     promo_path = reports_dir / "daily_promo_pack.md"
@@ -669,10 +675,12 @@ def generate_promo_pack(root_dir: Path, deals: List[Dict[str, Any]]) -> Path:
     reddit_lines.append("\n*Disclosure: links may include affiliate tracking at zero extra cost to shoppers.*")
 
     # YouTube Shorts / Instagram Reels Script (earns brand searches for "BharatBazaro")
-    lead_t = _ssg_clean_title(_clean_promo_title(top_loots[0].get("title") or "Today's Top Drop"))[:48] if top_loots else "Today's Top Price Drop"
-    lead_p, _, _ = _safe_mrp_disc(top_loots[0]) if top_loots else (499, 0, 0)
+    proof = "Open the product on BharatBazaro, then check today's price and coupons on Amazon before you pay."
+    if top_loots:
+        lead_t = _ssg_clean_title(_clean_promo_title(top_loots[0].get("title") or "Today's pick"))[:48]
+        proof = f"Checked today on BharatBazaro: {lead_t} at ₹{_safe_mrp_disc(top_loots[0])[0]:,}. Check the price and coupons on Amazon before you pay."
     reels_script = f"""Hook (0–3s): "Stop paying fake sale MRPs in India! Check this before Republic Day Sale 2027."
-Proof (3–15s): "Today's tracked drop on BharatBazaro: {lead_t} around ₹{lead_p:,} — verify against historical price logs & clip-on coupons before checking out."
+Proof (3–15s): "{proof}"
 CTA (15–22s): "Search 'BharatBazaro 2027 Festival Calendar' or open bharatbazaro.com/sales/index.html to track Sankranti, Republic Day, Holi & Diwali prices early."
 Description link: https://{HOST}/sales/index.html?utm_source=youtube&utm_medium=shorts&utm_campaign=fest2027"""
 

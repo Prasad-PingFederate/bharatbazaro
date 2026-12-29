@@ -18,6 +18,7 @@ import hashlib
 import hmac
 import json
 import os
+import sys
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -27,6 +28,9 @@ from typing import Any, Dict, List
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ALERTS_PATH = ROOT_DIR / "data" / "price_alerts.json"
 LIVE_DEALS_PATH = ROOT_DIR / "data" / "live_deals.json"
+sys.path.insert(0, str(ROOT_DIR))
+from dealbot.price_freshness import price_asof_label, price_epoch, price_is_fresh  # noqa: E402
+
 AFFILIATE_TAG = os.environ.get("AMAZON_ASSOCIATE_TAG", "dammaiprasad-21").strip() or "dammaiprasad-21"
 SITE_URL = os.environ.get("SITE_URL", "https://bharatbazaro.com").rstrip("/")
 DISCLOSURE_TEXT = "As an Amazon Associate I earn from qualifying purchases."
@@ -76,7 +80,7 @@ def format_notification_message(alert: Dict[str, Any], deal: Dict[str, Any]) -> 
         "🔔 *BharatBazaro Target-Price Drop Alert!*",
         "",
         f"📦 *{title}*",
-        f"✅ Verified Live Price: *₹{current_price:,}* (Your Target: ₹{target_price:,})",
+        f"✅ Price on Amazon: *₹{current_price:,}* at {price_asof_label(price_epoch(deal))} (Your Target: ₹{target_price:,})",
     ]
     mrp = int(round(float(deal.get("mrp") or 0)))
     discount_pct = int(round(float(deal.get("effective_discount_pct") or deal.get("discount_pct") or 0)))
@@ -123,7 +127,8 @@ def evaluate_price_alerts(
             continue
         asin = str(d.get("asin") or "").strip().upper()
         price = get_deal_verified_price(d)
-        if asin and price > 0 and not d.get("is_expired") and not d.get("expired"):
+        # Never alert on a price that was not read on Amazon in the last 24 hours.
+        if asin and price > 0 and price_is_fresh(d) and not d.get("is_expired") and not d.get("expired"):
             deals_by_asin[asin] = d
 
     triggered: List[Dict[str, Any]] = []

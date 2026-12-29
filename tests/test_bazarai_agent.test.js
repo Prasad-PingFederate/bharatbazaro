@@ -8,6 +8,7 @@ import {
   parseBudgetConstraints,
   searchVerifiedRadar,
 } from '../utils/amazon_live_search.js';
+import { priceIsFresh } from '../utils/price_freshness.js';
 
 function createMockRes() {
   const headers = {};
@@ -75,14 +76,16 @@ test('searchVerifiedRadar returns strictly relevant matches and NEVER pads unrel
   }
 });
 
-test('inspectAsinOrUrl reads real 90-day tracked history from price_history_db.json', async () => {
+test('inspectAsinOrUrl shows a price and history only when they were confirmed on Amazon', async () => {
   const inspection = await inspectAsinOrUrl('https://www.amazon.in/dp/B09K7RLCPL');
   assert.ok(inspection, 'Expected valid inspection object');
   assert.equal(inspection.deal.asin, 'B09K7RLCPL');
   assert.ok(inspection.deal.affiliate_url.includes('tag=dammaiprasad-21'));
-  assert.ok(inspection.history.historical_min > 0, 'Expected real tracked historical_min');
-  assert.ok(inspection.history.points_count >= 2, 'Expected real tracked points count');
-  assert.ok(inspection.history.icici_net_price > 0, 'Expected Amazon Pay ICICI 5% net price');
+  const { price, historical_min, points_count, icici_net_price, verdictTitle } = inspection.history;
+  assert.equal(price > 0, priceIsFresh(inspection.deal.price_verified_at_epoch));
+  assert.equal(historical_min > 0, points_count >= 2);
+  assert.equal(icici_net_price > 0, price > 0);
+  if (!price) assert.equal(verdictTitle, "Check today's price on Amazon");
 });
 
 test('buildAmazonSearchAffiliateUrl tags 4-star+ filtered search with dammaiprasad-21 and linkCode=ll2', () => {

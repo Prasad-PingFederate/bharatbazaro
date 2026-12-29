@@ -4,8 +4,10 @@ Prices on this site are scraped (no PA-API). Amazon's Operating Agreement only
 allows showing a price with its "as of" time, and never a price older than 24h.
 
 Rules applied everywhere a price is rendered:
-  * price fetch time unknown or older than 24h -> no price/MRP/discount, show a
-    neutral "Check price on Amazon" CTA instead;
+  * the only trusted time is `price_verified_at_epoch`: when this exact price was
+    read on Amazon. Post, export and page-build times are never used for it;
+  * that time unknown or older than 24h -> no price/MRP/discount, show a neutral
+    "Check price on Amazon" CTA instead;
   * otherwise show "Price as of <DD Mon, HH:MM IST>" plus PRICE_NOTE;
   * static HTML carries data-price-ts="<epoch>" on the price scope, and
     PRICE_GUARD_SNIPPET hides those prices in the visitor's browser once they
@@ -18,7 +20,7 @@ import html as html_lib
 import re
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 PRICE_MAX_AGE_SEC = 24 * 3600
 PRICE_NOTE = "Prices may change; the price on Amazon at time of purchase applies."
@@ -26,7 +28,7 @@ STALE_CTA_TEXT = "Check price on Amazon"
 _IST = timezone(timedelta(hours=5, minutes=30))
 
 
-def _parse_epoch(raw: Any) -> int:
+def parse_epoch(raw: Any) -> int:
     if raw is None or raw == "":
         return 0
     if isinstance(raw, (int, float)):
@@ -57,13 +59,8 @@ def _parse_epoch(raw: Any) -> int:
 
 
 def price_epoch(d: Dict[str, Any]) -> int:
-    """Epoch (sec) the displayed price was last fetched/verified; 0 when unknown."""
-    for key in ("price_fetched_at_epoch", "last_verified_at_epoch", "updated_at_epoch",
-                "last_verified_at_ist", "updated_at"):
-        ep = _parse_epoch(d.get(key))
-        if ep > 0:
-            return ep
-    return 0
+    """Epoch (sec) this price was read on Amazon; 0 when it was never confirmed."""
+    return parse_epoch(d.get("price_verified_at_epoch"))
 
 
 def price_is_fresh(d: Dict[str, Any], now: Optional[float] = None) -> bool:
@@ -73,6 +70,68 @@ def price_is_fresh(d: Dict[str, Any], now: Optional[float] = None) -> bool:
     now = time.time() if now is None else now
     # A timestamp in the future (clock skew) beyond 10 min is not trusted.
     return -600 <= (now - ep) <= PRICE_MAX_AGE_SEC
+
+
+# "Rs.599 @ Amazon" at the end of a feed title is a price nobody checked.
+_TITLE_PRICE_RE = re.compile(
+    r"\s*(?:@|at|for|just|only)?\s*(?:₹|\brs\.?)\s*\d[\d,]*(?:\s*/-)?(?:\s*(?:@|on|at|-)\s*\w+)?\s*$", re.IGNORECASE
+)
+
+# Everything that only makes sense next to a confirmed price.
+_PRICE_CLAIMS: Dict[str, Any] = {
+    "historical_min": None, "historical_avg": None, "historical_max": None, "tracked_days": 0,
+    "mrp": 0, "mrp_verified": False, "discount_pct": 0, "effective_discount_pct": 0, "savings_inr": 0,
+    "coupon_discount": None, "coupon_text": None, "promo_code": None, "bank_offer": None,
+    "price_context": "normal", "is_loot": False, "is_price_drop": False, "is_diwali_steal": False,
+    "is_further_drop": False,
+}
+
+
+def drop_unconfirmed_claims(d: Dict[str, Any], now: Optional[float] = None) -> Dict[str, Any]:
+    """Remove discount, saving, coupon and "low price" claims when the price is not confirmed."""
+    if not price_is_fresh(d, now):
+        d.update(_PRICE_CLAIMS)
+        d["extra_offers"] = []
+        d["claim_steps"] = ["Open the product on Amazon", "Check today's price, coupons and offers", "Buy only if the price suits you"]
+        d["title"] = _TITLE_PRICE_RE.sub("", str(d.get("title") or "")).strip() or d.get("title")
+    return d
+
+
+def _use_newer_check(d: Dict[str, Any], seen: Dict[str, Any]) -> None:
+    """Take over price and MRP from our own newer Amazon check."""
+    price, mrp, checked = (int(seen.get(k) or 0) for k in ("last", "mrp", "ts"))
+    if price <= 0 or checked <= price_epoch(d) or not price_is_fresh({"price_verified_at_epoch": checked}):
+        return
+    d.update(_PRICE_CLAIMS)
+    mrp = mrp if mrp > price else 0
+    pct = int(round((mrp - price) / mrp * 100)) if mrp else 0
+    d.update(list_price=price, effective_price=price, mrp=mrp, mrp_verified=mrp > 0, discount_pct=pct,
+             effective_discount_pct=pct, savings_inr=mrp - price if mrp else 0, price_verified_at_epoch=checked)
+
+
+def finalize_price_claims(deals: List[Dict[str, Any]], history: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Last step before deals are written or shown: keep only claims that a real Amazon check supports.
+
+    `history` maps ASIN -> confirmed prices only (see self_hosted_keepa). Confirmed prices come first.
+    """
+    for d in deals:
+        _use_newer_check(d, history.get(str(d.get("asin") or "").upper()) or {})
+        drop_unconfirmed_claims(d)
+        if not price_is_fresh(d):
+            continue
+        price = int(d.get("list_price") or d.get("effective_price") or 0)
+        seen = history.get(str(d.get("asin") or "").upper()) or {}
+        days, low, avg = (int(seen.get(k) or 0) for k in ("days", "min", "avg"))
+        high = int(seen.get("max") or 0)
+        d.update(tracked_days=days, historical_min=low or None, historical_avg=avg or None, historical_max=high or None)
+        if days >= 14 and price <= low < high:
+            d["price_context"] = "all_time_low"
+        elif days >= 3 and price <= avg * 0.85:
+            d["price_context"] = "real_drop"
+        else:
+            d["price_context"] = "normal"
+        d["is_loot"] = bool(d.get("is_loot") and int(d.get("effective_discount_pct") or 0) >= 40)
+    return sorted(deals, key=lambda d: not price_is_fresh(d))
 
 
 def price_asof_label(epoch: int) -> str:

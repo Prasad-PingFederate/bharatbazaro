@@ -1,16 +1,13 @@
 """
 dealbot/self_hosted_keepa.py
-BharatBazaro Self-Hosted Keepa Alternative (₹0/month, Zero Paid API).
+BharatBazaro price ledger (no paid API).
 
-Replicates Keepa's two core engines using our own 15-minute GitHub Actions radar:
-1. Compact Time-Series Price Ledger (`data/price_history_db.json`):
-   - Backfills real price observations from `state.sqlite3`, `deals.db`, and `live_deals.json`.
-   - Records daily lowest verified selling prices (up to 365 days/ASIN, max 1,200 ASINs)
-     in a lightweight JSON file readable directly by Node.js / Vercel Serverless (<2ms).
-2. Self-Hosted Price-Drop & All-Time-Low Detector:
-   - Tracks high-commission Amazon.in watchlist ASINs + user price-alert ASINs.
-   - Computes real rolling 30D/90D median, All-Time Low, and Fake-MRP-Inflation flags.
-   - Emits genuine price drops back into `collect_all_deals()` with `dammaiprasad-21&linkCode=ll1`.
+1. Ledger (`data/confirmed_price_history.json`): one price per product and day, readable by the
+   Node functions. Only prices that were read on the product's own Amazon page are recorded:
+   confirmed rows from our databases, confirmed deals in `live_deals.json` and our own checks.
+   The older `price_history_db.json` also holds unchecked feed prices, so it is not used any more.
+2. Price-drop detector: compares today's confirmed price with the earlier confirmed ones and
+   hands real drops to `collect_all_deals()`.
 """
 
 from __future__ import annotations
@@ -26,11 +23,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from dealbot.expiry_checker import enrich_amazon_deal
+from dealbot.price_freshness import parse_epoch, price_epoch, price_is_fresh
+
 logger = logging.getLogger(__name__)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
-LEDGER_PATH = DATA_DIR / "price_history_db.json"
+LEDGER_PATH = DATA_DIR / "confirmed_price_history.json"
 WATCHLIST_PATH = DATA_DIR / "tracked_asins.json"
 DROPS_RADAR_PATH = DATA_DIR / "price_drops_radar.json"
 LIVE_DEALS_PATH = DATA_DIR / "live_deals.json"
@@ -40,14 +40,9 @@ ASIN_RE = re.compile(r"^[A-Z0-9]{10}$")
 MAX_ASINS_IN_LEDGER = 1200
 MAX_POINTS_PER_ASIN = 365
 
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-)
 
-
-def _utc_today() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+def _utc_day(epoch: float) -> str:
+    return datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%Y-%m-%d")
 
 
 def _extract_asin(raw: Any) -> Optional[str]:
@@ -62,21 +57,6 @@ def _extract_asin(raw: Any) -> Optional[str]:
             if ASIN_RE.fullmatch(cand):
                 return cand
     m = re.search(r"/(?:DP|GP/PRODUCT|AW/D)/([A-Z0-9]{10})", s)
-    if m:
-        return m.group(1)
-    return None
-
-
-def _parse_day_key(raw_ts: Any) -> Optional[str]:
-    if not raw_ts:
-        return None
-    if isinstance(raw_ts, (int, float)) and raw_ts > 1_000_000_000:
-        try:
-            return datetime.fromtimestamp(float(raw_ts), tz=timezone.utc).strftime("%Y-%m-%d")
-        except Exception:
-            return None
-    s = str(raw_ts).strip()
-    m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
     if m:
         return m.group(1)
     return None
@@ -101,7 +81,7 @@ def load_ledger(path: Path = LEDGER_PATH) -> Dict[str, Any]:
 
 def _recompute_entry_stats(entry: Dict[str, Any]) -> Dict[str, Any]:
     pts: List[List[Any]] = entry.get("p") or []
-    # Deduplicate by date, keeping lowest valid positive price per day
+    # One price per day; the last check of the day counts
     by_day: Dict[str, int] = {}
     for row in pts:
         if not isinstance(row, (list, tuple)) or len(row) < 2:
@@ -113,8 +93,7 @@ def _recompute_entry_stats(entry: Dict[str, Any]) -> Dict[str, Any]:
             continue
         if price < 10 or price > 500000:
             continue
-        if day not in by_day or price < by_day[day]:
-            by_day[day] = price
+        by_day[day] = price
 
     sorted_days = sorted(by_day.keys())[-MAX_POINTS_PER_ASIN:]
     clean_pts = [[d, by_day[d]] for d in sorted_days]
@@ -154,13 +133,14 @@ def record_observation(
     ledger: Dict[str, Any],
     asin: str,
     price: int,
-    day_key: Optional[str] = None,
+    checked_at: float,
     mrp: int = 0,
     title: str = "",
     category: str = "",
 ) -> bool:
+    """Record one price that was read on Amazon at `checked_at` (epoch seconds)."""
     clean_asin = _extract_asin(asin)
-    if not clean_asin:
+    if not clean_asin or not checked_at or checked_at > time.time() + 600:
         return False
     try:
         p = int(round(float(price)))
@@ -169,43 +149,24 @@ def record_observation(
     if p < 10 or p > 500000:
         return False
 
-    day = day_key or _utc_today()
-    series = ledger.setdefault("series", {})
-    entry = series.get(clean_asin)
-    if not isinstance(entry, dict):
-        entry = {"p": [], "mrp": 0}
-        series[clean_asin] = entry
-
-    # Guard against wild stale price corruption (> 4x or < 0.2x when we already have recent points)
-    existing_pts = entry.setdefault("p", [])
-    if existing_pts:
-        recent_p = existing_pts[-1][1]
-        if recent_p > 0 and (p > recent_p * 4.5 or p < recent_p * 0.18):
-            # Only accept if it's newer than the last recorded day (real flash crash/restock)
-            if day <= str(existing_pts[-1][0]):
-                return False
-
-    # Update or append day point (keep lowest verified price observed on that day)
-    updated = False
-    for row in existing_pts:
-        if row[0] == day:
-            if p < row[1]:
-                row[1] = p
-                updated = True
-            break
-    else:
-        existing_pts.append([day, p])
-        updated = True
-
-    if mrp and int(mrp) > p:
-        entry["mrp"] = max(int(entry.get("mrp") or 0), int(mrp))
-    if title and not entry.get("t"):
+    entry = ledger.setdefault("series", {}).setdefault(clean_asin, {"p": [], "mrp": 0, "ts": 0})
+    day = _utc_day(checked_at)
+    newest = checked_at >= int(entry.get("ts") or 0)
+    points = entry.setdefault("p", [])
+    known_day = any(row[0] == day for row in points)
+    if known_day and not newest:
+        return False
+    entry["p"] = sorted([row for row in points if row[0] != day] + [[day, p]])
+    if newest:
+        entry["ts"] = int(checked_at)
+        entry["mrp"] = int(mrp) if mrp and int(mrp) > p else 0
+    if title:
         entry["t"] = str(title)[:90]
     if category and not entry.get("c"):
         entry["c"] = str(category)[:40]
 
     _recompute_entry_stats(entry)
-    return updated
+    return True
 
 
 def save_ledger(ledger: Dict[str, Any], path: Path = LEDGER_PATH) -> None:
@@ -229,102 +190,48 @@ def save_ledger(ledger: Dict[str, Any], path: Path = LEDGER_PATH) -> None:
 
 
 def backfill_from_sqlite_and_feed(ledger: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """
-    Ingest all real historical price observations from local SQLite databases
-    (`data/state.sqlite3`, `data/deals.db`) and `data/live_deals.json`.
-    """
+    """Add the confirmed prices from our databases and `data/live_deals.json` to the ledger."""
     if ledger is None:
         ledger = load_ledger()
 
-    # 1. Backfill from SQLite tables (price_seen, posted_deals, deal_price_history)
     for db_name in ("deals.db", "state.sqlite3"):
         db_path = DATA_DIR / db_name
         if not db_path.exists():
             continue
         try:
             con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=2.0)
-            cur = con.cursor()
-            tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
-
-            if "price_seen" in tables:
-                for prod_id, price, seen_at in cur.execute(
-                    "SELECT product_id, price, seen_at FROM price_seen WHERE price > 0"
-                ).fetchall():
-                    asin = _extract_asin(prod_id)
-                    day = _parse_day_key(seen_at)
-                    if asin and day:
-                        record_observation(ledger, asin, int(round(float(price))), day_key=day)
-
-            if "posted_deals" in tables:
-                cols = {r[1] for r in cur.execute("PRAGMA table_info(posted_deals)").fetchall()}
-                title_col = "title" if "title" in cols else "''"
-                cat_col = "category" if "category" in cols else "''"
-                ver_col = "last_verified_at" if "last_verified_at" in cols else "NULL"
-                canon_col = "canonical_product_id" if "canonical_product_id" in cols else "NULL"
-                q = f"SELECT deal_id, {canon_col}, price, posted_at, {ver_col}, {title_col}, {cat_col} FROM posted_deals WHERE price > 0"
-                for deal_id, canon_id, price, posted_at, verified_at, title, cat in cur.execute(q).fetchall():
-                    asin = _extract_asin(canon_id) or _extract_asin(deal_id)
-                    if not asin:
-                        continue
-                    p_int = int(round(float(price)))
-                    p_day = _parse_day_key(posted_at)
-                    v_day = _parse_day_key(verified_at)
-                    if p_day:
-                        record_observation(ledger, asin, p_int, day_key=p_day, title=title or "", category=cat or "")
-                    if v_day and v_day != p_day:
-                        record_observation(ledger, asin, p_int, day_key=v_day, title=title or "", category=cat or "")
-
-            if "deal_price_history" in tables:
-                for canon_id, price, rec_at in cur.execute(
-                    "SELECT canonical_id, price, recorded_at FROM deal_price_history WHERE price > 0"
-                ).fetchall():
-                    asin = _extract_asin(canon_id)
-                    day = _parse_day_key(rec_at)
-                    if asin and day:
-                        record_observation(ledger, asin, int(round(float(price))), day_key=day)
-
-            con.close()
+            try:
+                rows = con.execute(
+                    "SELECT COALESCE(canonical_product_id, deal_id), price, price_verified_at, verified_mrp, category "
+                    "FROM posted_deals WHERE price > 0 AND price_verified_at > '' ORDER BY price_verified_at"
+                ).fetchall()
+            finally:
+                con.close()
+            for raw_id, price, verified_at, mrp, category in rows:
+                record_observation(ledger, raw_id, price, parse_epoch(verified_at), mrp=mrp or 0, category=category or "")
         except Exception as exc:
             logger.debug(f"SQLite backfill skipped for {db_name}: {exc}")
 
-    # 2. Record all current verified deals from data/live_deals.json
-    if LIVE_DEALS_PATH.exists():
-        try:
-            raw = json.loads(LIVE_DEALS_PATH.read_text(encoding="utf-8"))
-            deals_list = raw if isinstance(raw, list) else (raw.get("deals") if isinstance(raw, dict) else [])
-            today = _utc_today()
-            for d in deals_list:
-                if not isinstance(d, dict):
-                    continue
-                asin = _extract_asin(d.get("asin") or d.get("id"))
-                price = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
-                mrp = int(round(float(d.get("mrp") or 0))) if d.get("mrp_verified", True) else 0
-                if not asin or price <= 0:
-                    continue
-                posted_day = _parse_day_key(d.get("posted_at_epoch") or d.get("last_verified_at_epoch"))
-                if posted_day and posted_day != today:
-                    record_observation(
-                        ledger,
-                        asin,
-                        price,
-                        day_key=posted_day,
-                        mrp=mrp,
-                        title=d.get("title") or "",
-                        category=d.get("category") or "",
-                    )
-                record_observation(
-                    ledger,
-                    asin,
-                    price,
-                    day_key=today,
-                    mrp=mrp,
-                    title=d.get("title") or "",
-                    category=d.get("category") or "",
-                )
-        except Exception as exc:
-            logger.debug(f"live_deals.json ingest skipped: {exc}")
-
+    for d in _live_deals():
+        record_observation(
+            ledger,
+            d.get("asin") or d.get("id"),
+            d.get("list_price") or d.get("effective_price") or 0,
+            price_epoch(d),
+            mrp=d.get("mrp") or 0,
+            title=d.get("title") or "",
+            category=d.get("category") or "",
+        )
     return ledger
+
+
+def _live_deals() -> List[Dict[str, Any]]:
+    try:
+        raw = json.loads(LIVE_DEALS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    deals = raw.get("deals") if isinstance(raw, dict) else raw
+    return [d for d in deals or [] if isinstance(d, dict)]
 
 
 def get_tracked_stats_for_asin(
@@ -379,7 +286,7 @@ def _collect_watchlist_asins(ledger: Dict[str, Any], limit: int = 12) -> List[st
     Pick up to `limit` high-priority ASINs to refresh live on Amazon.in per 15-min cycle:
     1. User price-alert ASINs (highest priority — active purchase intent!).
     2. User-requested watchlist ASINs (`data/tracked_asins.json`).
-    3. Rotating slice of tracked ledger ASINs so the full catalog refreshes organically.
+    3. Rotating slice of the products on the site, so each one is checked regularly.
     """
     ordered: List[str] = []
     seen = set()
@@ -411,12 +318,13 @@ def _collect_watchlist_asins(ledger: Dict[str, Any], limit: int = 12) -> List[st
         except Exception:
             pass
 
-    # 3. Rotating slice from ledger (changes every 15-min slot automatically)
-    all_ledger_asins = sorted((ledger.get("series") or {}).keys())
-    if all_ledger_asins:
+    # 3. Rotating slice (changes every 15-min slot automatically)
+    rotation = sorted({a for a in (_extract_asin(d.get("asin")) for d in _live_deals()) if a})
+    rotation = rotation or sorted((ledger.get("series") or {}).keys())
+    if rotation:
         slot = int(time.time() // 900)
-        start = (slot * limit) % len(all_ledger_asins)
-        rotated = all_ledger_asins[start:] + all_ledger_asins[:start]
+        start = (slot * limit) % len(rotation)
+        rotated = rotation[start:] + rotation[:start]
         for a in rotated:
             _add(a)
             if len(ordered) >= limit * 2:
@@ -426,68 +334,11 @@ def _collect_watchlist_asins(ledger: Dict[str, Any], limit: int = 12) -> List[st
 
 
 def _probe_amazon_live_price(asin: str) -> Optional[Tuple[int, int, str]]:
-    """
-    Lightweight, polite single-ASIN price probe on public Amazon.in product page.
-    Returns (selling_price, mrp, title) or None if blocked/unavailable.
-    """
-    try:
-        import requests
-    except ImportError:
+    """(price, mrp, title) from the product's own price block, or None when Amazon shows no price to us."""
+    info = enrich_amazon_deal(f"https://www.amazon.in/dp/{asin}")
+    if info.get("stock_status") == "out_of_stock" or not info.get("live_price"):
         return None
-
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-IN,en;q=0.9",
-    }
-    try:
-        resp = requests.get(f"https://www.amazon.in/dp/{asin}", headers=headers, timeout=8)
-        if resp.status_code != 200:
-            return None
-        html = resp.text
-        if "validateCaptcha" in html or "Type the characters" in html or "Robot Check" in html:
-            return None
-
-        # Selling price extraction from standard Amazon.in price blocks
-        price_val = 0
-        for pat in (
-            r'class="a-price-whole">([\d,]+)<',
-            r'"priceAmount":\s*([\d.]+)',
-            r'id="priceblock_dealprice"[^>]*>[^0-9]*([\d,]+)',
-            r'id="priceblock_ourprice"[^>]*>[^0-9]*([\d,]+)',
-        ):
-            m = re.search(pat, html)
-            if m:
-                try:
-                    cand = int(round(float(m.group(1).replace(",", ""))))
-                    if 49 <= cand <= 250000:
-                        price_val = cand
-                        break
-                except ValueError:
-                    pass
-        if price_val <= 0:
-            return None
-
-        mrp_val = 0
-        for pat in (
-            r'basisPrice[^>]*>.*?a-offscreen">₹([\d,]+)',
-            r'a-text-price[^>]*>.*?a-offscreen">₹([\d,]+)',
-        ):
-            m = re.search(pat, html, re.S)
-            if m:
-                try:
-                    cand = int(round(float(m.group(1).replace(",", ""))))
-                    if cand > price_val:
-                        mrp_val = cand
-                        break
-                except ValueError:
-                    pass
-
-        title_m = re.search(r'id="productTitle"[^>]*>\s*([^<]{5,180})\s*<', html)
-        title = re.sub(r"\s+", " ", title_m.group(1)).strip() if title_m else ""
-        return price_val, mrp_val, title
-    except Exception:
-        return None
+    return info["live_price"], info.get("mrp") or 0, info.get("live_title") or ""
 
 
 def detect_self_hosted_price_drops(
@@ -497,7 +348,7 @@ def detect_self_hosted_price_drops(
 ) -> List[Dict[str, Any]]:
     """
     Run one cycle of the Self-Hosted Keepa Radar:
-    1. Backfill any new SQLite / live_deals observations into `data/price_history_db.json`.
+    1. Add new confirmed prices from SQLite / live_deals to the ledger.
     2. Politely probe a rotating batch of watchlist / alert ASINs on Amazon.in.
     3. Emit verified genuine price drops (dropped >= min_drop_pct vs tracked median/prev OR new ATL).
     """
@@ -505,12 +356,11 @@ def detect_self_hosted_price_drops(
 
     if probe_watchlist and os.getenv("SELF_HOSTED_KEEPA_PROBE", "true").lower() not in ("false", "0", "off"):
         watchlist = _collect_watchlist_asins(ledger, limit=max_probes)
-        today = _utc_today()
         for asin in watchlist:
             res = _probe_amazon_live_price(asin)
             if res:
                 p, mrp, title = res
-                record_observation(ledger, asin, p, day_key=today, mrp=mrp, title=title)
+                record_observation(ledger, asin, p, time.time(), mrp=mrp, title=title)
             time.sleep(0.35)
 
     save_ledger(ledger)
@@ -528,9 +378,11 @@ def detect_self_hosted_price_drops(
         cur = int(entry.get("last") or 0)
         med = int(entry.get("med") or entry.get("avg") or 0)
         prev = int(entry.get("prev") or cur)
-        mrp = int(entry.get("mrp") or entry.get("max") or 0)
+        mrp = int(entry.get("mrp") or 0)
         days = int(entry.get("days") or 0)
         if cur < 49 or cur > 35000 or days < 2:
+            continue
+        if not price_is_fresh({"price_verified_at_epoch": entry.get("ts")}):
             continue
 
         ref_price = max(med, prev)
@@ -539,7 +391,7 @@ def detect_self_hosted_price_drops(
         drop_pct = int(round(((ref_price - cur) / ref_price) * 100))
         is_atl = cur <= int(round(int(entry.get("min") or cur) * 1.02))
         if drop_pct >= min_drop_pct or (is_atl and drop_pct >= 8):
-            mrp_eff = max(mrp, int(entry.get("max") or ref_price))
+            mrp_eff = mrp if mrp > cur else ref_price
             mrp_disc = int(round(((mrp_eff - cur) / mrp_eff) * 100)) if mrp_eff > cur else drop_pct
             drops.append({
                 "asin": asin,

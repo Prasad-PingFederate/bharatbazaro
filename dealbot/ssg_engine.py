@@ -688,8 +688,8 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
 
     # Declutter badges: max 1 primary badge per card
     primary_badge = ""
-    if strict_atl and (disc_pct >= 35 or is_loot):
-        primary_badge = '<span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>'
+    if strict_atl:
+        primary_badge = '<span class="badge-tag badge-loot">📉 LOWEST PRICE WE HAVE SEEN</span>'
     elif is_loot and disc_pct >= 40:
         primary_badge = '<span class="badge-tag badge-loot">🚨 LOOT ALERT</span>'
     elif (d.get("coupon_discount") or 0) > 0 or d.get("coupon_text") or d.get("promo_code"):
@@ -698,8 +698,10 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
         primary_badge = '<span class="badge-tag badge-drop">⚡ PRICE DROP</span>'
     elif d.get("brand_tier") == "tier1":
         primary_badge = '<span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>'
+    elif price_is_fresh(d):
+        primary_badge = '<span class="badge-tag badge-new">✓ PRICE CHECKED</span>'
     else:
-        primary_badge = '<span class="badge-tag badge-new">✓ VERIFIED DEAL</span>'
+        primary_badge = '<span class="badge-tag badge-new">🛍️ ON AMAZON</span>'
 
     reels_num = card_index + 1
 
@@ -721,7 +723,7 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
 
     mrp_html = f'<span class="original-mrp">₹{mrp:,}</span>' if (mrp > eff_price) else ""
     disc_html = f'<span class="discount-badge">{disc_pct}% OFF</span>' if (mrp > eff_price and disc_pct > 0) else ""
-    savings_html = f'<div class="savings-line">Save ₹{savings_inr:,} off verified MRP</div>' if savings_inr > 0 else ""
+    savings_html = f'<div class="savings-line">Save ₹{savings_inr:,} off the MRP on Amazon</div>' if savings_inr > 0 else ""
 
     coupon_claim_banner = ""
     coupon_disc = d.get("coupon_discount")
@@ -737,10 +739,12 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
           </div>'''
 
     # Historical context line (only shown when meaningful historical reference exists)
-    low_ref = int(d.get("historical_min") or eff_price)
+    low_ref = min(eff_price, int(d.get("historical_min") or eff_price))
     high_ref = int(mrp if mrp > eff_price else (d.get("historical_max") or 0))
+    high_label = "MRP" if mrp > eff_price else "High"
+    has_history = int(d.get("tracked_days") or 0) >= 2
     price_range_html = ""
-    if high_ref > eff_price and high_ref > low_ref:
+    if has_history and high_ref > eff_price and high_ref > low_ref:
         spread = max(1, high_ref - low_ref)
         pos_pct = min(92, max(4, round(((eff_price - low_ref) / spread) * 100)))
         price_range_html = f'''
@@ -748,13 +752,13 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
             <div class="range-labels-row">
               <span class="range-lbl range-low">Low: ₹{low_ref:,}</span>
               <span class="range-lbl range-now">Now: ₹{eff_price:,} ✓</span>
-              <span class="range-lbl range-high">MRP: ₹{high_ref:,}</span>
+              <span class="range-lbl range-high">{high_label}: ₹{high_ref:,}</span>
             </div>
             <div class="range-track">
               <div class="range-marker" style="left: {pos_pct}%;">●</div>
             </div>
           </div>'''
-    else:
+    elif has_history:
         price_range_html = f'''
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹{low_ref:,}</b> · AI Score: <b>{real_deal_score}/100</b>
@@ -1382,7 +1386,7 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
         if has_verified_disc and raw_disc > 0:
             disc_cell = f"{raw_disc}% OFF (Save ₹{savings:,})"
         else:
-            disc_cell = "Verified Live Price"
+            disc_cell = "No discount shown"
 
         if tracked_days >= 14 and eff_price <= hist_min * 1.02 and (has_verified_disc and raw_disc >= 30):
             verdict_html = '<span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span>'
@@ -1390,7 +1394,7 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
             below_pct = int(round(((hist_avg - eff_price) / hist_avg) * 100))
             verdict_html = f'<span style="color:#38bdf8; font-weight:700;">✅ {below_pct}% below avg</span>'
         else:
-            verdict_html = '<span style="color:#10b981; font-weight:700;">✓ Verified Drop</span>'
+            verdict_html = '<span style="color:#10b981; font-weight:700;">✓ Price checked</span>'
 
         _t5_tag = _primary_tag(asin)
         from dealbot.amazon_link_guard import resolve_deal_affiliate_url
@@ -1419,7 +1423,7 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
     <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="{oldest_ep}" style="margin-top: 36px; margin-bottom: 24px;">
       <div class="section-header" style="margin-bottom: 16px;">
         <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-          <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
+          <span>📊 Quick Compare: Amazon Prices We Checked Today</span>
         </h2>
         <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
           Prices as of {now_ist} (oldest in this table) · {PRICE_NOTE} Includes tracked price history check &amp; Amazon Pay ICICI 5% cashback net price.
@@ -1432,7 +1436,7 @@ def render_top5_quick_compare_table(deals: List[Dict[str, Any]]) -> str:
               <th style="padding: 10px; text-align: center;">Rank</th>
               <th style="padding: 10px;">Product &amp; Tracked Avg</th>
               <th style="padding: 10px;">Today's Price</th>
-              <th style="padding: 10px;">Verified Savings</th>
+              <th style="padding: 10px;">Discount on Amazon</th>
               <th style="padding: 10px;">ICICI 5% Net</th>
               <th style="padding: 10px;">Buy Verdict</th>
               <th style="padding: 10px; text-align: center;">Amazon Link</th>
@@ -1478,9 +1482,6 @@ def select_top3_picks(deals: List[Dict[str, Any]], active_category: Optional[str
         rem = [d for d in eligible if d.get("asin") != pick1.get("asin")]
         pick2 = sorted(rem, key=visitor_rank, reverse=True)[0] if rem else eligible[0]
 
-    p2_price = int(pick2.get("effective_price") or pick2.get("list_price") or 0)
-    p2_ribbon = "🪙 #1 STEAL UNDER ₹199" if p2_price <= 199 else ("🪙 #1 STEAL UNDER ₹499" if p2_price <= 499 else "🔥 #2 TRENDING VALUE PICK")
-
     picked_ids = {pick1.get("asin"), pick2.get("asin")}
     coupon_deals = [
         d for d in eligible
@@ -1489,21 +1490,21 @@ def select_top3_picks(deals: List[Dict[str, Any]], active_category: Optional[str
     ]
     if coupon_deals:
         pick3 = coupon_deals[0]
-        p3_ribbon = "🎟️ #1 HIDDEN COUPON PICK"
+        p3_ribbon = "🎟️ PICK 3 · COUPON"
     else:
         rem2 = [d for d in eligible if d.get("asin") not in picked_ids]
         pick3 = sorted(rem2, key=visitor_rank, reverse=True)[0] if rem2 else eligible[0]
-        p3_ribbon = "⚡ #3 LOWEST PRICE DROP"
+        p3_ribbon = "PICK 3"
 
     return [
-        ("🏆 #1 TOP VALUE DEAL", pick1),
-        (p2_ribbon, pick2),
+        ("PICK 1", pick1),
+        ("PICK 2", pick2),
         (p3_ribbon, pick3),
     ]
 
 
 def render_top3_spotlight_strip(deals: List[Dict[str, Any]], active_category: Optional[str] = None) -> str:
-    """Render Wirecutter-style Top 3 Must-Buy Picks spotlight strip."""
+    """Render the "3 picks to check today" strip."""
     picks = select_top3_picks(deals, active_category=active_category)
     if not picks:
         return ""
@@ -1572,13 +1573,13 @@ def render_top3_spotlight_strip(deals: List[Dict[str, Any]], active_category: Op
         </div>''')
 
     cards_joined = "\n".join(cards_html)
-    return f'''    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
-    <section id="top3SpotlightStrip" class="top3-spotlight-strip" aria-label="Today's Top 3 Must-Buy Picks">
+    return f'''    <!-- 3 picks spotlight strip -->
+    <section id="top3SpotlightStrip" class="top3-spotlight-strip" aria-label="3 picks to check today">
       <div class="spotlight-header">
         <h2 class="spotlight-title">
-          <span>⚡ TODAY'S TOP 3 MUST-BUY PICKS</span>
+          <span>⚡ 3 PICKS TO CHECK TODAY</span>
         </h2>
-        <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Updated Live from 24/7 AI Radar</span>
+        <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">See today's price on Amazon</span>
       </div>
       <div class="spotlight-cards-grid">
 {cards_joined}
@@ -2048,6 +2049,12 @@ def generate_page_html(
     sav_str = f'₹{(total_sav / 100000):.2f}L' if total_sav >= 100000 else f'₹{total_sav:,}'
     html_out = re.sub(r'(<span\s+class=["\']stat-val["\']\s+id=["\']statTotalSavings["\']>)[^<]*(</span>)', f'\\g<1>{sav_str}\\g<2>', html_out)
 
+    # A card with nothing confirmed to show is hidden instead of claiming "0%" or "₹0"
+    for card_id, value in (("statCardLoot", stats.get("loot_count")), ("statCardMaxDiscount", stats.get("max_discount_pct")), ("statCardSavings", total_sav)):
+        html_out = re.sub(rf'(id="{card_id}") hidden', r"\1", html_out)
+        if not value:
+            html_out = html_out.replace(f'id="{card_id}"', f'id="{card_id}" hidden', 1)
+
     # 3b. Static hero deal card: the base template keeps whatever price was baked
     # in last time (no "as of" time). Neutralize it; app.js fills in a fresh
     # price with its "as of" IST time on load.
@@ -2110,8 +2117,8 @@ def generate_page_html(
         _hd = page_deals[0]
         _h_asin = html_lib.escape(str(_hd.get("asin") or ""))
         if _h_asin:
-            _h_title = html_lib.escape(_ssg_clean_title(_hd.get("title") or "Verified Amazon Deal"))
-            _h_brand = html_lib.escape(str(_hd.get("brand") or "Verified Brand"))
+            _h_title = html_lib.escape(_ssg_clean_title(_hd.get("title") or "Amazon product"))
+            _h_brand = html_lib.escape(str(_hd.get("brand") or "Amazon"))
             _h_cat = html_lib.escape(str(_hd.get("category") or "Amazon India"))
             _h_img_raw = str(_hd.get("image_url") or "")
             _h_img = html_lib.escape(_h_img_raw) if (_h_img_raw and "/images/P/" not in _h_img_raw) else ""
@@ -2134,12 +2141,12 @@ def generate_page_html(
             _h_img_tag = (
                 f'<img id="heroDealImg" src="{_h_img}" alt="{_h_title}" width="260" height="260" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">'
                 if _h_img else
-                '<img id="heroDealImg" src="/icon-192.png" alt="Verified Amazon Deal" width="260" height="260" fetchpriority="high" decoding="async">'
+                '<img id="heroDealImg" src="/icon-192.png" alt="Amazon product" width="260" height="260" fetchpriority="high" decoding="async">'
             )
-            _hero_card_html = f'''<aside class="bb-hero-deal-card" id="heroFeaturedDealCard" data-asin="{_h_asin}"{_h_scope} aria-label="Featured Verified Drop">
+            _hero_card_html = f'''<aside class="bb-hero-deal-card" id="heroFeaturedDealCard" data-asin="{_h_asin}"{_h_scope} aria-label="Featured product">
           <div class="bb-hero-deal-top">
             <span class="bb-hero-deal-kicker">Top Pick for This Page</span>
-            <span class="bb-hero-deal-off" id="heroDealDisc">VERIFIED DEAL</span>
+            <span class="bb-hero-deal-off" id="heroDealDisc">AMAZON DEAL</span>
           </div>
           <div class="bb-hero-deal-body">
             <a id="heroDealImgLink" href="{_h_url}" target="_blank" rel="sponsored nofollow noopener" class="bb-hero-deal-stage">
@@ -2426,7 +2433,7 @@ def render_product_page_html(
     asin = html_lib.escape(str(deal.get("asin") or ""))
     raw_title = _ssg_clean_title(deal.get("title") or "")
     if _ssg_is_placeholder_title(raw_title):
-        raw_title = f"Verified Deal on Amazon India ({asin})"
+        raw_title = f"Amazon India product ({asin})"
     title = html_lib.escape(raw_title)
     eff_price = int(round(float(deal.get("effective_price") or deal.get("list_price") or 0)))
     raw_mrp = int(round(float(deal.get("mrp") or 0)))
@@ -2526,7 +2533,8 @@ def render_product_page_html(
     page_title = f"{short_title}{title_suffix}"
 
     tracked_days = int(deal.get("tracked_days") or 0)
-    hist_min = int(round(float(deal.get("historical_min") or eff_price)))
+    # Low/average need at least two days on which the price was read on Amazon.
+    hist_min = int(round(float(deal.get("historical_min") or 0))) if tracked_days >= 2 else 0
     raw_hist_avg = float(deal.get("historical_avg") or 0)
     hist_avg = int(round(raw_hist_avg)) if (tracked_days >= 2 and raw_hist_avg > 0) else 0
     raw_hist_max = int(round(float(deal.get("historical_max") or 0)))
@@ -2540,7 +2548,7 @@ def render_product_page_html(
     if hist_avg > 0:
         desc_tail = f" on Amazon India: {window_label} price history (lowest tracked ₹{hist_min:,}), coupons & bank offers. Check today's price."
     else:
-        desc_tail = f" on Amazon India: tracked price history (lowest recorded ₹{hist_min:,}), coupons & bank offers. Check today's price."
+        desc_tail = " on Amazon India: price history, coupons & bank offers. Check today's price on Amazon."
     max_desc_prefix = max(24, 158 - len(desc_tail))
     short_desc_name = _compact_seo(raw_title, max_desc_prefix)
     meta_desc = f"{short_desc_name}{desc_tail}"
@@ -2561,14 +2569,16 @@ def render_product_page_html(
     # Single primary badge
     if is_expired:
         badges_html = '<span class="badge-tag badge-expired" style="background: #ef4444; color: #fff;">⚠️ EXPIRED</span>'
-    elif strict_atl and (disc_pct >= 35 or deal.get("is_loot")):
-        badges_html = '<span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>'
+    elif strict_atl:
+        badges_html = '<span class="badge-tag badge-loot">📉 LOWEST PRICE WE HAVE SEEN</span>'
     elif deal.get("is_loot"):
         badges_html = '<span class="badge-tag badge-loot">🚨 LOOT ALERT</span>'
     elif deal.get("brand_tier") == "tier1":
         badges_html = '<span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>'
+    elif price_fresh:
+        badges_html = '<span class="badge-tag badge-drop">✓ PRICE CHECKED</span>'
     else:
-        badges_html = '<span class="badge-tag badge-drop">✓ VERIFIED DEAL</span>'
+        badges_html = '<span class="badge-tag badge-new">🛍️ ON AMAZON</span>'
 
     coupon_claim_html = ""
     promo_code = deal.get("promo_code") or deal.get("coupon_code")
@@ -2603,12 +2613,14 @@ def render_product_page_html(
     price_valid_until = (datetime.now(timezone.utc) + timedelta(hours=24)).strftime("%Y-%m-%d")
     below_avg_inr = max(0, hist_avg - eff_price) if hist_avg > 0 else 0
     below_avg_pct = int(round((below_avg_inr / hist_avg) * 100)) if (hist_avg > eff_price and hist_avg > 0) else 0
-    if tracked_days >= 14 and eff_price <= hist_min * 1.02 and (disc_pct >= 25 or below_avg_pct >= 10):
-        verdict_headline = f"Buy Now — Matches {tracked_days}-Day Lowest Tracked Price"
+    if not price_fresh:
+        verdict_headline = "Check Today's Price on Amazon"
+    elif tracked_days >= 14 and eff_price <= hist_min * 1.02 and (disc_pct >= 25 or below_avg_pct >= 10):
+        verdict_headline = f"Good Price — Matches {tracked_days}-Day Lowest Tracked Price"
     elif below_avg_pct >= 10:
         verdict_headline = f"Good Buy — {below_avg_pct}% Below {window_label.title()} Tracked Average"
     else:
-        verdict_headline = "Verified Live Price — Compare Chart Before Checkout"
+        verdict_headline = "Price Checked — Confirm It on Amazon Before You Pay"
 
     if hist_avg > 0:
         editorial_summary = (
@@ -2619,11 +2631,11 @@ def render_product_page_html(
         faq_track_sentence = f"BharatBazaro tracks Amazon India ASIN {asin} across {tracked_days} recorded day(s) against its average (₹{hist_avg:,}) and lowest recorded price (₹{hist_min:,}) to flag fake MRP markups."
     else:
         editorial_summary = (
-            f"Lowest recorded price so far is ₹{hist_min:,} (tracking builds day by day). "
+            "We do not have enough confirmed prices for this product yet. "
             "Amazon Pay ICICI Prime card gives 5% unlimited cashback. Check today's price on Amazon before buying."
         )
-        faq_avg_sentence = f"Tracking for this ASIN is underway (lowest recorded price so far ₹{hist_min:,}). "
-        faq_track_sentence = f"BharatBazaro monitors Amazon India ASIN {asin} over time (lowest recorded ₹{hist_min:,}) to verify genuine drops and flag synthetic MRP hikes."
+        faq_avg_sentence = "We do not have enough confirmed prices for this product yet, so compare today's price on Amazon with other sellers. "
+        faq_track_sentence = f"BharatBazaro records a price for ASIN {asin} only when it was read on the Amazon product page. There are not enough confirmed days yet to show a low or an average."
 
     faq_items = [
         (
@@ -2828,7 +2840,7 @@ def render_product_page_html(
     mrp_detail_html = f'<span class="original-mrp" style="font-size: 1.2rem; text-decoration: line-through; color: var(--text-muted);">₹{mrp:,}</span>' if mrp > eff_price else ""
     disc_detail_html = f'<span class="discount-badge" style="background: #ef4444; color: #fff; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 0.95rem;">{disc_pct}% OFF</span>' if (mrp > eff_price and disc_pct > 0) else ""
     savings_detail_html = (
-        f'<div class="savings-line" style="margin-top: 8px; color: #38bdf8; font-weight: 700; font-size: 1rem;">🎉 You save ₹{savings_inr:,} off verified MRP!</div>'
+        f'<div class="savings-line" style="margin-top: 8px; color: #38bdf8; font-weight: 700; font-size: 1rem;">You save ₹{savings_inr:,} off the MRP on Amazon</div>'
         if savings_inr > 0
         else ""
     )
@@ -2837,7 +2849,8 @@ def render_product_page_html(
 
     from urllib.parse import quote as _url_quote
     wa_share_url = f"https://api.whatsapp.com/send?text={_url_quote(f'Amazon Deal: {raw_title}: {canonical}', safe='')}"
-    hist_avg_display = f"₹{hist_avg:,}" if hist_avg > 0 else "Tracking..."
+    hist_avg_display = f"₹{hist_avg:,}" if hist_avg > 0 else "Not enough data"
+    hist_min_display = f"₹{hist_min:,}" if hist_min > 0 else "Not enough data"
     page_html = f'''<!DOCTYPE html>
 <html lang="en-IN" data-theme="dark">
 <head>
@@ -3010,7 +3023,7 @@ def render_product_page_html(
             📈 Tracked Amazon Price History ({html_lib.escape(window_label.title())})
           </h2>
           <p style="font-size: 0.88rem; color: var(--text-secondary);">
-            Self-hosted price log tracks real observed prices to spot genuine drops.
+            Only prices that were read on the Amazon product page are recorded here.
           </p>
         </div>
         <div style="display: flex; gap: 16px; font-family: var(--font-mono); font-size: 0.85rem;">
@@ -3024,7 +3037,7 @@ def render_product_page_html(
           </div>
           <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); padding: 8px 14px; border-radius: 8px;">
             <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">LOWEST RECORDED</span>
-            <span style="color: #fbbf24; font-weight: 700;">₹{hist_min:,}</span>
+            <span style="color: #fbbf24; font-weight: 700;">{hist_min_display}</span>
           </div>
         </div>
       </div>
@@ -3067,7 +3080,7 @@ def render_product_page_html(
         <div style="background: rgba(15, 23, 42, 0.6); padding: 18px; border-radius: 12px; border: 1px solid var(--border-subtle);">
           <div style="font-size: 1.5rem; margin-bottom: 8px;">4️⃣</div>
           <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Order Immediately</div>
-          <div style="font-size: 0.85rem; color: var(--text-secondary);">Verified price drops and coupons can expire or revert to original price at any time.</div>
+          <div style="font-size: 0.85rem; color: var(--text-secondary);">Prices and coupons on Amazon can change at any time.</div>
         </div>
       </div>
 
@@ -3550,10 +3563,8 @@ def _orphan_deal_from_page(html_text: str, asin: str) -> Optional[Dict[str, Any]
         "brand": brand_name,
         "category": category or "Amazon India",
         "image_url": str(image or ""),
-        # Kept only for the 90-day reference block; never shown as a current
-        # price because there is no fetch time (render-time stale check).
+        # Never shown: there is no time at which this price was read on Amazon.
         "effective_price": price,
-        "historical_min": price,
         "mrp": 0,
         "mrp_verified": False,
         "rating_verified": False,
@@ -3579,7 +3590,7 @@ def rerender_orphan_deal_pages(
         except Exception:
             continue
         if (
-            'data-bb-orphan="1"' in old_html
+            'data-bb-orphan="2"' in old_html
             and 'bb-fresh-only" hidden' not in old_html
             and '"reviewRating"' not in old_html
             and '<html lang="en-IN"' in old_html
@@ -3604,7 +3615,7 @@ def rerender_orphan_deal_pages(
             continue
         new_html = render_product_page_html(deal, related, stats, is_indexable=False)
         ref_price = int(round(float(deal.get("effective_price") or 0)))
-        new_html = new_html.replace("<body>", f'<body data-bb-orphan="1" data-bb-ref-price="{ref_price}">', 1)
+        new_html = new_html.replace("<body>", f'<body data-bb-orphan="2" data-bb-ref-price="{ref_price}">', 1)
         page.write_text(new_html, encoding="utf-8")
         count += 1
     return count

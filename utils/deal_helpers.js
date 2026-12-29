@@ -269,7 +269,7 @@ export function selectCategoryScopedTop3AndGrid(deals, activeCategory, categoryM
         pickedAsins.add(p1.asin);
         top3Picks.push({
             ...p1,
-            _spotlightBadge: '🏆 #1 TOP VALUE DEAL',
+            _spotlightBadge: 'PICK 1',
             _spotlightTone: 'gold'
         });
     }
@@ -287,16 +287,9 @@ export function selectCategoryScopedTop3AndGrid(deals, activeCategory, categoryM
 
     if (p2) {
         pickedAsins.add(p2.asin);
-        const p2Price = Number(p2.price) || 0;
-        const badgeLabel =
-            p2Price <= 199
-                ? '🪙 #1 STEAL UNDER ₹199'
-                : p2Price <= 499
-                ? '🪙 #1 STEAL UNDER ₹499'
-                : '🔥 #2 TRENDING VALUE PICK';
         top3Picks.push({
             ...p2,
-            _spotlightBadge: badgeLabel,
+            _spotlightBadge: 'PICK 2',
             _spotlightTone: 'amber'
         });
     }
@@ -324,8 +317,8 @@ export function selectCategoryScopedTop3AndGrid(deals, activeCategory, categoryM
             ...p3,
             _spotlightBadge:
                 Number(p3.coupon_Estimate) > 0
-                    ? '🎟️ #1 HIDDEN COUPON PICK'
-                    : '⚡ #3 LOWEST PRICE DROP',
+                    ? '🎟️ PICK 3 · COUPON'
+                    : 'PICK 3',
             _spotlightTone: 'rose'
         });
     }

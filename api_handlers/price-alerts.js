@@ -15,12 +15,17 @@ const TELEGRAM_RE = /^(?:@[a-zA-Z0-9_]{4,32}|-?\d{5,15})$/;
 const VALID_CHANNELS = new Set(['browser', 'email', 'telegram']);
 
 function getSecret() {
-  return process.env.ALERT_TOKEN_SECRET || process.env.CRON_SECRET || 'bharatbazaro-price-alert-secret-v1';
+  const secret = (process.env.ALERT_TOKEN_SECRET || process.env.CRON_SECRET || '').trim();
+  return secret || null;
 }
 
 export function generateUnsubscribeToken(alertId) {
+  const secret = getSecret();
+  if (!secret) {
+    throw new Error('Price alert token secret is not configured (set ALERT_TOKEN_SECRET or CRON_SECRET).');
+  }
   return crypto
-    .createHmac('sha256', getSecret())
+    .createHmac('sha256', secret)
     .update(String(alertId || ''))
     .digest('hex')
     .slice(0, 32);
@@ -120,8 +125,14 @@ export default async function handler(req, res) {
     const { action, id, token, asin, contact } = req.query || {};
 
     if (action === 'unsubscribe' && id) {
+      if (!getSecret()) {
+        return res.status(503).json({
+          ok: false,
+          error: 'Price alert service is unavailable: ALERT_TOKEN_SECRET or CRON_SECRET is not configured.',
+        });
+      }
       const expected = generateUnsubscribeToken(id);
-      if (!token || token !== expected) {
+      if (!token || token.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(token), Buffer.from(expected))) {
         return res.status(403).json({ ok: false, error: 'Invalid unsubscribe token.' });
       }
       const idx = store.alerts.findIndex((a) => a.id === id);
@@ -173,6 +184,12 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'POST') {
+    if (!getSecret()) {
+      return res.status(503).json({
+        ok: false,
+        error: 'Price alert service is unavailable: ALERT_TOKEN_SECRET or CRON_SECRET is not configured.',
+      });
+    }
     let body = {};
     try {
       if (Buffer.isBuffer(req.body)) {

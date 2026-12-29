@@ -49,6 +49,11 @@
     { "source": "/deal/:asin([A-Za-z0-9]{10})", "destination": "/deal/:asin.html", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/server.js", "destination": "/api?__path=/api/__blocked" },
+    { "source": "/data/click_log.json", "destination": "/api?__path=/api/__blocked" },
+    { "source": "/data/price_alerts.json", "destination": "/api?__path=/api/__blocked" },
+    { "source": "/promote.html", "missing": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/api?__path=/api/__blocked" },
+    { "source": "/db-explorer.html", "missing": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/api?__path=/api/__blocked" },
     { "source": "/admin", "destination": "/promote.html" },
     { "source": "/db", "destination": "/db-explorer.html" },
     { "source": "/admin/db", "destination": "/db-explorer.html" },

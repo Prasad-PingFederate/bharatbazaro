@@ -1,5 +1,5 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-29T00:29:24Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-29T00:30:35Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
@@ -50,16 +50,7 @@ Updated: 2026-12-29T00:29:24Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moi | Cetaphil | ₹150 | — | Live | ₹99 | ₹142 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
 | Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of | Nike | ₹260 | — | Live | ₹260 | ₹247 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B07S356G82.html) |
 
-## Laptops & Computing (5 Verified Drops)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Gir | Acer | ₹880 | — | Live | ₹880 | ₹836 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
-| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | — | Live | ₹1,063 | ₹1,010 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
-| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | — | Live | ₹505 | ₹480 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FDKJB556.html) |
-| LG 27G610A 68.4 cm (27 Inch) Ultragear QHD (2560x1440) IPS Gaming | LG | ₹13,100 | — | Live | ₹13,100 | ₹12,445 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GMQRBN4M.html) |
-| Lenovo Idea Tab (Smartchoice) with Tab Pen   WiFi Only  11" 2.5K  | Lenovo | ₹16,949 | — | Live | ₹16,949 | ₹16,102 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0HBBTV4J4.html) |
-
-## Fashion & Footwear (5 Verified Drops)
+## Fashion & Footwear (6 Verified Drops)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | U.S. Polo ASSN. Men Lace Up Sneaker Shoes | U.S. Polo | ₹860 | ₹4,300 | 80% | ₹860 | ₹817 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CPFMW1FL.html) |
@@ -67,6 +58,15 @@ Updated: 2026-12-29T00:29:24Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Fire-Boltt Ninja X Ring Smart Watch with 1.96” Large Display, Blu | Fire-Boltt | ₹999 | ₹9,990 | 90% | ₹999 | ₹949 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0G61JSXWJ.html) |
 | TEAKWOOD LEATHERS Unisex 8 Wheels Trolley Bag, Hard Cabin with Zi | Teakwood | ₹859 | ₹8,590 | 90% | ₹859 | ₹816 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0D2TVS3M3.html) |
 | Caprese Maree Sling Small Bag for Women Adjustable Strap for Comf | Caprese | ₹696 | ₹6,960 | 90% | ₹696 | ₹661 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0F24RW9D2.html) |
+| Impakto Flex Onyx Men Casual Sneaker Classic Rounded to Pampering | Impakto | ₹1,170 | ₹9,000 | 87% | ₹1,170 | ₹1,112 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0DMJRJMD6.html) |
+
+## Laptops & Computing (4 Verified Drops)
+| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Gir | Acer | ₹880 | — | Live | ₹880 | ₹836 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | — | Live | ₹1,063 | ₹1,010 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | — | Live | ₹505 | ₹480 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FDKJB556.html) |
+| Lenovo Idea Tab (Smartchoice) with Tab Pen   WiFi Only  11" 2.5K  | Lenovo | ₹16,949 | — | Live | ₹16,949 | ₹16,102 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0HBBTV4J4.html) |
 
 ## Audio & Headphones (2 Verified Drops)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |

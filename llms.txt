@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2026-12-29T00:29:24Z
+Last Updated: 2026-12-29T00:30:35Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -75,6 +75,6 @@ Last Updated: 2026-12-29T00:29:24Z
 | Pigeon by Stovekraft Inox hydra 900ml pack of 2 Stainless Steel Drin | Pigeon | ₹379 | — | Live Drop | ₹360 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0B176J8V5.html) |
 | BEARDO Perfume Giftset For Men, 20ml x 4   Whisky Smoke, Godfather,  | Beardo | ₹284 | — | Live Drop | ₹270 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CMQMBNBC.html) |
 | Beardo The Hero Edit- LSD, Mariner & Legend Perfume for Men (20ml x  | Beardo | ₹229 | — | Live Drop | ₹218 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0FLK7K4RM.html) |
-| LG 27G610A 68.4 cm (27 Inch) Ultragear QHD (2560x1440) IPS Gaming Mo | LG | ₹13,100 | — | Live Drop | ₹12,445 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GMQRBN4M.html) |
 | Havells Aquas Neo Water Purifier, RO + UF Purification, Vital Magnes | Havells | ₹6,848 | — | Live Drop | ₹6,506 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0F8QC2Z7C.html) |
 | Havells GEOSLIM JUMBO Gas stove  3 Heavy Duty Forged Brass Burner 6  | Havells | ₹5,698 | ₹15,400 | 63% off | ₹5,413 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GJ68952R.html) |
+| Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5   Includes | Milton | ₹1,435 | — | Live Drop | ₹1,363 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CSYYQ82J.html) |

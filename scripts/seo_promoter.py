@@ -60,8 +60,9 @@ def extract_sitemap_urls(root_dir: Path) -> List[str]:
 
 def submit_to_indexnow(urls: List[str], key: str, timeout: float = 6.0) -> Dict[str, Any]:
     """
-    Submit URLs to IndexNow endpoints (IndexNow.org, Bing, Yandex).
-    Fails gracefully if network/offline.
+    Submit URLs once to the canonical IndexNow aggregator (api.indexnow.org), which
+    fans out to Bing and Yandex per the IndexNow protocol, avoiding duplicate POSTs
+    that can trigger 403 rate/rejection responses. Falls back to Yandex only on error.
     """
     if not urls:
         return {"status": "skipped", "reason": "empty_url_list"}
@@ -73,31 +74,44 @@ def submit_to_indexnow(urls: List[str], key: str, timeout: float = 6.0) -> Dict[
         "urlList": urls[:10000],
     }
     data = json.dumps(payload).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json; charset=utf-8",
+        "User-Agent": f"BharatBazaro-IndexNow/1.0 (+https://{HOST})",
+    }
 
-    results = {}
-    for ep in INDEXNOW_ENDPOINTS:
+    primary_ep = "https://api.indexnow.org/indexnow"
+    fallback_ep = "https://yandex.com/indexnow"
+    results: Dict[str, Any] = {}
+
+    def _post(ep: str) -> bool:
         try:
-            req = urllib.request.Request(
-                ep,
-                data=data,
-                headers={"Content-Type": "application/json; charset=utf-8"},
-                method="POST"
-            )
+            req = urllib.request.Request(ep, data=data, headers=headers, method="POST")
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 code = resp.getcode()
                 results[ep] = {"status": "success", "code": code}
                 logger.info(f"IndexNow submitted {len(urls)} URLs to {ep} (HTTP {code})")
+                return True
         except urllib.error.HTTPError as e:
             code = e.code
+            body = ""
+            try:
+                body = e.read().decode("utf-8", errors="replace")[:400]
+            except Exception:
+                pass
             try:
                 e.close()
             except Exception:
                 pass
-            results[ep] = {"status": "http_error", "code": code}
-            logger.warning(f"IndexNow HTTP error on {ep}: {code}")
+            results[ep] = {"status": "http_error", "code": code, "body": body}
+            logger.warning(f"IndexNow HTTP error on {ep}: {code} {body}")
+            return False
         except Exception as e:
             results[ep] = {"status": "error", "error": str(e)}
             logger.debug(f"IndexNow request skipped or network timeout on {ep}: {e}")
+            return False
+
+    if not _post(primary_ep):
+        _post(fallback_ep)
 
     return results
 
@@ -348,7 +362,7 @@ def generate_agent_discovery_files(root_dir: Path) -> Dict[str, Path]:
         "provider": {
             "organization": "BharatBazaro",
             "url": f"https://{HOST}/about.html",
-            "contact_email": "prasadpc2512@gmail.com",
+            "contact_url": f"https://{HOST}/contact.html",
             "country": "IN",
         },
         "version": "1.0.0",

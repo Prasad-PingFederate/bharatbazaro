@@ -18,11 +18,11 @@ from typing import Any, Dict, List, Optional
 SITE = "https://bharatbazaro.com"
 AMAZON_TAG = "dammaiprasad-21"
 PEPPERFRY_CL_URL = (
-    "https://linksredirect.com/?cid=343988&subid=bb_guide_pepperfry_4406"
+    "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_guide_pepperfry_4406"
     "&url=https%3A%2F%2Fwww.pepperfry.com%2F"
 )
 PLUM_CL_URL = (
-    "https://linksredirect.com/?cid=343988&subid=bb_guide_plum_7771"
+    "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_guide_plum_7771"
     "&url=https%3A%2F%2Fplumgoodness.com%2F"
 )
 
@@ -439,7 +439,7 @@ def _render_guide_html(
 
     # Comparison table rows
     table_rows = "\n".join(
-        f"<tr>"
+        f"<tr data-sort-name='{html_lib.escape(it['short_name'].lower(), quote=True)}' data-sort-price='{it['price_num'] or 9999999}'>"
         f"<td><strong>{html_lib.escape(it['short_name'])}</strong></td>"
         f"<td>{html_lib.escape(it['best_for'])}</td>"
         f"<td>{html_lib.escape(it['stages'])}</td>"
@@ -525,6 +525,7 @@ def _render_guide_html(
   <link rel="canonical" href="{canonical}">
   <link rel="alternate" hreflang="en-IN" href="{canonical}">
   <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml">
   <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt">
   {analytics_tags()}
   <meta property="og:type" content="article">
@@ -534,7 +535,12 @@ def _render_guide_html(
   <meta property="og:title" content="{html_lib.escape(cfg['title'])}">
   <meta property="og:description" content="{html_lib.escape(cfg['subtitle'])}">
   <meta property="og:image" content="{SITE}/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html_lib.escape(cfg['title'])}">
+  <meta name="twitter:description" content="{html_lib.escape(cfg['subtitle'])}">
+  <meta name="twitter:image" content="{SITE}/og-banner.png">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -542,6 +548,7 @@ def _render_guide_html(
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"></noscript>
   <script type="application/ld+json">{schema_json}</script>
+  {__import__('dealbot.ssg_engine', fromlist=['speculation_rules_tag']).speculation_rules_tag()}
   <style>
     :root {{
       --bg: #080d18;
@@ -759,7 +766,7 @@ def _render_guide_html(
 
   <main class="hc-wrap">
     <nav class="hc-crumb" aria-label="Breadcrumb">
-      <a href="/">Home</a> &rsaquo; <span>{html_lib.escape(cfg['nav_label'])} Guide</span>
+      <a href="/">Home</a> &rsaquo; <a href="/compare/index.html">Comparisons</a> &rsaquo; <span>{html_lib.escape(cfg['nav_label'])} Guide</span>
     </nav>
 
     <section class="hc-hero">
@@ -782,15 +789,15 @@ def _render_guide_html(
       {cards_grid_html}
     </section>
 
-    <h2 class="hc-section-h">Quick Comparison Table</h2>
+    <h2 id="hc-table" class="hc-section-h">Quick Comparison Table</h2>
     <div class="hc-table-wrap">
-      <table class="hc-table">
+      <table class="hc-table" data-bb-sortable="1">
         <thead>
           <tr>
-            <th>Product</th>
+            <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="name" style="all:unset;cursor:pointer;">Product ↕</button></th>
             <th>Best For</th>
             <th>Key Spec</th>
-            <th>Tracked Price</th>
+            <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="price" style="all:unset;cursor:pointer;">Tracked Price ↕</button></th>
             <th>Link</th>
           </tr>
         </thead>
@@ -814,6 +821,9 @@ def _render_guide_html(
   <footer class="hc-footer">
     <p>
       <a href="/">Home</a> |
+      <a href="/compare/index.html">All Comparisons</a> |
+      <a href="/guides/index.html">Buying Guides</a> |
+      <a href="/tools/savings-calculators.html">Calculators</a> |
       <a href="/compare/best-ro-water-purifiers-india-2026.html">RO Purifiers</a> |
       <a href="/compare/best-sofas-home-furniture-india-2026.html">Sofas &amp; Furniture</a> |
       <a href="/compare/best-plum-skincare-beauty-india-2026.html">Plum Skincare</a> |
@@ -824,6 +834,29 @@ def _render_guide_html(
     <p style="margin-top:10px;">Prices &amp; availability on Amazon India and partner stores change frequently. Verify final price, warranty, and delivery details before purchase.</p>
   </footer>
   {cuelinks_tags()}
+  <script>
+  (function(){{
+    var tbl = document.querySelector('table[data-bb-sortable="1"]');
+    if (!tbl || !tbl.tBodies[0]) return;
+    var tbody = tbl.tBodies[0];
+    var state = {{ col: '', dir: 1 }};
+    tbl.querySelectorAll('.cmp-sort-btn').forEach(function(btn){{
+      btn.addEventListener('click', function(){{
+        var col = btn.getAttribute('data-sort-col');
+        state.dir = (state.col === col) ? -state.dir : 1;
+        state.col = col;
+        var rows = Array.prototype.slice.call(tbody.rows);
+        rows.sort(function(a, b){{
+          if (col === 'name') return String(a.getAttribute('data-sort-name')||'').localeCompare(String(b.getAttribute('data-sort-name')||'')) * state.dir;
+          return (Number(a.getAttribute('data-sort-price')||0) - Number(b.getAttribute('data-sort-price')||0)) * state.dir;
+        }});
+        rows.forEach(function(r){{ tbody.appendChild(r); }});
+        tbl.querySelectorAll('th').forEach(function(th){{ th.setAttribute('aria-sort', 'none'); }});
+        if (btn.parentElement) btn.parentElement.setAttribute('aria-sort', state.dir === 1 ? 'ascending' : 'descending');
+      }});
+    }});
+  }})();
+  </script>
   <script defer src="/affiliate_autopilot.js"></script>
 </body>
 </html>

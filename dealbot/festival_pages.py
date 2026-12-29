@@ -1008,6 +1008,7 @@ def _generate_calendar_index_page(sales_dir: Path, today_human: str, now_iso: st
   <link rel="canonical" href="{canonical}" />
   <link rel="alternate" hreflang="en-IN" href="{canonical}" />
   <link rel="alternate" hreflang="x-default" href="{canonical}" />
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml" />
   <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="{SITE}/data/festival_calendar_2027.json" />
   <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -1018,6 +1019,8 @@ def _generate_calendar_index_page(sales_dir: Path, today_human: str, now_iso: st
   <meta property="og:title" content="{html_lib.escape(page_title)}" />
   <meta property="og:description" content="{html_lib.escape(meta_desc)}" />
   <meta property="og:image" content="{SITE}/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{html_lib.escape(page_title)}" />
   <meta name="twitter:description" content="{html_lib.escape(meta_desc)}" />
@@ -1255,6 +1258,7 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
   <link rel="canonical" href="{canonical}" />
   <link rel="alternate" hreflang="en-IN" href="{canonical}" />
   <link rel="alternate" hreflang="x-default" href="{canonical}" />
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml" />
   <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="{SITE}/data/festival_calendar_2027.json" />
   <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -1265,6 +1269,8 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
   <meta property="og:title" content="{html_lib.escape(hub["title"])}" />
   <meta property="og:description" content="{html_lib.escape(hub["meta_desc"])}" />
   <meta property="og:image" content="{SITE}/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{html_lib.escape(hub["title"])}" />
   <meta name="twitter:description" content="{html_lib.escape(hub["meta_desc"])}" />

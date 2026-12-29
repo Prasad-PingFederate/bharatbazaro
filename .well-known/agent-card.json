@@ -5,7 +5,7 @@
   "provider": {
     "organization": "BharatBazaro",
     "url": "https://bharatbazaro.com/about.html",
-    "contact_email": "prasadpc2512@gmail.com",
+    "contact_url": "https://bharatbazaro.com/contact.html",
     "country": "IN"
   },
   "version": "1.0.0",

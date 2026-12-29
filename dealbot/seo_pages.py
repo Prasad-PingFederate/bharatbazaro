@@ -281,6 +281,8 @@ def _shell(
   <meta property="og:url" content="{canonical}" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:image" content="{SITE}/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{html_lib.escape(title)}" />
@@ -417,10 +419,21 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
             schema = json.dumps(
                 {
                     "@context": "https://schema.org",
-                    "@type": "CollectionPage",
-                    "name": f"{name} Amazon India deals today",
-                    "description": desc,
-                    "url": canonical,
+                    "@graph": [
+                        {
+                            "@type": "CollectionPage",
+                            "name": f"{name} Amazon India deals today",
+                            "description": desc,
+                            "url": canonical,
+                        },
+                        {
+                            "@type": "BreadcrumbList",
+                            "itemListElement": [
+                                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                                {"@type": "ListItem", "position": 2, "name": f"{name} Deals", "item": canonical},
+                            ],
+                        },
+                    ],
                 },
                 ensure_ascii=False,
             )
@@ -445,9 +458,22 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
 
     daily_dir = root_dir / "deals"
     daily_dir.mkdir(parents=True, exist_ok=True)
-    for old in daily_dir.glob("*.html"):
-        # Old daily digests are kept (no file deletions); they stay linked from the sitemap history.
-        pass
+    archive_dates = sorted(
+        (p.stem for p in daily_dir.glob("*.html") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem) and p.stem != today_slug),
+        reverse=True,
+    )
+    archive_links_html = ""
+    if archive_dates:
+        pills = "".join(
+            f'<a href="/deals/{d}.html" style="display:inline-block;padding:6px 12px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#38bdf8;font-size:13px;font-weight:600;text-decoration:none;">{d}</a>'
+            for d in archive_dates[:30]
+        )
+        archive_links_html = (
+            '\n    <nav aria-label="Recent Daily Digests" style="margin-top:20px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px 24px;">'
+            '\n      <h3 style="font-size:15px;margin:0 0 10px;color:#fbbf24;">Recent Daily Deal Digests</h3>'
+            f'\n      <div style="display:flex;flex-wrap:wrap;gap:8px;">{pills}</div>'
+            '\n    </nav>'
+        )
     top = ranked[:24]
     cards = "\n".join(_seo_card(d, i, subtag="bb-daily") for i, d in enumerate(top)) or "<p>No live deals in this cycle.</p>"
     daily_url = f"{SITE}/deals/{today_slug}.html"
@@ -468,7 +494,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
       <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0;">
         This daily roundup highlights the top 24 conversion-ranked Amazon India price drops verified by BharatBazaro's 24/7 self-hosted price history engine on {today_human}. Each listing links to a dedicated 90-day price chart page where you can inspect lowest recorded prices, stackable clip-on coupons, and Indian bank instant discount breakdowns.
       </p>
-    </section>
+    </section>{archive_links_html}
     """
     schema = json.dumps(
         {
@@ -482,6 +508,13 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
                     "image": [f"{SITE}/og-banner.png"],
                     "author": {"@type": "Organization", "name": "BharatBazaro"},
                     "publisher": {"@type": "Organization", "name": "BharatBazaro", "url": SITE},
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                        {"@type": "ListItem", "position": 2, "name": f"Amazon Deals Today ({today_human})", "item": daily_url},
+                    ],
                 },
                 {
                     "@type": "ItemList",

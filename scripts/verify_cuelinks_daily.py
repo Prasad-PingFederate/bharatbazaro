@@ -43,7 +43,7 @@ CAMPAIGNS_PATH = ROOT_DIR / "data" / "cuelinks_campaigns.json"
 LIVE_DEALS_PATH = ROOT_DIR / "data" / "live_deals.json"
 DEFAULT_CID = (os.getenv("CUELINKS_PUB_ID", "") or "343988").strip()
 
-NON_ROOT_HTML_DIRS: Tuple[str, ...] = ("deal", "brand", "collections", "deals", "guides", "compare", "sales")
+NON_ROOT_HTML_DIRS: Tuple[str, ...] = ("deal", "brand", "collections", "deals", "guides", "compare", "sales", "tools")
 SYNTHETIC_ASINS: Tuple[str, ...] = ("B000000001", "B000000002", "B000000003")
 PLACEHOLDER_TITLE_RE = re.compile(r"^Amazon Deal [A-Z0-9]{10}$", re.IGNORECASE)
 CHROME_131_HEADERS = {

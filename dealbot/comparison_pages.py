@@ -442,6 +442,22 @@ def _get_cuelinks_tags() -> str:
         return ""
 
 
+def _get_speculation_rules() -> str:
+    try:
+        from dealbot.ssg_engine import speculation_rules_tag
+        return speculation_rules_tag()
+    except Exception:
+        return ""
+
+
+def _get_share_button(url: str, title: str) -> str:
+    try:
+        from dealbot.ssg_engine import render_share_button_html
+        return render_share_button_html(url, title, css_class="cmp-share-btn", label="🔗 Share Guide")
+    except Exception:
+        return ""
+
+
 def _clean_title(raw: str) -> str:
     t = html_lib.unescape(str(raw or "")).strip()
     t = re.sub(r"^\[[^\]]+\]\s*", "", t)
@@ -603,7 +619,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
             price_cell = "See price on Amazon"
             disc_cell = "—"
         table_rows.append(f"""
-          <tr{fresh_scope_attr(d)}>
+          <tr{fresh_scope_attr(d)} data-sort-idx="{idx}" data-sort-name="{html_lib.escape(short_t.lower(), quote=True)}" data-sort-price="{p if fresh else 9999999}" data-sort-disc="{disc if (fresh and savings > 0) else 0}">
             <td><strong>#{idx} {html_lib.escape(short_t)}</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:3px;">{html_lib.escape(role_tag)}</div></td>
             <td style="white-space:nowrap;">{price_cell}</td>
             <td style="white-space:nowrap;">{disc_cell}</td>
@@ -738,6 +754,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <link rel="canonical" href="{canonical}">
   <link rel="alternate" hreflang="en-IN" href="{canonical}">
   <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="https://bharatbazaro.com/feed.xml">
   <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_IN">
@@ -746,6 +763,8 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <meta property="og:title" content="{html_lib.escape(hub['title'])}">
   <meta property="og:description" content="{html_lib.escape(hub['meta_desc'])}">
   <meta property="og:image" content="https://bharatbazaro.com/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html_lib.escape(hub['title'])}">
   <meta name="twitter:description" content="{html_lib.escape(hub['meta_desc'])}">
@@ -759,6 +778,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
+  {_get_speculation_rules()}
   {PRICE_GUARD_SNIPPET}
   <style>
     .cmp-wrap {{ max-width: 1080px; margin: 28px auto 64px; padding: 0 18px; }}
@@ -806,6 +826,14 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
     .cmp-faq-item p {{ margin: 10px 0 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.65; }}
     .cmp-related-grid {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }}
     .cmp-related-chip {{ padding: 9px 14px; border-radius: 10px; background: rgba(30,41,59,0.8); border: 1px solid rgba(148,163,184,0.22); color: #e2e8f0; font-size: 0.85rem; font-weight: 600; text-decoration: none; }}
+    .cmp-toc {{ position: sticky; top: 8px; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; margin: 0 0 20px; border-radius: 12px; background: rgba(15,23,42,0.92); backdrop-filter: blur(8px); border: 1px solid rgba(148,163,184,0.22); }}
+    .cmp-toc a {{ font-size: 0.82rem; font-weight: 700; color: #cbd5e1; text-decoration: none; padding: 5px 10px; border-radius: 8px; background: rgba(30,41,59,0.7); }}
+    .cmp-toc a:hover {{ color: #fbbf24; }}
+    .cmp-method-strip {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(16,185,129,0.08); border: 1px solid rgba(52,211,153,0.26); font-size: 0.8rem; color: #cbd5e1; }}
+    .cmp-method-strip a {{ color: #34d399; font-weight: 700; text-decoration: none; }}
+    .cmp-sort-btn {{ all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: inherit; font-weight: inherit; text-transform: inherit; }}
+    .cmp-sort-btn:hover {{ color: #fff; }}
+    .cmp-share-btn {{ background: rgba(30,41,59,0.9); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }}
   </style>
 </head>
 <body>
@@ -819,8 +847,9 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
         </div>
       </a>
       <div class="header-actions">
+        <a href="/compare/index.html" class="btn" style="background:rgba(30,41,59,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.28);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">⚖️ All Comparisons</a>
         <a href="/deals.html" class="btn" style="background:rgba(30,41,59,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.28);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🔥 Live Deals</a>
-        <a href="/under-499.html" class="btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🏷️ Top Offers</a>
+        <a href="/tools/savings-calculators.html" class="btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🧮 Calculators</a>
       </div>
     </div>
   </header>
@@ -829,7 +858,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <main class="cmp-wrap">
     <nav class="cmp-crumb" aria-label="Breadcrumb">
       <a href="/">Home</a> <span>›</span>
-      <a href="/#comparisonHubs">Buyer Comparisons</a> <span>›</span>
+      <a href="/compare/index.html">Buyer Comparisons</a> <span>›</span>
       <span>{html_lib.escape(hub['short_label'])}</span>
     </nav>
 
@@ -845,24 +874,38 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
         <a href="/editorial-policy.html">How we verify deals</a>
         <span>·</span>
         <a href="/affiliate-disclosure.html">#ad Disclosure</a>
+        {_get_share_button(canonical, hub['title'])}
+      </div>
+      <div class="cmp-method-strip">
+        <span>🛡️ <strong>Methodology:</strong> Real observed prices, zero paid placements, synthetic MRPs stripped automatically.</span>
+        <a href="/editorial-policy.html">Read full verification policy →</a>
       </div>
     </section>
 
-    <section aria-label="Quick Top Verdicts">
+    <nav class="cmp-toc" aria-label="Jump to section">
+      <a href="#verdicts">Top Verdicts</a>
+      <a href="#compare-table">Comparison Table</a>
+      <a href="#picks">Detailed Picks</a>
+      <a href="#checklist">Buying Checklist</a>
+      <a href="#faq">FAQs</a>
+      <a href="#more-guides">More Guides</a>
+    </nav>
+
+    <section id="verdicts" aria-label="Quick Top Verdicts">
       <div class="cmp-verdict-grid">
         {"".join(verdict_items)}
       </div>
     </section>
 
-    <section aria-label="Side-by-Side Comparison Table">
+    <section id="compare-table" aria-label="Side-by-Side Comparison Table">
       <h2 class="cmp-section-title">⚖️ Quick Side-by-Side Price &amp; Feature Comparison</h2>
       <div class="cmp-table-wrap">
-        <table class="cmp-table">
+        <table class="cmp-table" data-bb-sortable="1">
           <thead>
             <tr>
-              <th>Product</th>
-              <th>Live Price</th>
-              <th>Verified Savings</th>
+              <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="name">Product ↕</button></th>
+              <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="price">Live Price ↕</button></th>
+              <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="disc">Verified Savings ↕</button></th>
               <th>Key Highlights</th>
               <th>Buy Direct</th>
             </tr>
@@ -874,19 +917,19 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
       </div>
     </section>
 
-    <section aria-label="Detailed Product Breakdown">
+    <section id="picks" aria-label="Detailed Product Breakdown">
       <h2 class="cmp-section-title">🔍 Detailed Breakdown: Pros, Cons &amp; Who Should Buy</h2>
       {"".join(detail_cards)}
     </section>
 
-    <section aria-label="India Buying Checklist">
+    <section id="checklist" aria-label="India Buying Checklist">
       <h2 class="cmp-section-title">🧭 {html_lib.escape(hub['buying_checklist_title'])}</h2>
       <div class="cmp-checklist-grid">
         {checklist_html}
       </div>
     </section>
 
-    <section aria-label="Frequently Asked Questions">
+    <section id="faq" aria-label="Frequently Asked Questions">
       <h2 class="cmp-section-title">❓ Frequently Asked Questions</h2>
       {faq_html}
     </section>
@@ -901,7 +944,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
       </div>
     </section>
 
-    <section aria-label="More Buyer Comparison Guides" style="margin-top:24px;padding:22px;border-radius:16px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);">
+    <section id="more-guides" aria-label="More Buyer Comparison Guides" style="margin-top:24px;padding:22px;border-radius:16px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);">
       <h2 style="font-size:1.08rem;color:#f8fafc;margin:0 0 8px;">📚 More Verified Indian Buyer Comparison Guides</h2>
       <div class="cmp-related-grid">
         {other_links_html}
@@ -912,6 +955,9 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-links" style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;">
+        <a href="/compare/index.html" class="footer-link">All Comparisons</a>
+        <a href="/guides/index.html" class="footer-link">Buying Guides</a>
+        <a href="/tools/savings-calculators.html" class="footer-link">Savings Calculators</a>
         <a href="/about.html" class="footer-link">About Us</a>
         <a href="/editorial-policy.html" class="footer-link">Editorial Policy</a>
         <a href="/affiliate-disclosure.html" class="footer-link">Affiliate Disclosure</a>
@@ -930,6 +976,34 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
     </div>
   </footer>
   {_get_cuelinks_tags()}
+  <script>
+  (function(){{
+    var tbl = document.querySelector('table[data-bb-sortable="1"]');
+    if (!tbl || !tbl.tBodies[0]) return;
+    var tbody = tbl.tBodies[0];
+    var btns = tbl.querySelectorAll('.cmp-sort-btn');
+    var state = {{ col: '', dir: 1 }};
+    btns.forEach(function(btn){{
+      btn.addEventListener('click', function(){{
+        var col = btn.getAttribute('data-sort-col');
+        state.dir = (state.col === col) ? -state.dir : 1;
+        state.col = col;
+        var rows = Array.prototype.slice.call(tbody.rows);
+        rows.sort(function(a, b){{
+          if (col === 'name') {{
+            return String(a.getAttribute('data-sort-name')||'').localeCompare(String(b.getAttribute('data-sort-name')||'')) * state.dir;
+          }}
+          var av = Number(a.getAttribute('data-sort-' + col) || 0);
+          var bv = Number(b.getAttribute('data-sort-' + col) || 0);
+          return (av - bv) * state.dir;
+        }});
+        rows.forEach(function(r){{ tbody.appendChild(r); }});
+        tbl.querySelectorAll('th').forEach(function(th){{ th.setAttribute('aria-sort', 'none'); }});
+        if (btn.parentElement) btn.parentElement.setAttribute('aria-sort', state.dir === 1 ? 'ascending' : 'descending');
+      }});
+    }});
+  }})();
+  </script>
   <script src="/affiliate_autopilot.js" defer></script>
 </body>
 </html>

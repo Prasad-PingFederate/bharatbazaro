@@ -155,6 +155,63 @@ def _replace_ascsubtag(url: str, subtag: str) -> str:
         return f"{s}{sep}ascsubtag={subtag}"
 
 
+def speculation_rules_tag() -> str:
+    """Emit progressive-enhancement Speculation Rules API prefetch (excludes affiliate/api/admin routes)."""
+    rules = {
+        "prefetch": [
+            {
+                "source": "document",
+                "where": {
+                    "and": [
+                        {"href_matches": "/*"},
+                        {"not": {"href_matches": "/go/*"}},
+                        {"not": {"href_matches": "/a/*"}},
+                        {"not": {"href_matches": "/out*"}},
+                        {"not": {"href_matches": "/api/*"}},
+                        {"not": {"href_matches": "/admin*"}},
+                        {"not": {"href_matches": "/db*"}},
+                        {"not": {"href_matches": "/promote*"}},
+                        {"not": {"href_matches": "/track-b*"}},
+                        {"not": {"selector_matches": "[rel~='sponsored'], [rel~='nofollow'], [data-bb-cuelinks], [target='_blank']"}},
+                    ]
+                },
+                "eagerness": "moderate",
+            }
+        ]
+    }
+    return f'<script type="speculationrules">{json.dumps(rules, separators=(",", ":"))}</script>'
+
+
+def render_share_button_html(url: str, title: str, css_class: str = "btn btn-outline", label: str = "🔗 Share / Copy Link") -> str:
+    """Vanilla JS Web Share API + clipboard copy link fallback (zero external deps)."""
+    esc_url = html_lib.escape(str(url or ""), quote=True)
+    esc_title = html_lib.escape(str(title or "BharatBazaro Deal"), quote=True)
+    return (
+        f'<button type="button" class="{css_class}" data-bb-share-url="{esc_url}" '
+        f'data-bb-share-title="{esc_title}" '
+        'onclick="(function(b){var u=b.getAttribute(\'data-bb-share-url\')||location.href;'
+        'var t=b.getAttribute(\'data-bb-share-title\')||document.title;'
+        'if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return;}'
+        'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){'
+        'var o=b.innerHTML;b.innerHTML=\'✓ Link Copied!\';setTimeout(function(){b.innerHTML=o;},1800);}).catch(function(){});}'
+        '})(this);" '
+        'style="cursor:pointer;">'
+        f'<span>{label}</span></button>'
+    )
+
+
+def _write_if_changed(path: Path, content: str) -> bool:
+    """Write file only when content changed, preserving honest file mtime for sitemap lastmod."""
+    try:
+        if path.is_file() and path.read_text(encoding="utf-8") == content:
+            return False
+    except OSError:
+        pass
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    return True
+
+
 def render_ssr_disclosure_banner() -> str:
     """Concise above-the-fold affiliate disclosure visible without JS (Amazon Associates + ASCI)."""
     return (
@@ -1330,8 +1387,6 @@ def build_head_html(page_cfg: dict, page_deals: list) -> str:
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Amazon India Loot Deals RSS" href="https://bharatbazaro.com/feed.xml">
-  <link rel="alternate" type="text/plain" title="BharatBazaro AI Agent Index (llms.txt)" href="https://bharatbazaro.com/llms.txt">
   <meta name="theme-color" content="#0b1120">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1346,6 +1401,7 @@ def build_head_html(page_cfg: dict, page_deals: list) -> str:
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
+  {speculation_rules_tag()}
 <script src="/bb-fix.js"></script>{PRICE_GUARD_SNIPPET}</head>'''
 
 
@@ -1724,6 +1780,10 @@ def render_seo_crawl_hub_section(
         <a href="/deals.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🚨 Loot of the Day</a>
         <a href="/coupons.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎟️ Hidden Coupons</a>
         <a href="/credit-cards.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">💳 Credit Cards</a>
+        <a href="/compare/index.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">⚖️ All Comparisons</a>
+        <a href="/guides/index.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">📚 Buying Guides</a>
+        <a href="/tools/savings-calculators.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.35);color:#34d399;font-size:0.84rem;font-weight:700;text-decoration:none;">🧮 Savings Calculators</a>
+        <a href="/sales/index.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;font-size:0.84rem;font-weight:700;text-decoration:none;">📅 2027 Sale Calendar</a>
 {daily_chip}
 {brand_chips}
       </div>
@@ -2291,6 +2351,9 @@ def generate_page_html(
           <a href="/under-999.html" class="footer-link">🎧 Under ₹999 Deals</a>
           <a href="/deals.html" class="footer-link">🚨 Loot of the Day</a>
           <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>
+          <a href="/compare/index.html" class="footer-link">⚖️ Comparisons</a>
+          <a href="/guides/index.html" class="footer-link">📚 Buying Guides</a>
+          <a href="/tools/savings-calculators.html" class="footer-link">🧮 Calculators</a>
           <a href="/about.html" class="footer-link">About</a>
           <a href="/affiliate-disclosure.html" class="footer-link">Disclosure</a>
           <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
@@ -2331,6 +2394,18 @@ def generate_page_html(
             html_out,
             count=1,
         )
+    for hub_href, hub_label in (
+        ("/compare/index.html", "⚖️ Comparisons"),
+        ("/guides/index.html", "📚 Guides"),
+        ("/tools/savings-calculators.html", "🧮 Calculators"),
+    ):
+        if f'href="{hub_href}"' not in html_out:
+            html_out = re.sub(
+                r'(<a href="/about\.html" class="footer-link">)',
+                f'<a href="{hub_href}" class="footer-link">{hub_label}</a>\n          \\1',
+                html_out,
+                count=1,
+            )
 
     if "As an Amazon Associate I earn from qualifying purchases." not in html_out:
         html_out = re.sub(
@@ -2885,6 +2960,7 @@ def render_product_page_html(
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
+  {speculation_rules_tag()}
 <script src="/bb-fix.js"></script>{PRICE_GUARD_SNIPPET}</head>
 <body{body_scope}>
   <!-- Header -->
@@ -2991,9 +3067,10 @@ def render_product_page_html(
             <a href="{track_telegram_url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px; border-color: #38bdf8; color: #38bdf8; font-weight: 700;">
               <span>🔔 Set Price Alert</span>
             </a>
-            <a href="{wa_share_url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px;">
+            <a href="{wa_share_url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex: 1; min-width: 140px; text-align: center; text-decoration: none; padding: 10px 16px;">
               <span>💬 Share WhatsApp</span>
             </a>
+            {render_share_button_html(canonical, raw_title, css_class="btn btn-outline", label="🔗 Copy / Share")}
             <a href="/" class="btn btn-outline" style="flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 10px 16px;">
               <span>← Back to All {live_total_count} Live Deals</span>
             </a>
@@ -3128,6 +3205,9 @@ def render_product_page_html(
           <a href="/under-999.html" class="footer-link">🎧 Under ₹999 Deals</a>
           <a href="/deals.html" class="footer-link">🚨 Loot of the Day</a>
           <a href="/coupons.html" class="footer-link">🎟️ Hidden Coupons</a>
+          <a href="/compare/index.html" class="footer-link">⚖️ Comparisons</a>
+          <a href="/guides/index.html" class="footer-link">📚 Buying Guides</a>
+          <a href="/tools/savings-calculators.html" class="footer-link">🧮 Calculators</a>
           <a href="/about.html" class="footer-link">About</a>
           <a href="/editorial-policy.html" class="footer-link">Editorial Policy</a>
           <a href="/affiliate-disclosure.html" class="footer-link">Disclosure</a>
@@ -3395,9 +3475,10 @@ def update_sitemap_xml(
         ("https://bharatbazaro.com/terms-of-service.html", today, "monthly", "0.5"),
     ]
 
-    # Auto-discover all indexable guides, comparison hubs, festival sales, and brand hubs
+    # Auto-discover all indexable guides, tools, comparison hubs, festival sales, and brand hubs
     for sub_dir, freq, prio in (
         ("guides", "weekly", "0.8"),
+        ("tools", "monthly", "0.85"),
         ("compare", "weekly", "0.85"),
         ("sales", "daily", "0.95"),
         ("brand", "daily", "0.8"),
@@ -3742,6 +3823,15 @@ def pre_render_all_pages(
         generate_all_guides(deals, root_dir)
     except Exception as e:
         logger.error(f"Failed to generate buying guides: {e}", exc_info=True)
+
+    # 3c. Generate hub indexes, interactive savings calculators & 2027 evergreen guides
+    try:
+        from dealbot.seo_hubs_2027 import generate_seo_hubs_2027
+        extra_urls.extend(generate_seo_hubs_2027(root_dir))
+    except ImportError:
+        pass
+    except Exception as e:
+        logger.error(f"Failed to generate SEO hubs 2027: {e}", exc_info=True)
 
     # 4. Generate RSS 2.0 Feed (feed.xml)
     try:

@@ -28,8 +28,8 @@ WARSHIPS_LINK = (
     "https://linksredirect.com/?cid=343988&source=linkkit&url="
     "https%3A%2F%2Fpromo.worldofwarships.asia%2Fglows-34505%2Fasia-en%2F"
 )
-PEPPERFRY_LINK = "https://linksredirect.com/?cid=343988&subid=bb_store_pepperfry_4406&url=https%3A%2F%2Fwww.pepperfry.com%2F"
-FIRSTCRY_LINK = "https://linksredirect.com/?cid=343988&subid=bb_store_firstcry_4407&url=https%3A%2F%2Fwww.firstcry.com%2F"
+PEPPERFRY_LINK = "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_store_pepperfry_4406&url=https%3A%2F%2Fwww.pepperfry.com%2F"
+FIRSTCRY_LINK = "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_store_firstcry_4407&url=https%3A%2F%2Fwww.firstcry.com%2F"
 
 DEFAULT_CREDIT_CARDS: List[Dict[str, Any]] = [
     {
@@ -290,19 +290,19 @@ def render_featured_partner_ads_html() -> str:
     verified_offer_links = [
         (
             "Tata CLiQ Offers",
-            "https://linksredirect.com/?cid=343988&subid=bb_offer_tatacliq_4401&url=https%3A%2F%2Fwww.tatacliq.com%2Foffers",
+            "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_offer_tatacliq_4401&url=https%3A%2F%2Fwww.tatacliq.com%2Foffers",
         ),
         (
             "boAt Earbuds",
-            "https://linksredirect.com/?cid=343988&subid=bb_offer_boat_tws_4405&url=https%3A%2F%2Fwww.boat-lifestyle.com%2Fcollections%2Ftrue-wireless-earbuds",
+            "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_offer_boat_tws_4405&url=https%3A%2F%2Fwww.boat-lifestyle.com%2Fcollections%2Ftrue-wireless-earbuds",
         ),
         (
             "Firstcry Offers",
-            "https://linksredirect.com/?cid=343988&subid=bb_offer_firstcry_4407&url=https%3A%2F%2Fwww.firstcry.com%2Foffers",
+            "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_offer_firstcry_4407&url=https%3A%2F%2Fwww.firstcry.com%2Foffers",
         ),
         (
             "OPPO India Store",
-            "https://linksredirect.com/?cid=343988&subid=bb_offer_oppo_4402&url=https%3A%2F%2Fwww.oppo.com%2Fin%2Fstore%2F",
+            "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_offer_oppo_4402&url=https%3A%2F%2Fwww.oppo.com%2Fin%2Fstore%2F",
         ),
     ]
     quick_chips = "".join(
@@ -382,6 +382,7 @@ def generate_credit_cards_page(root_dir: Path) -> str:
   <link rel="canonical" href="{canonical}">
   <link rel="alternate" hreflang="en-IN" href="{canonical}">
   <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="https://bharatbazaro.com/feed.xml">
   <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
   <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="https://bharatbazaro.com/data/festival_calendar_2027.json">
   <meta property="og:type" content="website">
@@ -391,7 +392,12 @@ def generate_credit_cards_page(root_dir: Path) -> str:
   <meta property="og:title" content="Best Shopping Credit Cards India 2027 | BharatBazaro">
   <meta property="og:description" content="Compare ICICI, HDFC, SBI, Axis, BoB &amp; Scapia cards for cashback, festive instant discounts &amp; zero-forex travel in India.">
   <meta property="og:image" content="https://bharatbazaro.com/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Best Shopping Credit Cards India 2027 | BharatBazaro">
+  <meta name="twitter:description" content="Compare ICICI, HDFC, SBI, Axis, BoB &amp; Scapia cards for cashback, festive instant discounts &amp; zero-forex travel in India.">
+  <meta name="twitter:image" content="https://bharatbazaro.com/og-banner.png">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -400,6 +406,7 @@ def generate_credit_cards_page(root_dir: Path) -> str:
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">{schema_ld}</script>
+  {__import__('dealbot.ssg_engine', fromlist=['speculation_rules_tag']).speculation_rules_tag()}
 </head>
 <body class="bb-cards-page">
   <header class="navbar">
@@ -465,6 +472,9 @@ def generate_credit_cards_page(root_dir: Path) -> str:
         <a href="/deals.html" class="footer-link">Deals</a>
         <a href="/coupons.html" class="footer-link">Coupons</a>
         <a href="/credit-cards.html" class="footer-link">Credit Cards</a>
+        <a href="/compare/index.html" class="footer-link">Comparisons</a>
+        <a href="/guides/index.html" class="footer-link">Buying Guides</a>
+        <a href="/tools/savings-calculators.html" class="footer-link">Calculators</a>
         <a href="/affiliate-disclosure.html" class="footer-link">Affiliate Disclosure</a>
         <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
         <a href="/terms-of-service.html" class="footer-link">Terms of Service</a>

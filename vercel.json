@@ -5,6 +5,7 @@
   "outputDirectory": ".",
   "cleanUrls": false,
   "trailingSlash": false,
+  "regions": ["bom1"],
   "functions": {
     "api/index.js": {
       "maxDuration": 30,
@@ -103,6 +104,12 @@
       "source": "/(sitemap.xml|robots.txt|llms.txt|llms-full.txt|ai.txt|feed.xml)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=600, s-maxage=900, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400" }
       ]
     },
     {

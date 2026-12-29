@@ -82,6 +82,24 @@ test('Myntra, Ajio, Nykaa, and Croma route cleanly through Cuelinks or EarnKaro 
   assert.equal(unconfigured.ok, true);
   assert.equal(unconfigured.monetized, false);
   assert.equal(unconfigured.network, 'unconfigured');
+
+  // Keyless Cuelinks cid=343988 wraps verified approved stores (e.g. Tata CLiQ) without env vars.
+  const tatacliqKeyless = monetizeMerchantUrl('https://www.tatacliq.com/p-mp001', {
+    channel: 'web',
+    env: {},
+  });
+  assert.equal(tatacliqKeyless.ok, true);
+  assert.equal(tatacliqKeyless.monetized, true);
+  assert.equal(tatacliqKeyless.network, 'cuelinks');
+  assert.ok(tatacliqKeyless.monetizedUrl.startsWith('https://linksredirect.com/?cid=343988&'));
+  assert.ok(tatacliqKeyless.monetizedUrl.includes('tatacliq.com'));
+
+  // Unapproved store (Flipkart) remains unwrapped without publisher ID.
+  const flipkartKeyless = monetizeMerchantUrl('https://www.flipkart.com/p/itm1', {
+    env: {},
+  });
+  assert.equal(flipkartKeyless.monetized, false);
+  assert.equal(flipkartKeyless.network, 'unconfigured');
 });
 
 test('validateOutboundMerchantUrl blocks unsafe schemes, localhost, and non-merchant domains', () => {

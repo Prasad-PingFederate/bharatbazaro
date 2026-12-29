@@ -504,6 +504,54 @@ export function monetizeMerchantUrl(rawUrl, options = {}) {
     };
   }
 
+  // 6b. Keyless Cuelinks fallback (cid=343988) strictly for verified approved stores
+  // (keeps unapproved Rs.0 stores unwrapped and preserves Amazon 100% direct above).
+  const KEYLESS_CUELINKS_CID = '343988';
+  const VERIFIED_KEYLESS_CUELINKS_DOMAINS = [
+    'tatacliq.com',
+    'plumgoodness.com',
+    'oppo.com',
+    'realme.com',
+    'ajiogram.ajio.com',
+    'bigrock.in',
+    'boat-lifestyle.com',
+    'pepperfry.com',
+    'firstcry.com',
+    'nykaa.com',
+  ];
+  const parsedClean = new URL(cleanUrl);
+  const cleanHost = parsedClean.hostname.toLowerCase().replace(/^www\./, '');
+  const isVerifiedKeyless = VERIFIED_KEYLESS_CUELINKS_DOMAINS.some(
+    (d) => cleanHost === d || cleanHost.endsWith(`.${d}`)
+  );
+  const isBlockedDeeplink =
+    cleanHost === 'ajiogram.ajio.com' &&
+    parsedClean.pathname &&
+    parsedClean.pathname !== '/';
+  if (isVerifiedKeyless && !isBlockedDeeplink) {
+    const cueParams = new URLSearchParams();
+    cueParams.set('cid', KEYLESS_CUELINKS_CID);
+    cueParams.set('source', 'linkkit');
+    cueParams.set('subid', subid1);
+    if (subid2) cueParams.set('subid2', subid2);
+    if (subid3) cueParams.set('subid3', subid3);
+    if (subid4) cueParams.set('subid4', subid4);
+    if (subid5) cueParams.set('subid5', subid5);
+    cueParams.set('url', cleanUrl);
+    return {
+      ok: true,
+      monetized: true,
+      merchant,
+      asin: null,
+      network: 'cuelinks',
+      networkLabel: 'Cuelinks Auto-Affiliate (keyless cid=343988)',
+      commissionRetention: '75%–95%',
+      cleanUrl,
+      monetizedUrl: `https://linksredirect.com/?${cueParams.toString()}`,
+      subids,
+    };
+  }
+
   // 7. Clean non-monetized fallback (transparently flagged so admin knows to add CUELINKS_PUB_ID)
   return {
     ok: true,

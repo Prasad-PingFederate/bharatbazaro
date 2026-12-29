@@ -9,7 +9,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <script src="/decision_models/decision.js"></script>
   <script src="/poster_studio.js"></script>
   <style>
@@ -727,7 +728,7 @@
         <div class="nav-links">
           <a href="/" class="nav-btn">← Live Storefront</a>
           <a href="/track-b.html" class="nav-btn" style="border-color:#16a34a;color:#4ade80;font-weight:700;">🎬 Track B Cashflow &amp; Reels Studio →</a>
-          <a href="/db-explorer" class="nav-btn">🗄️ SQLite &amp; Click Telemetry</a>
+          <a href="/db-explorer.html" class="nav-btn">🗄️ SQLite &amp; Click Telemetry</a>
         </div>
       </div>
 
@@ -1145,7 +1146,7 @@
     <section class="blast-box" id="blastAllSection" aria-label="1-Click All-Platform Promotion">
       <div class="blast-top">
         <div class="blast-deal-info">
-          <img id="blastDealThumb" class="blast-thumb" src="/icon-192.png" alt="Selected deal preview" style="display:none;">
+          <img id="blastDealThumb" class="blast-thumb" src="/icon-192.png" alt="Selected deal preview" width="64" height="64" style="display:none;">
           <div>
             <span class="kicker">🚀 Free Multi-Platform Promotion</span>
             <h2 style="margin-top:2px;">1-Click Promote Across All Channels</h2>

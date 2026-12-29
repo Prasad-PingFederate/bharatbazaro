@@ -365,7 +365,7 @@ def _render_guide_html(
     spotlight_html = f"""
     <section class="hc-spotlight" aria-label="Editor's Top Pick">
       <div class="hc-spot-media">
-        <img src="{html_lib.escape(top['img'], quote=True)}" alt="{html_lib.escape(top['short_name'])}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';">
+        <img src="{html_lib.escape(top['img'], quote=True)}" alt="{html_lib.escape(top['short_name'])}" width="320" height="320" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';">
       </div>
       <div class="hc-spot-body">
         <div class="hc-pill-row">
@@ -417,7 +417,7 @@ def _render_guide_html(
             <span class="hc-card-badge">{html_lib.escape(item['badge'])}</span>
           </div>
           <a href="{item['history_url']}" class="hc-card-imgwrap">
-            <img src="{html_lib.escape(item['img'], quote=True)}" alt="{html_lib.escape(item['short_name'])}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';">
+            <img src="{html_lib.escape(item['img'], quote=True)}" alt="{html_lib.escape(item['short_name'])}" width="220" height="168" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';">
           </a>
           <h3 class="hc-card-title">{html_lib.escape(item['short_name'])}</h3>
           <div class="hc-card-spec">{html_lib.escape(item['stages'])}</div>
@@ -539,7 +539,8 @@ def _render_guide_html(
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"></noscript>
   <script type="application/ld+json">{schema_json}</script>
   <style>
     :root {{

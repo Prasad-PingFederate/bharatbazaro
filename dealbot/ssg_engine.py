@@ -1555,7 +1555,7 @@ def render_top3_spotlight_strip(deals: List[Dict[str, Any]], active_category: Op
           <div class="spotlight-ribbon">{ribbon}</div>
           <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
             <a href="{aff_url}" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
-              <img src="{img}" alt="{title}" data-asin="{asin}" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">
+              <img src="{img}" alt="{title}" data-asin="{asin}" width="60" height="60" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">
             </a>
             <div style="flex:1; min-width:0;">
               <a href="{aff_url}" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
@@ -1721,7 +1721,7 @@ def render_seo_crawl_hub_section(
         <a href="/under-299.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🏷️ Under ₹299</a>
         <a href="/under-499.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🔥 Under ₹499</a>
         <a href="/under-999.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎧 Under ₹999</a>
-        <a href="/collections/loot-of-the-day.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🚨 Loot of the Day</a>
+        <a href="/deals.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🚨 Loot of the Day</a>
         <a href="/coupons.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">🎟️ Hidden Coupons</a>
         <a href="/credit-cards.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:0.84rem;font-weight:600;text-decoration:none;">💳 Credit Cards</a>
 {daily_chip}

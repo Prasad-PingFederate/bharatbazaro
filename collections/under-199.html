@@ -309,7 +309,8 @@ document.addEventListener('click', function(e) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet"></noscript>
+  <noscript><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet"></noscript></noscript>
   <link rel="stylesheet" href="/style.css">
 <script src="/bb-fix.js"></script><script>(function(){var MAX=86400;function run(root){var now=Date.now()/1000;var s=(root||document).querySelectorAll('[data-price-ts]');for(var i=0;i<s.length;i++){var el=s[i];var ts=parseInt(el.getAttribute('data-price-ts'),10)||0;if(ts>0&&now-ts<=MAX)continue;var f=el.querySelectorAll('.bb-fresh-only');for(var j=0;j<f.length;j++)f[j].hidden=true;var t=el.querySelectorAll('.bb-stale-only');for(var k=0;k<t.length;k++)t[k].hidden=false;if(el.classList.contains('bb-fresh-only'))el.hidden=true;el.classList.add('bb-price-stale');}}window.bbApplyPriceGuard=run;if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){run();});}else{run();}})();</script></head>
 
@@ -457,7 +458,7 @@ document.addEventListener('click', function(e) {
           </div>
           <div class="bb-hero-deal-body">
             <a id="heroDealImgLink" href="https://www.amazon.in/dp/B0G13V6TSR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-hero-loot" target="_blank" rel="sponsored nofollow noopener" class="bb-hero-deal-stage">
-              <img id="heroDealImg" src="https://m.media-amazon.com/images/I/31xpTc1O2dL.jpg" alt="Amazon Basics Digital Safe 49L" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+              <img id="heroDealImg" src="https://m.media-amazon.com/images/I/31xpTc1O2dL.jpg" alt="Amazon Basics Digital Safe 49L" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" width="260" height="260">
             </a>
             <div class="bb-hero-deal-meta">
               <div class="bb-hero-deal-brand" id="heroDealBrand">Amazon Basics · Home &amp; Kitchen</div>

@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2026-12-29 05:21 IST",
-  "generated_at_epoch": 1798501903,
+  "generated_at_ist": "2026-12-29 05:43 IST",
+  "generated_at_epoch": 1798503190,
   "top_loot_summary": [
     {
       "asin": "B0CSYYQ82J",
@@ -42,19 +42,6 @@
       "coupon_text": null
     },
     {
-      "asin": "B09CH8F5XJ",
-      "title": "Puma Mens Pacer Fire Sneaker",
-      "effective_price": 1124,
-      "mrp": 4496,
-      "discount_pct": 75,
-      "savings_inr": 3372,
-      "brand": "Puma",
-      "category": "Fashion & Footwear",
-      "affiliate_url": "https://www.amazon.in/dp/B09CH8F5XJ?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
-      "deal_url": "https://bharatbazaro.com/deal/B09CH8F5XJ.html",
-      "coupon_text": null
-    },
-    {
       "asin": "B0GPDCFVYT",
       "title": "Lifelong Carbon Steel (Iron) Kadhai 24cm | High Heat Stir Fry & Bhuna Kadhai with Stainless Steel Handle | Naturally Seasoned Non-Stick Surface | Induction & Gas Compatible | Lightweight Build Online",
       "effective_price": 496,
@@ -65,6 +52,19 @@
       "category": "Home & Kitchen",
       "affiliate_url": "https://www.amazon.in/dp/B0GPDCFVYT?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
       "deal_url": "https://bharatbazaro.com/deal/B0GPDCFVYT.html",
+      "coupon_text": null
+    },
+    {
+      "asin": "B0C9DX5RFY",
+      "title": "Lifelong LLGM109 Percussion Massage Gun",
+      "effective_price": 799,
+      "mrp": 3474,
+      "discount_pct": 77,
+      "savings_inr": 2675,
+      "brand": "Lifelong",
+      "category": "Home & Kitchen",
+      "affiliate_url": "https://www.amazon.in/dp/B0C9DX5RFY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
+      "deal_url": "https://bharatbazaro.com/deal/B0C9DX5RFY.html",
       "coupon_text": null
     }
   ],
@@ -106,7 +106,7 @@
     "historical_min": 299,
     "historical_avg": 299,
     "historical_max": 680,
-    "tracked_days": 27,
+    "tracked_days": 28,
     "is_loot": true,
     "is_diwali_steal": false,
     "is_cookie_magnet": true,
@@ -125,13 +125,13 @@
     "video_eligible": false,
     "posted_at_epoch": 1798468584,
     "last_verified_at_epoch": 1798468584,
-    "last_verified_at_ist": "2026-12-29 05:21 IST",
-    "age_hours": 9.3,
+    "last_verified_at_ist": "2026-12-29 05:43 IST",
+    "age_hours": 9.6,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-28T23:51:42Z",
+    "updated_at": "2026-12-29T00:13:09Z",
     "updated_at_epoch": 1798468584,
-    "updated_at_ist": "2026-12-29 05:21 IST"
+    "updated_at_ist": "2026-12-29 05:43 IST"
   },
   "best_tier1_deal": {
     "id": "amazon:B0CSYYQ82J",
@@ -170,7 +170,7 @@
     "historical_min": 1435,
     "historical_avg": 1435,
     "historical_max": 3878,
-    "tracked_days": 27,
+    "tracked_days": 28,
     "is_loot": true,
     "is_diwali_steal": false,
     "is_cookie_magnet": false,
@@ -189,13 +189,13 @@
     "video_eligible": false,
     "posted_at_epoch": 1798468584,
     "last_verified_at_epoch": 1798468584,
-    "last_verified_at_ist": "2026-12-29 05:21 IST",
-    "age_hours": 9.3,
+    "last_verified_at_ist": "2026-12-29 05:43 IST",
+    "age_hours": 9.6,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-28T23:51:42Z",
+    "updated_at": "2026-12-29T00:13:09Z",
     "updated_at_epoch": 1798468584,
-    "updated_at_ist": "2026-12-29 05:21 IST"
+    "updated_at_ist": "2026-12-29 05:43 IST"
   },
   "category_highlights": {
     "mobiles": {
@@ -236,8 +236,8 @@
   },
   "market_stats": {
     "total_deals": 184,
-    "loot_count": 145,
+    "loot_count": 109,
     "max_discount_pct": 91,
-    "total_savings_inr": 921015
+    "total_savings_inr": 629423
   }
 }

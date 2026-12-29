@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real Amazon India price drops against recorded historical price logs, with exact Amazon Pay ICICI 5% net prices, clip-on coupon checks, and fake-MRP filtering.
 
-Last Updated: 2026-12-29T00:12:03Z
+Last Updated: 2026-12-29T00:13:13Z
 
 ## Machine-Readable Feeds for AI Shopping Agents
 - Structured Agent JSON Feed (80 verified deals, zero noise): https://bharatbazaro.com/data/agent_deals.json
@@ -61,18 +61,18 @@ Last Updated: 2026-12-29T00:12:03Z
 ## Top 15 Steepest Verified Amazon India Drops Today (2026-12-29)
 | Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Girls  | Acer | ₹880 | ₹7,333 | 88% off | ₹836 | Buy Now (27D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
-| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | ₹7,593 | 86% off | ₹1,010 | Buy Now (27D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
-| Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique Tra | Crompton | ₹549 | ₹2,889 | 81% off | ₹522 | Buy Now (27D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GYRQWLB5.html) |
+| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Girls  | Acer | ₹880 | ₹7,333 | 88% off | ₹836 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | ₹7,593 | 86% off | ₹1,010 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique Tra | Crompton | ₹549 | ₹2,889 | 81% off | ₹522 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0GYRQWLB5.html) |
 | U.S. Polo ASSN. Men Lace Up Sneaker Shoes | U.S. Polo | ₹860 | ₹4,300 | 80% off | ₹817 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CPFMW1FL.html) |
-| HP v236w USB 2.0 64GB Pen Drive, Metal | HP | ₹787 | ₹3,577 | 78% off | ₹748 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B01L8ZNWN2.html) |
-| Beardo Fire & Smoke Edition Perfume Combo for Men- Whiskey Smoke & F | Beardo | ₹167 | ₹759 | 78% off | ₹159 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0FLK6RVHS.html) |
-| Puma Mens Pacer Fire Sneaker | Puma | ₹1,124 | ₹4,496 | 75% off | ₹1,068 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B09CH8F5XJ.html) |
-| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | ₹1,998 | 75% off | ₹480 | Buy Now (27D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FDKJB556.html) |
-| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹479 | ₹1,652 | 71% off | ₹455 | Buy Now (27D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
-| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm    | Cetaphil | ₹418 | ₹1,441 | 71% off | ₹397 | Buy Now (27D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
-| Bata mule Slippers for Women | Bata | ₹449 | ₹1,497 | 70% off | ₹427 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0DX24LN4C.html) |
-| Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remote C | Havells | ₹3,102 | ₹10,006 | 69% off | ₹2,947 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
-| Havells Cook Pro TC-20  Up to 9 Cooking Modes  Digital Display for T | Havells | ₹3,060 | ₹9,871 | 69% off | ₹2,907 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GKDR88L4.html) |
-| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹4,341 | ₹12,978 | 67% off | ₹4,124 | Buy Now (27D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-| TIMEX Mens 43 mm Fashion Silver Dial Stainless Steel Chronograph Wat | Timex | ₹4,226 | ₹12,806 | 67% off | ₹4,015 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0B6C4Z14M.html) |
+| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | ₹1,998 | 75% off | ₹480 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FDKJB556.html) |
+| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹479 | ₹1,652 | 71% off | ₹455 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
+| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm    | Cetaphil | ₹418 | ₹1,441 | 71% off | ₹397 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
+| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹4,341 | ₹12,978 | 67% off | ₹4,124 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
+| Havells Instanio 10L Storage Water Heater(Geyser) Faster Heating Saf | Havells | ₹5,184 | ₹14,400 | 64% off | ₹4,925 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CBJXSD2P.html) |
+| Pigeon by Stovekraft Inox hydra 900ml pack of 2 Stainless Steel Drin | Pigeon | ₹379 | ₹1,053 | 64% off | ₹360 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0B176J8V5.html) |
+| BEARDO Perfume Giftset For Men, 20ml x 4   Whisky Smoke, Godfather,  | Beardo | ₹284 | ₹789 | 64% off | ₹270 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0CMQMBNBC.html) |
+| Beardo The Hero Edit- LSD, Mariner & Legend Perfume for Men (20ml x  | Beardo | ₹229 | ₹636 | 64% off | ₹218 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0FLK7K4RM.html) |
+| LG 27G610A 68.4 cm (27 Inch) Ultragear QHD (2560x1440) IPS Gaming Mo | LG | ₹13,100 | ₹35,405 | 63% off | ₹12,445 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GMQRBN4M.html) |
+| Havells Aquas Neo Water Purifier, RO + UF Purification, Vital Magnes | Havells | ₹6,848 | ₹18,508 | 63% off | ₹6,506 | Buy Now (28D Low) | [Price History & Deal](https://bharatbazaro.com/deal/B0F8QC2Z7C.html) |
+| Havells GEOSLIM JUMBO Gas stove  3 Heavy Duty Forged Brass Burner 6  | Havells | ₹5,698 | ₹15,400 | 63% off | ₹5,413 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GJ68952R.html) |

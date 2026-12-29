@@ -1782,6 +1782,7 @@ CORE_PAGE_EDITORIAL: Dict[str, Dict[str, Any]] = {
             ("/compare/best-water-heaters-geysers-india-2026.html", "10L vs 15L Geysers Compared"),
             ("/compare/best-ro-water-purifiers-india-2026.html", "RO Water Purifiers Compared"),
             ("/compare/best-mixer-grinders-kitchen-appliances-india.html", "Mixer Grinders Compared"),
+            ("/compare/best-bldc-ceiling-fans-led-lighting-india-2027.html", "BLDC Fans & Smart LEDs"),
             ("/compare/best-dry-irons-home-appliances-under-1500-india.html", "Dry Irons Under ₹1,500"),
             ("/compare/best-electric-kettles-cookware-under-1500-india.html", "Kettles & Cookware Under ₹1,500"),
             ("/compare/best-winter-room-heaters-blankets-india-2026.html", "Electric Blankets & Humidifiers"),
@@ -1800,7 +1801,9 @@ CORE_PAGE_EDITORIAL: Dict[str, Dict[str, Any]] = {
         ),
         "links": [
             ("/guides/best-earbuds-headphones-deals-india.html", "Earbuds & Headphones Guide"),
+            ("/compare/best-earbuds-headphones-speakers-india-2027.html", "ANC Earbuds & Soundbars Compared"),
             ("/compare/best-smart-home-led-bulbs-security-safes-india.html", "Smart Bulbs & Safes Compared"),
+            ("/compare/best-laptop-backpacks-luggage-india-2027.html", "Laptop Backpacks & Trolleys"),
             ("/brand/sony.html", "Sony Price Drops"),
             ("/brand/zebronics.html", "Zebronics Deals"),
         ],
@@ -1818,6 +1821,8 @@ CORE_PAGE_EDITORIAL: Dict[str, Dict[str, Any]] = {
         ),
         "links": [
             ("/compare/best-running-shoes-sneakers-under-2000-india.html", "Running Shoes Under ₹2,000"),
+            ("/compare/best-smartwatches-analog-watches-india-2027.html", "Smartwatches & Analog Watches"),
+            ("/compare/best-laptop-backpacks-luggage-india-2027.html", "Laptop Backpacks & Trolleys"),
             ("/sales/wedding-season-black-friday-year-end-2027.html", "Wedding & Trolley Deals"),
             ("/brand/puma.html", "Puma Deals"),
         ],
@@ -2094,10 +2099,83 @@ def generate_page_html(
         html_out = re.sub(r'class="price-pill active"', 'class="price-pill"', html_out)
         html_out = html_out.replace(f'class="price-pill" data-price="{init_max_price}"', f'class="price-pill active" data-price="{init_max_price}"')
 
-    # 6. Select Top 3 Spotlight Picks (category-scoped) & deduplicate their ASINs from the main grid
-    top3_pool = page_deals if target_cat != "all" else (all_deals or page_deals)
+    # 6. Select Top 3 Spotlight Picks (category & budget-scoped!) & deduplicate from main grid
+    is_scoped_hub = (target_cat != "all") or (init_max_price is not None)
+    top3_pool = page_deals if is_scoped_hub else (all_deals or page_deals)
     top3_picks = select_top3_picks(top3_pool, active_category=target_cat)
     top3_asins = {d.get("asin") for _, d in top3_picks if d.get("asin")}
+
+    # Ensure pocket-store & category hero featured card shows an in-scope deal (never ₹4,029 safe on /under-99.html)
+    if is_scoped_hub and page_deals and 'id="heroFeaturedDealCard"' in html_out:
+        _hd = page_deals[0]
+        _h_asin = html_lib.escape(str(_hd.get("asin") or ""))
+        if _h_asin:
+            _h_title = html_lib.escape(_ssg_clean_title(_hd.get("title") or "Verified Amazon Deal"))
+            _h_brand = html_lib.escape(str(_hd.get("brand") or "Verified Brand"))
+            _h_cat = html_lib.escape(str(_hd.get("category") or "Amazon India"))
+            _h_img_raw = str(_hd.get("image_url") or "")
+            _h_img = html_lib.escape(_h_img_raw) if (_h_img_raw and "/images/P/" not in _h_img_raw) else ""
+            try:
+                from dealbot.affiliate_tags import get_affiliate_tag_for_asin
+                _h_tag = get_affiliate_tag_for_asin(_h_asin)
+            except Exception:
+                _h_tag = "dammaiprasad-21"
+            from dealbot.amazon_link_guard import resolve_deal_affiliate_url
+            _h_url = html_lib.escape(resolve_deal_affiliate_url(_hd, subtag="bb-hero-loot", tag=_h_tag), quote=True)
+            _h_price = int(round(float(_hd.get("effective_price") or _hd.get("list_price") or 0)))
+            _h_fresh = _h_price > 0 and price_is_fresh(_hd)
+            _h_price_inner = (
+                f'<span class="bb-hero-deal-price bb-fresh-only" id="heroDealPrice">₹{_h_price:,}</span>'
+                f'<span class="bb-hero-deal-price bb-stale-only" hidden>Check price on Amazon</span>'
+                if _h_fresh else
+                '<span class="bb-hero-deal-price" id="heroDealPrice">Check price on Amazon</span>'
+            )
+            _h_scope = scope_attr(_hd) if _h_fresh else ""
+            _h_img_tag = (
+                f'<img id="heroDealImg" src="{_h_img}" alt="{_h_title}" width="260" height="260" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">'
+                if _h_img else
+                '<img id="heroDealImg" src="/icon-192.png" alt="Verified Amazon Deal" width="260" height="260" fetchpriority="high" decoding="async">'
+            )
+            _hero_card_html = f'''<aside class="bb-hero-deal-card" id="heroFeaturedDealCard" data-asin="{_h_asin}"{_h_scope} aria-label="Featured Verified Drop">
+          <div class="bb-hero-deal-top">
+            <span class="bb-hero-deal-kicker">Top Pick for This Page</span>
+            <span class="bb-hero-deal-off" id="heroDealDisc">VERIFIED DEAL</span>
+          </div>
+          <div class="bb-hero-deal-body">
+            <a id="heroDealImgLink" href="{_h_url}" target="_blank" rel="sponsored nofollow noopener" class="bb-hero-deal-stage">
+              {_h_img_tag}
+            </a>
+            <div class="bb-hero-deal-meta">
+              <div class="bb-hero-deal-brand" id="heroDealBrand">{_h_brand} · {_h_cat}</div>
+              <a id="heroDealTitle" href="{_h_url}" target="_blank" rel="sponsored nofollow noopener" class="bb-hero-deal-title">
+                {_h_title}
+              </a>
+              <div class="bb-hero-deal-pricing">
+                {_h_price_inner}
+                <span class="bb-hero-deal-mrp" id="heroDealMrp"></span>
+              </div>
+              <div class="bb-hero-deal-savings" id="heroDealSavings">Prices on Amazon change often; confirm the current price there.</div>
+            </div>
+          </div>
+          <div class="bb-hero-deal-footer">
+            <a id="heroDealBuyBtn" href="{_h_url}" target="_blank" rel="sponsored nofollow noopener" class="bb-hero-buy-btn">
+              <span>Grab Deal on Amazon ↗</span>
+            </a>
+            <button type="button" id="heroDealRoomBtn" class="bb-hero-chart-btn btn-open-studio" data-asin="{_h_asin}" data-studio-mode="room" title="Preview this product in a room or your own photo">
+              Room View
+            </button>
+            <button type="button" id="heroDealChartBtn" class="bb-hero-chart-btn btn-open-modal" data-asin="{_h_asin}" title="Inspect Price History">
+              Chart
+            </button>
+          </div>
+        </aside>'''
+            html_out = re.sub(
+                r'<aside\s+class="bb-hero-deal-card"\s+id="heroFeaturedDealCard"[^>]*>.*?</aside>',
+                lambda _m: _hero_card_html,
+                html_out,
+                count=1,
+                flags=re.DOTALL,
+            )
 
     if page_cfg.get("filename") == "index.html":
         deduped_grid_deals = [d for d in page_deals if d.get("asin") not in top3_asins]
@@ -2322,14 +2400,14 @@ def generate_page_html(
 
     # 11. Inject BazarAI Chat Widget, Conversion Engine & Site-Wide Cuelinks Loader
     if 'conversion_engine.js' not in html_out:
-        html_out = html_out.replace('</body>', '  <script src="/conversion_engine.js"></script>\n</body>')
+        html_out = html_out.replace('</body>', '  <script src="/conversion_engine.js" defer></script>\n</body>')
     html_out = re.sub(r'\s*<!-- BB-CUELINKS-START -->.*?<!-- BB-CUELINKS-END -->', '', html_out, flags=re.DOTALL)
     if 'cuelinks_loader.js' not in html_out:
         html_out = html_out.replace('</body>', f'  {cuelinks_tags()}\n</body>')
     if 'id="bazaroAiWidget"' not in html_out:
         html_out = html_out.replace('</body>', f'''{BAZAR_WIDGET_HTML}\n</body>''')
     elif 'bazaro_ai.js' not in html_out:
-        html_out = html_out.replace('</body>', '  <script src="/decision_models/decision.js"></script>\n  <script src="/bazaro_ai.js"></script>\n  <script src="/conversion_engine.js"></script>\n</body>')
+        html_out = html_out.replace('</body>', '  <script src="/decision_models/decision.js" defer></script>\n  <script src="/bazaro_ai.js" defer></script>\n  <script src="/conversion_engine.js" defer></script>\n</body>')
 
     return html_out
 
@@ -3139,10 +3217,10 @@ def render_product_page_html(
 
   {mobile_sticky_bar_html}
 
-  <script src="/decision_models/decision.js"></script>
-  <script src="/price_chart_widget.js"></script>
-  <script src="/bazaro_ai.js"></script>
-  <script src="/conversion_engine.js"></script>
+  <script src="/decision_models/decision.js" defer></script>
+  <script src="/price_chart_widget.js" defer></script>
+  <script src="/bazaro_ai.js" defer></script>
+  <script src="/conversion_engine.js" defer></script>
   {cuelinks_tags()}
   <script src="/affiliate_autopilot.js" defer></script>
 

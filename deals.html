@@ -615,19 +615,19 @@ document.addEventListener('click', function(e) {
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card loot-stat" id="statCardLoot" role="button" tabindex="0" title="Filter to Loot Alerts">
-          <span class="stat-val" id="statLootCount">105</span>
+          <span class="stat-val" id="statLootCount">0</span>
           <span class="stat-label">🚨 Loot Alerts</span>
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card" id="statCardMaxDiscount" role="button" tabindex="0"
           title="Sort by highest discount percentage">
-          <span class="stat-val" id="statMaxDiscount">91%</span>
+          <span class="stat-val" id="statMaxDiscount">0%</span>
           <span class="stat-label">Max Discount</span>
           <span class="stat-hint">Click to view →</span>
         </div>
         <div class="stat-card savings-stat" id="statCardSavings" role="button" tabindex="0"
           title="Sort by biggest rupee savings">
-          <span class="stat-val" id="statTotalSavings">₹5.97L</span>
+          <span class="stat-val" id="statTotalSavings">₹0</span>
           <span class="stat-label">Total Savings Live</span>
           <span class="stat-hint">Click to view →</span>
         </div>
@@ -689,11 +689,11 @@ document.addEventListener('click', function(e) {
           </button>
           <button class="filter-tab drop-tab" data-tab="drops">
             <span>⚡ Today's Price Drops</span>
-            <span class="tab-count" id="countDrops">87</span>
+            <span class="tab-count" id="countDrops">0</span>
           </button>
           <button class="filter-tab loot-tab active" data-tab="loot">
             <span>🚨 Loot Alerts</span>
-            <span class="tab-count" id="countLoot">105</span>
+            <span class="tab-count" id="countLoot">0</span>
           </button>
           <button class="filter-tab coupon-tab" data-tab="coupons">
             <span>🎟️ Hidden Coupons</span>
@@ -819,6 +819,7 @@ document.addEventListener('click', function(e) {
     
 
     <!-- Deals Grid Container -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
@@ -3725,6 +3726,7 @@ document.addEventListener('click', function(e) {
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1798530244" style="margin-top: 36px; margin-bottom: 24px;">
       <div class="section-header" style="margin-bottom: 16px;">
         <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
@@ -4021,12 +4023,11 @@ document.addEventListener('click', function(e) {
     </div>
   </footer>
 
-  <script src="/decision_models/decision.js"></script>
+  <script src="/decision_models/decision.js" defer></script>
   <script type="module" src="/utils/deal_helpers.js"></script>
-  <script src="/price_chart_widget.js"></script>
-  <script>window.INITIAL_FILTER = "loot";</script>
-  <script src="/app.js"></script>
-  <script src="/conversion_engine.js"></script>
+  <script src="/price_chart_widget.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/conversion_engine.js" defer></script>
 
   <!-- ⚡ BazarAI Floating Launcher & Chat Window -->
   <div id="bazaroAiWidget" class="bazaro-ai-widget">

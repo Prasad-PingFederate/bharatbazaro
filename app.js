@@ -3859,3 +3859,25 @@ window.addEventListener("DOMContentLoaded", function () {
     }
   } catch (e) {}
 });
+
+/* === PROGRESSIVE SERVICE WORKER REGISTRATION (isolated on feat/sw-offline-shell; kill-switch enabled) === */
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+  window.addEventListener('load', () => {
+    let disabled = window.BB_SW_ENABLED === false;
+    try {
+      if (localStorage.getItem('bb_sw_disable') === '1') disabled = true;
+    } catch (_) {}
+    if (disabled) {
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+        .catch(() => {});
+      if (window.caches && typeof caches.keys === 'function') {
+        caches.keys()
+          .then((keys) => Promise.all(keys.filter((k) => k.startsWith('bb-')).map((k) => caches.delete(k))))
+          .catch(() => {});
+      }
+      return;
+    }
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+  });
+}

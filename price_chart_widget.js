@@ -878,7 +878,7 @@
   global.BharatBazaroPriceChart = {
     mount,
     autoMountAll,
-    buildClientFallback,
+    buildPayload,
   };
 
   if (document.readyState === 'loading') {

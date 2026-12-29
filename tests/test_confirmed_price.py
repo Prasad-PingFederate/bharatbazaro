@@ -198,6 +198,17 @@ def test_confirmed_deals_come_first():
     assert [d["asin"] for d in finalize_price_claims(deals, {})] == ["B0AAAAAAA2", "B0AAAAAAA1"]
 
 
+def test_guides_that_are_not_rebuilt_daily_show_no_price(tmp_path):
+    from dealbot.high_commission_guides import _build_guide_configs, generate_high_commission_guides
+    (tmp_path / "data").mkdir()
+    deals = [_site_deal(60, asin=p["asin"]) for cfg in _build_guide_configs() for p in cfg["products"]]
+    (tmp_path / "data" / "live_deals.json").write_text(json.dumps(deals), encoding="utf-8")
+    assert len(generate_high_commission_guides(tmp_path)) == 3
+    for page in (tmp_path / "compare").glob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        assert "1,435" not in text and "63% OFF" not in text
+
+
 def test_customer_alert_only_for_a_confirmed_price():
     def alerts():
         return {"alerts": [{"id": "a1", "asin": "B0CSYYQ82J", "target_price": 1500, "status": "active"}]}

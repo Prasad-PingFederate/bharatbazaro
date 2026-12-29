@@ -123,11 +123,13 @@
 
   function applyLocaleDefaults(deal) {
     if (!deal) return;
-    const eff = Number(deal.effective_price || deal.list_price) || 0;
-    const mrp = deal.mrp && deal.mrp > eff ? Number(deal.mrp) : 0;
+    // Only a price that was read on Amazon in the last 24 hours goes on a poster.
+    const age = Date.now() / 1000 - Number(deal.price_verified_at_epoch || 0);
+    const eff = age <= 86400 ? Number(deal.effective_price || deal.list_price) || 0 : 0;
+    const mrp = eff > 0 && deal.mrp > eff ? Number(deal.mrp) : 0;
     const disc = mrp > eff
       ? Math.round(deal.effective_discount_pct || deal.discount_pct || ((mrp - eff) / mrp) * 100)
-      : Math.round(deal.effective_discount_pct || deal.discount_pct || 0);
+      : 0;
     const saveAmt = mrp > eff ? Math.max(0, mrp - eff) : 0;
 
     studioState.priceText = inr(eff) || '₹--';
@@ -137,19 +139,19 @@
 
     if (studioState.lang === 'hi') {
       studioState.badgeText = deal.price_context === 'all_time_low'
-        ? 'अब तक की सबसे कम कीमत'
+        ? 'हमारे रिकॉर्ड में सबसे कम कीमत'
         : disc >= 50
-          ? 'आज का सबसे बड़ा लूट ऑफर'
-          : 'वेरिफाइड प्राइस ड्रॉप';
+          ? 'आज का लूट ऑफर'
+          : 'Amazon India डील';
       studioState.savingsText = saveAmt > 0 ? `सीधी बचत ${inr(saveAmt)}` : 'सीमित समय का ऑफर';
       studioState.ctaText = 'अभी खरीदें · Amazon India पर डायरेक्ट लिंक';
     } else {
       studioState.badgeText = deal.price_context === 'all_time_low'
-        ? 'ALL-TIME LOW PRICE'
+        ? 'LOWEST PRICE WE HAVE SEEN'
         : disc >= 50
-          ? 'TODAY’S VERIFIED LOOT'
-          : 'VERIFIED PRICE DROP';
-      studioState.savingsText = saveAmt > 0 ? `You save ${inr(saveAmt)} below MRP` : 'Verified Amazon India Drop';
+          ? 'TODAY’S LOOT DEAL'
+          : 'AMAZON INDIA DEAL';
+      studioState.savingsText = saveAmt > 0 ? `You save ${inr(saveAmt)} below MRP` : "Check today's price on Amazon";
       studioState.ctaText = 'Shop on Amazon India · Direct link in post';
     }
   }
@@ -354,7 +356,7 @@
 
   function getCardOfferLine() {
     const deal = studioState.deal;
-    const rawNum = Number(String(studioState.priceText).replace(/[^0-9.]/g, '')) || Number(deal?.effective_price || 0);
+    const rawNum = Number(String(studioState.priceText).replace(/[^0-9.]/g, '')) || 0;
     if (!rawNum) return '';
     const net = Math.round(rawNum * 0.95);
     if (studioState.lang === 'hi') {

@@ -337,9 +337,8 @@ def _render_guide_html(
     for p in cfg["products"]:
         asin = p["asin"].upper()
         d = deals_map.get(asin, {})
-        price_num = int(round(float(d.get("effective_price") or d.get("list_price") or d.get("price") or 0)))
-        mrp_num = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
-        disc_num = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
+        # These pages are not rebuilt every day, so they never show a price: it would soon be wrong.
+        price_num = mrp_num = disc_num = 0
         raw_img = str(d.get("image_url") or d.get("image") or "")
         img = raw_img if (raw_img and "/images/P/" not in raw_img) else "/fallback-deal.svg"
         enriched.append(
@@ -378,7 +377,7 @@ def _render_guide_html(
         <div class="hc-price-row">
           <span class="hc-price">{_money(top['price_num'])}</span>
           {top_mrp_html}
-          <span class="hc-price-note">Indicative tracked price · verify live on Amazon</span>
+          <span class="hc-price-note">See today's price on Amazon</span>
         </div>
         <div class="hc-cta-row">
           <a href="{html_lib.escape(top['amz_url'], quote=True)}" target="_blank" rel="sponsored nofollow noopener" class="hc-btn-primary">Check Live Price on Amazon ↗</a>
@@ -797,7 +796,7 @@ def _render_guide_html(
             <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="name" style="all:unset;cursor:pointer;">Product ↕</button></th>
             <th>Best For</th>
             <th>Key Spec</th>
-            <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="price" style="all:unset;cursor:pointer;">Tracked Price ↕</button></th>
+            <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="price" style="all:unset;cursor:pointer;">Price ↕</button></th>
             <th>Link</th>
           </tr>
         </thead>

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
 import { buildPriceHistory } from '../api_handlers/price-history.js';
 import { formatBroadcastSnippets } from '../utils/multi_affiliate.js';
 import { priceIsFresh } from '../utils/price_freshness.js';
@@ -28,6 +30,26 @@ test('price history returns only recorded prices and never fills gaps', () => {
 
   const old = buildPriceHistory({ asin: 'B0CSYYQ82J', days: 90, entry: { ...entry, ts: sec - 25 * 3600 }, now });
   assert.deepEqual([old.stats.current, old.stats.mrp], [null, null]);
+});
+
+test('the chart script loads and shows a current price only when it is confirmed', () => {
+  const document = { readyState: 'loading', addEventListener() {}, querySelectorAll: () => [] };
+  const window = { document };
+  const code = fs.readFileSync(new URL('../price_chart_widget.js', import.meta.url), 'utf8');
+  vm.runInNewContext(code, { window, document, Date, Intl, console, URLSearchParams, setTimeout });
+  const { buildPayload } = window.BharatBazaroPriceChart;
+  const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  const entry = { p: [[day(3), 2000], [day(2), 1900], [day(1), 1749]], last: 1749, mrp: 1767 };
+
+  const old = buildPayload({ asin: 'B0CSYYQ82J' }, { ...entry, ts: Date.now() / 1000 - 90000 });
+  assert.equal(old.stats.current, 0);
+  assert.equal(old.verdict.label, "Check today's price on Amazon");
+  assert.equal(old.points.length, 3);
+  assert.equal(old.bankOffers.length, 0);
+
+  const fresh = buildPayload({ asin: 'B0CSYYQ82J' }, { ...entry, ts: Date.now() / 1000 - 60 });
+  assert.deepEqual([fresh.stats.current, fresh.stats.mrp, fresh.stats.lowest], [1749, 1767, 1749]);
+  assert.equal(buildPayload({ asin: 'B0CSYYQ82J' }, null).points.length, 0);
 });
 
 test('share text without a confirmed price makes no price claim', () => {

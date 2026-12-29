@@ -232,7 +232,7 @@ PAGE_CONFIGS = [
         "meta_description": "Today's Amazon India deals with the real discount shown first. Verified prices on boAt, Samsung, Havells, Apple and more, updated through the day.",
         "meta_keywords": "india deals today, verified price drops india, daily offers and coupons india, online shopping price tracker india, festival sale deals 2027 india, bharatbazaro",
         "hero_title": 'Amazon India deals, <span class="gradient-text">priced for today</span>',
-        "hero_subtitle": "The steepest verified drops first. boAt, Samsung, Havells, Apple and the rest, checked through the day.",
+        "hero_subtitle": "We show a price only when we checked it on Amazon in the last 24 hours. For everything else, tap to see today's price.",
         "category_slug": "all",
         "initial_filter": None,
         "initial_max_price": None,

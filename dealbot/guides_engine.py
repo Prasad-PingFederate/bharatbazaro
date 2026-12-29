@@ -342,13 +342,14 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
         for f in spec["faqs"]
     )
 
-    from dealbot.ssg_engine import cuelinks_tags
+    from dealbot.ssg_engine import analytics_tags, cuelinks_tags
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en-IN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {analytics_tags()}
   <title>{spec['title']}</title>
   <meta name="description" content="{spec['meta_desc']}">
   <meta name="keywords" content="{spec['keywords']}">

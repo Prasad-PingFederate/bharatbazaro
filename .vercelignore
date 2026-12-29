@@ -24,3 +24,4 @@ public/
 # Old handlers superseded by api/index.js + api_handlers/ (kept, not deployed)
 api/a.js
 api/chat.js
+api/go.js

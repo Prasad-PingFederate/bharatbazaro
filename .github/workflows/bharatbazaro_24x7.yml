@@ -126,8 +126,14 @@ jobs:
                 echo "Skipped push because main updated concurrently; next 15-min cycle will regenerate from latest main."
               fi
               if [ -n "${{ secrets.VERCEL_DEPLOY_HOOK }}" ]; then
-                echo "Triggering Vercel Deploy Hook..."
-                curl -s -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}" || true
+                # Throttle scheduled 15-min runs to max 1 deploy/hour (24/day) to protect Vercel Hobby 100/day cap.
+                UTC_MIN=$(date -u +%M)
+                if [ "${{ github.event_name }}" != "schedule" ] || [ "$((10#$UTC_MIN))" -lt 15 ]; then
+                  echo "Triggering Vercel Deploy Hook..."
+                  curl -s -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}" || true
+                else
+                  echo "Skipping Vercel Deploy Hook on intra-hour schedule cycle (minute=$UTC_MIN) to save deploy quota."
+                fi
               fi
             else
               echo "Feed data and SEO pages unchanged."

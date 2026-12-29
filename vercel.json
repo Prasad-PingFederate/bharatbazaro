@@ -3,7 +3,7 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": ".",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "functions": {
     "api/index.js": {
@@ -12,17 +12,45 @@
     }
   },
   "redirects": [
-    { "source": "/", "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/promote", "permanent": false },
-    { "source": "/deals/today", "destination": "/deals", "permanent": false },
-    { "source": "/mobiles.html", "destination": "/home", "permanent": true },
-    { "source": "/mobiles", "destination": "/home", "permanent": true }
+    { "source": "/", "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/promote.html", "permanent": false },
+    { "source": "/deals/today", "destination": "/deals.html", "permanent": false },
+    { "source": "/mobiles.html", "destination": "/home.html", "permanent": true },
+    { "source": "/mobiles", "destination": "/home.html", "permanent": true },
+    { "source": "/collections/under-99.html", "destination": "/under-99.html", "permanent": true },
+    { "source": "/collections/under-99", "destination": "/under-99.html", "permanent": true },
+    { "source": "/collections/under-199.html", "destination": "/under-199.html", "permanent": true },
+    { "source": "/collections/under-199", "destination": "/under-199.html", "permanent": true },
+    { "source": "/collections/under-499.html", "destination": "/under-499.html", "permanent": true },
+    { "source": "/collections/under-499", "destination": "/under-499.html", "permanent": true },
+    { "source": "/collections/loot-of-the-day.html", "destination": "/deals.html", "permanent": true },
+    { "source": "/collections/loot-of-the-day", "destination": "/deals.html", "permanent": true },
+    { "source": "/deals", "destination": "/deals.html", "permanent": true },
+    { "source": "/home", "destination": "/home.html", "permanent": true },
+    { "source": "/electronics", "destination": "/electronics.html", "permanent": true },
+    { "source": "/beauty", "destination": "/beauty.html", "permanent": true },
+    { "source": "/fashion", "destination": "/fashion.html", "permanent": true },
+    { "source": "/grocery", "destination": "/grocery.html", "permanent": true },
+    { "source": "/coupons", "destination": "/coupons.html", "permanent": true },
+    { "source": "/credit-cards", "destination": "/credit-cards.html", "permanent": true },
+    { "source": "/about", "destination": "/about.html", "permanent": true },
+    { "source": "/contact", "destination": "/contact.html", "permanent": true },
+    { "source": "/editorial-policy", "destination": "/editorial-policy.html", "permanent": true },
+    { "source": "/affiliate-disclosure", "destination": "/affiliate-disclosure.html", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy.html", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html", "permanent": true },
+    { "source": "/terms", "destination": "/terms-of-service.html", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms-of-service.html", "permanent": true },
+    { "source": "/under-99", "destination": "/under-99.html", "permanent": true },
+    { "source": "/under-199", "destination": "/under-199.html", "permanent": true },
+    { "source": "/under-299", "destination": "/under-299.html", "permanent": true },
+    { "source": "/under-499", "destination": "/under-499.html", "permanent": true },
+    { "source": "/under-999", "destination": "/under-999.html", "permanent": true },
+    { "source": "/deal/:asin([A-Za-z0-9]{10})", "destination": "/deal/:asin.html", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/admin", "destination": "/promote" },
-    { "source": "/db", "destination": "/db-explorer" },
-    { "source": "/admin/db", "destination": "/db-explorer" },
-    { "source": "/privacy", "destination": "/privacy-policy" },
-    { "source": "/terms", "destination": "/terms-of-service" },
+    { "source": "/admin", "destination": "/promote.html" },
+    { "source": "/db", "destination": "/db-explorer.html" },
+    { "source": "/admin/db", "destination": "/db-explorer.html" },
     { "source": "/api/(.*)", "destination": "/api?__path=/api/$1" },
     { "source": "/out", "destination": "/api?__path=/out" },
     { "source": "/go/(.*)", "destination": "/api?__path=/go/$1&asin=$1" },
@@ -33,43 +61,146 @@
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }],
       "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/src/assets/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800" }
+      ]
+    },
+    {
+      "source": "/(.*).(jpg|jpeg|png|webp|gif|svg|ico|woff2)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800" }
       ]
     },
     {
       "source": "/data/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=60, must-revalidate"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=60, s-maxage=300, stale-while-revalidate=900" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
       ]
     },
     {
       "source": "/(index.html|app.js|style.css)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=60, must-revalidate"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=900, stale-while-revalidate=3600" }
       ]
     },
     {
       "source": "/(.*).(css|js)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=60, must-revalidate"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=900, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/(sitemap.xml|robots.txt|llms.txt|llms-full.txt|ai.txt|feed.xml)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=600, s-maxage=900, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=900, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/(.*).html",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=900, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/api",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/go",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/go/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/a",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/a/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/out",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/db",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/(db-explorer|promote|track-b)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/(db-explorer|promote|track-b).html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "admin.bharatbazaro.com" }],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "^.*\\.vercel\\.app$" }],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]

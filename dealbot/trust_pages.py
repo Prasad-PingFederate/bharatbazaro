@@ -109,6 +109,7 @@ def _render_trust_shell(
   <link rel="canonical" href="{canonical}">
   <link rel="alternate" hreflang="en-IN" href="{canonical}">
   <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="https://bharatbazaro.com/feed.xml">
   <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
@@ -117,6 +118,8 @@ def _render_trust_shell(
   <meta property="og:title" content="{html_lib.escape(title)}">
   <meta property="og:description" content="{html_lib.escape(description)}">
   <meta property="og:image" content="https://bharatbazaro.com/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html_lib.escape(title)}">
   <meta name="twitter:description" content="{html_lib.escape(description)}">
@@ -130,6 +133,7 @@ def _render_trust_shell(
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
+  {__import__('dealbot.ssg_engine', fromlist=['speculation_rules_tag']).speculation_rules_tag()}
   <style>
     .trust-wrap {{ max-width: 860px; margin: 36px auto 64px; padding: 0 20px; }}
     .trust-breadcrumb {{ font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }}
@@ -186,6 +190,9 @@ def _render_trust_shell(
     {body_html}
 
     <nav class="trust-nav-links" aria-label="Trust and Transparency Pages">
+      <a href="/compare/index.html">Buyer Comparisons</a>
+      <a href="/guides/index.html">Buying Guides</a>
+      <a href="/tools/savings-calculators.html">Savings Calculators</a>
       <a href="/about.html">About BharatBazaro</a>
       <a href="/editorial-policy.html">Editorial &amp; Verification Policy</a>
       <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>

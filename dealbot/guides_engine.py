@@ -367,7 +367,12 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
   <meta property="og:description" content="{spec['meta_desc']}">
   <meta property="og:url" content="{canonical_url}">
   <meta property="og:image" content="https://bharatbazaro.com/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{spec['title']}">
+  <meta name="twitter:description" content="{spec['meta_desc']}">
+  <meta name="twitter:image" content="https://bharatbazaro.com/og-banner.png">
 
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/style.css">
@@ -412,7 +417,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
     <!-- Breadcrumbs -->
     <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
       <a href="/" style="color: #38bdf8; text-decoration: none;">Home</a> &gt; 
-      <a href="/#buyingGuidesSection" style="color: #38bdf8; text-decoration: none;">Guides</a> &gt; 
+      <a href="/guides/index.html" style="color: #38bdf8; text-decoration: none;">Guides</a> &gt; 
       <span>{spec['h1']}</span>
     </nav>
 

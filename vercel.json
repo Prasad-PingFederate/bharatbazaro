@@ -9,7 +9,7 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 30,
-      "includeFiles": "{data/*.json,sitemap.xml,robots.txt,llms.txt,feed.xml,*.html,brand/*.html,collections/*.html,guides/*.html,e4f6208bb56b46bda5a782a20f92dcb1.txt}"
+      "includeFiles": "{data/*.json,sitemap.xml,robots.txt,llms.txt,feed.xml,*.html,brand/*.html,collections/*.html,guides/*.html,tools/*.html,e4f6208bb56b46bda5a782a20f92dcb1.txt}"
     }
   },
   "redirects": [
@@ -66,7 +66,8 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.clarity.ms https://cdn0.cuelinks.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net https://www.clarity.ms https://stats.g.doubleclick.net; frame-src 'self' https://td.doubleclick.net https://www.googletagmanager.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self';" }
       ]
     },
     {

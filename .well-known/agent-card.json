@@ -5,11 +5,11 @@
   "provider": {
     "organization": "BharatBazaro",
     "url": "https://bharatbazaro.com/about.html",
-    "contact_email": "prasadpc2512@gmail.com",
+    "contact_url": "https://bharatbazaro.com/contact.html",
     "country": "IN"
   },
   "version": "1.0.0",
-  "updated_at": "2026-12-29T09:05:53Z",
+  "updated_at": "2026-12-29T10:57:16Z",
   "locale": "en-IN",
   "currency": "INR",
   "refresh_interval_minutes": 15,

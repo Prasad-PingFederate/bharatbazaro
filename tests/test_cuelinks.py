@@ -215,11 +215,11 @@ def test_keyless_defaults_and_seeded_campaigns_file(monkeypatch, tmp_path):
     assert all("flipkart" not in c["name"].lower() for c in seeded)
     assert all("linksredirect.com/?cid=343988" in c["tracking_url"] for c in seeded)
 
-    # Checked-in data/cuelinks_campaigns.json exists, is valid, has 10 verified stores & zero Amazon/Flipkart
+    # Checked-in data/cuelinks_campaigns.json exists, is valid, has 11 verified stores (incl. promoted Nykaa) & zero Amazon/Flipkart
     live_path = Path(__file__).resolve().parent.parent / "data" / "cuelinks_campaigns.json"
     assert live_path.exists()
     live = json.loads(live_path.read_text(encoding="utf-8"))
-    assert len(live) == 10
+    assert len(live) == 11
     names = {c["name"] for c in live}
     assert names == {
         "Tata Cliq",
@@ -232,6 +232,7 @@ def test_keyless_defaults_and_seeded_campaigns_file(monkeypatch, tmp_path):
         "Pepperfry",
         "Firstcry",
         "World of Warships",
+        "Nykaa",
     }
     assert all("amazon" not in c["name"].lower() for c in live)
     assert all("flipkart" not in c["name"].lower() for c in live)

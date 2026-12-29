@@ -311,9 +311,11 @@ document.addEventListener('click', function(e) {
   </script>
 
   <!-- Fonts & Stylesheet -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/src/assets/images/hero_deals_showcase_1796750471190.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@360;460;560&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
 <script src="/bb-fix.js"></script><script>(function(){var MAX=86400;function run(root){var now=Date.now()/1000;var s=(root||document).querySelectorAll('[data-price-ts]');for(var i=0;i<s.length;i++){var el=s[i];var ts=parseInt(el.getAttribute('data-price-ts'),10)||0;if(ts>0&&now-ts<=MAX)continue;var f=el.querySelectorAll('.bb-fresh-only');for(var j=0;j<f.length;j++)f[j].hidden=true;var t=el.querySelectorAll('.bb-stale-only');for(var k=0;k<t.length;k++)t[k].hidden=false;if(el.classList.contains('bb-fresh-only'))el.hidden=true;el.classList.add('bb-price-stale');}}window.bbApplyPriceGuard=run;if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){run();});}else{run();}})();</script></head>
 
@@ -415,7 +417,7 @@ document.addEventListener('click', function(e) {
     <!-- Hero / Editorial Studio Showcase Section -->
     <section class="hero-section bb-studio-hero" aria-label="Featured Amazon India Deals">
       <div class="bb-hero-backdrop" aria-hidden="true">
-        <img src="/src/assets/images/hero_deals_showcase_1796750471190.jpg" alt="" class="bb-hero-bg-img" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+        <img src="/src/assets/images/hero_deals_showcase_1796750471190.webp" width="1376" height="768" alt="" class="bb-hero-bg-img" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
         <div class="bb-hero-scrim"></div>
       </div>
 
@@ -504,7 +506,7 @@ document.addEventListener('click', function(e) {
     <!-- Curated Visual Category Showcase (High-Conversion Amazon India Aisles) -->
     <section class="bb-editorial-cats" id="editorialCategoryShowcase" aria-label="Curated Deal Collections">
       <button type="button" class="bb-cat-visual-card" data-jump-category="Home & Kitchen">
-        <img src="/src/assets/images/cat_home_kitchen_1796750470261.jpg" alt="Home and Kitchen appliance deals on Amazon India" class="bb-cat-visual-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <img src="/src/assets/images/cat_home_kitchen_1796750470261.webp" width="1200" height="896" alt="Home and Kitchen appliance deals on Amazon India" class="bb-cat-visual-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <div class="bb-cat-visual-scrim"></div>
         <div class="bb-cat-visual-content">
           <span class="bb-cat-visual-meta" id="catMetaHome">Appliances &amp; Cookware · Live Drops</span>
@@ -513,7 +515,7 @@ document.addEventListener('click', function(e) {
         </div>
       </button>
       <button type="button" class="bb-cat-visual-card" data-jump-category="Electronics & Audio">
-        <img src="/src/assets/images/cat_electronics_audio_1796750473894.jpg" alt="Electronics, earbuds, and audio deals on Amazon India" class="bb-cat-visual-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <img src="/src/assets/images/cat_electronics_audio_1796750473894.webp" width="1200" height="896" alt="Electronics, earbuds, and audio deals on Amazon India" class="bb-cat-visual-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <div class="bb-cat-visual-scrim"></div>
         <div class="bb-cat-visual-content">
           <span class="bb-cat-visual-meta" id="catMetaElec">Earbuds, Audio &amp; Tech · Live Drops</span>
@@ -522,7 +524,7 @@ document.addEventListener('click', function(e) {
         </div>
       </button>
       <button type="button" class="bb-cat-visual-card" data-jump-category="Personal Care & Grocery">
-        <img src="/src/assets/images/cat_beauty_essentials_1796750474354.jpg" alt="Beauty, skincare, and daily essentials steals on Amazon India" class="bb-cat-visual-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <img src="/src/assets/images/cat_beauty_essentials_1796750474354.webp" width="1200" height="896" alt="Beauty, skincare, and daily essentials steals on Amazon India" class="bb-cat-visual-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <div class="bb-cat-visual-scrim"></div>
         <div class="bb-cat-visual-content">
           <span class="bb-cat-visual-meta" id="catMetaBeauty">Skincare &amp; Daily Steals · Live Drops</span>
@@ -968,6 +970,8 @@ document.addEventListener('click', function(e) {
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <section id="bbJoinAlerts" class="bb-join-alerts" aria-label="Free Instant Deal Alerts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px auto;padding:12px 14px;max-width:1200px;border-radius:12px;background:#0f172a;border:1px solid #334155;">
       <strong style="color:#fbbf24;font-size:0.95rem;">🔔 Free Instant Deal Alerts</strong>
       <span style="color:#cbd5e1;font-size:0.85rem;">Loot drops last minutes. Get them first:</span>
@@ -1060,7 +1064,7 @@ document.addEventListener('click', function(e) {
       </div>
     </section>
     <div id="dealsGrid" class="deals-grid" data-anchor="deals-grid">
-      <article class="deal-card " data-asin="B0H4GBJVW7" id="deal-1" data-reels-num="1" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B0H4GBJVW7" id="deal-1" data-reels-num="1" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
@@ -1097,7 +1101,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹18</b> · AI Score: <b>45/100</b>
@@ -1310,7 +1314,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B011C1B2XY" id="deal-5" data-reels-num="5" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B011C1B2XY" id="deal-5" data-reels-num="5" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
@@ -1347,7 +1351,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹74</b> · AI Score: <b>48/100</b>
@@ -1501,7 +1505,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0C7MZVQ2P" id="deal-8" data-reels-num="8" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B0C7MZVQ2P" id="deal-8" data-reels-num="8" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
@@ -1538,7 +1542,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹92</b> · AI Score: <b>45/100</b>
@@ -2022,7 +2026,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0BDVBH82P" id="deal-16" data-reels-num="16" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B0BDVBH82P" id="deal-16" data-reels-num="16" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
@@ -2059,7 +2063,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹129</b> · AI Score: <b>51/100</b>
@@ -2213,7 +2217,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B07HK7N4YR" id="deal-19" data-reels-num="19" data-price-ts="1798524853">
+      <article class="deal-card is-loot" data-asin="B07HK7N4YR" id="deal-19" data-reels-num="19" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
@@ -2250,7 +2254,7 @@ document.addEventListener('click', function(e) {
             </a>
             <div class="savings-line">Save ₹644 off verified MRP</div>
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2279,7 +2283,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0FF3GYM52" id="deal-20" data-reels-num="20" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B0FF3GYM52" id="deal-20" data-reels-num="20" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
@@ -2316,7 +2320,7 @@ document.addEventListener('click', function(e) {
             </a>
             <div class="savings-line">Save ₹119 off verified MRP</div>
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2345,7 +2349,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0CFFBZ23F" id="deal-21" data-reels-num="21" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B0CFFBZ23F" id="deal-21" data-reels-num="21" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
@@ -2382,7 +2386,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹154</b> · AI Score: <b>48/100</b>
@@ -2404,7 +2408,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0DW8WFFJG" id="deal-22" data-reels-num="22" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B0DW8WFFJG" id="deal-22" data-reels-num="22" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
@@ -2441,7 +2445,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹158</b> · AI Score: <b>48/100</b>
@@ -2529,7 +2533,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0FLK6RVHS" id="deal-24" data-reels-num="24" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B0FLK6RVHS" id="deal-24" data-reels-num="24" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
@@ -2566,7 +2570,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹167</b> · AI Score: <b>51/100</b>
@@ -2588,7 +2592,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0CKZGGRT4" id="deal-25" data-reels-num="25" data-price-ts="1798524853">
+      <article class="deal-card is-loot" data-asin="B0CKZGGRT4" id="deal-25" data-reels-num="25" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
@@ -2625,7 +2629,7 @@ document.addEventListener('click', function(e) {
             </a>
             <div class="savings-line">Save ₹1,032 off verified MRP</div>
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
             <div class="range-labels-row">
@@ -2786,7 +2790,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B08HQL1DB2" id="deal-28" data-reels-num="28" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B08HQL1DB2" id="deal-28" data-reels-num="28" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
@@ -2823,7 +2827,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹189</b> · AI Score: <b>45/100</b>
@@ -2911,7 +2915,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B004W5NT8O" id="deal-30" data-reels-num="30" data-price-ts="1798524853">
+      <article class="deal-card " data-asin="B004W5NT8O" id="deal-30" data-reels-num="30" data-price-ts="1798526759">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
@@ -2948,7 +2952,7 @@ document.addEventListener('click', function(e) {
             </a>
             
           </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 11:44 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
+          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 12:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
           
           <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
             📉 Tracked Low: <b>₹207</b> · AI Score: <b>51/100</b>
@@ -3530,6 +3534,8 @@ document.addEventListener('click', function(e) {
     
 
         <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
+    <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->

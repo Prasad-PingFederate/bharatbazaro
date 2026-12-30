@@ -1,14 +1,15 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-30T12:05:29Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-30T13:56:01Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
 
-## Home & Kitchen (8 checked prices)
+## Home & Kitchen (9 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Standard by Havells Vertex Neo 4 Star 15L Storage Water Heater(Ge | Standard | ₹6,490 | — | — | ₹6,490 | ₹6,166 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FS17S4WK.html) |
 | Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remot | Havells | ₹2,849 | — | — | ₹2,849 | ₹2,707 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
 | PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹560 | — | — | ₹560 | ₹532 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0866B1P6B.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cyc | Leader | ₹6,938 | — | — | ₹6,938 | ₹6,591 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
@@ -18,12 +19,13 @@ Updated: 2026-12-30T12:05:29Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Morisons Baby Dreams Feeding Bottle & Accessory Cleaner   Anti-Ba | Morisons | ₹249 | — | — | ₹249 | ₹237 | Price checked | [Inspect](https://bharatbazaro.com/deal/B081VGBCYY.html) |
 | Sorath 4-in-1 Storage Container! | Amazon | ₹158 | — | — | ₹158 | ₹150 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |
 
+## Personal Care & Grocery (2 checked prices)
+| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of | Nike | ₹510 | — | — | ₹510 | ₹484 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07S356G82.html) |
+| Himalaya All Skin Sunprotect+ Ultra-Light Sunscreen Cream SPF 50 | Himalaya | ₹122 | — | — | ₹122 | ₹116 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F2MYJNCG.html) |
+
 ## Audio & Headphones (1 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in E | Sony | ₹6,600 | — | — | ₹6,600 | ₹6,270 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-
-## Personal Care & Grocery (1 checked prices)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Himalaya All Skin Sunprotect+ Ultra-Light Sunscreen Cream SPF 50 | Himalaya | ₹122 | — | — | ₹122 | ₹116 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F2MYJNCG.html) |

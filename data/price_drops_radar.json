@@ -1,24 +1,7 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2026-12-30T02:45:02.929703+00:00",
-  "tracked_asins": 190,
-  "drops_detected": 1,
-  "drops": [
-    {
-      "asin": "B0BD3ZPYP7",
-      "title": "Crompton Galaxy Decoration Copper USB Powered String Fairy Lights with 100 Led Light (10 M",
-      "category": "other",
-      "current_price": 135,
-      "previous_price": 248,
-      "tracked_median": 135,
-      "tracked_min": 99,
-      "mrp": 700,
-      "drop_vs_tracked_pct": 46,
-      "discount_pct": 81,
-      "is_all_time_low": false,
-      "tracked_days": 6,
-      "affiliate_url": "https://www.amazon.in/dp/B0BD3ZPYP7?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2026-12-30T02:45:02.929624+00:00"
-    }
-  ]
+  "updated_at": "2026-12-30T04:24:45.395257+00:00",
+  "tracked_asins": 3,
+  "drops_detected": 0,
+  "drops": []
 }

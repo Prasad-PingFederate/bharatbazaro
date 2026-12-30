@@ -149,7 +149,7 @@ document.addEventListener('click', function(e) {
         {
           "@type": "ListItem",
           "position": 5,
-          "name": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20",
+          "name": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save",
           "url": "https://bharatbazaro.com/deal/B011C1B2XY.html"
         },
         {
@@ -425,7 +425,7 @@ document.addEventListener('click', function(e) {
           <div class="bb-hero-kicker">
             <span>Amazon India</span>
             <span aria-hidden="true">·</span>
-            <span>Verified Live Price Drops</span>
+            <span>Daily deal picks</span>
             <span aria-hidden="true">·</span>
             <span>Checked Through the Day</span>
           </div>
@@ -455,10 +455,10 @@ document.addEventListener('click', function(e) {
         </div>
 
         <!-- Floating Live #1 Verified Deal Card (Hydrated live by app.js) -->
-        <aside class="bb-hero-deal-card" id="heroFeaturedDealCard" data-asin="B0H4GBJVW7" data-price-ts="1798598703" aria-label="Featured Verified Drop">
+        <aside class="bb-hero-deal-card" id="heroFeaturedDealCard" data-asin="B0H4GBJVW7" aria-label="Featured product">
           <div class="bb-hero-deal-top">
             <span class="bb-hero-deal-kicker">Top Pick for This Page</span>
-            <span class="bb-hero-deal-off" id="heroDealDisc">VERIFIED DEAL</span>
+            <span class="bb-hero-deal-off" id="heroDealDisc">AMAZON DEAL</span>
           </div>
           <div class="bb-hero-deal-body">
             <a id="heroDealImgLink" href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-hero-loot" target="_blank" rel="sponsored nofollow noopener" class="bb-hero-deal-stage">
@@ -470,7 +470,7 @@ document.addEventListener('click', function(e) {
                 Enakshi Induction Pot Soup Stainless Steel Cooking Pot for Hotel Kitchen Restaurants 7.9L
               </a>
               <div class="bb-hero-deal-pricing">
-                <span class="bb-hero-deal-price bb-fresh-only" id="heroDealPrice">₹18</span><span class="bb-hero-deal-price bb-stale-only" hidden>Check price on Amazon</span>
+                <span class="bb-hero-deal-price" id="heroDealPrice">Check price on Amazon</span>
                 <span class="bb-hero-deal-mrp" id="heroDealMrp"></span>
               </div>
               <div class="bb-hero-deal-savings" id="heroDealSavings">Prices on Amazon change often; confirm the current price there.</div>
@@ -510,7 +510,7 @@ document.addEventListener('click', function(e) {
         <div class="bb-cat-visual-content">
           <span class="bb-cat-visual-meta" id="catMetaHome">Appliances &amp; Cookware · Live Drops</span>
           <h2 class="bb-cat-visual-title">Home &amp; Kitchen</h2>
-          <span class="bb-cat-visual-link">Shop verified drops →</span>
+          <span class="bb-cat-visual-link">Shop deals →</span>
         </div>
       </button>
       <button type="button" class="bb-cat-visual-card" data-jump-category="Electronics & Audio">
@@ -519,7 +519,7 @@ document.addEventListener('click', function(e) {
         <div class="bb-cat-visual-content">
           <span class="bb-cat-visual-meta" id="catMetaElec">Earbuds, Audio &amp; Tech · Live Drops</span>
           <h2 class="bb-cat-visual-title">Electronics &amp; Audio</h2>
-          <span class="bb-cat-visual-link">Shop verified drops →</span>
+          <span class="bb-cat-visual-link">Shop deals →</span>
         </div>
       </button>
       <button type="button" class="bb-cat-visual-card" data-jump-category="Personal Care & Grocery">
@@ -528,7 +528,7 @@ document.addEventListener('click', function(e) {
         <div class="bb-cat-visual-content">
           <span class="bb-cat-visual-meta" id="catMetaBeauty">Skincare &amp; Daily Steals · Live Drops</span>
           <h2 class="bb-cat-visual-title">Beauty &amp; Essentials</h2>
-          <span class="bb-cat-visual-link">Shop verified drops →</span>
+          <span class="bb-cat-visual-link">Shop deals →</span>
         </div>
       </button>
     </section>
@@ -613,20 +613,20 @@ document.addEventListener('click', function(e) {
           <span class="stat-label">Verified Live Deals</span>
           <span class="stat-hint">Click to view →</span>
         </div>
-        <div class="stat-card loot-stat" id="statCardLoot" role="button" tabindex="0" title="Filter to Loot Alerts">
-          <span class="stat-val" id="statLootCount">105</span>
+        <div class="stat-card loot-stat" id="statCardLoot" hidden role="button" tabindex="0" title="Filter to Loot Alerts">
+          <span class="stat-val" id="statLootCount">0</span>
           <span class="stat-label">🚨 Loot Alerts</span>
           <span class="stat-hint">Click to view →</span>
         </div>
-        <div class="stat-card" id="statCardMaxDiscount" role="button" tabindex="0"
+        <div class="stat-card" id="statCardMaxDiscount" hidden role="button" tabindex="0"
           title="Sort by highest discount percentage">
-          <span class="stat-val" id="statMaxDiscount">91%</span>
+          <span class="stat-val" id="statMaxDiscount">0%</span>
           <span class="stat-label">Max Discount</span>
           <span class="stat-hint">Click to view →</span>
         </div>
-        <div class="stat-card savings-stat" id="statCardSavings" role="button" tabindex="0"
+        <div class="stat-card savings-stat" id="statCardSavings" hidden role="button" tabindex="0"
           title="Sort by biggest rupee savings">
-          <span class="stat-val" id="statTotalSavings">₹5.97L</span>
+          <span class="stat-val" id="statTotalSavings">₹0</span>
           <span class="stat-label">Total Savings Live</span>
           <span class="stat-hint">Click to view →</span>
         </div>
@@ -688,11 +688,11 @@ document.addEventListener('click', function(e) {
           </button>
           <button class="filter-tab drop-tab" data-tab="drops">
             <span>⚡ Today's Price Drops</span>
-            <span class="tab-count" id="countDrops">87</span>
+            <span class="tab-count" id="countDrops">0</span>
           </button>
           <button class="filter-tab loot-tab" data-tab="loot">
             <span>🚨 Loot Alerts</span>
-            <span class="tab-count" id="countLoot">105</span>
+            <span class="tab-count" id="countLoot">0</span>
           </button>
           <button class="filter-tab coupon-tab" data-tab="coupons">
             <span>🎟️ Hidden Coupons</span>
@@ -791,13 +791,13 @@ document.addEventListener('click', function(e) {
         </h2>
         <div class="feed-timestamp-line">
           <span class="timestamp-icon">🕒</span>
-          <span>Verified as of:</span>
-          <strong id="feedLiveTimestamp" class="feed-live-timestamp">Live as of Now</strong>
+          <span>List updated:</span>
+          <strong id="feedLiveTimestamp" class="feed-live-timestamp">—</strong>
         </div>
       </div>
       <div class="feed-header-right">
         <div class="results-counter">
-          Showing <span id="visibleCount" class="font-bold">30</span> verified deals
+          Showing <span id="visibleCount" class="font-bold">30</span> deals
           <span id="activeFilterBadge" class="active-filter-badge hidden"></span>
         </div>
         <div class="sync-time" id="syncTime">Auto-refreshing in 60s</div>
@@ -994,72 +994,24 @@ document.addEventListener('click', function(e) {
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
     <!-- Wirecutter-Style Top 3 Must-Buy Picks Hero Spotlight Strip -->
+    <!-- 3 picks spotlight strip -->
+    <!-- 3 picks spotlight strip -->
     <section id="bbJoinAlerts" class="bb-join-alerts" aria-label="Free Instant Deal Alerts" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px auto;padding:12px 14px;max-width:1200px;border-radius:12px;background:#0f172a;border:1px solid #334155;">
       <strong style="color:#fbbf24;font-size:0.95rem;">🔔 Free Instant Deal Alerts</strong>
       <span style="color:#cbd5e1;font-size:0.85rem;">Loot drops last minutes. Get them first:</span>
       <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm" style="background:#0284c7;color:#fff;font-weight:700;padding:8px 14px;border-radius:10px;text-decoration:none;">📢 Join Telegram</a>
       <a href="https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&amp;p=a&amp;mlu=4&amp;ilr=4&amp;iam=2" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="background:#16a34a;color:#fff;font-weight:700;padding:8px 14px;border-radius:10px;text-decoration:none;">💬 Join WhatsApp</a>
     </section>
-    <section id="top3SpotlightStrip" class="top3-spotlight-strip" aria-label="Today's Top 3 Must-Buy Picks">
+    <section id="top3SpotlightStrip" class="top3-spotlight-strip" aria-label="3 picks to check today">
       <div class="spotlight-header">
         <h2 class="spotlight-title">
-          <span>⚡ TODAY'S TOP 3 MUST-BUY PICKS</span>
+          <span>⚡ 3 PICKS TO CHECK TODAY</span>
         </h2>
-        <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Updated Live from 24/7 AI Radar</span>
+        <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">See today's price on Amazon</span>
       </div>
       <div class="spotlight-cards-grid">
-        <div class="spotlight-mini-card" data-asin="B0CFF8PS6Y" data-price-ts="1798552213">
-          <div class="spotlight-ribbon">🏆 #1 TOP VALUE DEAL</div>
-          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
-            <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
-              <img src="https://m.media-amazon.com/images/I/31y69vfANbL.jpg" alt="Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)" data-asin="B0CFF8PS6Y" width="60" height="60" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-            <div style="flex:1; min-width:0;">
-              <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
-                Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)
-              </a>
-              <div class="bb-fresh-only" style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
-                <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹99</span>
-                
-                
-              </div>
-              <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-              <div class="bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
-            </div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
-            <button type="button" class="btn-price-alert" data-asin="B0CFF8PS6Y" data-title="Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)" data-price="99" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
-            <a href="/deal/B0CFF8PS6Y.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
-          </div>
-        </div>
-        <div class="spotlight-mini-card" data-asin="B0H99FDYF1" data-price-ts="1798552213">
-          <div class="spotlight-ribbon">🪙 #1 STEAL UNDER ₹199</div>
-          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
-            <a href="https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
-              <img src="https://m.media-amazon.com/images/I/3148TXr56hL.jpg" alt="RANIC Teddy Buddy Lunch Box and Bottle Set | Kids &amp; Adults Food Storage Container with Water Bottle | Leak-Proof, BPA-Free Lunch Kit for School, Office &amp; Travel (Blue)" data-asin="B0H99FDYF1" width="60" height="60" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
-            </a>
-            <div style="flex:1; min-width:0;">
-              <a href="https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
-                RANIC Teddy Buddy Lunch Box and Bottle Set | Kids &amp; Adults Food Storage Container with Water Bottle | Leak-Proof, BPA-Free Lunch Kit for School, Office &amp; Travel (Blue)
-              </a>
-              <div class="bb-fresh-only" style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
-                <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹99</span>
-                
-                
-              </div>
-              <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-              <div class="bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
-            </div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <a href="https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
-            <button type="button" class="btn-price-alert" data-asin="B0H99FDYF1" data-title="RANIC Teddy Buddy Lunch Box and Bottle Set | Kids &amp; Adults Food Storage Container with Water Bottle | Leak-Proof, BPA-Free Lunch Kit for School, Office &amp; Travel (Blue)" data-price="99" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
-            <a href="/deal/B0H99FDYF1.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
-          </div>
-        </div>
-        <div class="spotlight-mini-card" data-asin="B0CP2FPPM5" data-price-ts="1798552213">
-          <div class="spotlight-ribbon">⚡ #3 LOWEST PRICE DROP</div>
+        <div class="spotlight-mini-card" data-asin="B0CP2FPPM5">
+          <div class="spotlight-ribbon">PICK 1</div>
           <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
             <a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
               <img src="https://m.media-amazon.com/images/I/41z74XNo-uL.jpg" alt="Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health, Fitness, Shop,Home Baking &amp; Cooking with Large LCD Display,Tare Function, OverLoad Indicator, Weigh Up to 10Kgs, 30 Months Warranty" data-asin="B0CP2FPPM5" width="60" height="60" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
@@ -1068,28 +1020,60 @@ document.addEventListener('click', function(e) {
               <a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
                 Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health, Fitness, Shop,Home Baking &amp; Cooking with Large LCD Display,Tare Function, OverLoad Indicator, Weigh Up to 10Kgs, 30 Months Warranty
               </a>
-              <div class="bb-fresh-only" style="display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
-                <span style="font-size:1.1rem; font-weight:800; color:#10b981;">₹197</span>
-                
-                
-              </div>
-              <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-              <div class="bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+              <a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
             <a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
-            <button type="button" class="btn-price-alert" data-asin="B0CP2FPPM5" data-title="Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health, Fitness, Shop,Home Baking &amp; Cooking with Large LCD Display,Tare Function, OverLoad Indicator, Weigh Up to 10Kgs, 30 Months Warranty" data-price="197" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
+            <button type="button" class="btn-price-alert" data-asin="B0CP2FPPM5" data-title="Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health, Fitness, Shop,Home Baking &amp; Cooking with Large LCD Display,Tare Function, OverLoad Indicator, Weigh Up to 10Kgs, 30 Months Warranty" data-price="0" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
             <a href="/deal/B0CP2FPPM5.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
+          </div>
+        </div>
+        <div class="spotlight-mini-card" data-asin="B0H4GBJVW7">
+          <div class="spotlight-ribbon">PICK 2</div>
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+            <a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
+              <img src="https://m.media-amazon.com/images/I/51hGFP2wQjL._SL1500_.jpg" alt="Enakshi Induction Pot Soup Stainless Steel Cooking Pot for Hotel Kitchen Restaurants 7.9L" data-asin="B0H4GBJVW7" width="60" height="60" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+            <div style="flex:1; min-width:0;">
+              <a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
+                Enakshi Induction Pot Soup Stainless Steel Cooking Pot for Hotel Kitchen Restaurants 7.9L
+              </a>
+              <a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
+            <button type="button" class="btn-price-alert" data-asin="B0H4GBJVW7" data-title="Enakshi Induction Pot Soup Stainless Steel Cooking Pot for Hotel Kitchen Restaurants 7.9L" data-price="0" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
+            <a href="/deal/B0H4GBJVW7.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
+          </div>
+        </div>
+        <div class="spotlight-mini-card" data-asin="B0CFF8PS6Y">
+          <div class="spotlight-ribbon">PICK 3</div>
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+            <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0; width:70px; height:70px; display:flex; align-items:center; justify-content:center; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid var(--border-card);">
+              <img src="https://m.media-amazon.com/images/I/31y69vfANbL.jpg" alt="Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)" data-asin="B0CFF8PS6Y" width="60" height="60" style="max-height:60px; max-width:60px; object-fit:contain;" fetchpriority="high" decoding="async" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+            </a>
+            <div style="flex:1; min-width:0;">
+              <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" style="font-size:0.86rem; font-weight:700; color:var(--text-main); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px;">
+                Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)
+              </a>
+              <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top3" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="flex:1; text-align:center; padding:7px 10px; font-size:0.82rem; font-weight:700; border-radius:var(--radius-full); text-decoration:none;">View Deal on Amazon ↗</a>
+            <button type="button" class="btn-price-alert" data-asin="B0CFF8PS6Y" data-title="Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)" data-price="0" title="Set Target Price Drop Alert" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); cursor:pointer;">🔔</button>
+            <a href="/deal/B0CFF8PS6Y.html" title="View Price History &amp; Keepa Chart" style="padding:7px 10px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-full); background:var(--bg-input); color:var(--text-main); border:1px solid var(--border-card); text-decoration:none;">📈</a>
           </div>
         </div>
       </div>
     </section>
     <div id="dealsGrid" class="deals-grid" data-anchor="deals-grid">
-      <article class="deal-card " data-asin="B0H4GBJVW7" id="deal-1" data-reels-num="1" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B0H4GBJVW7" id="deal-1" data-reels-num="1">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0H4GBJVW7" title="Save to Watchlist">
@@ -1114,22 +1098,7 @@ document.addEventListener('click', function(e) {
             Enakshi Induction Pot Soup Stainless Steel Cooking Pot for Hotel Kitchen Restaurants 7.9L
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹18</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹18</b> · AI Score: <b>45/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1137,7 +1106,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0H4GBJVW7" data-title="Enakshi Induction Pot Soup Stainless Steel Cooking Pot for Hotel Kitchen Restaurants 7.9L" data-price="18" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0H4GBJVW7" data-title="Enakshi Induction Pot Soup Stainless Steel Cooking Pot for Hotel Kitchen Restaurants 7.9L" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0H4GBJVW7.html" class="btn-chart-deal" data-asin="B0H4GBJVW7" title="View Price History &amp; Keepa Chart">
@@ -1145,10 +1114,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0DN6FVPZ8" id="deal-2" data-reels-num="2" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0DN6FVPZ8" id="deal-2" data-reels-num="2">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0DN6FVPZ8" title="Save to Watchlist">
@@ -1173,29 +1142,7 @@ document.addEventListener('click', function(e) {
             Judge by Prestige Sparkle Stainless Steel Baby Spoon
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0DN6FVPZ8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹69</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹69</span>
-              <span class="range-lbl range-now">Now: ₹69 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹97</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0DN6FVPZ8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0DN6FVPZ8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1203,7 +1150,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0DN6FVPZ8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0DN6FVPZ8" data-title="Judge by Prestige Sparkle Stainless Steel Baby Spoon" data-price="69" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0DN6FVPZ8" data-title="Judge by Prestige Sparkle Stainless Steel Baby Spoon" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0DN6FVPZ8.html" class="btn-chart-deal" data-asin="B0DN6FVPZ8" title="View Price History &amp; Keepa Chart">
@@ -1211,7 +1158,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0DN6GP74M" id="deal-3" data-reels-num="3" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0DN6GP74M" id="deal-3" data-reels-num="3">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
@@ -1239,22 +1186,7 @@ document.addEventListener('click', function(e) {
             Judge by Prestige Sparkle Stainless Steel Tea Spoon
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0DN6GP74M?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹69</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹69</b> · AI Score: <b>51/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0DN6GP74M?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0DN6GP74M?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1262,7 +1194,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0DN6GP74M?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0DN6GP74M" data-title="Judge by Prestige Sparkle Stainless Steel Tea Spoon" data-price="69" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0DN6GP74M" data-title="Judge by Prestige Sparkle Stainless Steel Tea Spoon" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0DN6GP74M.html" class="btn-chart-deal" data-asin="B0DN6GP74M" title="View Price History &amp; Keepa Chart">
@@ -1270,10 +1202,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0C9M9K6LD" id="deal-4" data-reels-num="4" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0C9M9K6LD" id="deal-4" data-reels-num="4">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0C9M9K6LD" title="Save to Watchlist">
@@ -1298,29 +1230,7 @@ document.addEventListener('click', function(e) {
             Sorath 4-in-1 Storage Container!
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹70</span>
-              <span class="original-mrp">₹395</span>
-              <span class="discount-badge">82% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹325 off verified MRP</div>
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹70</span>
-              <span class="range-lbl range-now">Now: ₹70 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹395</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1328,7 +1238,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0C9M9K6LD" data-title="Sorath 4-in-1 Storage Container!" data-price="70" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0C9M9K6LD" data-title="Sorath 4-in-1 Storage Container!" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0C9M9K6LD.html" class="btn-chart-deal" data-asin="B0C9M9K6LD" title="View Price History &amp; Keepa Chart">
@@ -1336,10 +1246,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B011C1B2XY" id="deal-5" data-reels-num="5" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B011C1B2XY" id="deal-5" data-reels-num="5">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B011C1B2XY" title="Save to Watchlist">
@@ -1351,7 +1261,7 @@ document.addEventListener('click', function(e) {
         <div class="card-media">
           <div class="card-image-wrap">
             <a href="https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="card-img-anchor" title="View Deal">
-              <img src="https://m.media-amazon.com/images/I/81NMs8icjXL.jpg" alt="Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20" class="card-img" data-asin="B011C1B2XY" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
+              <img src="https://m.media-amazon.com/images/I/81NMs8icjXL.jpg" alt="Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save" class="card-img" data-asin="B011C1B2XY" loading="lazy" decoding="async" width="220" height="220" onload="if(this.naturalWidth<=1||this.naturalHeight<=1){this.onload=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';}" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y4ZmFmYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjYmcpIiByeD0iMTYiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMjAiIHI9IjUwIiBmaWxsPSIjZmVmM2M3Ii8+PHRleHQgeD0iMTUwIiB5PSIxMzIiIGZvbnQtc2l6ZT0iNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPvKaITwvdGV4dD48dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBmMTcyYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPkFtYXpvbiBWZXJpZmllZCBEZWFsPC90ZXh0Pjx0ZXh0IHg9IjE1MCIgeT0iMjIyIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNjQ3NDhiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+Q2xpY2sgdG8gZmluZCBvbiBBbWF6b24g4oaXPC90ZXh0Pjwvc3ZnPg==';">
             </a>
           </div>
           <div class="card-meta-bar">
@@ -1360,26 +1270,11 @@ document.addEventListener('click', function(e) {
         </div>
 
         <div class="card-content">
-          <a href="https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="card-title" title="Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20">
-            Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20
+          <a href="https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="card-title" title="Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save">
+            Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹74</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹74</b> · AI Score: <b>48/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1387,7 +1282,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B011C1B2XY" data-title="Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20" data-price="74" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B011C1B2XY" data-title="Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B011C1B2XY.html" class="btn-chart-deal" data-asin="B011C1B2XY" title="View Price History &amp; Keepa Chart">
@@ -1395,10 +1290,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0FCS5BSGX" id="deal-6" data-reels-num="6" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0FCS5BSGX" id="deal-6" data-reels-num="6">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0FCS5BSGX" title="Save to Watchlist">
@@ -1423,29 +1318,7 @@ document.addEventListener('click', function(e) {
             Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, Dry Touch, Non-Oily, Non-Sticky Sunscreen for All Skin Types, Ayurvedic Sunblock, Broad Spectrum UVA/UVB Protection Pack of 1
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0FCS5BSGX?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹75</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹75</span>
-              <span class="range-lbl range-now">Now: ₹75 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹117</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0FCS5BSGX?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0FCS5BSGX?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1453,7 +1326,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0FCS5BSGX?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0FCS5BSGX" data-title="Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, Dry Touch, Non-Oily, Non-Sticky Sunscreen for All Skin Types, Ayurvedic Sunblock, Broad Spectrum UVA/UVB Protection Pack of 1" data-price="75" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0FCS5BSGX" data-title="Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, Dry Touch, Non-Oily, Non-Sticky Sunscreen for All Skin Types, Ayurvedic Sunblock, Broad Spectrum UVA/UVB Protection Pack of 1" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0FCS5BSGX.html" class="btn-chart-deal" data-asin="B0FCS5BSGX" title="View Price History &amp; Keepa Chart">
@@ -1461,10 +1334,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0CDPJ565Q" id="deal-7" data-reels-num="7" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0CDPJ565Q" id="deal-7" data-reels-num="7">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0CDPJ565Q" title="Save to Watchlist">
@@ -1489,29 +1362,7 @@ document.addEventListener('click', function(e) {
             Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps with Ethernet Support 4K 60Hz Compatible with Windows,Apple,UHD TV, Monitor, Computer,Xbox 360,PS5 PS4, Blu-ray, and More -1.5 Meter-Black
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹89</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹89</span>
-              <span class="range-lbl range-now">Now: ₹89 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹685</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1519,7 +1370,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0CDPJ565Q" data-title="Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps with Ethernet Support 4K 60Hz Compatible with Windows,Apple,UHD TV, Monitor, Computer,Xbox 360,PS5 PS4, Blu-ray, and More -1.5 Meter-Black" data-price="89" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0CDPJ565Q" data-title="Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps with Ethernet Support 4K 60Hz Compatible with Windows,Apple,UHD TV, Monitor, Computer,Xbox 360,PS5 PS4, Blu-ray, and More -1.5 Meter-Black" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0CDPJ565Q.html" class="btn-chart-deal" data-asin="B0CDPJ565Q" title="View Price History &amp; Keepa Chart">
@@ -1527,10 +1378,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0C7MZVQ2P" id="deal-8" data-reels-num="8" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B0C7MZVQ2P" id="deal-8" data-reels-num="8">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0C7MZVQ2P" title="Save to Watchlist">
@@ -1555,22 +1406,7 @@ document.addEventListener('click', function(e) {
             French Essence Triumph Body Spray for Men | Long Lasting Deodorant with Fresh Scent | Strong Perfume Deo for Men | 150ml
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0C7MZVQ2P?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹92</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹92</b> · AI Score: <b>45/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0C7MZVQ2P?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0C7MZVQ2P?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1578,7 +1414,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0C7MZVQ2P?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0C7MZVQ2P" data-title="French Essence Triumph Body Spray for Men | Long Lasting Deodorant with Fresh Scent | Strong Perfume Deo for Men | 150ml" data-price="92" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0C7MZVQ2P" data-title="French Essence Triumph Body Spray for Men | Long Lasting Deodorant with Fresh Scent | Strong Perfume Deo for Men | 150ml" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0C7MZVQ2P.html" class="btn-chart-deal" data-asin="B0C7MZVQ2P" title="View Price History &amp; Keepa Chart">
@@ -1586,10 +1422,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0HNLWCCKC" id="deal-9" data-reels-num="9" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0HNLWCCKC" id="deal-9" data-reels-num="9">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0HNLWCCKC" title="Save to Watchlist">
@@ -1614,29 +1450,7 @@ document.addEventListener('click', function(e) {
             MAGIC CLEANING HACK: ZISTA Eraser Sponges!
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0HNLWCCKC?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹98</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹85</span>
-              <span class="range-lbl range-now">Now: ₹98 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹607</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0HNLWCCKC?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0HNLWCCKC?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1644,7 +1458,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0HNLWCCKC?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0HNLWCCKC" data-title="MAGIC CLEANING HACK: ZISTA Eraser Sponges!" data-price="98" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0HNLWCCKC" data-title="MAGIC CLEANING HACK: ZISTA Eraser Sponges!" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0HNLWCCKC.html" class="btn-chart-deal" data-asin="B0HNLWCCKC" title="View Price History &amp; Keepa Chart">
@@ -1652,10 +1466,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0CFF8PS6Y" id="deal-10" data-reels-num="10" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0CFF8PS6Y" id="deal-10" data-reels-num="10">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0CFF8PS6Y" title="Save to Watchlist">
@@ -1680,29 +1494,7 @@ document.addEventListener('click', function(e) {
             Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹99</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹99</span>
-              <span class="range-lbl range-now">Now: ₹99 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹367</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1710,7 +1502,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0CFF8PS6Y?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0CFF8PS6Y" data-title="Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)" data-price="99" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0CFF8PS6Y" data-title="Lifelong Gym Typhoon Shaker Bottle 700ml | BPA Free Protein Shaker Bottle for Gym | Sipper Water Bottle for Adults |100% Leakproof Bottle for Protein, BCAAs, Pre Workout for Men &amp; Women (Black)" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0CFF8PS6Y.html" class="btn-chart-deal" data-asin="B0CFF8PS6Y" title="View Price History &amp; Keepa Chart">
@@ -1718,10 +1510,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0H99FDYF1" id="deal-11" data-reels-num="11" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0H99FDYF1" id="deal-11" data-reels-num="11">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0H99FDYF1" title="Save to Watchlist">
@@ -1746,29 +1538,7 @@ document.addEventListener('click', function(e) {
             RANIC Teddy Buddy Lunch Box and Bottle Set | Kids &amp; Adults Food Storage Container with Water Bottle | Leak-Proof, BPA-Free Lunch Kit for School, Office &amp; Travel (Blue)
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹99</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹99</span>
-              <span class="range-lbl range-now">Now: ₹99 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹996</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1776,7 +1546,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0H99FDYF1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0H99FDYF1" data-title="RANIC Teddy Buddy Lunch Box and Bottle Set | Kids &amp; Adults Food Storage Container with Water Bottle | Leak-Proof, BPA-Free Lunch Kit for School, Office &amp; Travel (Blue)" data-price="99" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0H99FDYF1" data-title="RANIC Teddy Buddy Lunch Box and Bottle Set | Kids &amp; Adults Food Storage Container with Water Bottle | Leak-Proof, BPA-Free Lunch Kit for School, Office &amp; Travel (Blue)" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0H99FDYF1.html" class="btn-chart-deal" data-asin="B0H99FDYF1" title="View Price History &amp; Keepa Chart">
@@ -1784,10 +1554,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0G82MJ5J8" id="deal-12" data-reels-num="12" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0G82MJ5J8" id="deal-12" data-reels-num="12">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0G82MJ5J8" title="Save to Watchlist">
@@ -1812,29 +1582,7 @@ document.addEventListener('click', function(e) {
             Daylight Liquid Detergent 1L!
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0G82MJ5J8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹99</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹99</span>
-              <span class="range-lbl range-now">Now: ₹99 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹497</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0G82MJ5J8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0G82MJ5J8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1842,7 +1590,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0G82MJ5J8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0G82MJ5J8" data-title="Daylight Liquid Detergent 1L!" data-price="99" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0G82MJ5J8" data-title="Daylight Liquid Detergent 1L!" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0G82MJ5J8.html" class="btn-chart-deal" data-asin="B0G82MJ5J8" title="View Price History &amp; Keepa Chart">
@@ -1850,10 +1598,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0F2MYJNCG" id="deal-13" data-reels-num="13" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0F2MYJNCG" id="deal-13" data-reels-num="13">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0F2MYJNCG" title="Save to Watchlist">
@@ -1878,29 +1626,7 @@ document.addEventListener('click', function(e) {
             Himalaya All Skin Sunprotect+ Ultra-Light Sunscreen Cream SPF 50
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0F2MYJNCG?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹101</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹75</span>
-              <span class="range-lbl range-now">Now: ₹101 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹168</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 28%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0F2MYJNCG?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0F2MYJNCG?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1908,7 +1634,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0F2MYJNCG?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0F2MYJNCG" data-title="Himalaya All Skin Sunprotect+ Ultra-Light Sunscreen Cream SPF 50" data-price="101" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0F2MYJNCG" data-title="Himalaya All Skin Sunprotect+ Ultra-Light Sunscreen Cream SPF 50" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0F2MYJNCG.html" class="btn-chart-deal" data-asin="B0F2MYJNCG" title="View Price History &amp; Keepa Chart">
@@ -1916,10 +1642,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0HFN5PGJZ" id="deal-14" data-reels-num="14" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0HFN5PGJZ" id="deal-14" data-reels-num="14">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0HFN5PGJZ" title="Save to Watchlist">
@@ -1944,29 +1670,7 @@ document.addEventListener('click', function(e) {
             UGAOO York 5 Inch White Pots for Indoor Plants, Set of 3 - Flower Pot for Living Room, Planters for Home Decor, White Planter
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0HFN5PGJZ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹109</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹109</span>
-              <span class="range-lbl range-now">Now: ₹109 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹1,041</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0HFN5PGJZ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0HFN5PGJZ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -1974,7 +1678,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0HFN5PGJZ?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0HFN5PGJZ" data-title="UGAOO York 5 Inch White Pots for Indoor Plants, Set of 3 - Flower Pot for Living Room, Planters for Home Decor, White Planter" data-price="109" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0HFN5PGJZ" data-title="UGAOO York 5 Inch White Pots for Indoor Plants, Set of 3 - Flower Pot for Living Room, Planters for Home Decor, White Planter" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0HFN5PGJZ.html" class="btn-chart-deal" data-asin="B0HFN5PGJZ" title="View Price History &amp; Keepa Chart">
@@ -1982,10 +1686,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B07M6KQ5M2" id="deal-15" data-reels-num="15" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B07M6KQ5M2" id="deal-15" data-reels-num="15">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B07M6KQ5M2" title="Save to Watchlist">
@@ -2010,29 +1714,7 @@ document.addEventListener('click', function(e) {
             TrustBasket Plain Round Railing Planters/pots- Teal | Balcony Railing Pot for Plants, Hanging Planter for Balcony Garden and Outdoor Gardening
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B07M6KQ5M2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹123</span>
-              <span class="original-mrp">₹300</span>
-              <span class="discount-badge">59% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹177 off verified MRP</div>
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹123</span>
-              <span class="range-lbl range-now">Now: ₹123 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹300</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B07M6KQ5M2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B07M6KQ5M2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2040,7 +1722,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B07M6KQ5M2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B07M6KQ5M2" data-title="TrustBasket Plain Round Railing Planters/pots- Teal | Balcony Railing Pot for Plants, Hanging Planter for Balcony Garden and Outdoor Gardening" data-price="123" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B07M6KQ5M2" data-title="TrustBasket Plain Round Railing Planters/pots- Teal | Balcony Railing Pot for Plants, Hanging Planter for Balcony Garden and Outdoor Gardening" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B07M6KQ5M2.html" class="btn-chart-deal" data-asin="B07M6KQ5M2" title="View Price History &amp; Keepa Chart">
@@ -2048,7 +1730,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0BDVBH82P" id="deal-16" data-reels-num="16" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B0BDVBH82P" id="deal-16" data-reels-num="16">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
@@ -2076,22 +1758,7 @@ document.addEventListener('click', function(e) {
             Orient Electric Polycarbonate High Glo Led Lamp 9W, (Warm White, 3000K, B22 - Pack Of 1)
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0BDVBH82P?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹129</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹129</b> · AI Score: <b>51/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0BDVBH82P?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0BDVBH82P?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2099,7 +1766,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0BDVBH82P?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0BDVBH82P" data-title="Orient Electric Polycarbonate High Glo Led Lamp 9W, (Warm White, 3000K, B22 - Pack Of 1)" data-price="129" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0BDVBH82P" data-title="Orient Electric Polycarbonate High Glo Led Lamp 9W, (Warm White, 3000K, B22 - Pack Of 1)" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0BDVBH82P.html" class="btn-chart-deal" data-asin="B0BDVBH82P" title="View Price History &amp; Keepa Chart">
@@ -2107,10 +1774,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0HBCC9PB1" id="deal-17" data-reels-num="17" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0HBCC9PB1" id="deal-17" data-reels-num="17">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0HBCC9PB1" title="Save to Watchlist">
@@ -2135,29 +1802,7 @@ document.addEventListener('click', function(e) {
             LIGHT UP YOUR LIFE: Philips SceneSwitch LED Bulb!
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0HBCC9PB1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹131</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹131</span>
-              <span class="range-lbl range-now">Now: ₹131 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹375</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0HBCC9PB1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0HBCC9PB1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2165,7 +1810,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0HBCC9PB1?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0HBCC9PB1" data-title="LIGHT UP YOUR LIFE: Philips SceneSwitch LED Bulb!" data-price="131" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0HBCC9PB1" data-title="LIGHT UP YOUR LIFE: Philips SceneSwitch LED Bulb!" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0HBCC9PB1.html" class="btn-chart-deal" data-asin="B0HBCC9PB1" title="View Price History &amp; Keepa Chart">
@@ -2173,7 +1818,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0GHXYQ318" id="deal-18" data-reels-num="18" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0GHXYQ318" id="deal-18" data-reels-num="18">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
@@ -2201,29 +1846,7 @@ document.addEventListener('click', function(e) {
             Cetaphil Moisturising Lotion 59 ml for Face &amp; Body, Hydrating Moisturizer for Normal &amp; Dry Skin, Dermatologist Recommended
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹150</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹99</span>
-              <span class="range-lbl range-now">Now: ₹150 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹390</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 18%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2231,7 +1854,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0GHXYQ318" data-title="Cetaphil Moisturising Lotion 59 ml for Face &amp; Body, Hydrating Moisturizer for Normal &amp; Dry Skin, Dermatologist Recommended" data-price="150" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0GHXYQ318" data-title="Cetaphil Moisturising Lotion 59 ml for Face &amp; Body, Hydrating Moisturizer for Normal &amp; Dry Skin, Dermatologist Recommended" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0GHXYQ318.html" class="btn-chart-deal" data-asin="B0GHXYQ318" title="View Price History &amp; Keepa Chart">
@@ -2239,10 +1862,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B07HK7N4YR" id="deal-19" data-reels-num="19" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B07HK7N4YR" id="deal-19" data-reels-num="19">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B07HK7N4YR" title="Save to Watchlist">
@@ -2267,29 +1890,7 @@ document.addEventListener('click', function(e) {
             Amazon Brand - Solimo Plastic Kitchen Storage Container Set, 1 Litre, 3-Pieces, Transparent
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹151</span>
-              <span class="original-mrp">₹795</span>
-              <span class="discount-badge">81% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹644 off verified MRP</div>
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹151</span>
-              <span class="range-lbl range-now">Now: ₹151 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹795</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2297,7 +1898,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B07HK7N4YR?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B07HK7N4YR" data-title="Amazon Brand - Solimo Plastic Kitchen Storage Container Set, 1 Litre, 3-Pieces, Transparent" data-price="151" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B07HK7N4YR" data-title="Amazon Brand - Solimo Plastic Kitchen Storage Container Set, 1 Litre, 3-Pieces, Transparent" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B07HK7N4YR.html" class="btn-chart-deal" data-asin="B07HK7N4YR" title="View Price History &amp; Keepa Chart">
@@ -2305,10 +1906,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0FF3GYM52" id="deal-20" data-reels-num="20" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B0FF3GYM52" id="deal-20" data-reels-num="20">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0FF3GYM52" title="Save to Watchlist">
@@ -2333,29 +1934,7 @@ document.addEventListener('click', function(e) {
             Bajaj Almond Drops Moisturising Soap, 125 gm (Pack of 3)
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0FF3GYM52?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹151</span>
-              <span class="original-mrp">₹270</span>
-              <span class="discount-badge">44% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹119 off verified MRP</div>
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹151</span>
-              <span class="range-lbl range-now">Now: ₹151 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹270</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0FF3GYM52?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0FF3GYM52?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2363,7 +1942,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0FF3GYM52?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0FF3GYM52" data-title="Bajaj Almond Drops Moisturising Soap, 125 gm (Pack of 3)" data-price="151" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0FF3GYM52" data-title="Bajaj Almond Drops Moisturising Soap, 125 gm (Pack of 3)" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0FF3GYM52.html" class="btn-chart-deal" data-asin="B0FF3GYM52" title="View Price History &amp; Keepa Chart">
@@ -2371,10 +1950,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0CFFBZ23F" id="deal-21" data-reels-num="21" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B0CFFBZ23F" id="deal-21" data-reels-num="21">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0CFFBZ23F" title="Save to Watchlist">
@@ -2399,22 +1978,7 @@ document.addEventListener('click', function(e) {
             Lifelong Protein Shaker|100% Leakproof Stylish Protein Shaker Bottle|Sipper Bottle|Gym Bottle for Protein- 700ml (LLSHB04, Black) |Plastic
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0CFFBZ23F?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹154</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹154</b> · AI Score: <b>48/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CFFBZ23F?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0CFFBZ23F?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2422,7 +1986,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0CFFBZ23F?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0CFFBZ23F" data-title="Lifelong Protein Shaker|100% Leakproof Stylish Protein Shaker Bottle|Sipper Bottle|Gym Bottle for Protein- 700ml (LLSHB04, Black) |Plastic" data-price="154" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0CFFBZ23F" data-title="Lifelong Protein Shaker|100% Leakproof Stylish Protein Shaker Bottle|Sipper Bottle|Gym Bottle for Protein- 700ml (LLSHB04, Black) |Plastic" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0CFFBZ23F.html" class="btn-chart-deal" data-asin="B0CFFBZ23F" title="View Price History &amp; Keepa Chart">
@@ -2430,10 +1994,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0DW8WFFJG" id="deal-22" data-reels-num="22" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B0DW8WFFJG" id="deal-22" data-reels-num="22">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0DW8WFFJG" title="Save to Watchlist">
@@ -2458,22 +2022,7 @@ document.addEventListener('click', function(e) {
             Lifelong Multipupose Storage Bag for Home | Dustproof Organizer for Blanket, Clothes, Comforter, Bedding and Quilts | Non-Woven Fabric &amp; Transparent Window with Zipper | (60 * 40 * 30) I (Grey)
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0DW8WFFJG?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹158</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹158</b> · AI Score: <b>48/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0DW8WFFJG?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0DW8WFFJG?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2481,7 +2030,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0DW8WFFJG?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0DW8WFFJG" data-title="Lifelong Multipupose Storage Bag for Home | Dustproof Organizer for Blanket, Clothes, Comforter, Bedding and Quilts | Non-Woven Fabric &amp; Transparent Window with Zipper | (60 * 40 * 30) I (Grey)" data-price="158" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0DW8WFFJG" data-title="Lifelong Multipupose Storage Bag for Home | Dustproof Organizer for Blanket, Clothes, Comforter, Bedding and Quilts | Non-Woven Fabric &amp; Transparent Window with Zipper | (60 * 40 * 30) I (Grey)" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0DW8WFFJG.html" class="btn-chart-deal" data-asin="B0DW8WFFJG" title="View Price History &amp; Keepa Chart">
@@ -2489,10 +2038,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0DTJ1W6PN" id="deal-23" data-reels-num="23" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0DTJ1W6PN" id="deal-23" data-reels-num="23">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0DTJ1W6PN" title="Save to Watchlist">
@@ -2517,29 +2066,7 @@ document.addEventListener('click', function(e) {
             CAR FRESHNESS ALERT! Aromahpure Gel Perfume!
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0DTJ1W6PN?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹161</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹161</span>
-              <span class="range-lbl range-now">Now: ₹161 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹592</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0DTJ1W6PN?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0DTJ1W6PN?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2547,7 +2074,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0DTJ1W6PN?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0DTJ1W6PN" data-title="CAR FRESHNESS ALERT! Aromahpure Gel Perfume!" data-price="161" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0DTJ1W6PN" data-title="CAR FRESHNESS ALERT! Aromahpure Gel Perfume!" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0DTJ1W6PN.html" class="btn-chart-deal" data-asin="B0DTJ1W6PN" title="View Price History &amp; Keepa Chart">
@@ -2555,7 +2082,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B0FLK6RVHS" id="deal-24" data-reels-num="24" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B0FLK6RVHS" id="deal-24" data-reels-num="24">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
@@ -2583,22 +2110,7 @@ document.addEventListener('click', function(e) {
             Beardo Fire &amp; Smoke Edition Perfume Combo for Men- Whiskey Smoke &amp; Firebomb (20ml x 2) | Long Lasting Fragrance | Long Lasting Perfume for Men | Gift for Men | Gift for Friend
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0FLK6RVHS?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹167</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹167</b> · AI Score: <b>51/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0FLK6RVHS?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0FLK6RVHS?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2606,7 +2118,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0FLK6RVHS?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0FLK6RVHS" data-title="Beardo Fire &amp; Smoke Edition Perfume Combo for Men- Whiskey Smoke &amp; Firebomb (20ml x 2) | Long Lasting Fragrance | Long Lasting Perfume for Men | Gift for Men | Gift for Friend" data-price="167" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0FLK6RVHS" data-title="Beardo Fire &amp; Smoke Edition Perfume Combo for Men- Whiskey Smoke &amp; Firebomb (20ml x 2) | Long Lasting Fragrance | Long Lasting Perfume for Men | Gift for Men | Gift for Friend" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0FLK6RVHS.html" class="btn-chart-deal" data-asin="B0FLK6RVHS" title="View Price History &amp; Keepa Chart">
@@ -2614,10 +2126,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0CKZGGRT4" id="deal-25" data-reels-num="25" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B0CKZGGRT4" id="deal-25" data-reels-num="25">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0CKZGGRT4" title="Save to Watchlist">
@@ -2642,29 +2154,7 @@ document.addEventListener('click', function(e) {
             ZEBRONICS NS1200 Laptop Stand with X Foldable Design, 7 Adjustable Levels, Anti-Slip Silicone Rubber Pads, Supports up to 17-inch Laptop Sizes, 5kg Max. Weight, Ergonomic Design
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0CKZGGRT4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹168</span>
-              <span class="original-mrp">₹1,200</span>
-              <span class="discount-badge">86% OFF</span>
-            </a>
-            <div class="savings-line">Save ₹1,032 off verified MRP</div>
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹168</span>
-              <span class="range-lbl range-now">Now: ₹168 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹1,200</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CKZGGRT4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0CKZGGRT4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2672,7 +2162,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0CKZGGRT4?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0CKZGGRT4" data-title="ZEBRONICS NS1200 Laptop Stand with X Foldable Design, 7 Adjustable Levels, Anti-Slip Silicone Rubber Pads, Supports up to 17-inch Laptop Sizes, 5kg Max. Weight, Ergonomic Design" data-price="168" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0CKZGGRT4" data-title="ZEBRONICS NS1200 Laptop Stand with X Foldable Design, 7 Adjustable Levels, Anti-Slip Silicone Rubber Pads, Supports up to 17-inch Laptop Sizes, 5kg Max. Weight, Ergonomic Design" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0CKZGGRT4.html" class="btn-chart-deal" data-asin="B0CKZGGRT4" title="View Price History &amp; Keepa Chart">
@@ -2680,10 +2170,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0GD75Z6YL" id="deal-26" data-reels-num="26" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0GD75Z6YL" id="deal-26" data-reels-num="26">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0GD75Z6YL" title="Save to Watchlist">
@@ -2708,29 +2198,7 @@ document.addEventListener('click', function(e) {
             TheGlam Ubtan Face Wash Combo with Turmeric &amp; Saffron for Tan Removal Deep Cleansing Face Wash for All Skin Types with Sandalwood
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0GD75Z6YL?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹170</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹170</span>
-              <span class="range-lbl range-now">Now: ₹170 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹607</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0GD75Z6YL?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0GD75Z6YL?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2738,7 +2206,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0GD75Z6YL?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0GD75Z6YL" data-title="TheGlam Ubtan Face Wash Combo with Turmeric &amp; Saffron for Tan Removal Deep Cleansing Face Wash for All Skin Types with Sandalwood" data-price="170" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0GD75Z6YL" data-title="TheGlam Ubtan Face Wash Combo with Turmeric &amp; Saffron for Tan Removal Deep Cleansing Face Wash for All Skin Types with Sandalwood" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0GD75Z6YL.html" class="btn-chart-deal" data-asin="B0GD75Z6YL" title="View Price History &amp; Keepa Chart">
@@ -2746,10 +2214,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0G4R3MXRT" id="deal-27" data-reels-num="27" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0G4R3MXRT" id="deal-27" data-reels-num="27">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-loot">🔥 ALL-TIME LOW</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0G4R3MXRT" title="Save to Watchlist">
@@ -2774,29 +2242,7 @@ document.addEventListener('click', function(e) {
             Fogg Black Night Wave |No Gas| Long Lasting Perfume Deodorant Spray for Men &amp; Women-120 ML
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0G4R3MXRT?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹189</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹189</span>
-              <span class="range-lbl range-now">Now: ₹189 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹378</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0G4R3MXRT?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0G4R3MXRT?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2804,7 +2250,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0G4R3MXRT?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0G4R3MXRT" data-title="Fogg Black Night Wave |No Gas| Long Lasting Perfume Deodorant Spray for Men &amp; Women-120 ML" data-price="189" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0G4R3MXRT" data-title="Fogg Black Night Wave |No Gas| Long Lasting Perfume Deodorant Spray for Men &amp; Women-120 ML" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0G4R3MXRT.html" class="btn-chart-deal" data-asin="B0G4R3MXRT" title="View Price History &amp; Keepa Chart">
@@ -2812,10 +2258,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B08HQL1DB2" id="deal-28" data-reels-num="28" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B08HQL1DB2" id="deal-28" data-reels-num="28">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B08HQL1DB2" title="Save to Watchlist">
@@ -2840,22 +2286,7 @@ document.addEventListener('click', function(e) {
             Amazon Brand - Symbol Women Cotton Knee Length Regular Fit Nighty | Night Dress (Available in Plus Sizes)
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B08HQL1DB2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹189</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹189</b> · AI Score: <b>45/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B08HQL1DB2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B08HQL1DB2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2863,7 +2294,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B08HQL1DB2?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B08HQL1DB2" data-title="Amazon Brand - Symbol Women Cotton Knee Length Regular Fit Nighty | Night Dress (Available in Plus Sizes)" data-price="189" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B08HQL1DB2" data-title="Amazon Brand - Symbol Women Cotton Knee Length Regular Fit Nighty | Night Dress (Available in Plus Sizes)" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B08HQL1DB2.html" class="btn-chart-deal" data-asin="B08HQL1DB2" title="View Price History &amp; Keepa Chart">
@@ -2871,10 +2302,10 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card is-loot" data-asin="B0CP2FPPM5" id="deal-29" data-reels-num="29" data-price-ts="1798552213">
+      <article class="deal-card " data-asin="B0CP2FPPM5" id="deal-29" data-reels-num="29">
         <div class="card-top">
           <div class="card-badges">
-            <span class="badge-tag badge-new">✓ VERIFIED DEAL</span>
+            <span class="badge-tag badge-new">🛍️ ON AMAZON</span>
           </div>
           <div class="card-top-actions">
             <button type="button" class="btn-watchlist" data-asin="B0CP2FPPM5" title="Save to Watchlist">
@@ -2899,29 +2330,7 @@ document.addEventListener('click', function(e) {
             Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health, Fitness, Shop,Home Baking &amp; Cooking with Large LCD Display,Tare Function, OverLoad Indicator, Weigh Up to 10Kgs, 30 Months Warranty
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹197</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 29 Dec, 19:20 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="buyhatke-range-box" title="Current Price vs Tracked Low &amp; MRP">
-            <div class="range-labels-row">
-              <span class="range-lbl range-low">Low: ₹189</span>
-              <span class="range-lbl range-now">Now: ₹197 ✓</span>
-              <span class="range-lbl range-high">MRP: ₹1,231</span>
-            </div>
-            <div class="range-track">
-              <div class="range-marker" style="left: 4%;">●</div>
-            </div>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2929,7 +2338,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B0CP2FPPM5" data-title="Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health, Fitness, Shop,Home Baking &amp; Cooking with Large LCD Display,Tare Function, OverLoad Indicator, Weigh Up to 10Kgs, 30 Months Warranty" data-price="197" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B0CP2FPPM5" data-title="Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health, Fitness, Shop,Home Baking &amp; Cooking with Large LCD Display,Tare Function, OverLoad Indicator, Weigh Up to 10Kgs, 30 Months Warranty" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B0CP2FPPM5.html" class="btn-chart-deal" data-asin="B0CP2FPPM5" title="View Price History &amp; Keepa Chart">
@@ -2937,7 +2346,7 @@ document.addEventListener('click', function(e) {
           </a>
         </div>
       </article>
-      <article class="deal-card " data-asin="B004W5NT8O" id="deal-30" data-reels-num="30" data-price-ts="1798598703">
+      <article class="deal-card " data-asin="B004W5NT8O" id="deal-30" data-reels-num="30">
         <div class="card-top">
           <div class="card-badges">
             <span class="badge-tag badge-tier1">🏆 TIER-1 BRAND</span>
@@ -2965,22 +2374,7 @@ document.addEventListener('click', function(e) {
             L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml
           </a>
 
-          <div class="bb-fresh-only">
-          <div class="price-waterfall-box">
-            <a href="https://www.amazon.in/dp/B004W5NT8O?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="price-main-row-link" title="Grab at this price" style="text-decoration:none; color:inherit; display:flex; align-items:baseline; gap:8px;">
-              <span class="effective-price">₹207</span>
-              
-              
-            </a>
-            
-          </div>
-          <div class="bb-price-asof bb-fresh-only" style="font-size:0.72rem;color:var(--text-muted,#94a3b8);margin-top:4px;line-height:1.35;">Price as of 30 Dec, 08:15 IST. Prices may change; the price on Amazon at time of purchase applies.</div>
-          
-          <div class="historical-context-pill" style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0;">
-            📉 Tracked Low: <b>₹207</b> · AI Score: <b>51/100</b>
-          </div>
-          </div>
-          <div class="price-waterfall-box bb-stale-only" hidden><a href="https://www.amazon.in/dp/B004W5NT8O?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
+          <div class="price-waterfall-box"><a href="https://www.amazon.in/dp/B004W5NT8O?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="bb-check-price" style="display:inline-block;font-weight:700;color:#38bdf8;text-decoration:none;">Check price on Amazon &#8599;</a></div>
           
         </div>
 
@@ -2988,7 +2382,7 @@ document.addEventListener('click', function(e) {
           <a href="https://www.amazon.in/dp/B004W5NT8O?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=web_col_under499" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
             <span>🛒 Grab Daily Steal on Amazon ↗</span>
           </a>
-          <button type="button" class="btn-price-alert" data-asin="B004W5NT8O" data-title="L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml" data-price="207" title="Set Target Price Drop Alert">
+          <button type="button" class="btn-price-alert" data-asin="B004W5NT8O" data-title="L&#x27;Oreal Paris Total Repair 5 Conditioner, 175ml" data-price="0" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
           </button>
           <a href="/deal/B004W5NT8O.html" class="btn-chart-deal" data-asin="B004W5NT8O" title="View Price History &amp; Keepa Chart">
@@ -3692,103 +3086,9 @@ document.addEventListener('click', function(e) {
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
     <!-- Google Featured Snippet & AI-Agent Quick-Compare Table -->
-    <section class="quick-compare-section bb-fresh-only" id="top5CompareSection" data-price-ts="1798552213" style="margin-top: 36px; margin-bottom: 24px;">
-      <div class="section-header" style="margin-bottom: 16px;">
-        <h2 style="font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px;">
-          <span>📊 Today's Top 5 Verified Price Drops — Quick Compare</span>
-        </h2>
-        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 4px;">
-          Prices as of 29 Dec, 19:20 IST (oldest in this table) · Prices may change; the price on Amazon at time of purchase applies. Includes tracked price history check &amp; Amazon Pay ICICI 5% cashback net price.
-        </p>
-      </div>
-      <div class="table-responsive" style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 12px;">
-        <table class="quick-compare-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
-          <thead>
-            <tr style="border-bottom: 2px solid var(--border-card); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase;">
-              <th style="padding: 10px; text-align: center;">Rank</th>
-              <th style="padding: 10px;">Product &amp; Tracked Avg</th>
-              <th style="padding: 10px;">Today's Price</th>
-              <th style="padding: 10px;">Verified Savings</th>
-              <th style="padding: 10px;">ICICI 5% Net</th>
-              <th style="padding: 10px;">Buy Verdict</th>
-              <th style="padding: 10px; text-align: center;">Amazon Link</th>
-            </tr>
-          </thead>
-          <tbody>
-          <tr style="border-bottom: 1px solid var(--border-card);">
-            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#1</td>
-            <td style="padding: 10px;">
-              <a href="/deal/B0H4GBJVW7.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Enakshi Induction Pot Soup Stainless Steel Cooking Pot for Hotel Kitchen Restaurants 7.9</a>
-              <span style="font-size:0.75rem; color:var(--text-muted);">Enakshi · Tracked Price</span>
-            </td>
-            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹18</td>
-            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">Verified Live Price</td>
-            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹17 net</td>
-            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
-            <td style="padding: 10px; text-align:center; white-space:nowrap;">
-              <a href="https://www.amazon.in/dp/B0H4GBJVW7?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
-            </td>
-          </tr>
-          <tr style="border-bottom: 1px solid var(--border-card);">
-            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#2</td>
-            <td style="padding: 10px;">
-              <a href="/deal/B0DN6FVPZ8.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Judge by Prestige Sparkle Stainless Steel Baby Spoon</a>
-              <span style="font-size:0.75rem; color:var(--text-muted);">Judge · 29D Avg: ₹69</span>
-            </td>
-            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹69</td>
-            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">Verified Live Price</td>
-            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹66 net</td>
-            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
-            <td style="padding: 10px; text-align:center; white-space:nowrap;">
-              <a href="https://www.amazon.in/dp/B0DN6FVPZ8?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
-            </td>
-          </tr>
-          <tr style="border-bottom: 1px solid var(--border-card);">
-            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#3</td>
-            <td style="padding: 10px;">
-              <a href="/deal/B0DN6GP74M.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Judge by Prestige Sparkle Stainless Steel Tea Spoon</a>
-              <span style="font-size:0.75rem; color:var(--text-muted);">Judge · 29D Avg: ₹69</span>
-            </td>
-            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹69</td>
-            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">Verified Live Price</td>
-            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹66 net</td>
-            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
-            <td style="padding: 10px; text-align:center; white-space:nowrap;">
-              <a href="https://www.amazon.in/dp/B0DN6GP74M?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
-            </td>
-          </tr>
-          <tr style="border-bottom: 1px solid var(--border-card);">
-            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#4</td>
-            <td style="padding: 10px;">
-              <a href="/deal/B0C9M9K6LD.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Sorath 4-in-1 Storage Container!</a>
-              <span style="font-size:0.75rem; color:var(--text-muted);">Amazon · 29D Avg: ₹76</span>
-            </td>
-            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹70</td>
-            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">82% OFF (Save ₹325)</td>
-            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹66 net</td>
-            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">🔥 Tracked Low</span></td>
-            <td style="padding: 10px; text-align:center; white-space:nowrap;">
-              <a href="https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
-            </td>
-          </tr>
-          <tr style="border-bottom: 1px solid var(--border-card);">
-            <td style="padding: 10px; text-align:center; font-weight:800; color:#10b981;">#5</td>
-            <td style="padding: 10px;">
-              <a href="/deal/B011C1B2XY.html" style="font-weight:600; color:var(--text-main); text-decoration:none; display:block;">Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20</a>
-              <span style="font-size:0.75rem; color:var(--text-muted);">Himalaya · Tracked Price</span>
-            </td>
-            <td style="padding: 10px; font-weight:800; color:#10b981; white-space:nowrap;">₹74</td>
-            <td style="padding: 10px; font-weight:700; color:#f97316; white-space:nowrap;">Verified Live Price</td>
-            <td style="padding: 10px; font-weight:700; color:#38bdf8; white-space:nowrap;">₹70 net</td>
-            <td style="padding: 10px; white-space:nowrap;"><span style="color:#10b981; font-weight:700;">✓ Verified Drop</span></td>
-            <td style="padding: 10px; text-align:center; white-space:nowrap;">
-              <a href="https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&amp;linkCode=ll1&amp;ascsubtag=bb-top5" target="_blank" rel="sponsored nofollow noopener" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem; border-radius:14px; text-decoration:none; display:inline-block; font-weight:700;">Grab Deal ↗</a>
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    
+
+    
 
     <!-- 📚 Latest AI Buying Guides & Deal Tricks -->
     <section class="guides-section" id="buyingGuidesSection" style="margin-top: 40px; margin-bottom: 30px;">

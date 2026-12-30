@@ -1,81 +1,14 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-30T02:45:09Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-30T04:24:49Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
 
-## Home & Kitchen (27 Verified Drops)
+## Home & Kitchen (3 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique  | Crompton | ₹549 | — | Live | ₹549 | ₹522 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GYRQWLB5.html) |
-| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹479 | — | Live | ₹479 | ₹455 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0866B1P6B.html) |
-| Havells Instanio 10L Storage Water Heater(Geyser) Faster Heating  | Havells | ₹5,184 | ₹14,400 | 64% | ₹5,184 | ₹4,925 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CBJXSD2P.html) |
-| Pigeon by Stovekraft Inox hydra 900ml pack of 2 Stainless Steel D | Pigeon | ₹379 | — | Live | ₹379 | ₹360 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0B176J8V5.html) |
-| Havells Aquas Neo Water Purifier, RO + UF Purification, Vital Mag | Havells | ₹6,848 | — | Live | ₹6,848 | ₹6,506 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0F8QC2Z7C.html) |
-| Havells GEOSLIM JUMBO Gas stove  3 Heavy Duty Forged Brass Burner | Havells | ₹5,698 | ₹15,400 | 63% | ₹5,698 | ₹5,413 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GJ68952R.html) |
-| Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5   Inclu | Milton | ₹1,435 | — | Live | ₹1,435 | ₹1,363 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CSYYQ82J.html) |
-| Standard by Havells Vertex Neo 4 Star 15L Storage Water Heater(Ge | Standard | ₹5,227 | — | Live | ₹5,227 | ₹4,966 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FS17S4WK.html) |
-| MILTON Pro Lunch Box, 3 Microwave Safe Inner Steel Containers (18 | Milton | ₹799 | — | Live | ₹799 | ₹759 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0C85T9PXW.html) |
-| Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC)  Convert | Sony | ₹7,704 | — | Live | ₹7,704 | ₹7,319 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B00UJRSM40.html) |
-| Havells Delite Kop'ere Water Purifier (Black), RO+UV+pH Balance,  | Havells | ₹8,289 | — | Live | ₹8,289 | ₹7,875 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CKVLCMJZ.html) |
-| Crompton Laser Ray Maxx 36W LED Batten, 4 Feet   6500K, Pack of 1 | Crompton | ₹299 | ₹680 | 56% | ₹299 | ₹284 | Buy Now (29D Low) | [Inspect](https://bharatbazaro.com/deal/B09NK29KCP.html) |
-| Prestige 1.8 Litres Electric Kettle (PKOSS 1.8)  1500W  Silver -  | Prestige | ₹712 | — | Live | ₹649 | ₹676 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B01N0U17R4.html) |
-| Bosch 9 kg 5 Star Front Load Fully-Automatic Washing Machine, AI  | Bosch | ₹27,740 | — | Live | ₹27,740 | ₹26,353 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0D41L64NR.html) |
-| Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹402 | — | Live | ₹402 | ₹382 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CG239B3T.html) |
-| Van Heusen Men's Skinny Fit Formal Trousers (VDTFESKFK26871_Grey_ | Van Heusen | ₹289 | — | Live | ₹289 | ₹275 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B07KT52WZ2.html) |
-| MILTON plastic Oyster Jr. Gift Set PU Insulated Casserole, Set of | Milton | ₹849 | — | Live | ₹849 | ₹807 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0DDKMR1LT.html) |
-| Havells Hexo EZ Heat TC20 Infrared Cooktop 2000W   Touch Control, | Havells | ₹3,542 | — | Live | ₹3,542 | ₹3,365 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GKDFR8YS.html) |
-| Wonderchef Nutri Blend Smart CKM Automatic Mixer Grinder with Dua | Wonderchef | ₹2,308 | — | Live | ₹2,308 | ₹2,193 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CM3K6H57.html) |
-| Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set | Cello | ₹1,765 | — | Live | ₹1,765 | ₹1,677 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B097PG9JPD.html) |
-| Judge by Prestige Sparkle Stainless Steel Baby Spoon | Judge | ₹69 | — | Live | ₹69 | ₹66 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0DN6FVPZ8.html) |
-| IFB 197L 5 Star Advanced Inverter Direct-Cool Single Door Refrige | IFB | ₹13,121 | — | Live | ₹13,121 | ₹12,465 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GW2YHFCX.html) |
-| LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹549 | — | Live | ₹549 | ₹522 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
-| Havells Gatik Pro 400mm BLDC Pedestal Fan  120 Ribs Guard for Saf | Havells | ₹2,592 | — | Live | ₹2,592 | ₹2,462 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GYX5TFJ5.html) |
-| SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | Sleep | ₹499 | — | Live | ₹499 | ₹474 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
-| UGAOO York 5 Inch White Pots for Indoor Plants, Set of 3 - Flower | Ugaoo | ₹109 | — | Live | ₹109 | ₹104 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0HFN5PGJZ.html) |
-| RANIC Teddy Buddy Lunch Box and Bottle Set   Kids & Adults Food S | Ranic | ₹99 | — | Live | ₹99 | ₹94 | Buy Now (29D Low) | [Inspect](https://bharatbazaro.com/deal/B0H99FDYF1.html) |
-
-## Personal Care & Grocery (9 Verified Drops)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm | Cetaphil | ₹418 | — | Live | ₹414 | ₹397 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
-| BEARDO Perfume Giftset For Men, 20ml x 4   Whisky Smoke, Godfathe | Beardo | ₹284 | — | Live | ₹284 | ₹270 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CMQMBNBC.html) |
-| Beardo The Hero Edit- LSD, Mariner & Legend Perfume for Men (20ml | Beardo | ₹229 | — | Live | ₹229 | ₹218 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FLK7K4RM.html) |
-| Nescafe 3 In 1 Original Soluble Coffee Beverage, 30 Sachets Bag I | Nescafe | ₹305 | — | Live | ₹305 | ₹290 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0BZZ5H8XG.html) |
-| Garnier Bright Complete Skin Naturals Vitamin C Face Wash, 150g(P | Garnier | ₹318 | — | Live | ₹318 | ₹302 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B094RYJQ1K.html) |
-| Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML   For Smoot | Dove | ₹302 | ₹699 | 57% | ₹302 | ₹287 | Buy Now (29D Low) | [Inspect](https://bharatbazaro.com/deal/B0GWMLDVJF.html) |
-| Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dan | Maybelline | ₹312 | — | Live | ₹312 | ₹296 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
-| Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moi | Cetaphil | ₹150 | — | Live | ₹99 | ₹142 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
-| Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of | Nike | ₹260 | — | Live | ₹260 | ₹247 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B07S356G82.html) |
-
-## Fashion & Footwear (6 Verified Drops)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| U.S. Polo ASSN. Men Lace Up Sneaker Shoes | U.S. Polo | ₹860 | ₹4,300 | 80% | ₹860 | ₹817 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CPFMW1FL.html) |
-| TIMEX Fria Round 33mm Black Dial Analog Women Watch - TWEL14010 | Timex | ₹3,382 | — | Live | ₹3,382 | ₹3,213 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B08X3Q32H6.html) |
-| Fire-Boltt Ninja X Ring Smart Watch with 1.96” Large Display, Blu | Fire-Boltt | ₹999 | ₹9,990 | 90% | ₹999 | ₹949 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0G61JSXWJ.html) |
-| TEAKWOOD LEATHERS Unisex 8 Wheels Trolley Bag, Hard Cabin with Zi | Teakwood | ₹859 | ₹8,590 | 90% | ₹859 | ₹816 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0D2TVS3M3.html) |
-| Caprese Maree Sling Small Bag for Women Adjustable Strap for Comf | Caprese | ₹696 | ₹6,960 | 90% | ₹696 | ₹661 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0F24RW9D2.html) |
-| Impakto Flex Onyx Men Casual Sneaker Classic Rounded to Pampering | Impakto | ₹1,170 | ₹9,000 | 87% | ₹1,170 | ₹1,112 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0DMJRJMD6.html) |
-
-## Laptops & Computing (4 Verified Drops)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Gir | Acer | ₹880 | — | Live | ₹880 | ₹836 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
-| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | — | Live | ₹1,063 | ₹1,010 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
-| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | — | Live | ₹505 | ₹480 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FDKJB556.html) |
-| Lenovo Idea Tab (Smartchoice) with Tab Pen   WiFi Only  11" 2.5K  | Lenovo | ₹16,949 | — | Live | ₹16,949 | ₹16,102 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0HBBTV4J4.html) |
-
-## Audio & Headphones (2 Verified Drops)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in E | Sony | ₹4,341 | — | Live | ₹4,341 | ₹4,124 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-| JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Spea | JBL | ₹12,813 | — | Live | ₹12,813 | ₹12,172 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B01BM9V2K4.html) |
-
-## Electronics & Audio (2 Verified Drops)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| PHILIPS 138 cm (55 inches) 4K Ultra HD QLED Smart QD-Mini LED Goo | Philips | ₹37,999 | — | Live | ₹37,999 | ₹36,099 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0G6LTHMLF.html) |
-| Hikvision Car Dash Camera K5 2K Dual Channel 3 Inch Touch Screen  | Hikvision | ₹2,930 | — | Live | ₹2,930 | ₹2,784 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0BGT9TWL6.html) |
+| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹560 | — | — | ₹560 | ₹532 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0866B1P6B.html) |
+| Amazon Basics Slim Rolling Storage Rack – 3-Tiered Shelf Plastic  | Amazon Basics | ₹599 | — | — | ₹599 | ₹569 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08BVJYLZ3.html) |
+| Morisons Baby Dreams Feeding Bottle & Accessory Cleaner   Anti-Ba | Morisons | ₹249 | — | — | ₹249 | ₹237 | Price checked | [Inspect](https://bharatbazaro.com/deal/B081VGBCYY.html) |

@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2026-12-30T02:45:09Z
+Last Updated: 2026-12-30T04:24:49Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -63,18 +63,6 @@ Last Updated: 2026-12-30T02:45:09Z
 ## Top 15 Steepest Verified Drops Today (2026-12-30)
 | Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Girls  | Acer | ₹880 | — | Live Drop | ₹836 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |
-| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹1,063 | — | Live Drop | ₹1,010 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
-| Crompton Glideo 1000 W Dry Iron with Non-Stick Soleplate, Unique Tra | Crompton | ₹549 | — | Live Drop | ₹522 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GYRQWLB5.html) |
-| U.S. Polo ASSN. Men Lace Up Sneaker Shoes | U.S. Polo | ₹860 | ₹4,300 | 80% off | ₹817 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CPFMW1FL.html) |
-| HP Campus Core 16 Laptop Backpack - Grey | HP | ₹505 | — | Live Drop | ₹480 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0FDKJB556.html) |
-| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹479 | — | Live Drop | ₹455 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
-| Cetaphil Baby Mild Cleansing Bar for Newborns & Babies 3 x 100 gm    | Cetaphil | ₹418 | — | Live Drop | ₹397 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0HG97GN9R.html) |
-| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹4,341 | — | Live Drop | ₹4,124 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-| Havells Instanio 10L Storage Water Heater(Geyser) Faster Heating Saf | Havells | ₹5,184 | ₹14,400 | 64% off | ₹4,925 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CBJXSD2P.html) |
-| Pigeon by Stovekraft Inox hydra 900ml pack of 2 Stainless Steel Drin | Pigeon | ₹379 | — | Live Drop | ₹360 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0B176J8V5.html) |
-| BEARDO Perfume Giftset For Men, 20ml x 4   Whisky Smoke, Godfather,  | Beardo | ₹284 | — | Live Drop | ₹270 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CMQMBNBC.html) |
-| Beardo The Hero Edit- LSD, Mariner & Legend Perfume for Men (20ml x  | Beardo | ₹229 | — | Live Drop | ₹218 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0FLK7K4RM.html) |
-| Havells Aquas Neo Water Purifier, RO + UF Purification, Vital Magnes | Havells | ₹6,848 | — | Live Drop | ₹6,506 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0F8QC2Z7C.html) |
-| Havells GEOSLIM JUMBO Gas stove  3 Heavy Duty Forged Brass Burner 6  | Havells | ₹5,698 | ₹15,400 | 63% off | ₹5,413 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0GJ68952R.html) |
-| Milton Pro Cook Kitchen Pride Non-Stick Cookware Set of 5   Includes | Milton | ₹1,435 | — | Live Drop | ₹1,363 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0CSYYQ82J.html) |
+| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹560 | — | — | ₹532 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
+| Amazon Basics Slim Rolling Storage Rack – 3-Tiered Shelf Plastic Sli | Amazon Basics | ₹599 | — | — | ₹569 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08BVJYLZ3.html) |
+| Morisons Baby Dreams Feeding Bottle & Accessory Cleaner   Anti-Bacte | Morisons | ₹249 | — | — | ₹237 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B081VGBCYY.html) |

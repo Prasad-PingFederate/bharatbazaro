@@ -9942,3 +9942,92 @@ section[id] {
 .card-facts b {
   color: var(--text-primary);
 }
+
+/* Tighter layout for unconfirmed cards that have no extracted title facts */
+.deal-card.is-no-facts {
+  padding: 14px;
+}
+
+.deal-card.is-no-facts .card-media {
+  margin-bottom: 8px;
+}
+
+.deal-card.is-no-facts .card-content {
+  gap: 4px;
+}
+
+.deal-card.is-no-facts .card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  gap: 6px;
+}
+
+.deal-card.is-no-facts .card-studio-row {
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts {
+  grid-template-columns: 120px minmax(0, 1fr) 232px;
+  padding: 11px 18px;
+  gap: 10px 18px;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts .card-image-wrap {
+  height: 104px;
+  width: 104px;
+  padding: 6px;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts .card-img {
+  max-height: 90px;
+  max-width: 90px;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts .card-media {
+  gap: 5px;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts .card-content {
+  justify-content: center;
+  gap: 4px;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts .card-title {
+  line-height: 1.35;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts .card-footer {
+  gap: 6px;
+  padding-top: 0;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts .card-footer .btn-buy-deal,
+#dealsGrid.compact-view .deal-card.is-no-facts .card-footer .btn-chart-deal,
+#dealsGrid.compact-view .deal-card.is-no-facts .card-footer .btn-card-share,
+#dealsGrid.compact-view .deal-card.is-no-facts .card-footer .btn-price-alert,
+#dealsGrid.compact-view .deal-card.is-no-facts .card-footer .btn-alert-deal {
+  padding: 7px 10px !important;
+  font-size: 0.78rem;
+}
+
+#dealsGrid.compact-view .deal-card.is-no-facts .card-studio-row {
+  margin-top: 0;
+  padding-top: 6px;
+}
+
+@media (max-width: 960px) {
+  #dealsGrid.compact-view .deal-card.is-no-facts {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  #dealsGrid.compact-view .deal-card.is-no-facts .card-image-wrap {
+    height: 84px;
+    width: 84px;
+  }
+  #dealsGrid.compact-view .deal-card.is-no-facts .card-img {
+    max-height: 74px;
+    max-width: 74px;
+  }
+}

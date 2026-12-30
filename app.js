@@ -1919,6 +1919,7 @@
     const factsHtml = facts.length
       ? `<ul class="card-facts">${facts.map((f) => `<li><span>${escapeHtml(f.name)}</span> <b>${escapeHtml(f.value)}</b></li>`).join('')}</ul>`
       : '';
+    const isNoFacts = !priceFresh && !facts.length && !couponClaimBanner && !calloutsHtml.length;
 
     const activeAlert = state.priceAlerts && state.priceAlerts[d.asin];
     const alertBtnClass = activeAlert ? 'btn-price-alert has-active-alert' : 'btn-price-alert';
@@ -1932,7 +1933,7 @@
         : 'loading="lazy" decoding="async" width="220" height="220"';
 
     return `
-      <article class="deal-card ${d.is_loot ? 'is-loot' : ''}" data-asin="${escapeHtml(d.asin)}" id="deal-${reelsNum}" data-reels-num="${reelsNum}">
+      <article class="deal-card ${d.is_loot ? 'is-loot' : ''}${isNoFacts ? ' is-no-facts' : ''}" data-asin="${escapeHtml(d.asin)}" id="deal-${reelsNum}" data-reels-num="${reelsNum}">
         <div class="card-top">
           <div class="card-badges">
             ${badgesHtml.join('')}

@@ -824,6 +824,8 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
           </div>'''
 
     loot_class = "is-loot" if is_loot else ""
+    facts_markup = facts_html(d)
+    no_facts_class = " is-no-facts" if (not price_fresh and not facts_markup and not coupon_claim_banner) else ""
     stale_cta = stale_cta_html(aff_price_url, cuelinks_attr)
     if price_fresh:
         price_block_html = f'''<div class="bb-fresh-only">
@@ -838,16 +840,16 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
           {price_asof_html(d)}
           {price_range_html}
           </div>
-          <div class="bb-stale-only" hidden>{facts_html(d) or stale_cta}</div>
+          <div class="bb-stale-only" hidden>{facts_markup or stale_cta}</div>
           {coupon_claim_banner}'''
     else:
-        price_block_html = f'''{facts_html(d)}
+        price_block_html = f'''{facts_markup}
           {coupon_claim_banner}'''
     img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
     loading_attr = 'fetchpriority="high" decoding="async"' if card_index < 3 else 'loading="lazy" decoding="async"'
     img_tag = f'<img src="{image_url}" alt="{title}" class="card-img" data-asin="{asin}" {loading_attr} width="220" height="220" onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';">'
 
-    return f'''      <article class="deal-card {loot_class}" data-asin="{asin}" id="deal-{reels_num}" data-reels-num="{reels_num}"{price_scope}>
+    return f'''      <article class="deal-card {loot_class}{no_facts_class}" data-asin="{asin}" id="deal-{reels_num}" data-reels-num="{reels_num}"{price_scope}>
         <div class="card-top">
           <div class="card-badges">
             {primary_badge}

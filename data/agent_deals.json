@@ -5,9 +5,9 @@
   "marketplace": "India (INR) — Amazon India direct + approved partner stores",
   "currency": "INR",
   "locale": "en-IN",
-  "updated_at": "2026-12-30T08:25:52Z",
+  "updated_at": "2026-12-30T08:31:40Z",
   "refresh_interval_minutes": 15,
-  "total_verified_deals": 4,
+  "total_verified_deals": 5,
   "anti_synthetic_mrp_filter": true,
   "bank_offer_guidance": {
     "amazon_pay_icici_prime": "5% unlimited cashback on eligible orders (no minimum cart)",
@@ -41,6 +41,25 @@
     "https://bharatbazaro.com/sales/wedding-season-black-friday-year-end-2027.html"
   ],
   "deals": [
+    {
+      "asin": "B0GK6PQ3W8",
+      "title": "Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air Delivery Fan | 5 Star Rated, Upto 60% Energy Saving| Power: 380 RPM| 2 Year Warranty | (Pack of 1, White)",
+      "brand": "Havells",
+      "category": "Home & Kitchen",
+      "price_inr": 2849,
+      "price_checked_at_epoch": 1798619493,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 2707,
+      "historical_min_inr": 2849,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B0GK6PQ3W8.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
     {
       "asin": "B0866B1P6B",
       "title": "PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb",

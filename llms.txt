@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2026-12-30T08:25:52Z
+Last Updated: 2026-12-30T08:31:40Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -63,6 +63,7 @@ Last Updated: 2026-12-30T08:25:52Z
 ## Top 15 Steepest Verified Drops Today (2026-12-30)
 | Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remote C | Havells | ₹2,849 | — | — | ₹2,707 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
 | PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹560 | — | — | ₹532 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
 | Amazon Basics Slim Rolling Storage Rack – 3-Tiered Shelf Plastic Sli | Amazon Basics | ₹599 | — | — | ₹569 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08BVJYLZ3.html) |
 | Morisons Baby Dreams Feeding Bottle & Accessory Cleaner   Anti-Bacte | Morisons | ₹249 | — | — | ₹237 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B081VGBCYY.html) |

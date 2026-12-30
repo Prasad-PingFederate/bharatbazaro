@@ -1,5 +1,5 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-30T17:34:51Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-30T18:42:36Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
@@ -29,3 +29,8 @@ Updated: 2026-12-30T17:34:51Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in E | Sony | ₹6,600 | — | — | ₹6,600 | ₹6,270 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
+
+## Fashion & Footwear (1 checked prices)
+| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Lifelong Toiletry Bag for Men & Women   Vegan Leather Travel Pouc | Lifelong | ₹229 | — | — | ₹229 | ₹218 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F2237QFM.html) |

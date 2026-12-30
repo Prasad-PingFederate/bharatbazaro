@@ -5,9 +5,9 @@
   "marketplace": "India (INR) — Amazon India direct + approved partner stores",
   "currency": "INR",
   "locale": "en-IN",
-  "updated_at": "2026-12-30T17:34:51Z",
+  "updated_at": "2026-12-30T18:42:36Z",
   "refresh_interval_minutes": 15,
-  "total_verified_deals": 12,
+  "total_verified_deals": 13,
   "anti_synthetic_mrp_filter": true,
   "bank_offer_guidance": {
     "amazon_pay_icici_prime": "5% unlimited cashback on eligible orders (no minimum cart)",
@@ -230,6 +230,25 @@
       "verdict_label": "Price checked",
       "deal_page_url": "https://bharatbazaro.com/deal/B081VGBCYY.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B081VGBCYY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
+      "asin": "B0F2237QFM",
+      "title": "Lifelong Toiletry Bag for Men & Women | Vegan Leather Travel Pouch | Shaving Kit, Grooming & Makeup Organizer | Toiletry Bag for Travel, Gym, Daily Use, Cosmetics, Toiletries & Essentials (Tan)",
+      "brand": "Lifelong",
+      "category": "Fashion & Footwear",
+      "price_inr": 229,
+      "price_checked_at_epoch": 1798656147,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 218,
+      "historical_min_inr": 229,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B0F2237QFM.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B0F2237QFM?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
     {
       "asin": "B0C9M9K6LD",

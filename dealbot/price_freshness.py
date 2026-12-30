@@ -22,9 +22,12 @@ import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
+from dealbot.product_facts import title_facts
+
 PRICE_MAX_AGE_SEC = 24 * 3600
 PRICE_NOTE = "Prices may change; the price on Amazon at time of purchase applies."
 STALE_CTA_TEXT = "Check price on Amazon"
+CARD_CTA_TEXT = "See today's price on Amazon"
 _IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -117,6 +120,7 @@ def finalize_price_claims(deals: List[Dict[str, Any]], history: Dict[str, Dict[s
     for d in deals:
         _use_newer_check(d, history.get(str(d.get("asin") or "").upper()) or {})
         drop_unconfirmed_claims(d)
+        d["facts"] = title_facts(d.get("title"))
         if not price_is_fresh(d):
             continue
         price = int(d.get("list_price") or d.get("effective_price") or 0)
@@ -159,6 +163,15 @@ def stale_cta_html(url: str, extra_attrs: str = "", css: str = "") -> str:
         f'<a href="{url}" target="_blank" rel="sponsored nofollow noopener"{extra_attrs} '
         f'class="bb-check-price" style="{style}">{STALE_CTA_TEXT} &#8599;</a>'
     )
+
+
+def facts_html(d: Dict[str, Any]) -> str:
+    """Product facts for a card without a confirmed price. Empty string when the title has none."""
+    items = "".join(
+        f'<li><span>{html_lib.escape(f["name"])}</span> <b>{html_lib.escape(f["value"])}</b></li>'
+        for f in title_facts(d.get("title"))
+    )
+    return f'<ul class="card-facts">{items}</ul>' if items else ""
 
 
 def scope_attr(d: Dict[str, Any]) -> str:

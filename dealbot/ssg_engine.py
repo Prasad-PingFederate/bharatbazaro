@@ -119,6 +119,8 @@ from dealbot.price_freshness import (
     price_asof_label,
     price_epoch,
     price_is_fresh,
+    CARD_CTA_TEXT,
+    facts_html,
     scope_attr,
     stale_cta_html,
 )
@@ -836,10 +838,10 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
           {price_asof_html(d)}
           {price_range_html}
           </div>
-          <div class="price-waterfall-box bb-stale-only" hidden>{stale_cta}</div>
+          <div class="bb-stale-only" hidden>{facts_html(d) or stale_cta}</div>
           {coupon_claim_banner}'''
     else:
-        price_block_html = f'''<div class="price-waterfall-box">{stale_cta}</div>
+        price_block_html = f'''{facts_html(d)}
           {coupon_claim_banner}'''
     img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
     loading_attr = 'fetchpriority="high" decoding="async"' if card_index < 3 else 'loading="lazy" decoding="async"'
@@ -878,7 +880,7 @@ def render_deal_card_html(d: Dict[str, Any], card_index: int = 0, subtag: Option
 
         <div class="card-footer">
           <a href="{aff_btn_url}" target="_blank" rel="{link_rel}"{cuelinks_attr} class="btn-buy-deal">
-            <span>{'🛒 Grab Daily Steal on Amazon ↗' if d.get('is_cookie_magnet') else '🛒 Check Live Price on Amazon ↗'}</span>
+            <span>{'🛒 Grab Daily Steal on Amazon ↗' if d.get('is_cookie_magnet') else f'🛒 {CARD_CTA_TEXT} ↗'}</span>
           </a>
           <button type="button" class="btn-price-alert" data-asin="{asin}" data-title="{title}" data-price="{eff_price if price_fresh else 0}" title="Set Target Price Drop Alert">
             <span>🔔 Set Price Alert</span>
@@ -1037,6 +1039,7 @@ def visitor_rank(d: Dict[str, Any]) -> tuple:
     real_title = 0 if _ssg_is_placeholder_title(str(d.get("title") or "")) else 1
     return (
         real_title,
+        1 if price_is_fresh(d) else 0,
         not_weak,
         sweet_spot,
         impulse_boost,

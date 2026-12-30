@@ -9919,3 +9919,26 @@ section[id] {
     text-decoration: underline;
   }
 }
+
+/* Product facts on cards without a confirmed price */
+.card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.card-facts li {
+  padding: 5px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.card-facts b {
+  color: var(--text-primary);
+}

@@ -1,4 +1,5 @@
 """A price may only be shown when it was read on Amazon in the last 24 hours."""
+import re
 import json
 import time
 from unittest.mock import MagicMock, patch
@@ -172,7 +173,7 @@ def test_site_shows_no_price_without_a_recent_check(age):
     for html in (render_deal_card_html(deal), render_product_page_html(deal, related_deals=[], stats={})):
         for claim in ("1,435", "3,878", "63%", "LOWEST PRICE", "Price as of"):
             assert claim not in html, claim
-        assert "Check price on Amazon" in html and "tag=dammaiprasad-21" in html
+        assert re.search("(Check|See today.s) price on Amazon", html) and "tag=dammaiprasad-21" in html
 
 
 def test_site_uses_price_and_mrp_from_the_newest_check():

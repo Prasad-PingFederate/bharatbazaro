@@ -1187,7 +1187,9 @@
     result.sort((a, b) => {
       const aGen = (!a.title || a.title.startsWith('Amazon Deal (') || a.title.length < 10) ? 1 : 0;
       const bGen = (!b.title || b.title.startsWith('Amazon Deal (') || b.title.length < 10) ? 1 : 0;
-      return aGen - bGen;
+      if (aGen !== bGen) return aGen - bGen;
+      // Products with a confirmed price first, unless the visitor chose another order
+      return ['score', 'newest'].includes(state.filters.sort) ? Number(isPriceFresh(b)) - Number(isPriceFresh(a)) : 0;
     });
 
     return result;
@@ -1912,6 +1914,12 @@
     `;
 
 
+    // No confirmed price: show facts from the title (d.facts, dealbot/product_facts.py) instead of an empty price box
+    const facts = Array.isArray(d.facts) ? d.facts : [];
+    const factsHtml = facts.length
+      ? `<ul class="card-facts">${facts.map((f) => `<li><span>${escapeHtml(f.name)}</span> <b>${escapeHtml(f.value)}</b></li>`).join('')}</ul>`
+      : '';
+
     const activeAlert = state.priceAlerts && state.priceAlerts[d.asin];
     const alertBtnClass = activeAlert ? 'btn-price-alert has-active-alert' : 'btn-price-alert';
     const alertBtnLabel = activeAlert ? `🔔 Alert: ₹${formatNumber(activeAlert.target_price)}` : '🔔 Set Price Alert';
@@ -1972,15 +1980,15 @@
             ${cardPriceHtml}
             ${priceAsOfHtml(d)}
           </div>
-          ${buyhatkeBarHtml}` : `<div class="price-waterfall-box">${checkPriceCtaHtml(affPriceUrl)}</div>`}
+          ${buyhatkeBarHtml}` : factsHtml}
           ${couponClaimBanner}
           ${calloutsHtml.length ? `<div class="callouts-list">${calloutsHtml.join('')}</div>` : ''}
-          ${grabonTrustHtml}
+          ${priceFresh || d.coupon_discount ? grabonTrustHtml : ''}
         </div>
 
         <div class="card-footer">
           <a href="${escapeHtml(affBtnUrl)}" target="_blank" rel="sponsored nofollow noopener" class="btn-buy-deal">
-            <span>View Deal on Amazon ↗</span>
+            <span>${priceFresh ? 'View Deal on Amazon' : "See today's price on Amazon"} ↗</span>
           </a>
           <button type="button" class="btn-card-share" data-asin="${escapeHtml(d.asin)}" title="1-Tap Share to WhatsApp with Direct Amazon Link" style="padding:8px 10px; border-radius:8px; background:rgba(34,197,94,0.14); color:#22c55e; border:1px solid rgba(34,197,94,0.38); font-size:0.8rem; font-weight:700; cursor:pointer;">
             <span>📲 WA</span>

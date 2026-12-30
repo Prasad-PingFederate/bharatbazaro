@@ -166,10 +166,7 @@ def fetch_real_amazon_image_and_title(
                     m3 = re.search(r'<meta property="og:image" content="([^"]+)"', html)
                     if m3 and m3.group(1).startswith("http") and "amazon.com" in m3.group(1):
                         result["image_url"] = m3.group(1)
-                    else:
-                        imgs = re.findall(r'https://m\.media-amazon\.com/images/I/[a-zA-Z0-9%_-]+\.jpg', html)
-                        if imgs:
-                            result["image_url"] = imgs[0]
+                    # No "any picture on the page" fallback: it saved close-ups and other products' photos.
 
     # 1. Primary Desktop request
     try:

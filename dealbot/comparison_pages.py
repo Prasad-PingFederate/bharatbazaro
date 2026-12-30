@@ -843,7 +843,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
         <span class="brand-icon">⚡</span>
         <div class="brand-text">
           <span class="brand-name">Bharat<span class="brand-accent">Bazaro</span></span>
-          <span class="brand-badge">AMAZON INDIA</span>
+          <span class="brand-badge">INDIA</span>
         </div>
       </a>
       <div class="header-actions">

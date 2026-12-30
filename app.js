@@ -714,9 +714,9 @@
     if (el.countDrops) el.countDrops.textContent = drops || priceDrops;
     if (el.countDaily) el.countDaily.textContent = daily;
     if (el.countUnder399) el.countUnder399.textContent = under399;
-    if (el.countLoot) el.countLoot.textContent = loot;
-    if (el.countDrops) el.countDrops.textContent = drops;
-    if (el.countCoupons) el.countCoupons.textContent = coupons;
+    if (el.countLoot) { el.countLoot.textContent = loot; el.countLoot.hidden = !loot; }
+    if (el.countDrops) { el.countDrops.textContent = drops; el.countDrops.hidden = !drops; }
+    if (el.countCoupons) { el.countCoupons.textContent = coupons; el.countCoupons.hidden = !coupons; }
     if (el.countTier1) el.countTier1.textContent = tier1;
     if (el.countWatchlist) el.countWatchlist.textContent = watchlist;
     const navCount = document.getElementById('navWatchlistCount');
@@ -741,7 +741,7 @@
         <span class="ticker-brand">${escapeHtml(d.brand || 'Amazon')}:</span>
         <span class="ticker-title-text">${escapeHtml(d.title.substring(0, 48))}...</span>
         ${isPriceFresh(d) ? `<span class="ticker-price">₹${formatNumber(d.effective_price || d.list_price)}</span>
-        <span class="ticker-drop">${d.effective_discount_pct || d.discount_pct}% OFF · as of ${escapeHtml(priceAsOfLabel(d))}</span>` : '<span class="ticker-price">Check price on Amazon</span>'}
+        <span class="ticker-drop">${(d.effective_discount_pct || d.discount_pct) > 0 ? `${d.effective_discount_pct || d.discount_pct}% OFF · ` : ''}as of ${escapeHtml(priceAsOfLabel(d))}</span>` : '<span class="ticker-price">Check price on Amazon</span>'}
       </span>
     `).join('');
 
@@ -3746,7 +3746,7 @@
     bar.innerHTML = `
       <img src="${escapeHtml(topDeal.image_url)}" alt="${escapeHtml(shortTitle)}" class="bb-fs-img" loading="lazy" onerror="this.onerror=null;this.src='${SVG_FALLBACK_DATA_URI}';">
       <div class="bb-fs-info">
-        <div class="bb-fs-kicker">${discPct}% OFF · price as of ${escapeHtml(priceAsOfLabel(topDeal))}</div>
+        <div class="bb-fs-kicker">${discPct > 0 ? `${discPct}% OFF · ` : ''}price as of ${escapeHtml(priceAsOfLabel(topDeal))}</div>
         <a href="${escapeHtml(affUrl)}" target="_blank" rel="sponsored nofollow noopener" class="bb-fs-title">${escapeHtml(shortTitle)}</a>
         <div class="bb-fs-price"><strong>₹${formatNumber(effPrice)}</strong> <span>· ₹${formatNumber(iciciNet)} net w/ ICICI</span></div>
       </div>

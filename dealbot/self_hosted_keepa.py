@@ -333,9 +333,15 @@ def _collect_watchlist_asins(ledger: Dict[str, Any], limit: int = 12) -> List[st
     return ordered[:limit]
 
 
-def _probe_amazon_live_price(asin: str) -> Optional[Tuple[int, int, str]]:
+def _probe_amazon_live_price(
+    asin: str,
+    diag_counts: Optional[Dict[str, int]] = None,
+) -> Optional[Tuple[int, int, str]]:
     """(price, mrp, title) from the product's own price block, or None when Amazon shows no price to us."""
     info = enrich_amazon_deal(f"https://www.amazon.in/dp/{asin}")
+    if diag_counts is not None:
+        reason = info.get("diag_reason") or ("ok" if info.get("live_price") else "unknown")
+        diag_counts[reason] = diag_counts.get(reason, 0) + 1
     if info.get("stock_status") == "out_of_stock" or not info.get("live_price"):
         return None
     return info["live_price"], info.get("mrp") or 0, info.get("live_title") or ""
@@ -345,6 +351,7 @@ def detect_self_hosted_price_drops(
     min_drop_pct: int = 12,
     probe_watchlist: bool = True,
     max_probes: int = 10,
+    diag_counts: Optional[Dict[str, int]] = None,
 ) -> List[Dict[str, Any]]:
     """
     Run one cycle of the Self-Hosted Keepa Radar:
@@ -356,12 +363,16 @@ def detect_self_hosted_price_drops(
 
     if probe_watchlist and os.getenv("SELF_HOSTED_KEEPA_PROBE", "true").lower() not in ("false", "0", "off"):
         watchlist = _collect_watchlist_asins(ledger, limit=max_probes)
+        probe_diag: Dict[str, int] = diag_counts if diag_counts is not None else {}
         for asin in watchlist:
-            res = _probe_amazon_live_price(asin)
+            res = _probe_amazon_live_price(asin, diag_counts=probe_diag)
             if res:
                 p, mrp, title = res
                 record_observation(ledger, asin, p, time.time(), mrp=mrp, title=title)
             time.sleep(0.35)
+        if watchlist:
+            summary = ", ".join(f"{k}={v}" for k, v in sorted(probe_diag.items()))
+            logger.info(f"Keepa probe breakdown ({len(watchlist)} probes): {summary}")
 
     save_ledger(ledger)
 
@@ -476,10 +487,12 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     # Default CLI run (used by 15-min GitHub Actions workflow): backfill + detect drops
     probe = os.getenv("SELF_HOSTED_KEEPA_PROBE", "true").lower() not in ("false", "0", "off")
-    found = detect_self_hosted_price_drops(min_drop_pct=10, probe_watchlist=probe, max_probes=8)
+    probe_diag: Dict[str, int] = {}
+    found = detect_self_hosted_price_drops(min_drop_pct=10, probe_watchlist=probe, max_probes=8, diag_counts=probe_diag)
     ledger = load_ledger()
     multi_day = sum(1 for v in ledger.get("series", {}).values() if int(v.get("days") or 0) >= 2)
+    diag_str = ", ".join(f"{k}={v}" for k, v in sorted(probe_diag.items())) if probe_diag else "none"
     print(
         f"Self-Hosted Keepa Radar synced: {ledger.get('tracked_count', 0)} ASINs tracked "
-        f"({multi_day} multi-day series), {len(found)} price drops detected."
+        f"({multi_day} multi-day series), {len(found)} price drops detected. ProbeDiag: {diag_str}"
     )

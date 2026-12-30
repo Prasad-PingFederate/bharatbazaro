@@ -9969,6 +9969,67 @@ section[id] {
   color: var(--text-secondary);
 }
 
+/* Featured Amazon India event strip (direct tag=dammaiprasad-21) */
+.bb-amazon-promo-strip {
+  margin: 0 0 10px;
+}
+
+.bb-amazon-promo-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.10));
+}
+
+.bb-amazon-promo-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.bb-amazon-promo-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f59e0b;
+}
+
+.bb-amazon-promo-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.bb-amazon-promo-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.bb-amazon-promo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #f59e0b;
+  color: #111827;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bb-amazon-promo-btn:hover {
+  background: #d97706;
+  color: #fff;
+}
+
 /* Tighter layout for unconfirmed cards that have no extracted title facts */
 .deal-card.is-no-facts {
   padding: 14px;

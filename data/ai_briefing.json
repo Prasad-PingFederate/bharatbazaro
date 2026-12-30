@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2026-12-30 14:01 IST",
-  "generated_at_epoch": 1798619497,
+  "generated_at_ist": "2026-12-30 14:05 IST",
+  "generated_at_epoch": 1798619718,
   "top_loot_summary": [
     {
       "asin": "B0866B1P6B",
@@ -131,13 +131,13 @@
     "posted_at_epoch": 1798619104,
     "price_verified_at_epoch": 1798604671,
     "last_verified_at_epoch": 1798619104,
-    "last_verified_at_ist": "2026-12-30 14:01 IST",
-    "age_hours": 0.1,
+    "last_verified_at_ist": "2026-12-30 14:05 IST",
+    "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T08:31:37Z",
+    "updated_at": "2026-12-30T08:35:17Z",
     "updated_at_epoch": 1798619104,
-    "updated_at_ist": "2026-12-30 14:01 IST",
+    "updated_at_ist": "2026-12-30 14:05 IST",
     "is_price_drop": false,
     "facts": [
       {
@@ -207,13 +207,13 @@
     "posted_at_epoch": 1798619104,
     "price_verified_at_epoch": 1798604675,
     "last_verified_at_epoch": 1798619104,
-    "last_verified_at_ist": "2026-12-30 14:01 IST",
-    "age_hours": 0.1,
+    "last_verified_at_ist": "2026-12-30 14:05 IST",
+    "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T08:31:37Z",
+    "updated_at": "2026-12-30T08:35:17Z",
     "updated_at_epoch": 1798619104,
-    "updated_at_ist": "2026-12-30 14:01 IST",
+    "updated_at_ist": "2026-12-30 14:05 IST",
     "is_price_drop": false,
     "facts": [
       {

@@ -227,10 +227,10 @@ def render_ssr_disclosure_banner() -> str:
 PAGE_CONFIGS = [
     {
         "filename": "index.html",
-        "title": "BharatBazaro — Amazon India deals today, verified price drops",
+        "title": "BharatBazaro — Amazon India deals today & curated offers",
         "canonical": "https://bharatbazaro.com/",
         "meta_description": "Today's Amazon India deals with the real discount shown first. Verified prices on boAt, Samsung, Havells, Apple and more, updated through the day.",
-        "meta_keywords": "india deals today, verified price drops india, daily offers and coupons india, online shopping price tracker india, festival sale deals 2027 india, bharatbazaro",
+        "meta_keywords": "india deals today, amazon india deals, daily offers and coupons india, online shopping deals india, festival sale deals 2027 india, bharatbazaro",
         "hero_title": 'Amazon India deals, <span class="gradient-text">priced for today</span>',
         "hero_subtitle": "We show a price only when we checked it on Amazon in the last 24 hours. For everything else, tap to see today's price.",
         "category_slug": "all",
@@ -242,10 +242,10 @@ PAGE_CONFIGS = [
         "filename": "deals.html",
         "title": "Today's Amazon Loot Deals & 80% Off Offers | BharatBazaro",
         "canonical": "https://bharatbazaro.com/deals.html",
-        "meta_description": "Today's verified Amazon India loot deals, 80% off lightning price errors, and screaming discounts verified live 24/7 by BharatBazaro AI Deal Radar.",
+        "meta_description": "Today's curated Amazon India deals, lightning offers, and category picks by BharatBazaro. Confirm live prices and availability on Amazon before checkout.",
         "meta_keywords": "loot deals today india, price drop deals today, lightning deals india, lowest price today online, 80 percent off offers india, amazon india loot deals",
         "hero_title": 'Today\'s Top Amazon <span class="gradient-text">Loot Deals & 80% Off Offers</span>',
-        "hero_subtitle": "Autonomous radar tracking price errors, 70%–90% off lightning deals, and screaming Amazon discounts verified live.",
+        "hero_subtitle": "Curated Amazon India deals, category highlights, and shopping guides. Always confirm the live price on Amazon before buying.",
         "category_slug": None,
         "initial_filter": "loot",
         "initial_max_price": None,
@@ -268,7 +268,7 @@ PAGE_CONFIGS = [
         "filename": "home.html",
         "title": "Home & Kitchen Appliance Deals on Amazon India | BharatBazaro",
         "canonical": "https://bharatbazaro.com/home.html",
-        "meta_description": "Home and kitchen appliances loot deals in India. Air fryers, mixer grinders, cookware, water purifiers, and home essentials with verified price drops.",
+        "meta_description": "Home and kitchen appliances deals in India. Air fryers, mixer grinders, cookware, water purifiers, and home essentials on Amazon India.",
         "meta_keywords": "home kitchen appliances offers india, mixer grinder price drop, air fryer deals india, water purifier offers india, cookware set discount, geyser deals india",
         "hero_title": 'Home & Kitchen Appliances <span class="gradient-text">Loot Deals & Offers</span>',
         "hero_subtitle": "Unbeatable price drops on air fryers, mixer grinders, cookware, water purifiers, and home essentials.",
@@ -335,7 +335,7 @@ PAGE_CONFIGS = [
         "filename": "under-199.html",
         "title": "Best Amazon India Deals Under ₹199 Today | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-199.html",
-        "meta_description": "Today's top Amazon India deals under ₹199. Hand-picked groceries, cables, grooming tools, and daily essentials with verified price drops.",
+        "meta_description": "Today's curated Amazon India deals under ₹199. Hand-picked groceries, cables, grooming tools, and daily essentials—check live price on Amazon.",
         "meta_keywords": "deals under 199 india, products under 199 online, gifts under 200 india, budget essentials under 199, daily offers under 199",
         "hero_title": 'Top Curated Deals <span class="gradient-text">Under ₹199</span>',
         "hero_subtitle": "Curated daily essentials, cables, grooming tools, and kitchen helpers strictly under ₹199.",
@@ -349,7 +349,7 @@ PAGE_CONFIGS = [
         "filename": "under-299.html",
         "title": "Daily Essentials & Value Deals Under ₹299 | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-299.html",
-        "meta_description": "Viral daily essentials, FMCG value packs, skincare loots, and steals under ₹299 on Amazon India verified live 24/7 with BharatBazaro AI Deal Radar.",
+        "meta_description": "Viral daily essentials, FMCG value packs, skincare picks, and budget finds under ₹299 on Amazon India. Check live prices on Amazon.",
         "meta_keywords": "deals under 299 india, gifts under 300 india, skincare value packs under 299, home tools under 299, return gifts under 300 india",
         "hero_title": 'Viral Daily Essentials & <span class="gradient-text">Steals Under ₹299</span>',
         "hero_subtitle": "Unbeatable price drops and quantity value packs on skincare, personal care, cables, and home loots under ₹299.",
@@ -363,7 +363,7 @@ PAGE_CONFIGS = [
         "filename": "under-499.html",
         "title": "Top Amazon India Deals Under ₹499 (85% Off) | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-499.html",
-        "meta_description": "Top Amazon deals under ₹499 in India. 50%–85% off earbuds, t-shirts, power banks, and daily essentials verified live.",
+        "meta_description": "Top Amazon deals under ₹499 in India. Earbuds, t-shirts, power banks, and daily essentials—confirm live prices on Amazon.",
         "meta_keywords": "best products under 499 india, gifts under 500 india, deals under 499 online, festive return gifts under 500, office gift ideas under 499",
         "hero_title": 'Top Amazon Deals <span class="gradient-text">Under ₹499 (50%–85% Off)</span>',
         "hero_subtitle": "Discover screaming discounts on Bluetooth earbuds, branded apparel, power accessories, and home items under ₹499.",
@@ -379,7 +379,7 @@ PAGE_CONFIGS = [
         "meta_description": "Best earbuds, smartwatches, running shoes, and tech gadgets under ₹999 on Amazon India today with verified price error alerts.",
         "meta_keywords": "best gadgets under 999 india, deals under 1000 india, earbuds under 999, gifts under 1000 india, smartwatches shoes under 999",
         "hero_title": 'Best Gadgets & Shoes <span class="gradient-text">Under ₹999 Today</span>',
-        "hero_subtitle": "Verified price drops on wireless earbuds, smartwatches, sneakers, and smart home gadgets under ₹999.",
+        "hero_subtitle": "Curated picks on wireless earbuds, smartwatches, sneakers, and smart home gadgets under ₹999—check live prices on Amazon.",
         "category_slug": None,
         "initial_filter": None,
         "initial_max_price": 999,
@@ -389,7 +389,7 @@ PAGE_CONFIGS = [
         "filename": "coupons.html",
         "title": "Amazon India Hidden Coupons & Bank Offers | BharatBazaro",
         "canonical": "https://bharatbazaro.com/coupons.html",
-        "meta_description": "Amazon India hidden checkbox coupons, Subscribe & Save discounts, and instant bank card offers verified live by BharatBazaro.",
+        "meta_description": "Amazon India coupon tips, Subscribe & Save offers, and bank card discounts curated by BharatBazaro. Check eligibility at checkout.",
         "meta_keywords": "hidden checkbox coupons india, extra discount coupons today, bank card cashback offers india, festive coupon stacking india, online shopping coupons",
         "hero_title": 'Hidden Checkbox Coupons & <span class="gradient-text">Bank Offer Finder</span>',
         "hero_subtitle": "Autonomous scanner tracking clip-on Amazon coupons, extra 10%–20% Subscribe & Save discounts, and promo codes.",
@@ -417,7 +417,7 @@ PAGE_CONFIGS = [
         "filename": "collections/under-199.html",
         "title": "Best Amazon India Deals Under ₹199 Today | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-199.html",
-        "meta_description": "Today's top Amazon India deals under ₹199. Hand-picked groceries, cables, grooming tools, and daily essentials with verified price drops.",
+        "meta_description": "Today's curated Amazon India deals under ₹199. Hand-picked groceries, cables, grooming tools, and daily essentials—check live price on Amazon.",
         "meta_keywords": "deals under 199 india, budget picks under 200, curated offers india",
         "hero_title": 'Top Curated Deals <span class="gradient-text">Under ₹199</span>',
         "hero_subtitle": "Curated daily essentials, cables, grooming tools, and kitchen helpers under ₹199.",
@@ -448,7 +448,7 @@ PAGE_CONFIGS = [
         "meta_description": "Today's top viral loot deals and screaming price drops on Amazon India. 70% to 90% off deals updated live every 30 minutes.",
         "meta_keywords": "loot of the day india, flash deals today india, steepest price drops india",
         "hero_title": 'Loot of the Day <span class="gradient-text">(70%–90% Off)</span>',
-        "hero_subtitle": "Viral price drops, all-time lows, and screaming discounts verified live by AI Deal Radar.",
+        "hero_subtitle": "Hand-picked deals, budget finds, and daily offers—confirm the live price on Amazon before checkout.",
         "category_slug": None,
         "initial_filter": "loot",
         "initial_max_price": None,
@@ -558,7 +558,7 @@ def ensure_og_banner(root_dir: Path) -> Path:
         draw.text((70, 350), "Real-time price error alerts, stackable on-page coupons & Keepa charts verified 24/7", font=f_sub, fill=(148, 163, 184))
 
         # Feature Chips
-        chips = ["🔥 10,000+ Items Scanned", "🚨 Verified Loot Alerts", "📉 All-Time Lows", "🎟️ On-Page Coupons"]
+        chips = ["🔥 Curated Daily Picks", "🛒 Check Live on Amazon", "🎟️ Coupon & Bank Tips", "📦 India Stores"]
         cx = 70
         cy = 430
         for ch in chips:
@@ -1362,7 +1362,7 @@ def build_head_html(page_cfg: dict, page_deals: list) -> str:
   {analytics_tags()}
   <title>{title_esc}</title>
   <meta name="description" content="{desc_esc}">
-  <meta name="keywords" content="{html_lib.escape(page_cfg.get('meta_keywords') or 'india deals today, verified price drops india, daily offers and coupons india, festival sale deals 2027, bharatbazaro')}">
+  <meta name="keywords" content="{html_lib.escape(page_cfg.get('meta_keywords') or 'india deals today, amazon india deals, daily offers and coupons india, festival sale deals 2027, bharatbazaro')}">
   <link rel="canonical" href="{canon}">
   <link rel="alternate" hreflang="en-IN" href="{canon}">
   <link rel="alternate" hreflang="x-default" href="{canon}">

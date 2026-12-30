@@ -73,7 +73,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "priority_categories": ["home & kitchen", "fashion & footwear", "personal care & grocery", "audio & headphones"],
         "intro": (
             "Christmas 2026 has wrapped up, and year-end clearance inventory is now live for New Year gifting, belated Secret Santa exchanges, "
-            "and bulk office gifts across India. Below are today's steepest verified price drops under ₹299, ₹499, and ₹999—covering insulated flasks, "
+            "and bulk office gifts across India. Below are today's curated gift picks under ₹299, ₹499, and ₹999—covering insulated flasks, "
             "branded watches, smart bulbs, skincare kits, Bluetooth audio, and kitchen gifts tracked against real 90-day price history."
         ),
         "playbook_rows": [
@@ -210,7 +210,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "intro": (
             "Celebrating Makar Sankranti, Thai Pongal, Bhogi, Uttarayan, or Lohri in January 2027? Harvest festival week is one of India's strongest "
             "savings windows for stainless steel cookware, pressure cookers, mixer grinders, festive kurtas, footwear, and dry-fruit or grooming gift packs. "
-            "Below are today's verified live deals hand-filtered by our 90-day price tracker."
+            "Below are today's curated Amazon India picks—confirm live price & availability on Amazon before buying."
         ),
         "playbook_rows": [
             ["Pongal & Sankranti Kitchen Upgrades", "Cookware sets, stainless flasks, mixer grinders, water purifiers (Milton, Pigeon, Prestige, Havells)", "50% – 72% Off", "Check combo packs & clip-on coupons"],
@@ -243,7 +243,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "ads_safe": False,
         "title": "Amazon Republic Day Sale 2027 Dates & Deals | BharatBazaro",
         "h1": "Amazon Great Republic Day Sale 2027 — Expected Dates, SBI Bank Offers & Live Price Drops",
-        "meta_desc": "Track Republic Day Sale 2027 dates (expected mid-Jan to Jan 26), early access tips, SBI 10% card offers & verified live price drops in India.",
+        "meta_desc": "Track Republic Day Sale 2027 dates (expected mid-Jan to Jan 26), early access tips, SBI 10% card offers & Amazon India deals in India.",
         "keywords": "republic day sale 2027, amazon great republic day sale 2027 dates, republic day sale bank offers sbi, january sale 2027 india deals, republic day mobile home appliance offers",
         "expected_window": "Expected Start: Mid-January (~Jan 15–16, 2027) through Republic Day Tue Jan 26, 2027 (Early access 24 hrs prior)",
         "bank_offer": "Expected 10% Instant Discount on SBI Credit Cards & EMI + 5% Unlimited Cashback on Co-Branded ICICI Card",
@@ -254,7 +254,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "intro": (
             "The Great Republic Day Sale 2027 is India's biggest Q1 online shopping event. Republic Day falls on Tuesday, January 26, 2027, and following "
             "the 2026 schedule (which opened January 16), major marketplace sales are expected to kick off around January 15–16, 2027 with 24-hour early access "
-            "for members. BharatBazaro's 24/7 price radar already monitors pre-sale drops so you catch genuine all-time lows before pre-sale price hikes."
+            "for members. Always check the live price on Amazon before checkout so you can compare offers against past sale prices."
         ),
         "playbook_rows": [
             ["Home & Kitchen Appliances", "Water purifiers, geysers, air fryers, mixer grinders (Havells, Prestige, Philips, Lifelong)", "45% – 70% Off", "Best 5%–9% value + coupon stack"],
@@ -273,7 +273,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
             ),
             (
                 "Should I wait for Republic Day Sale 2027 or buy early pre-sale price drops now?",
-                "Always check the 90-day interactive price chart on each BharatBazaro deal page. Many sellers inflate prices 7–10 days before a major festival sale and show a smaller discount on sale day. Buying a verified 90-day all-time low early often beats out-of-stock flash windows.",
+                "Compare recent prices carefully before major festival sales. Many sellers adjust prices 7–10 days before a sale event, so confirming the live price and checkout total on Amazon helps you avoid inflated discounts.",
             ),
             (
                 "How do I get instant alerts when Republic Day 2027 price drops go live?",
@@ -434,7 +434,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "priority_categories": ["home & kitchen", "personal care & grocery"],
         "intro": (
             "May is India's peak home-cooling and hydration shopping month—anchoring major marketplace Summer Sales (historically early-to-mid May) "
-            "alongside auspicious Akshaya Tritiya on Sunday, May 9, 2027. Compare live verified price drops on energy-saving BLDC ceiling fans, "
+            "alongside auspicious Akshaya Tritiya on Sunday, May 9, 2027. Compare Amazon India deals on energy-saving BLDC ceiling fans, "
             "RO water purifiers, insulated steel water bottles, juicer-mixers, and summer skincare essentials here."
         ),
         "playbook_rows": [
@@ -494,7 +494,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
             ),
             (
                 "Is Freedom Sale a good time to upgrade tech, or should I wait for Diwali?",
-                "If your desired laptop accessory, audio product, or kitchen appliance hits a verified 90-day all-time low in August, Freedom Sale pricing often matches October festive lows—without festive delivery backlogs.",
+                "If your desired laptop accessory, audio product, or kitchen appliance hits a strong discount in August, Freedom Sale pricing often rivals October festive offers—always confirm the live price on Amazon.",
             ),
             (
                 "How does BharatBazaro filter fake Freedom Sale discounts?",
@@ -888,7 +888,7 @@ def _generate_calendar_index_page(sales_dir: Path, today_human: str, now_iso: st
 
     canonical = f"{SITE}/sales/index.html"
     page_title = "India Festival Sale Calendar 2027 — Dates | BharatBazaro"
-    page_h1 = "India Festival Sale Calendar 2027 — Every Major Shopping Event, Dates & Verified Price Drops"
+    page_h1 = "India Festival Sale Calendar 2027 — Every Major Shopping Event, Dates & Deal Picks"
     meta_desc = (
         "2027 Indian festival sale calendar: Republic Day, Sankranti, Valentine's, Holi, Ugadi, Summer, Freedom, Rakhi, Onam, Navratri, "
         "Diwali & Black Friday."

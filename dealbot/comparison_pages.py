@@ -233,7 +233,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
         "category_badge": "Smart Home & Security · High-Value Picks",
         "title": "Best Smart Bulbs & Home Safes India 2027 | BharatBazaro",
         "h1": "Best Smart Wi-Fi LED Bulbs & Digital Home Safes in India (2027)",
-        "meta_desc": "Compare Philips WiZ Wi-Fi LED bulbs, TP-Link routers & electronic digital safes in India. Setup, Alexa/Google support & verified price drops.",
+        "meta_desc": "Compare Philips WiZ Wi-Fi LED bulbs, TP-Link routers & electronic digital safes in India. Setup, Alexa/Google support & latest Amazon India prices.",
         "intro": "Upgrading an Indian apartment into a smarter, safer home no longer requires rewiring or expensive hubs. Whether you want voice-controlled warm/RGB lighting for ₹479 or a heavy-duty steel electronic locker for jewelry and passports, here is our side-by-side breakdown of today's verified Amazon India smart-home deals.",
         "include_kw": ["smart", "wi-fi", "wifi", "bulb", "safe", "locker", "router", "dongle", "tp-link", "wiz", "camera", "cctv", "plug"],
         "exclude_kw": ["watch", "shoe", "sneaker", "kadhai", "kettle", "lunch", "brief"],
@@ -346,7 +346,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
         "title": "Best BLDC Fans & Smart LED Bulbs India 2027 | BharatBazaro",
         "h1": "Best BLDC Ceiling Fans, Pedestal Fans & Smart LED Lights (2027)",
         "meta_desc": "Compare Havells BLDC ceiling & pedestal fans, Philips WiZ smart bulbs & Crompton 36W LED battens in India. Power savings, remote & live price drops.",
-        "intro": "Switching a single bedroom fan from a 75W induction motor to a 28W BLDC fan cuts electricity draw by ~60% — paying for itself on Indian summer bills and doubling inverter backup during power cuts. Below, we compare verified live Amazon India discounts on Havells BLDC fans, Crompton LED battens, and Philips smart bulbs.",
+        "intro": "Switching a single bedroom fan from a 75W induction motor to a 28W BLDC fan cuts electricity draw by ~60% — paying for itself on Indian summer bills and doubling inverter backup during power cuts. Below, we compare Amazon India picks on Havells BLDC fans, Crompton LED battens, and Philips smart bulbs (always check the live price on Amazon before ordering).",
         "include_kw": ["bldc", "ceiling fan", "pedestal fan", "smart bulb", "led batten", "led bulb", "sceneswitch", "wiz"],
         "exclude_kw": ["cooling pad", "laptop", "heater", "geyser", "shoe", "sneaker", "earbud", "watch", "iron"],
         "min_price": 99,
@@ -402,7 +402,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
         "title": "Best Earbuds, Headphones & Speakers 2027 | BharatBazaro",
         "h1": "Best ANC Earbuds, Wireless Headphones & Soundbars in India (2027)",
         "meta_desc": "Compare Sony WF-C710NSA, JBL Tune 780NC, Portronics over-ear headphones, boAt Stone 1200 Pro & Zebronics 5.2 Dolby soundbars with live prices.",
-        "intro": "Audio pricing in India spans from ₹949 everyday wireless headphones to ₹9,000 home-theater Dolby soundbars—and picking the right form factor matters far more than chasing peak wattage labels. Below, we compare verified live Amazon India deals across Sony, JBL, Portronics, boAt, and Zebronics so you spend once and hear the upgrade immediately.",
+        "intro": "Audio pricing in India spans from ₹949 everyday wireless headphones to ₹9,000 home-theater Dolby soundbars—and picking the right form factor matters far more than chasing peak wattage labels. Below, we compare Amazon India picks across Sony, JBL, Portronics, boAt, and Zebronics so you spend once and hear the upgrade immediately (check live price on Amazon before checkout).",
         "include_kw": ["earbud", "airdopes", "headphone", "neckband", "soundbar", "stone 1200", "bluetooth speaker", "wf-c710", "tune 780"],
         "exclude_kw": ["cover", "case", "adapter", "cable", "shoe", "watch", "geyser", "bulb", "backpack"],
         "min_price": 499,
@@ -414,7 +414,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
             ("Multipoint Bluetooth & Call Mic Quality", "If you switch between an office laptop and phone, prioritize multipoint Bluetooth 5.3+ and ENC/dual-mic noise reduction for clear calls in noisy Indian traffic."),
             ("Check Real Brand Warranty & Price History", "Audio gear swings 25–45% between sale waves—always check BharatBazaro's tracked history chart before buying Sony, JBL, or boAt at full MRP."),
         ],
-        "pick_angle": "Verified live deal spanning commute TWS, WFH over-ear comfort, or living-room movie audio from recognized brands.",
+        "pick_angle": "Curated Amazon India pick spanning commute TWS, WFH over-ear comfort, or living-room movie audio from recognized brands.",
         "skip_angle": "Skip heavy 60W portable speakers if you mainly listen on a bedroom desk—compact headphones or a small speaker give cleaner clarity at low volumes.",
         "faqs": [
             ("Is Active Noise Cancellation (ANC) worth paying extra for in India?", "If you travel by metro, bus, train, or work in open offices, ANC from Sony or JBL cuts low-frequency engine and fan hum dramatically—letting you listen safely at lower volume."),
@@ -869,7 +869,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
       <div class="cmp-byline">
         <span>By <a href="/about.html">Prasad D., Lead Deal Editor</a></span>
         <span>·</span>
-        <span>Prices verified live: <strong>{today_human}</strong></span>
+        <span>Page updated: <strong>{today_human}</strong> (confirm live price on Amazon)</span>
         <span>·</span>
         <a href="/editorial-policy.html">How we verify deals</a>
         <span>·</span>

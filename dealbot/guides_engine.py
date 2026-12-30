@@ -24,7 +24,7 @@ GUIDES_SPEC = [
         "keywords": "best earbuds under 1000, boat airdopes deals, amazon headphones sale, sony anc discounts",
         "category_filter": ["audio", "headphone", "earbud", "soundbar", "speaker", "electronics"],
         "icon": "🎧",
-        "intro": "Looking for the highest-discount TWS earbuds, bass-heavy neckbands, or noise-cancelling headphones on Amazon India? BharatBazaro's 24/7 Deal Radar monitors price cuts across boAt, Sony, JBL, Noise, OnePlus, and Boult to surface genuine all-time low deals verified by 90-day price history charts.",
+        "intro": "Looking for TWS earbuds, bass-heavy neckbands, or noise-cancelling headphones on Amazon India? BharatBazaro tracks deals across boAt, Sony, JBL, Noise, OnePlus, and Boult—always confirm live prices and availability on Amazon before checkout.",
         "comparison_headers": ["Model / Category", "Best Known For", "Typical Price Range", "Ideal Target Discount"],
         "comparison_rows": [
             ["boAt Airdopes Series", "Deep bass & workout battery life", "₹899 – ₹1,499", "60% – 75% Off"],
@@ -434,7 +434,7 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
 
       <!-- Live Verified Deals Carousel/Grid -->
       <section style="margin-bottom: 36px;">
-        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 16px; color: var(--text-main);">🔥 Verified Live Deals Handpicked for this Guide</h2>
+        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 16px; color: var(--text-main);">🔥 Curated Deals for this Guide (check live price on Amazon)</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
           {''.join(deal_cards_html)}
         </div>

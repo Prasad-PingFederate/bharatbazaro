@@ -12,21 +12,21 @@ from dealbot.price_freshness import PRICE_GUARD_SNIPPET
 logger = logging.getLogger(__name__)
 
 BRAND_PAGES = (
-    ("boat", "boAt", ("boat",), "Live boAt earbuds, headphones, smartwatches & soundbar deals on Amazon India today with verified price drops and coupons."),
+    ("boat", "boAt", ("boat",), "boAt earbuds, headphones, smartwatches & soundbar deals on Amazon India—check live prices and coupons on Amazon."),
     ("samsung", "Samsung", ("samsung",), "Today's verified Samsung Galaxy phones, tablets, SSDs, monitors & smart TVs on Amazon India with tracked price drop history."),
     ("havells", "Havells", ("havells",), "Verified Havells fans, geysers, irons, induction cooktops & home appliances on Amazon India at today's lowest tracked prices."),
     ("oneplus", "OnePlus", ("oneplus", "one plus"), "Real OnePlus & Nord smartphones, earbuds, tablets & accessories on Amazon India — only verified discounts and price drops."),
     ("sony", "Sony", ("sony",), "Track verified Amazon India price drops on Sony WH/WF headphones, Bravia TVs, speakers & cameras updated live every hour."),
-    ("philips", "Philips", ("philips",), "Best Philips trimmers, grooming kits, air fryers, irons & home appliances on Amazon India with verified live price drops."),
+    ("philips", "Philips", ("philips",), "Best Philips trimmers, grooming kits, air fryers, irons & home appliances on Amazon India—check live prices on Amazon."),
     ("xiaomi", "Xiaomi", ("xiaomi", "redmi", "poco"), "Verified Amazon India deals on Xiaomi, Redmi & Poco smartphones, power banks, earbuds & smart TVs updated throughout the day."),
     ("apple", "Apple", ("apple", "iphone", "ipad", "airpods", "macbook"), "Live Amazon India price drop tracker for Apple iPhone, iPad, MacBook, AirPods & accessories with verified bank and MRP checks."),
     ("milton", "Milton", ("milton",), "Verified Milton thermosteel flasks, insulated bottles, tiffins & kitchenware deals on Amazon India updated live every day."),
-    ("prestige", "Prestige", ("prestige",), "Best Prestige pressure cookers, induction cooktops, mixer grinders & cookware deals on Amazon India with verified price drops."),
+    ("prestige", "Prestige", ("prestige",), "Best Prestige pressure cookers, induction cooktops, mixer grinders & cookware deals on Amazon India—check live prices on Amazon."),
     ("puma", "Puma", ("puma",), "Verified Amazon India discounts on Puma running shoes, sneakers, sportswear, backpacks & apparel updated live every hour."),
     ("lifelong", "Lifelong", ("lifelong",), "Verified Lifelong home appliances, mixer grinders, massage guns, humidifiers & kitchen cookware price drops on Amazon India."),
-    ("crompton", "Crompton", ("crompton",), "Best Crompton ceiling fans, dry irons, water heaters, LED battens & home appliances on Amazon India with verified price drops."),
+    ("crompton", "Crompton", ("crompton",), "Best Crompton ceiling fans, dry irons, water heaters, LED battens & home appliances on Amazon India—check live prices on Amazon."),
     ("pigeon", "Pigeon", ("pigeon", "stovekraft"), "Verified Pigeon by Stovekraft cookware, stainless bottles, kettles & kitchen essentials on Amazon India at lowest tracked prices."),
-    ("wonderchef", "Wonderchef", ("wonderchef",), "Top Wonderchef Nutri-Blend mixer grinders, cookware sets & kitchen appliances on Amazon India with verified live price drops."),
+    ("wonderchef", "Wonderchef", ("wonderchef",), "Top Wonderchef Nutri-Blend mixer grinders, cookware sets & kitchen appliances on Amazon India—check live prices on Amazon."),
     ("zebronics", "Zebronics", ("zebronics",), "Verified Zebronics soundbars, keyboards, speakers & PC accessories on Amazon India with live price drop tracking."),
     ("amazon-basics", "Amazon Basics", ("amazon basics", "amazonbasics"), "Verified Amazon Basics cables, home safes, kitchenware & everyday essentials on Amazon India with tracked price drops."),
     ("fire-boltt", "Fire-Boltt", ("fire-boltt", "fire boltt", "fireboltt"), "Today's verified Fire-Boltt smartwatch deals on Amazon India with Bluetooth calling, AMOLED displays & tracked lowest prices."),
@@ -172,7 +172,7 @@ def _brand_editorial_and_faq(name: str, slug: str, matched: List[Dict[str, Any]]
 
     # No current price in FAQ text/schema (crawler-cached); point to Amazon instead.
     min_price_txt = "today's price on Amazon"
-    disc_txt = f"up to {max_disc}% off" if max_disc > 0 else "verified live Amazon discounts"
+    disc_txt = f"up to {max_disc}% off" if max_disc > 0 else "curated Amazon India picks"
     avg_txt = f"{avg_disc}% average markdown" if avg_disc > 0 else "tracked markdowns"
 
     faqs = [
@@ -186,7 +186,7 @@ def _brand_editorial_and_faq(name: str, slug: str, matched: List[Dict[str, Any]]
         ),
         (
             f"What if a {name} product I want is above my budget right now?",
-            f"Open the product's price history page on BharatBazaro and set a free target price drop alert. You can also join our Telegram and WhatsApp live radar channels to get instant alerts whenever {name} prices hit a new all-time low on Amazon India.",
+            f"Open the product page on BharatBazaro to check details, or click through to Amazon India for the live price. You can also join our Telegram and WhatsApp channels for newly spotted {name} deals.",
         ),
     ]
 
@@ -357,7 +357,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
         brand_cta_box = (
             f'<div style="grid-column:1/-1;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #f59e0b;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">'
             f'<div><div style="font-size:16px;font-weight:800;color:#fbbf24;">🛒 Looking for more {name} deals on Amazon India?</div>'
-            f'<div style="font-size:13px;color:#cbd5e1;margin-top:4px;">Unlock the full Amazon.in {name} catalog pre-filtered for 4★ &amp; Above customer ratings and verified price drops.</div></div>'
+            f'<div style="font-size:13px;color:#cbd5e1;margin-top:4px;">Unlock the full Amazon.in {name} catalog pre-filtered for 4★ &amp; Above customer ratings and current deals.</div></div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:10px;">'
             f'<a href="{amz_brand_url}" target="_blank" rel="nofollow sponsored noopener" style="background:#f97316;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;">Shop All 4★+ {name} on Amazon ↗</a>'
             f'<a href="{amz_50_url}" target="_blank" rel="nofollow sponsored noopener" style="background:#059669;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;">🔥 50%+ OFF {name} Loots ↗</a>'
@@ -502,7 +502,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
             "@graph": [
                 {
                     "@type": "Article",
-                    "headline": f"Amazon India Deals Today ({today_human}): Verified Price Drops",
+                    "headline": f"Amazon India Deals Today ({today_human}): Curated Picks",
                     "datePublished": f"{today_slug}T06:00:00+05:30",
                     "dateModified": now.isoformat(),
                     "image": [f"{SITE}/og-banner.png"],
@@ -530,7 +530,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
         _shell(
             f"Amazon Deals Today ({today_human}) | BharatBazaro",
             f"Amazon Deals Today ({today_human})",
-            f"Today's top verified Amazon India price drops, all-time lows, and hidden checkbox coupons for {today_human} with 90-day price history.",
+            f"Today's curated Amazon India deal picks, category highlights, and shopping tips for {today_human}. Always confirm live prices on Amazon.",
             daily_url,
             cards,
             schema,

@@ -139,7 +139,7 @@ def _build_guide_configs() -> List[Dict[str, Any]]:
             "h1": "Best Sofas & Home Furniture in India (2027)",
             "subtitle": (
                 "Curated living room sofas, solid-wood beds, study desks, and ergonomic chairs "
-                "compared on materials, room fit, and verified price drops."
+                "compared on materials, room fit, and current Amazon India value."
             ),
             "accent": "#f59e0b",
             "accent_soft": "rgba(245, 158, 11, 0.14)",

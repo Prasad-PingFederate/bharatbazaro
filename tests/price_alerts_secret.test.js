@@ -69,6 +69,15 @@ test('G2: configured secret enables deterministic HMAC token and rejects wrong t
     assert.equal(resBad.statusCode, 403);
     assert.equal(resBad.body?.ok, false);
 
+    // 32 UTF-16 chars but 64 UTF-8 bytes must return 403, not throw RangeError (500)
+    const resMultibyte = makeRes();
+    await handler(
+      { method: 'GET', query: { action: 'unsubscribe', id: 'pa_test123', token: 'é'.repeat(32) } },
+      resMultibyte
+    );
+    assert.equal(resMultibyte.statusCode, 403);
+    assert.equal(resMultibyte.body?.ok, false);
+
     const resGood = makeRes();
     await handler(
       { method: 'GET', query: { action: 'unsubscribe', id: 'pa_test123', token: tok1 } },

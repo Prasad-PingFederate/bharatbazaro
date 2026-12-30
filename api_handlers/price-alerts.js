@@ -132,7 +132,9 @@ export default async function handler(req, res) {
         });
       }
       const expected = generateUnsubscribeToken(id);
-      if (!token || token.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(token), Buffer.from(expected))) {
+      const tokenBuf = Buffer.from(String(token || ''), 'utf8');
+      const expectedBuf = Buffer.from(expected, 'utf8');
+      if (!token || tokenBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(tokenBuf, expectedBuf)) {
         return res.status(403).json({ ok: false, error: 'Invalid unsubscribe token.' });
       }
       const idx = store.alerts.findIndex((a) => a.id === id);

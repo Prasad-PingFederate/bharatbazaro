@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-29T11:25:57.441397+00:00",
+  "checked_at": "2026-12-30T04:23:57.969454+00:00",
   "cid": "343988",
   "mode": "keyless_cid_only",
   "overall_ok": true,
   "html_pages": {
-    "ok_count": 481,
-    "total_count": 481,
+    "ok_count": 482,
+    "total_count": 482,
     "root_ok_count": 20,
     "root_total": 20,
     "root_bad_pages": [],
-    "non_root_ok_count": 461,
-    "non_root_total": 461,
+    "non_root_ok_count": 462,
+    "non_root_total": 462,
     "non_root_bad_pages": [],
     "non_root_bad_count": 0,
     "by_dir": {
@@ -30,8 +30,8 @@
         "bad": 0
       },
       "deals": {
-        "ok": 9,
-        "total": 9,
+        "ok": 10,
+        "total": 10,
         "bad": 0
       },
       "guides": {
@@ -59,7 +59,7 @@
     "bad_count": 0
   },
   "local_assets": {
-    "checked_refs": 894,
+    "checked_refs": 897,
     "broken_count": 0,
     "broken_refs": []
   },

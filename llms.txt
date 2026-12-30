@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2026-12-30T05:09:00Z
+Last Updated: 2026-12-30T05:27:56Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -66,3 +66,4 @@ Last Updated: 2026-12-30T05:09:00Z
 | PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹560 | — | — | ₹532 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
 | Amazon Basics Slim Rolling Storage Rack – 3-Tiered Shelf Plastic Sli | Amazon Basics | ₹599 | — | — | ₹569 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08BVJYLZ3.html) |
 | Morisons Baby Dreams Feeding Bottle & Accessory Cleaner   Anti-Bacte | Morisons | ₹249 | — | — | ₹237 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B081VGBCYY.html) |
+| Sorath 4-in-1 Storage Container! | Amazon | ₹158 | — | — | ₹150 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |

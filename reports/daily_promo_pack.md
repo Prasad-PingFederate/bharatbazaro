@@ -15,7 +15,12 @@
 👉 Price chart: https://bharatbazaro.com/deal/B081VGBCYY.html
 🛒 Check live price: https://www.amazon.in/dp/B081VGBCYY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *Amazon Basics Slim Rolling Storage Rack – 3-Tiered Shelf Pla*
+3️⃣ *Sorath 4-in-1 Storage Container!*
+💰 Tracked Price: *₹158* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0C9M9K6LD.html
+🛒 Check live price: https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+4️⃣ *Amazon Basics Slim Rolling Storage Rack – 3-Tiered Shelf Pla*
 💰 Tracked Price: *₹599* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B08BVJYLZ3.html
 🛒 Check live price: https://www.amazon.in/dp/B08BVJYLZ3?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
@@ -42,9 +47,9 @@ Today's checks 👇 🧵
 📉 ₹249
 🔗 https://bharatbazaro.com/deal/B081VGBCYY.html
 
-3/ Amazon Basics Slim Rolling Storage Rack – 3-Tiered
-📉 ₹599
-🔗 https://bharatbazaro.com/deal/B08BVJYLZ3.html
+3/ Sorath 4-in-1 Storage Container!
+📉 ₹158
+🔗 https://bharatbazaro.com/deal/B0C9M9K6LD.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -61,6 +66,7 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | :--- | :--- | :--- | :--- | :--- |
 | PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Sma | ₹560 | ₹532 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0866B1P6B.html) |
 | Morisons Baby Dreams Feeding Bottle & Accesso | ₹249 | ₹237 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B081VGBCYY.html) |
+| Sorath 4-in-1 Storage Container! | ₹158 | ₹150 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |
 | Amazon Basics Slim Rolling Storage Rack – 3-T | ₹599 | ₹569 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B08BVJYLZ3.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)

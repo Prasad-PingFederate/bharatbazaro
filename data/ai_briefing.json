@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2026-12-31 00:12 IST",
-  "generated_at_epoch": 1798656151,
+  "generated_at_ist": "2026-12-31 04:29 IST",
+  "generated_at_epoch": 1798671572,
   "top_loot_summary": [
     {
       "asin": "B0866B1P6B",
@@ -14,6 +14,20 @@
       "category": "Home & Kitchen",
       "affiliate_url": "https://www.amazon.in/dp/B0866B1P6B?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
       "deal_url": "https://bharatbazaro.com/deal/B0866B1P6B.html",
+      "coupon_text": null
+    },
+    {
+      "asin": "B0CG239B3T",
+      "title": "Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) Online",
+      "effective_price": 989,
+      "price_verified_at_epoch": 1798671569,
+      "mrp": 0,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "brand": "Pigeon",
+      "category": "Home & Kitchen",
+      "affiliate_url": "https://www.amazon.in/dp/B0CG239B3T?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
+      "deal_url": "https://bharatbazaro.com/deal/B0CG239B3T.html",
       "coupon_text": null
     },
     {
@@ -45,31 +59,17 @@
       "coupon_text": null
     },
     {
-      "asin": "B0C9M9K6LD",
-      "title": "LOOT DEAL: Sorath 4-in-1 Storage Container!",
-      "effective_price": 158,
-      "price_verified_at_epoch": 1798608470,
+      "asin": "B0CDPJ565Q",
+      "title": "Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps with Ethernet Support 4K 60Hz Compatible with Windows,Apple,UHD TV, Monitor, Computer,Xbox 360,PS5 PS4, Blu-ray, and More -1.5 Meter-Black",
+      "effective_price": 89,
+      "price_verified_at_epoch": 1798671566,
       "mrp": 0,
       "discount_pct": 0,
       "savings_inr": 0,
-      "brand": "Amazon",
-      "category": "Home & Kitchen",
-      "affiliate_url": "https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
-      "deal_url": "https://bharatbazaro.com/deal/B0C9M9K6LD.html",
-      "coupon_text": null
-    },
-    {
-      "asin": "B0GK6PQ3W8",
-      "title": "Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | Remote Controlled, High Air Delivery Fan | 5 Star Rated, Upto 60% Energy Saving| Power: 380 RPM| 2 Year Warranty | (Pack of 1, White)",
-      "effective_price": 2849,
-      "price_verified_at_epoch": 1798619493,
-      "mrp": 0,
-      "discount_pct": 0,
-      "savings_inr": 0,
-      "brand": "Havells",
-      "category": "Home & Kitchen",
-      "affiliate_url": "https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
-      "deal_url": "https://bharatbazaro.com/deal/B0GK6PQ3W8.html",
+      "brand": "Ant Esports",
+      "category": "Laptops & Computing",
+      "affiliate_url": "https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
+      "deal_url": "https://bharatbazaro.com/deal/B0CDPJ565Q.html",
       "coupon_text": null
     }
   ],
@@ -131,13 +131,13 @@
     "posted_at_epoch": 1798638911,
     "price_verified_at_epoch": 1798604671,
     "last_verified_at_epoch": 1798638911,
-    "last_verified_at_ist": "2026-12-31 00:12 IST",
-    "age_hours": 4.8,
+    "last_verified_at_ist": "2026-12-31 04:29 IST",
+    "age_hours": 9.1,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T18:42:30Z",
+    "updated_at": "2026-12-30T22:59:32Z",
     "updated_at_epoch": 1798638911,
-    "updated_at_ist": "2026-12-31 00:12 IST",
+    "updated_at_ist": "2026-12-31 04:29 IST",
     "is_price_drop": false,
     "facts": [
       {
@@ -207,13 +207,13 @@
     "posted_at_epoch": 1798638911,
     "price_verified_at_epoch": 1798604675,
     "last_verified_at_epoch": 1798638911,
-    "last_verified_at_ist": "2026-12-31 00:12 IST",
-    "age_hours": 4.8,
+    "last_verified_at_ist": "2026-12-31 04:29 IST",
+    "age_hours": 9.1,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T18:42:30Z",
+    "updated_at": "2026-12-30T22:59:32Z",
     "updated_at_epoch": 1798638911,
-    "updated_at_ist": "2026-12-31 00:12 IST",
+    "updated_at_ist": "2026-12-31 04:29 IST",
     "is_price_drop": false,
     "facts": [
       {
@@ -232,12 +232,12 @@
       "deal_url": "https://bharatbazaro.com/deal/B0GFMLL5X7.html"
     },
     "electronics": {
-      "asin": "B0FCLPQG26",
-      "title": "Sony WF-C710NSA | Dual Noise Cancellation Wireless Bluetooth in Ear Earbuds | AI Call Quality | 40Hrs Battery W/O ANC | 30Hrs Battery with ANC - Black",
-      "effective_price": 6600,
-      "price_verified_at_epoch": 1798621774,
+      "asin": "B0CDPJ565Q",
+      "title": "Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps with Ethernet Support 4K 60Hz Compatible with Windows,Apple,UHD TV, Monitor, Computer,Xbox 360,PS5 PS4, Blu-ray, and More -1.5 Meter-Black",
+      "effective_price": 89,
+      "price_verified_at_epoch": 1798671566,
       "discount_pct": 0,
-      "deal_url": "https://bharatbazaro.com/deal/B0FCLPQG26.html"
+      "deal_url": "https://bharatbazaro.com/deal/B0CDPJ565Q.html"
     },
     "home": {
       "asin": "B0866B1P6B",

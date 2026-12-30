@@ -1,16 +1,17 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-30T18:42:36Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-30T22:59:36Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
 
-## Home & Kitchen (9 checked prices)
+## Home & Kitchen (10 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Standard by Havells Vertex Neo 4 Star 15L Storage Water Heater(Ge | Standard | ₹6,490 | — | — | ₹6,490 | ₹6,166 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FS17S4WK.html) |
 | Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remot | Havells | ₹2,849 | — | — | ₹2,849 | ₹2,707 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
+| Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹989 | — | — | ₹989 | ₹940 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CG239B3T.html) |
 | PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹560 | — | — | ₹560 | ₹532 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0866B1P6B.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cyc | Leader | ₹6,938 | — | — | ₹6,938 | ₹6,591 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
 | Kidsmate Cruiser Kick Scooter for Kids with Broad Wheels   3-Whee | Kidsmate | ₹899 | — | — | ₹899 | ₹854 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0D4DZ7WL2.html) |
@@ -34,3 +35,8 @@ Updated: 2026-12-30T18:42:36Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Lifelong Toiletry Bag for Men & Women   Vegan Leather Travel Pouc | Lifelong | ₹229 | — | — | ₹229 | ₹218 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F2237QFM.html) |
+
+## Laptops & Computing (1 checked prices)
+| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps wit | Ant Esports | ₹89 | — | — | ₹89 | ₹85 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |

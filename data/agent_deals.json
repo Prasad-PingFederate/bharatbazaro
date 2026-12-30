@@ -5,9 +5,9 @@
   "marketplace": "India (INR) — Amazon India direct + approved partner stores",
   "currency": "INR",
   "locale": "en-IN",
-  "updated_at": "2026-12-30T18:42:36Z",
+  "updated_at": "2026-12-30T22:59:36Z",
   "refresh_interval_minutes": 15,
-  "total_verified_deals": 13,
+  "total_verified_deals": 15,
   "anti_synthetic_mrp_filter": true,
   "bank_offer_guidance": {
     "amazon_pay_icici_prime": "5% unlimited cashback on eligible orders (no minimum cart)",
@@ -97,6 +97,25 @@
       "verdict_label": "Price checked",
       "deal_page_url": "https://bharatbazaro.com/deal/B0GK6PQ3W8.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
+      "asin": "B0CG239B3T",
+      "title": "Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black)",
+      "brand": "Pigeon",
+      "category": "Home & Kitchen",
+      "price_inr": 989,
+      "price_checked_at_epoch": 1798671569,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 940,
+      "historical_min_inr": 989,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B0CG239B3T.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B0CG239B3T?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
     {
       "asin": "B0866B1P6B",
@@ -287,6 +306,25 @@
       "verdict_label": "Price checked",
       "deal_page_url": "https://bharatbazaro.com/deal/B0F2MYJNCG.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0F2MYJNCG?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
+      "asin": "B0CDPJ565Q",
+      "title": "Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps with Ethernet Support 4K 60Hz Compatible with Windows,Apple,UHD TV, Monitor, Computer,Xbox 360,PS5 PS4, Blu-ray, and More -1.5 Meter-Black",
+      "brand": "Ant Esports",
+      "category": "Laptops & Computing",
+      "price_inr": 89,
+      "price_checked_at_epoch": 1798671566,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 85,
+      "historical_min_inr": 89,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B0CDPJ565Q.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     }
   ]
 }

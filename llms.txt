@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2026-12-30T18:42:36Z
+Last Updated: 2026-12-30T22:59:36Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -66,6 +66,7 @@ Last Updated: 2026-12-30T18:42:36Z
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹6,600 | — | — | ₹6,270 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
 | Standard by Havells Vertex Neo 4 Star 15L Storage Water Heater(Geyse | Standard | ₹6,490 | — | — | ₹6,166 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FS17S4WK.html) |
 | Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remote C | Havells | ₹2,849 | — | — | ₹2,707 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
+| Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹989 | — | — | ₹940 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0CG239B3T.html) |
 | PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb | Philips | ₹560 | — | — | ₹532 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0866B1P6B.html) |
 | Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of 2  | Nike | ₹510 | — | — | ₹484 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07S356G82.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle  | Leader | ₹6,938 | — | — | ₹6,591 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
@@ -76,3 +77,4 @@ Last Updated: 2026-12-30T18:42:36Z
 | Lifelong Toiletry Bag for Men & Women   Vegan Leather Travel Pouch   | Lifelong | ₹229 | — | — | ₹218 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F2237QFM.html) |
 | Sorath 4-in-1 Storage Container! | Amazon | ₹158 | — | — | ₹150 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |
 | Himalaya All Skin Sunprotect+ Ultra-Light Sunscreen Cream SPF 50 | Himalaya | ₹122 | — | — | ₹116 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F2MYJNCG.html) |
+| Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps with E | Ant Esports | ₹89 | — | — | ₹85 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |

@@ -200,6 +200,15 @@ export default async function handler(req, res) {
       return await exactHandler(req, res);
     }
 
+    if (lowerPath === '/api/__blocked') {
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      return res.status(403).json({
+        ok: false,
+        error: 'Access forbidden.',
+      });
+    }
+
     if (lowerPath === '/go' || lowerPath.startsWith('/go/')) {
       const asinSegment = routePath.slice(4).split('/')[0] || '';
       if (asinSegment) {

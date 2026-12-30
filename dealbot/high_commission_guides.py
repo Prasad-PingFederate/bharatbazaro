@@ -65,8 +65,8 @@ def _build_guide_configs() -> List[Dict[str, Any]]:
             "title": "Best RO Water Purifiers India 2027 | BharatBazaro",
             "h1": "Best RO Water Purifiers in India (2027)",
             "subtitle": (
-                "Side-by-side comparison of top RO+UV and RO+UF water purifiers for Indian borewell, "
-                "tanker, and municipal water — checked against real 90-day price history."
+                "Side-by-side comparison of 4 RO+UV and RO+UF water purifiers for Indian borewell, "
+                "tanker, and municipal water — real specs, water-source fit & buying checklist."
             ),
             "accent": "#22d3ee",
             "accent_soft": "rgba(34, 211, 238, 0.14)",
@@ -89,11 +89,11 @@ def _build_guide_configs() -> List[Dict[str, Any]]:
                     "asin": "B0CKVLCMJZ",
                     "short_name": "Havells Delite Kop'ere RO+UV",
                     "badge": "Best Value · 7-Stage pH Balance",
-                    "best_for": "Medium households (3–5 people) under ₹10,000",
+                    "best_for": "Medium households (3–5 people)",
                     "stages": "7 Stages · RO + UV + pH Balance (6.5L)",
                     "water_type": "High-TDS & Municipal Water",
                     "why": "Balances pH after RO purification so drinking water tastes noticeably smoother without paying premium flagship prices.",
-                    "pros": ["7-stage purification with pH balancer", "Compact 6.5L modern matte black body", "Typically discounted 50%+ off MRP"],
+                    "pros": ["7-stage purification with pH balancer", "Compact 6.5L modern matte black body", "Balanced mineral taste after RO"],
                     "cons": ["No instant hot-water mode"],
                 },
                 {
@@ -110,12 +110,12 @@ def _build_guide_configs() -> List[Dict[str, Any]]:
                 {
                     "asin": "B098ZPRGGZ",
                     "short_name": "Ewer 12-Stage RO+UV+UF+TDS",
-                    "badge": "Best Under ₹6,000 Budget Pick",
-                    "best_for": "Renters, bachelors & tight budgets",
+                    "badge": "Budget Pick · 12-Stage TDS Control",
+                    "best_for": "Renters, bachelors & budget setups",
                     "stages": "12 Stages · RO+UV+UF+TDS + Mineral",
                     "water_type": "High-TDS Borewell & Tanker",
                     "why": "Full RO+UV+UF+TDS control stack at a fraction of tier-1 flagship pricing — strong value when you verify local installer availability.",
-                    "pros": ["Lowest entry price with TDS controller", "Includes UV, UF & mineral cartridge", "Works for high-TDS tanker supply"],
+                    "pros": ["Includes TDS controller for high-TDS water", "Includes UV, UF & mineral cartridge", "Works for high-TDS tanker supply"],
                     "cons": ["Smaller service footprint than Aquaguard/Havells"],
                 },
             ],
@@ -436,13 +436,13 @@ def _render_guide_html(
         """)
     cards_grid_html = "\n".join(cards_parts)
 
-    # Comparison table rows
+    # Comparison table rows (real product facts only — no stale prices or guesses)
     table_rows = "\n".join(
-        f"<tr data-sort-name='{html_lib.escape(it['short_name'].lower(), quote=True)}' data-sort-price='{it['price_num'] or 9999999}'>"
-        f"<td><strong>{html_lib.escape(it['short_name'])}</strong></td>"
-        f"<td>{html_lib.escape(it['best_for'])}</td>"
+        f"<tr data-sort-name='{html_lib.escape(it['short_name'].lower(), quote=True)}'>"
+        f"<td><strong>{html_lib.escape(it['short_name'])}</strong><br><span style='font-size:0.78rem;color:var(--muted);'>{html_lib.escape(it['badge'])}</span></td>"
+        f"<td>{html_lib.escape(it['water_type'])}</td>"
         f"<td>{html_lib.escape(it['stages'])}</td>"
-        f"<td><span class='hc-td-price'>{_money(it['price_num'])}</span></td>"
+        f"<td>{html_lib.escape(it['best_for'])}</td>"
         f"<td><a href='{html_lib.escape(it['amz_url'], quote=True)}' target='_blank' rel='sponsored nofollow noopener' class='hc-table-link'>Check Price ↗</a></td>"
         f"</tr>"
         for it in enriched
@@ -774,11 +774,29 @@ def _render_guide_html(
       <p class="hc-lead">{html_lib.escape(cfg['subtitle'])}</p>
       <div class="hc-trust">
         <span>Updated <strong>{today_human}</strong></span>
-        <span><strong>90-day</strong> tracked price history</span>
-        <span><strong>Independent</strong> pros, cons &amp; specs</span>
-        <span><strong>Zero</strong> fake MRP claims</span>
+        <span><strong>{len(enriched)}</strong> models compared side-by-side</span>
+        <span><strong>Real specs</strong>, pros &amp; cons</span>
+        <span><strong>Live prices</strong> on Amazon checkout</span>
       </div>
     </section>
+
+    <h2 id="hc-table" class="hc-section-h" style="margin-top:0;">Real Facts Comparison Table</h2>
+    <div class="hc-table-wrap" style="margin-bottom:28px;">
+      <table class="hc-table" data-bb-sortable="1">
+        <thead>
+          <tr>
+            <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="name" style="all:unset;cursor:pointer;">Model ↕</button></th>
+            <th>Water Source</th>
+            <th>Purification &amp; Key Spec</th>
+            <th>Best For</th>
+            <th>Amazon</th>
+          </tr>
+        </thead>
+        <tbody>
+          {table_rows}
+        </tbody>
+      </table>
+    </div>
 
     {spotlight_html}
     {partner_html}
@@ -787,24 +805,6 @@ def _render_guide_html(
     <section class="hc-grid" aria-label="Top Product Picks">
       {cards_grid_html}
     </section>
-
-    <h2 id="hc-table" class="hc-section-h">Quick Comparison Table</h2>
-    <div class="hc-table-wrap">
-      <table class="hc-table" data-bb-sortable="1">
-        <thead>
-          <tr>
-            <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="name" style="all:unset;cursor:pointer;">Product ↕</button></th>
-            <th>Best For</th>
-            <th>Key Spec</th>
-            <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="price" style="all:unset;cursor:pointer;">Price ↕</button></th>
-            <th>Link</th>
-          </tr>
-        </thead>
-        <tbody>
-          {table_rows}
-        </tbody>
-      </table>
-    </div>
 
     <h2 class="hc-section-h">How to Choose (India Buyer Checklist)</h2>
     <section class="hc-tips" aria-label="Buyer Checklist">

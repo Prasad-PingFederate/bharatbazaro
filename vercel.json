@@ -16,6 +16,8 @@
     { "source": "/server.js", "destination": "/api/__blocked", "permanent": false },
     { "source": "/data/click_log.json", "destination": "/api/__blocked", "permanent": false },
     { "source": "/data/price_alerts.json", "destination": "/api/__blocked", "permanent": false },
+    { "source": "/data/sales_stack_db.json", "destination": "/api/__blocked", "permanent": false },
+    { "source": "/data/seo_growth_db.json", "destination": "/api/__blocked", "permanent": false },
     { "source": "/promote.html", "missing": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/api/__blocked", "permanent": false },
     { "source": "/db-explorer.html", "missing": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/api/__blocked", "permanent": false },
     { "source": "/admin", "missing": [{ "type": "host", "value": "admin.bharatbazaro.com" }], "destination": "/api/__blocked", "permanent": false },

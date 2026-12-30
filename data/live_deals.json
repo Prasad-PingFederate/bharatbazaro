@@ -53,17 +53,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 1798604675,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "10W"
+      }
+    ]
   },
   {
     "id": "amazon:B081VGBCYY",
@@ -119,17 +125,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 1798604671,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "250ml"
+      },
+      {
+        "name": "Pack",
+        "value": "Pack of 3"
+      }
+    ]
   },
   {
     "id": "amazon:B0C9M9K6LD",
@@ -185,17 +201,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 1798608470,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B08BVJYLZ3",
@@ -251,17 +268,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 1798604678,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Plastic"
+      }
+    ]
   },
   {
     "id": "amazon:B0CSYYQ82J",
@@ -317,17 +340,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Non-Stick"
+      },
+      {
+        "name": "Pack",
+        "value": "Set of 5"
+      }
+    ]
   },
   {
     "id": "amazon:B0CPFMW1FL",
@@ -383,17 +416,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B08X3Q32H6",
@@ -449,17 +483,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "33mm"
+      }
+    ]
   },
   {
     "id": "amazon:B0G61JSXWJ",
@@ -515,17 +555,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "1.96”"
+      }
+    ]
   },
   {
     "id": "amazon:B0G13V6TSR",
@@ -581,17 +627,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "49L"
+      }
+    ]
   },
   {
     "id": "amazon:B0GPDCFVYT",
@@ -647,17 +699,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "24cm"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0HG97GN9R",
@@ -713,17 +775,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Pack",
+        "value": "Pack of 3"
+      }
+    ]
   },
   {
     "id": "amazon:B0C9DX5RFY",
@@ -779,17 +847,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GKDFR8YS",
@@ -845,17 +914,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "2000W"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      },
+      {
+        "name": "Warranty",
+        "value": "1 Yr Doorstep Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0C85T9PXW",
@@ -911,17 +994,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "180 ml"
+      },
+      {
+        "name": "Material",
+        "value": "Plastic"
+      }
+    ]
   },
   {
     "id": "amazon:B0GC75HMWK",
@@ -977,17 +1070,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Pack",
+        "value": "Pack of 2"
+      }
+    ]
   },
   {
     "id": "amazon:B0H4Z34V8T",
@@ -1043,17 +1142,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "5.5L"
+      },
+      {
+        "name": "Battery",
+        "value": "8Hr"
+      }
+    ]
   },
   {
     "id": "amazon:B0DMJRJMD6",
@@ -1109,17 +1218,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0CN3FXH55",
@@ -1175,17 +1285,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GPQKGRYC",
@@ -1241,17 +1352,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "8W"
+      },
+      {
+        "name": "Size",
+        "value": "56 Cm"
+      }
+    ]
   },
   {
     "id": "amazon:B0GYRQWLB5",
@@ -1307,17 +1428,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "1000 W"
+      },
+      {
+        "name": "Material",
+        "value": "Non-Stick"
+      },
+      {
+        "name": "Warranty",
+        "value": "2 Year Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B000I6IY2W",
@@ -1373,17 +1508,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      }
+    ]
   },
   {
     "id": "amazon:B0B176J8V5",
@@ -1439,17 +1580,35 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "900ml"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      },
+      {
+        "name": "Pack",
+        "value": "pack of 2"
+      },
+      {
+        "name": "Warranty",
+        "value": "1 year Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0D571P9KQ",
@@ -1505,17 +1664,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "18 Inches"
+      }
+    ]
   },
   {
     "id": "amazon:B0CQM9KCW2",
@@ -1571,17 +1736,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Leather"
+      }
+    ]
   },
   {
     "id": "amazon:B01N0U17R4",
@@ -1637,17 +1808,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "1.8 Litres"
+      },
+      {
+        "name": "Power",
+        "value": "1500W"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B08VNY6TMH",
@@ -1703,17 +1888,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0CG239B3T",
@@ -1769,17 +1955,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B097MSYT4J",
@@ -1835,17 +2022,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      }
+    ]
   },
   {
     "id": "amazon:B0B2K2CZC7",
@@ -1901,17 +2094,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B07TBX8ZV2",
@@ -1967,17 +2161,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DDKMR1LT",
@@ -2033,17 +2228,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "455 ml"
+      },
+      {
+        "name": "Material",
+        "value": "plastic"
+      },
+      {
+        "name": "Pack",
+        "value": "Set of 3"
+      }
+    ]
   },
   {
     "id": "amazon:B0D2TVS3M3",
@@ -2099,17 +2308,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "55 CM"
+      }
+    ]
   },
   {
     "id": "amazon:B0CM3K6H57",
@@ -2165,17 +2380,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "500 W"
+      },
+      {
+        "name": "Warranty",
+        "value": "2 Years Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0FCLPQG26",
@@ -2231,17 +2456,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Battery",
+        "value": "40Hrs Battery"
+      }
+    ]
   },
   {
     "id": "amazon:B00UJRSM40",
@@ -2297,17 +2528,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "28mm"
+      }
+    ]
   },
   {
     "id": "amazon:B0FS17S4WK",
@@ -2363,17 +2600,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "15L"
+      },
+      {
+        "name": "Energy rating",
+        "value": "4 Star"
+      }
+    ]
   },
   {
     "id": "amazon:B0F8QC2Z7C",
@@ -2429,17 +2676,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Technology",
+        "value": "RO + UF"
+      },
+      {
+        "name": "Stages",
+        "value": "7-stages"
+      },
+      {
+        "name": "Capacity",
+        "value": "7L"
+      }
+    ]
   },
   {
     "id": "amazon:B0CKVLCMJZ",
@@ -2495,17 +2756,35 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Technology",
+        "value": "RO+UV+pH"
+      },
+      {
+        "name": "Stages",
+        "value": "7 Stages"
+      },
+      {
+        "name": "Capacity",
+        "value": "6.5L"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0D4LR117P",
@@ -2561,17 +2840,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "122 cm"
+      }
+    ]
   },
   {
     "id": "amazon:B097PG9JPD",
@@ -2627,17 +2912,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B09NK29KCP",
@@ -2693,17 +2979,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "36W"
+      },
+      {
+        "name": "Pack",
+        "value": "Pack of 1"
+      }
+    ]
   },
   {
     "id": "amazon:B0CMQMBNBC",
@@ -2759,17 +3055,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "20ml"
+      }
+    ]
   },
   {
     "id": "amazon:B07KT52WZ2",
@@ -2825,17 +3127,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0D4QWY4S4",
@@ -2891,17 +3194,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B094RYJQ1K",
@@ -2957,17 +3261,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Pack",
+        "value": "Pack of 2"
+      }
+    ]
   },
   {
     "id": "amazon:B07KY9BR2P",
@@ -3023,17 +3333,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0CP2FPPM5",
@@ -3089,17 +3400,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0BZZ5H8XG",
@@ -3155,17 +3467,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GWMLDVJF",
@@ -3221,17 +3534,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "240ML"
+      },
+      {
+        "name": "Material",
+        "value": "Non-Stick"
+      }
+    ]
   },
   {
     "id": "amazon:B0GJ68952R",
@@ -3287,17 +3610,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "6 mm"
+      },
+      {
+        "name": "Material",
+        "value": "Toughened Glass"
+      },
+      {
+        "name": "Warranty",
+        "value": "5 year Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0CBJXSD2P",
@@ -3353,17 +3690,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "10L"
+      },
+      {
+        "name": "Power",
+        "value": "2000W"
+      }
+    ]
   },
   {
     "id": "amazon:B0HCTZN41N",
@@ -3419,17 +3766,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0G25VSS17",
@@ -3485,17 +3833,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0F24RW9D2",
@@ -3551,17 +3900,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0FLK7K4RM",
@@ -3617,17 +3967,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "20ml"
+      }
+    ]
   },
   {
     "id": "amazon:B0F9F8D46V",
@@ -3683,17 +4039,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "22L"
+      },
+      {
+        "name": "Screen size",
+        "value": "16-inch"
+      }
+    ]
   },
   {
     "id": "amazon:B07STZJRLH",
@@ -3749,17 +4115,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B09QYV9R61",
@@ -3815,17 +4182,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0FN4K4MPY",
@@ -3881,17 +4249,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GWTFHKQZ",
@@ -3947,17 +4316,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0HB9S9BDQ",
@@ -4013,17 +4383,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "55-Inch"
+      }
+    ]
   },
   {
     "id": "amazon:B0FGPTK1N8",
@@ -4079,17 +4455,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "15.6\""
+      }
+    ]
   },
   {
     "id": "amazon:B08D71B4WX",
@@ -4145,17 +4527,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0G2GLPQ16",
@@ -4211,17 +4594,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0CFF8PS6Y",
@@ -4277,17 +4661,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "700ml"
+      }
+    ]
   },
   {
     "id": "amazon:B0CJM2NST8",
@@ -4343,17 +4733,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "625 Watts"
+      }
+    ]
   },
   {
     "id": "amazon:B0G4R3MXRT",
@@ -4409,17 +4805,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "120 ML"
+      }
+    ]
   },
   {
     "id": "amazon:B08QN8JKPL",
@@ -4475,17 +4877,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0CDPJ565Q",
@@ -4541,17 +4944,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B08THV7ZKD",
@@ -4607,17 +5011,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "60 cm"
+      },
+      {
+        "name": "Suction",
+        "value": "1095 m³/hr"
+      },
+      {
+        "name": "Warranty",
+        "value": "1 Year Extended warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0FDKJB556",
@@ -4673,17 +5091,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GW2YHFCX",
@@ -4739,17 +5158,35 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "197L"
+      },
+      {
+        "name": "Battery",
+        "value": "30 Hrs"
+      },
+      {
+        "name": "Energy rating",
+        "value": "5 Star"
+      },
+      {
+        "name": "Warranty",
+        "value": "4 Year Super Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0GHXYQ318",
@@ -4805,17 +5242,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "59 ml"
+      }
+    ]
   },
   {
     "id": "amazon:B0CKZGGRT4",
@@ -4871,17 +5314,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "5kg"
+      },
+      {
+        "name": "Screen size",
+        "value": "17-inch"
+      }
+    ]
   },
   {
     "id": "amazon:B0HFN5PGJZ",
@@ -4937,17 +5390,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "5 Inch"
+      },
+      {
+        "name": "Pack",
+        "value": "Set of 3"
+      }
+    ]
   },
   {
     "id": "amazon:B01BM9V2K4",
@@ -5003,17 +5466,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DJMG36TM",
@@ -5069,17 +5533,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0H99FDYF1",
@@ -5135,17 +5600,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0HNLWCCKC",
@@ -5201,17 +5667,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B07S356G82",
@@ -5267,17 +5734,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "200ml"
+      },
+      {
+        "name": "Pack",
+        "value": "Pack of 2"
+      }
+    ]
   },
   {
     "id": "amazon:B0GD75Z6YL",
@@ -5333,17 +5810,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DTJ1W6PN",
@@ -5399,17 +5877,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0HBCC9PB1",
@@ -5465,17 +5944,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0G599TLD9",
@@ -5531,17 +6011,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "40mm"
+      },
+      {
+        "name": "Battery",
+        "value": "40 Hours"
+      }
+    ]
   },
   {
     "id": "amazon:B07HK7N4YR",
@@ -5597,17 +6087,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "1 Litre"
+      },
+      {
+        "name": "Material",
+        "value": "Plastic"
+      }
+    ]
   },
   {
     "id": "amazon:B0FF3GYM52",
@@ -5663,17 +6163,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Pack",
+        "value": "Pack of 3"
+      }
+    ]
   },
   {
     "id": "amazon:B0G82MJ5J8",
@@ -5729,17 +6235,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "1L"
+      }
+    ]
   },
   {
     "id": "amazon:B0BGT9TWL6",
@@ -5795,17 +6307,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "3 Inch"
+      }
+    ]
   },
   {
     "id": "amazon:B0F2MYJNCG",
@@ -5861,17 +6379,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GFMLL5X7",
@@ -5927,17 +6446,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "35W"
+      },
+      {
+        "name": "Battery",
+        "value": "20000mAh"
+      }
+    ]
   },
   {
     "id": "amazon:B0F1YNQ19Y",
@@ -5993,17 +6522,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "37L"
+      }
+    ]
   },
   {
     "id": "amazon:B07M6KQ5M2",
@@ -6059,17 +6594,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0F2VJN7FQ",
@@ -6125,17 +6661,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0D3596YR4",
@@ -6191,17 +6728,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DN6FVPZ8",
@@ -6257,17 +6795,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B00416Q5KI",
@@ -6323,17 +6867,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0FLYDHYY4",
@@ -6389,17 +6934,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "60W"
+      },
+      {
+        "name": "Size",
+        "value": "76.2mm"
+      },
+      {
+        "name": "Battery",
+        "value": "7.5H Battery"
+      }
+    ]
   },
   {
     "id": "amazon:B0FTZ1LRDV",
@@ -6455,17 +7014,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "30ml"
+      }
+    ]
   },
   {
     "id": "amazon:B0CWGD6G4L",
@@ -6521,17 +7086,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0D41L64NR",
@@ -6587,17 +7153,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "9 kg"
+      },
+      {
+        "name": "Energy rating",
+        "value": "5 Star"
+      }
+    ]
   },
   {
     "id": "amazon:B0FCS5BSGX",
@@ -6653,17 +7229,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Non-Stick"
+      },
+      {
+        "name": "Pack",
+        "value": "Pack of 1"
+      }
+    ]
   },
   {
     "id": "amazon:B0GXG1G6HT",
@@ -6719,17 +7305,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Battery",
+        "value": "1200mAh Battery"
+      },
+      {
+        "name": "Pack",
+        "value": "Pack of 2"
+      }
+    ]
   },
   {
     "id": "amazon:B0HBBTV4J4",
@@ -6785,17 +7381,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "11\""
+      },
+      {
+        "name": "Memory",
+        "value": "6GB RAM + 128GB ROM"
+      },
+      {
+        "name": "Battery",
+        "value": "7040mAh"
+      }
+    ]
   },
   {
     "id": "amazon:B0G6LTHMLF",
@@ -6851,17 +7461,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "55 inches"
+      },
+      {
+        "name": "Size",
+        "value": "138 cm"
+      }
+    ]
   },
   {
     "id": "amazon:B0BRNCBF1Y",
@@ -6917,17 +7537,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Warranty",
+        "value": "3 Year Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0F2MYGF8M",
@@ -6983,17 +7609,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "5W"
+      }
+    ]
   },
   {
     "id": "amazon:B0H7JQ7T7F",
@@ -7049,17 +7681,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0CJLWDVD1",
@@ -7115,17 +7748,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "25L"
+      },
+      {
+        "name": "Material",
+        "value": "Plastic"
+      },
+      {
+        "name": "Warranty",
+        "value": "7yr Tank warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0GRGP1B8Y",
@@ -7181,17 +7828,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Warranty",
+        "value": "3 yrs warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0FBLWG64W",
@@ -7247,17 +7900,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "15L"
+      }
+    ]
   },
   {
     "id": "amazon:B0DVJF7528",
@@ -7313,17 +7972,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0B6C4Z14M",
@@ -7379,17 +8039,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "43 mm"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0GTV7P6V9",
@@ -7445,17 +8115,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "750W"
+      }
+    ]
   },
   {
     "id": "amazon:B0CVV45V8N",
@@ -7511,17 +8187,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "48 Ltr"
+      },
+      {
+        "name": "Material",
+        "value": "Plastic"
+      }
+    ]
   },
   {
     "id": "amazon:B0GYX5TFJ5",
@@ -7577,17 +8263,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "400mm"
+      },
+      {
+        "name": "Warranty",
+        "value": "2 Year Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0GK6PQ3W8",
@@ -7643,17 +8339,35 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "1200mm"
+      },
+      {
+        "name": "Energy rating",
+        "value": "5 Star"
+      },
+      {
+        "name": "Pack",
+        "value": "Pack of 1"
+      },
+      {
+        "name": "Warranty",
+        "value": "2 Year Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0GKDR88L4",
@@ -7709,17 +8423,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GGHXCQSR",
@@ -7775,17 +8490,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "1.83”"
+      }
+    ]
   },
   {
     "id": "amazon:B0H5CT3NR9",
@@ -7841,17 +8562,35 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "1.2L"
+      },
+      {
+        "name": "Power",
+        "value": "600W"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      },
+      {
+        "name": "Warranty",
+        "value": "1 Year Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B09CH8F5XJ",
@@ -7907,17 +8646,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0FN7WG5KB",
@@ -7973,17 +8713,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0D8KX39QT",
@@ -8039,17 +8780,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B09T2WLGFZ",
@@ -8105,17 +8847,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0F93Z2PRJ",
@@ -8171,17 +8914,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "500Watt"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0BRG3G7P4",
@@ -8237,17 +8990,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "1400 mm"
+      }
+    ]
   },
   {
     "id": "amazon:B0C53S9X17",
@@ -8303,17 +9062,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DX24LN4C",
@@ -8369,17 +9129,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DFYKMR8T",
@@ -8435,17 +9196,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "1.39\""
+      },
+      {
+        "name": "Size",
+        "value": "3.5 cm"
+      }
+    ]
   },
   {
     "id": "amazon:B09P8K152F",
@@ -8501,17 +9272,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "19 cm"
+      }
+    ]
   },
   {
     "id": "amazon:B00WUDU4FG",
@@ -8567,17 +9344,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0F8HJZQVP",
@@ -8633,17 +9411,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "400 Watt"
+      },
+      {
+        "name": "Material",
+        "value": "Plastic"
+      }
+    ]
   },
   {
     "id": "amazon:B01L8ZNWN2",
@@ -8699,17 +9487,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B01M0GS016",
@@ -8765,17 +9554,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      }
+    ]
   },
   {
     "id": "amazon:B0CYLJR6MF",
@@ -8831,17 +9626,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "9 inch"
+      }
+    ]
   },
   {
     "id": "amazon:B09K7RLCPL",
@@ -8897,17 +9698,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "4.1L"
+      },
+      {
+        "name": "Power",
+        "value": "1400 Watts"
+      }
+    ]
   },
   {
     "id": "amazon:B0FR9SKYXY",
@@ -8963,17 +9774,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "75cm"
+      },
+      {
+        "name": "Suction",
+        "value": "1280m3/hr"
+      },
+      {
+        "name": "Warranty",
+        "value": "1 Yr Overall Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0FBLVSKDF",
@@ -9029,17 +9854,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "15L"
+      },
+      {
+        "name": "Energy rating",
+        "value": "5 Star"
+      }
+    ]
   },
   {
     "id": "amazon:B0DK1WFTQK",
@@ -9095,17 +9930,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "1 L"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B082L5MBDV",
@@ -9161,17 +10006,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Pack",
+        "value": "Pack of 2"
+      }
+    ]
   },
   {
     "id": "amazon:B0DSJCF3C9",
@@ -9227,17 +10078,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GMQRBN4M",
@@ -9293,17 +10145,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "27 Inch"
+      },
+      {
+        "name": "Size",
+        "value": "68.4 cm"
+      }
+    ]
   },
   {
     "id": "amazon:B0DZGZ472K",
@@ -9359,17 +10221,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "250 mm"
+      },
+      {
+        "name": "Material",
+        "value": "Nonstick"
+      }
+    ]
   },
   {
     "id": "amazon:B0CQP46F1H",
@@ -9425,17 +10297,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GW8LX7S8",
@@ -9491,17 +10364,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "15 cm"
+      }
+    ]
   },
   {
     "id": "amazon:B0F2237QFM",
@@ -9557,17 +10436,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Vegan Leather"
+      }
+    ]
   },
   {
     "id": "amazon:B0G12SRPB9",
@@ -9623,17 +10508,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "4mm"
+      }
+    ]
   },
   {
     "id": "amazon:B0CKQX6THY",
@@ -9689,17 +10580,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0FJFN99PB",
@@ -9755,17 +10647,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B004W5NT8O",
@@ -9821,17 +10714,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "175ml"
+      }
+    ]
   },
   {
     "id": "amazon:B096MSG7JX",
@@ -9887,17 +10786,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DN6GP74M",
@@ -9953,17 +10853,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608577,
+    "posted_at_epoch": 1798615195,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608577,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
-    "age_hours": 0.1,
+    "last_verified_at_epoch": 1798615195,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
+    "age_hours": 0.9,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608577,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798615195,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0D4DZ7WL2",
@@ -10019,17 +10925,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DWFP38DG",
@@ -10085,17 +10992,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Warranty",
+        "value": "1 Year Warranty"
+      }
+    ]
   },
   {
     "id": "amazon:B0B4WJMRSY",
@@ -10151,17 +11064,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0FLK6RVHS",
@@ -10217,17 +11131,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "20ml"
+      }
+    ]
   },
   {
     "id": "amazon:B0BDVBH82P",
@@ -10283,17 +11203,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Power",
+        "value": "9W"
+      },
+      {
+        "name": "Pack",
+        "value": "Pack Of 1"
+      }
+    ]
   },
   {
     "id": "amazon:B0F1N1LBRD",
@@ -10349,17 +11279,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0D6NF542S",
@@ -10415,17 +11346,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0DW8WFFJG",
@@ -10481,17 +11413,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0CFFBZ23F",
@@ -10547,17 +11480,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "700ml"
+      },
+      {
+        "name": "Material",
+        "value": "Plastic"
+      }
+    ]
   },
   {
     "id": "amazon:B098ZPRGGZ",
@@ -10613,17 +11556,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Technology",
+        "value": "RO+UV+UF+TDS"
+      },
+      {
+        "name": "Stages",
+        "value": "12 Stage"
+      },
+      {
+        "name": "Capacity",
+        "value": "12 litre"
+      }
+    ]
   },
   {
     "id": "amazon:B0F389QTNV",
@@ -10679,17 +11636,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Battery",
+        "value": "500mAh Battery"
+      }
+    ]
   },
   {
     "id": "amazon:B0D9YVTQH5",
@@ -10745,17 +11708,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B011C1B2XY",
@@ -10811,17 +11775,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Pack",
+        "value": "Pack of 4"
+      }
+    ]
   },
   {
     "id": "amazon:B07874GHW2",
@@ -10877,17 +11847,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "840ML"
+      }
+    ]
   },
   {
     "id": "amazon:B0FV3RJBV7",
@@ -10943,17 +11919,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Battery",
+        "value": "76 Hrs Battery"
+      }
+    ]
   },
   {
     "id": "amazon:B08HQL1DB2",
@@ -11009,17 +11991,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Cotton"
+      }
+    ]
   },
   {
     "id": "amazon:B0DX3CBHHF",
@@ -11075,17 +12063,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "1 Litre"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0GFFKYNCY",
@@ -11141,17 +12139,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "21 cm"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0FVFXT4K9",
@@ -11207,17 +12215,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      },
+      {
+        "name": "Pack",
+        "value": "Pack of 2"
+      }
+    ]
   },
   {
     "id": "amazon:B0FZVD8P6V",
@@ -11273,17 +12291,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0GM2KVRZS",
@@ -11339,17 +12358,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "750 ml"
+      }
+    ]
   },
   {
     "id": "amazon:B0C7MZVQ2P",
@@ -11405,17 +12430,23 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "150ml"
+      }
+    ]
   },
   {
     "id": "amazon:B0H4GBJVW7",
@@ -11471,17 +12502,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "7.9L"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0G5Y7WSF4",
@@ -11537,17 +12578,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B08M1KMRLC",
@@ -11603,17 +12645,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0H6MJBCHN",
@@ -11669,17 +12712,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "1.2 KG"
+      },
+      {
+        "name": "Screen size",
+        "value": "11.6\""
+      },
+      {
+        "name": "Size",
+        "value": "29.46cm"
+      }
+    ]
   },
   {
     "id": "amazon:B0DMS8VK96",
@@ -11735,17 +12792,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "27 Inch"
+      },
+      {
+        "name": "Size",
+        "value": "68.4cm"
+      }
+    ]
   },
   {
     "id": "amazon:B0FD3M3X6G",
@@ -11801,17 +12868,18 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": []
   },
   {
     "id": "amazon:B0FWKTHQRL",
@@ -11867,17 +12935,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "11 Kg"
+      },
+      {
+        "name": "Energy rating",
+        "value": "5 Star"
+      }
+    ]
   },
   {
     "id": "amazon:B0H2F9KKP9",
@@ -11933,17 +13011,31 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Technology",
+        "value": "RO+UV"
+      },
+      {
+        "name": "Stages",
+        "value": "10 Stage"
+      },
+      {
+        "name": "Material",
+        "value": "Stainless Steel"
+      }
+    ]
   },
   {
     "id": "amazon:B0CPJG92ZS",
@@ -11999,17 +13091,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Capacity",
+        "value": "8 kg"
+      },
+      {
+        "name": "Energy rating",
+        "value": "5 star"
+      }
+    ]
   },
   {
     "id": "amazon:B0H2BYVZWM",
@@ -12065,17 +13167,27 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Screen size",
+        "value": "43 inch"
+      },
+      {
+        "name": "Size",
+        "value": "108 cm"
+      }
+    ]
   },
   {
     "id": "amazon:B08THVF36G",
@@ -12131,16 +13243,26 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798608881,
+    "posted_at_epoch": 1798618513,
     "price_verified_at_epoch": 0,
-    "last_verified_at_epoch": 1798608881,
-    "last_verified_at_ist": "2026-12-30 11:04 IST",
+    "last_verified_at_epoch": 1798618513,
+    "last_verified_at_ist": "2026-12-30 13:45 IST",
     "age_hours": 0.2,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2026-12-30T05:34:41Z",
-    "updated_at_epoch": 1798608881,
-    "updated_at_ist": "2026-12-30 11:04 IST",
-    "is_price_drop": false
+    "updated_at": "2026-12-30T08:15:13Z",
+    "updated_at_epoch": 1798618513,
+    "updated_at_ist": "2026-12-30 13:45 IST",
+    "is_price_drop": false,
+    "facts": [
+      {
+        "name": "Size",
+        "value": "90 cm"
+      },
+      {
+        "name": "Suction",
+        "value": "1095 m³/hr"
+      }
+    ]
   }
 ]

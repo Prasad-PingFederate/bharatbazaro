@@ -172,9 +172,16 @@ test('validatePriceAlertInput & generateUnsubscribeToken validate target price, 
     });
     assert.equal(badEmail.valid, false);
 
-    const token1 = generateUnsubscribeToken('pa_123');
-    const token2 = generateUnsubscribeToken('pa_123');
-    assert.equal(token1, token2);
-    assert.equal(token1.length, 32);
+    const prevSecret = process.env.ALERT_TOKEN_SECRET;
+    process.env.ALERT_TOKEN_SECRET = 'test-alert-secret';
+    try {
+        const token1 = generateUnsubscribeToken('pa_123');
+        const token2 = generateUnsubscribeToken('pa_123');
+        assert.equal(token1, token2);
+        assert.equal(token1.length, 32);
+    } finally {
+        if (prevSecret !== undefined) process.env.ALERT_TOKEN_SECRET = prevSecret;
+        else delete process.env.ALERT_TOKEN_SECRET;
+    }
 });
 

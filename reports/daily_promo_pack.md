@@ -15,20 +15,20 @@
 👉 Price chart: https://bharatbazaro.com/deal/B08VNY6TMH.html
 🛒 Check live price: https://www.amazon.in/dp/B08VNY6TMH?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *Morisons Baby Dreams Feeding Bottle & Accessory Cleaner | An*
+3️⃣ *SLEEP REVOLUTION: CareFoam Orthopedic Pillow!*
+💰 Tracked Price: *₹879* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0D4QWY4S4.html
+🛒 Check live price: https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+4️⃣ *Morisons Baby Dreams Feeding Bottle & Accessory Cleaner | An*
 💰 Tracked Price: *₹249* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B081VGBCYY.html
 🛒 Check live price: https://www.amazon.in/dp/B081VGBCYY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *Sorath 4-in-1 Storage Container!*
+5️⃣ *Sorath 4-in-1 Storage Container!*
 💰 Tracked Price: *₹158* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0C9M9K6LD.html
 🛒 Check live price: https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
-
-5️⃣ *Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | *
-💰 Tracked Price: *₹2,849* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0GK6PQ3W8.html
-🛒 Check live price: https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -52,9 +52,9 @@ Today's checks 👇 🧵
 📉 ₹6,938
 🔗 https://bharatbazaro.com/deal/B08VNY6TMH.html
 
-3/ Morisons Baby Dreams Feeding Bottle & Accessory Cl
-📉 ₹249
-🔗 https://bharatbazaro.com/deal/B081VGBCYY.html
+3/ SLEEP REVOLUTION: CareFoam Orthopedic Pillow!
+📉 ₹879
+🔗 https://bharatbazaro.com/deal/B0D4QWY4S4.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -71,9 +71,9 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | :--- | :--- | :--- | :--- | :--- |
 | PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Sma | ₹560 | ₹532 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0866B1P6B.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed | ₹6,938 | ₹6,591 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
+| SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | ₹879 | ₹835 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
 | Morisons Baby Dreams Feeding Bottle & Accesso | ₹249 | ₹237 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B081VGBCYY.html) |
 | Sorath 4-in-1 Storage Container! | ₹158 | ₹150 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |
-| Havells 1200mm Ambrose DX BLDC Motor Ceiling  | ₹2,849 | ₹2,707 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 

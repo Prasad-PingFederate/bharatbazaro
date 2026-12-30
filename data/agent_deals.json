@@ -5,9 +5,9 @@
   "marketplace": "India (INR) — Amazon India direct + approved partner stores",
   "currency": "INR",
   "locale": "en-IN",
-  "updated_at": "2026-12-30T10:16:13Z",
+  "updated_at": "2026-12-30T12:05:29Z",
   "refresh_interval_minutes": 15,
-  "total_verified_deals": 7,
+  "total_verified_deals": 10,
   "anti_synthetic_mrp_filter": true,
   "bank_offer_guidance": {
     "amazon_pay_icici_prime": "5% unlimited cashback on eligible orders (no minimum cart)",
@@ -118,6 +118,44 @@
       "amazon_affiliate_url": "https://www.amazon.in/dp/B08VNY6TMH?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
     {
+      "asin": "B0D4DZ7WL2",
+      "title": "Kidsmate Cruiser Kick Scooter for Kids with Broad Wheels | 3-Wheel Skate Scooter for Boys & Girls of Ages 2-12 Years | Level Adjustable Height, and Easy Fold Design Scooter for Kids (Black)",
+      "brand": "Kidsmate",
+      "category": "Home & Kitchen",
+      "price_inr": 899,
+      "price_checked_at_epoch": 1798628368,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 854,
+      "historical_min_inr": 899,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B0D4DZ7WL2.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B0D4DZ7WL2?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
+      "asin": "B0D4QWY4S4",
+      "title": "SLEEP REVOLUTION: CareFoam Orthopedic Pillow!",
+      "brand": "Sleep",
+      "category": "Home & Kitchen",
+      "price_inr": 879,
+      "price_checked_at_epoch": 1798632322,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 835,
+      "historical_min_inr": 879,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B0D4QWY4S4.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
       "asin": "B08BVJYLZ3",
       "title": "Amazon Basics Slim Rolling Storage Rack – 3-Tiered Shelf Plastic Slide-Out Organizer | Space-Saving, Multipurpose | for Kitchen, Bathroom, Laundry, Pantry & Utility Storage | Floor Standing | White",
       "brand": "Amazon Basics",
@@ -173,6 +211,25 @@
       "verdict_label": "Price checked",
       "deal_page_url": "https://bharatbazaro.com/deal/B0C9M9K6LD.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
+      "asin": "B0F2MYJNCG",
+      "title": "Himalaya All Skin Sunprotect+ Ultra-Light Sunscreen Cream SPF 50",
+      "brand": "Himalaya",
+      "category": "Personal Care & Grocery",
+      "price_inr": 122,
+      "price_checked_at_epoch": 1798632273,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 116,
+      "historical_min_inr": 122,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B0F2MYJNCG.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B0F2MYJNCG?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     }
   ]
 }

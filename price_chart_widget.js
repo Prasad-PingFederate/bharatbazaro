@@ -53,6 +53,7 @@
     return `https://www.amazon.in/dp/${encodeURIComponent(clean)}?tag=${PRIMARY_TAG}&linkCode=ll1&ascsubtag=${encodeURIComponent(subtag || 'bb-price-chart')}`;
   }
 
+  const OWN_CHART_MIN_DAYS = 30;
   let staticLedgerPromise = null;
   function loadStaticPriceLedger() {
     if (staticLedgerPromise) return staticLedgerPromise;
@@ -176,7 +177,8 @@
       title: opts.title || `Amazon India Product (${asin})`,
       affiliateTag: PRIMARY_TAG,
       affiliateUrl: buildAffiliateUrl(asin, 'bb-price-chart'),
-      keepaFallbackUrl: `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=1&range=${days}`,
+      keepaFallbackUrl: `https://graph.keepa.com/pricehistory.png?asin=${encodeURIComponent(asin)}&domain=in&salesrank=0&range=${days}&width=900&height=320`,
+      keepaPageUrl: `https://keepa.com/#!product/10-${encodeURIComponent(asin)}`,
       dataSource: observedCount >= 2 ? 'observed' : 'insufficient_history',
       observedCount,
       stats: {
@@ -459,7 +461,7 @@
     const state = {
       asin,
       days: Number(opts.days || container.dataset.days || 90),
-      viewMode: 'interactive', // 'interactive' | 'keepa'
+      viewMode: '', // 'interactive' (our own checks) | 'keepa'; chosen when the data is loaded
       compact: Boolean(opts.compact || container.dataset.compact === 'true'),
       showExtras: opts.showExtras !== false && container.dataset.showExtras !== 'false',
       price: Number(opts.price || container.dataset.price || 0),
@@ -499,6 +501,8 @@
         cache.set(days, data);
       }
       state.payload = data;
+      // Keepa's chart comes first until our own checks cover enough days.
+      state.viewMode = state.viewMode || (data.observedCount >= OWN_CHART_MIN_DAYS ? 'interactive' : 'keepa');
       renderShell(data);
     }
 
@@ -568,8 +572,8 @@
 
             <div class="bb-pi-toolbar-right">
               <div class="bb-segmented" role="tablist" aria-label="Chart mode">
-                <button type="button" class="bb-seg-btn ${state.viewMode === 'interactive' ? 'active' : ''}" data-mode="interactive">Interactive</button>
-                <button type="button" class="bb-seg-btn ${state.viewMode === 'keepa' ? 'active' : ''}" data-mode="keepa">Static Chart</button>
+                <button type="button" class="bb-seg-btn ${state.viewMode === 'interactive' ? 'active' : ''}" data-mode="interactive">Our checks</button>
+                <button type="button" class="bb-seg-btn ${state.viewMode === 'keepa' ? 'active' : ''}" data-mode="keepa">Keepa chart</button>
               </div>
             </div>
           </div>
@@ -578,11 +582,11 @@
           <div class="bb-chart-viewport" data-chart-viewport>
             ${state.viewMode === 'keepa' ? `
               <div class="bb-keepa-fallback-box">
-                <img src="${esc(data.keepaFallbackUrl)}&v=${Date.now()}" alt="Price history snapshot for ${esc(data.title)}" class="bb-keepa-fallback-img" loading="lazy" referrerpolicy="no-referrer">
+                <img src="${esc(data.keepaFallbackUrl)}" alt="Amazon.in price of ${esc(data.title)} over the last ${data.days} days (chart by Keepa)" class="bb-keepa-fallback-img" width="900" height="320" loading="lazy" referrerpolicy="no-referrer">
                 <div class="bb-keepa-fallback-caption">
-                  <span>Static price history snapshot (${data.days} days)</span>
+                  <span>Last ${data.days} days on Amazon.in, chart by <a href="${esc(data.keepaPageUrl)}" target="_blank" rel="noopener noreferrer nofollow">Keepa</a>. Today's price can differ.</span>
                   <span aria-hidden="true">·</span>
-                  <a href="${esc(data.affiliateUrl)}" target="_blank" rel="sponsored noopener">See the price on Amazon ↗</a>
+                  <a href="${esc(data.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener">See the price on Amazon ↗</a>
                 </div>
               </div>
             ` : ''}
@@ -656,6 +660,15 @@
         </div>
       `;
 
+      const keepaImg = container.querySelector('.bb-keepa-fallback-img');
+      if (keepaImg) {
+        keepaImg.addEventListener('error', () => {
+          const note = document.createElement('p');
+          note.style.cssText = 'padding:24px;text-align:center;';
+          note.textContent = 'The Keepa chart could not be loaded. Open it on Keepa with the link below.';
+          keepaImg.replaceWith(note);
+        }, { once: true });
+      }
       if (state.viewMode === 'interactive') {
         const vp = container.querySelector('[data-chart-viewport]');
         renderInteractiveSvg(vp, data);

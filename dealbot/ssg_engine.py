@@ -3097,10 +3097,10 @@ def render_product_page_html(
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
         <div>
           <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;">
-            📈 Tracked Amazon Price History ({html_lib.escape(window_label.title())})
+            📈 Amazon Price History (Last 90 Days)
           </h2>
           <p style="font-size: 0.88rem; color: var(--text-secondary);">
-            Only prices that were read on the Amazon product page are recorded here.
+            The chart comes from Keepa, which records Amazon.in prices. "Our checks" shows only the prices we read on Amazon ourselves.
           </p>
         </div>
         <div style="display: flex; gap: 16px; font-family: var(--font-mono); font-size: 0.85rem;">
@@ -3108,11 +3108,11 @@ def render_product_page_html(
             <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">PRICE AS OF {price_asof_txt}</span>
             <span style="color: #34d399; font-weight: 700;">₹{eff_price:,}</span>
           </div>
-          <div style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 8px 14px; border-radius: 8px;">
+          <div{"" if hist_avg > 0 else " hidden"} style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); padding: 8px 14px; border-radius: 8px;">
             <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">TRACKED AVG</span>
             <span style="color: #38bdf8; font-weight: 700;">{hist_avg_display}</span>
           </div>
-          <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); padding: 8px 14px; border-radius: 8px;">
+          <div{"" if hist_min > 0 else " hidden"} style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); padding: 8px 14px; border-radius: 8px;">
             <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">LOWEST RECORDED</span>
             <span style="color: #fbbf24; font-weight: 700;">{hist_min_display}</span>
           </div>

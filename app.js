@@ -3466,6 +3466,7 @@
     const container = document.getElementById('exitModalDealContent');
     if (!modal || !container) return;
 
+    const fresh = isPriceFresh(topDeal);
     const p = topDeal.effective_price || topDeal.list_price || 0;
     const mrp = topDeal.mrp || topDeal.original_price;
     const disc = topDeal.effective_discount_pct || topDeal.discount_pct || 0;
@@ -3480,17 +3481,17 @@
         <div class="exit-deal-info">
           <div class="exit-deal-brand">${escapeHtml(topDeal.brand || 'Amazon')}</div>
           <h4 class="exit-deal-title">${escapeHtml(topDeal.title)}</h4>
-          <div class="exit-deal-prices">
+          ${fresh ? `<div class="exit-deal-prices">
             <span class="exit-deal-effective">₹${formatNumber(p)}</span>
             ${mrp && mrp > p ? `<span class="exit-deal-mrp">₹${formatNumber(mrp)}</span>` : ''}
             ${disc > 0 ? `<span class="exit-deal-disc">${disc}% OFF</span>` : ''}
-          </div>
-          ${topDeal.coupon_discount ? `<div class="exit-deal-coupon">🎟️ Includes ₹${formatNumber(topDeal.coupon_discount)} Amazon Checkbox Coupon</div>` : ''}
+          </div>${priceAsOfHtml(topDeal)}` : ''}
+          ${fresh && topDeal.coupon_discount ? `<div class="exit-deal-coupon">🎟️ Includes ₹${formatNumber(topDeal.coupon_discount)} Amazon Checkbox Coupon</div>` : ''}
         </div>
       </div>
       <div class="exit-modal-ctas">
         <a href="${affUrl}" target="_blank" rel="sponsored nofollow noopener" class="btn-exit-buy" id="exitModalBuyBtn">
-          <span>🛒 Grab This Deal on Amazon @ ₹${formatNumber(p)} ↗</span>
+          <span>🛒 ${fresh ? `View on Amazon @ ₹${formatNumber(p)}` : "Check today's price on Amazon"} ↗</span>
         </a>
         <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" class="btn-exit-tg">
           <span>📲 Join Instant Telegram Loot Channel</span>

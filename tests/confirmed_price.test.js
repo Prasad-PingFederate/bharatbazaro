@@ -52,6 +52,29 @@ test('the chart script loads and shows a current price only when it is confirmed
   assert.equal(buildPayload({ asin: 'B0CSYYQ82J' }, null).points.length, 0);
 });
 
+test('the exit popup shows a price only when it is confirmed', () => {
+  const code = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const popup = code.slice(code.indexOf('function triggerExitModal'), code.indexOf('function setupExitIntentListeners'));
+  assert.match(popup, /\$\{fresh \? `<div class="exit-deal-prices">/);
+  assert.match(popup, /fresh && topDeal\.coupon_discount/);
+  assert.match(popup, /\$\{fresh \? `View on Amazon @ /);
+});
+
+test('compare reads facts from the title and names a cheaper product only when both prices are checked', () => {
+  const el = { addEventListener() {}, setAttribute() {}, classList: { add() {}, remove() {}, toggle() {} }, style: {} };
+  const document = { readyState: 'loading', addEventListener() {}, querySelectorAll: () => [], querySelector: () => null, getElementById: () => null, createElement: () => el, body: { appendChild() {} } };
+  const window = { document, addEventListener() {} };
+  const localStorage = { getItem: () => null, setItem() {} };
+  vm.runInNewContext(fs.readFileSync(new URL('../shopper_studio.js', import.meta.url), 'utf8'), { window, document, localStorage, sessionStorage: localStorage, navigator: {}, console, setTimeout, URL });
+  const { productType, productFacts, compareVerdict } = window.BBShopperStudio.compare;
+  const ro = { title: 'Havells Water Purifier (Black), RO+UV+pH Balance, 7 Stages, 6.5L Tank', effective_price: 0 };
+  assert.equal(productType(ro), 'water purifier');
+  assert.deepEqual({ ...productFacts(ro) }, { Technology: 'RO+UV+pH', Stages: '7 Stages', Capacity: '6.5L' });
+  assert.equal(compareVerdict(ro, { ...ro, effective_price: 9000 }).cheaper, -1);
+  assert.equal(compareVerdict({ ...ro, effective_price: 9900 }, { ...ro, effective_price: 9000 }).cheaper, 1);
+  assert.match(compareVerdict(ro, { title: 'Smart Watch with 1.96 inch display' }).text, /different kinds/);
+});
+
 test('share text without a confirmed price makes no price claim', () => {
   const copy = formatBroadcastSnippets({ merchant: { name: 'Amazon India' }, title: 'Milton Set', price: 0, mrp: 0, shortTrackUrl: 'https://x.in/a' });
   for (const text of [copy.whatsapp, copy.telegram]) {

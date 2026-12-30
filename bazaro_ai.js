@@ -872,7 +872,7 @@
           ${priceFresh ? `<div class="mini-card-asof" style="font-size:0.7rem;opacity:0.75;">Price as of ${escapeHtml(priceAsOfLabel(deal))}. ${PRICE_NOTE}</div>` : ''}
           ${iciciNet > 0 ? `<div class="mini-card-icici">💳 ₹${iciciNet.toLocaleString('en-IN')} w/ ICICI 5%</div>` : ''}
           ${emi6m > 0 ? `<div class="mini-card-emi">📅 No-Cost EMI ~₹${emi6m.toLocaleString('en-IN')}/mo</div>` : ''}
-          ${deal.coupon_text ? `<div class="mini-card-coupon">🎟️ ${escapeHtml(deal.coupon_text)}</div>` : ''}
+          ${priceFresh && deal.coupon_text ? `<div class="mini-card-coupon">🎟️ ${escapeHtml(deal.coupon_text)}</div>` : ''}
           ${!isLiveFetch ? reasonLine(deal) : ''}
         </div>
       </div>

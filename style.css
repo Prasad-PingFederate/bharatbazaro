@@ -9207,24 +9207,101 @@ body:has(.modal-overlay:not(.hidden)) .bb-float-steal-bar {
   padding: 18px 22px;
 }
 
-.bb-cmp-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+.bb-cmp-verdict {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--text-main);
+  font-size: 0.9rem;
 }
 
-.bb-cmp-card {
+.bb-cmp-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.bb-cmp-table th,
+.bb-cmp-table td {
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bb-cmp-table tr > :first-child {
+  width: 22%;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.bb-cmp-table tr.is-different td {
+  font-weight: 700;
+}
+
+.bb-cmp-table small {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.bb-cmp-table ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.bb-cmp-table td > a:not(.bb-studio-buy-primary) {
+  color: var(--text-main);
+  text-decoration: underline;
+}
+
+.bb-cmp-table .bb-studio-buy-primary {
+  display: block;
+  padding: 10px 8px;
+  text-align: center;
+  white-space: normal;
+}
+
+.bb-cmp-missing {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.bb-cmp-similar-head {
+  margin: 18px 0 10px;
+  font-size: 0.95rem;
+}
+
+.bb-cmp-similar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bb-cmp-similar button {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 14px;
-  background: var(--bg-card);
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
   border: 1px solid var(--border-card);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
 }
 
-.bb-cmp-card.is-winner {
-  border-color: rgba(16, 185, 129, 0.6);
+.bb-cmp-similar img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
 }
 
 .bb-cmp-kicker {
@@ -9270,28 +9347,6 @@ body:has(.modal-overlay:not(.hidden)) .bb-float-steal-bar {
   overflow: hidden;
 }
 
-.bb-cmp-metrics {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.bb-cmp-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-}
-
-.bb-cmp-row strong {
-  color: var(--text-main);
-}
-
 .bb-cmp-price {
   font-size: 1.15rem;
   color: var(--color-emerald) !important;
@@ -9307,9 +9362,27 @@ body:has(.modal-overlay:not(.hidden)) .bb-float-steal-bar {
 
 @media (max-width: 768px) {
   .bb-room-layout,
-  .bb-card-studio-layout,
-  .bb-cmp-grid {
+  .bb-card-studio-layout {
     grid-template-columns: 1fr;
+  }
+  .bb-compare-body {
+    padding: 12px;
+  }
+  .bb-cmp-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bb-cmp-table tr > :first-child {
+    grid-column: 1 / -1;
+    width: auto;
+    padding: 8px 8px 0;
+    border-bottom: 0;
+  }
+  .bb-cmp-table thead tr > :first-child {
+    display: none;
+  }
+  .bb-cmp-similar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .bb-compare-tray {
     bottom: 66px;

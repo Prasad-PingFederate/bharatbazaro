@@ -138,7 +138,7 @@
     studioState.headline = cleanHeadline(deal.title || 'Verified Amazon India Deal');
 
     if (studioState.lang === 'hi') {
-      studioState.badgeText = deal.price_context === 'all_time_low'
+      studioState.badgeText = eff > 0 && deal.price_context === 'all_time_low'
         ? 'हमारे रिकॉर्ड में सबसे कम कीमत'
         : disc >= 50
           ? 'आज का लूट ऑफर'
@@ -146,7 +146,7 @@
       studioState.savingsText = saveAmt > 0 ? `सीधी बचत ${inr(saveAmt)}` : 'सीमित समय का ऑफर';
       studioState.ctaText = 'अभी खरीदें · Amazon India पर डायरेक्ट लिंक';
     } else {
-      studioState.badgeText = deal.price_context === 'all_time_low'
+      studioState.badgeText = eff > 0 && deal.price_context === 'all_time_low'
         ? 'LOWEST PRICE WE HAVE SEEN'
         : disc >= 50
           ? 'TODAY’S LOOT DEAL'

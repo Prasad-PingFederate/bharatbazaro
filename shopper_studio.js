@@ -433,8 +433,8 @@
         <div class="bb-studio-dialog bb-compare-dialog">
           <div class="bb-studio-head">
             <div>
-              <div class="bb-studio-kicker">Side-by-Side Value Check</div>
-              <h2 class="bb-studio-title" id="bbCompareModalTitle">Compare Two Verified Deals</h2>
+              <div class="bb-studio-kicker">Side by side</div>
+              <h2 class="bb-studio-title" id="bbCompareModalTitle">Compare Two Products</h2>
             </div>
             <button type="button" class="bb-studio-close" id="bbCompareCloseBtn" aria-label="Close Comparison">✕</button>
           </div>
@@ -691,7 +691,7 @@
     ctx.fillText('BHARATBAZARO.COM', 56, 72);
     ctx.fillStyle = muted;
     ctx.font = '500 22px Outfit, system-ui, sans-serif';
-    const rightHdr = isHi ? 'वेरिफाइड Amazon India ऑफर' : 'Verified Amazon India Deal';
+    const rightHdr = isHi ? 'Amazon India डील' : 'Amazon India Deal';
     ctx.fillText(rightHdr, w - 56 - ctx.measureText(rightHdr).width, 72);
 
     ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.12)';
@@ -781,7 +781,7 @@
     ctx.font = '600 26px Outfit, system-ui, sans-serif';
     const savLine = saveAmt > 0
       ? (isHi ? `सीधी बचत ${formatInr(saveAmt)}` : `You save ${formatInr(saveAmt)} below MRP`)
-      : (isHi ? 'सीमित समय का ऑफर' : 'Verified live price drop');
+      : (isHi ? 'Amazon पर आज की कीमत देखें' : "Check today's price on Amazon");
     ctx.fillText(savLine, cx, 562);
 
     if (eff > 0) {
@@ -799,7 +799,7 @@
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 30px Outfit, system-ui, sans-serif';
-    const ctaTxt = isHi ? 'Amazon India पर अभी देखें · bharatbazaro.com' : 'Grab This Verified Deal on Amazon · bharatbazaro.com';
+    const ctaTxt = isHi ? 'Amazon India पर अभी देखें · bharatbazaro.com' : 'See it on Amazon · bharatbazaro.com';
     ctx.fillText(ctaTxt, (w - ctx.measureText(ctaTxt).width) / 2, 767);
 
     // Footer note
@@ -841,13 +841,81 @@
     });
   }
 
-  function findSuggestedRival(baseDeal) {
-    const pool = getAllDeals().filter(d => d && d.asin && d.asin !== baseDeal.asin && !d.expired && !d.price_spiked && (d.effective_price || 0) > 0);
-    if (!pool.length) return null;
-    const sameCat = pool.filter(d => d.category && baseDeal.category && d.category === baseDeal.category);
-    const list = sameCat.length ? sameCat : pool;
-    const basePrice = Number(baseDeal.effective_price || baseDeal.list_price) || 1000;
-    return list.sort((a, b) => Math.abs((a.effective_price || 0) - basePrice) - Math.abs((b.effective_price || 0) - basePrice))[0] || null;
+  // What a product is, read from its title. The first match wins, so specific types come first.
+  const PRODUCT_TYPES = [
+    ['water purifier', /water purifier|ro\s*\+\s*uv/i], ['chimney', /chimney/i], ['smartwatch', /smart ?watch/i],
+    ['bag', /backpack|laptop bag|trolley|suitcase|duffle|messenger bag/i], ['monitor', /\bmonitor\b/i],
+    ['tablet cover', /(?:pad|tab|tablet).*(?:cover|case)\b/i], ['laptop stand', /laptop stand/i],
+    ['tablet', /\btablet\b|idea tab|\bpad pro\b/i], ['laptop', /\blaptop\b/i],
+    ['power bank', /power ?bank/i], ['speaker', /speaker|soundbar/i], ['headphones', /headphone|earbud|earphone|neckband|\btws\b/i],
+    ['trimmer', /trimmer|shaver/i], ['washing machine', /washing machine|(?:front|top) load/i], ['fan', /\b(?:ceiling|pedestal|table|bldc|wall|exhaust)\b.*\bfan\b/i],
+    ['mixer grinder', /mixer|mixie/i], ['gas stove', /gas stove|cooktop/i], ['iron', /\b(?:dry|steam) iron\b/i],
+    ['geyser', /geyser|water heater/i], ['light', /\bbulb\b|batten|\blamp\b|led light/i], ['safe', /digital safe|electronic safe|safe locker/i],
+    ['cycle', /\bcycle\b|\bbike\b|bicycle/i], ['shaker bottle', /shaker/i], ['lunch box', /lunch box|tiffin/i],
+    ['cookware', /cookware|kadhai|kadai|frying pan|\btawa\b|pressure cooker/i], ['bottle', /\bbottle\b|flask/i],
+    ['storage', /storage|organi[sz]er|\brack\b/i], ['soap', /soap|cleansing bar/i], ['deodorant', /deodorant|perfume/i],
+    ['shoes', /sneaker|shoes?\b/i], ['sandals', /sandal|slipper|flip.?flop/i], ['watch', /\bwatch\b|g-shock|chronograph/i],
+    ['keyboard', /keyboard/i], ['pen drive', /pen ?drive/i], ['chair', /\bchair\b/i], ['pillow', /pillow/i],
+    ['treadmill', /treadmill|walking pad/i], ['massager', /massager/i], ['dustbin', /dustbin/i], ['coffee', /coffee/i],
+    ['hair care', /shampoo|conditioner|hair oil/i], ['makeup', /lipstick|kajal|compact powder|foundation|mascara/i],
+    ['skincare', /lotion|moisturi[sz]|sunscreen|serum|face wash|peel off mask|\bcream\b/i],
+    ['kurta', /\bkurta/i], ['shirt', /t-?shirt|\bshirt\b|sweatshirt|\bpolo\b/i], ['underwear', /\bbriefs?\b|\bboxers?\b|\btrunks?\b/i],
+    ['jeans', /\bjeans\b|trouser/i], ['wallet', /wallet/i],
+  ];
+  function productType(d) {
+    // The start of a title names the product; the rest lists what it works with.
+    const title = String((d && d.title) || '');
+    for (const part of [title.slice(0, 70), title]) {
+      const hit = PRODUCT_TYPES.find(([, re]) => re.test(part));
+      if (hit) return hit[0];
+    }
+    return '';
+  }
+
+  // Facts printed in the product title. Nothing is guessed: no match means "Not in the title".
+  const FACT_RULES = [
+    ['Technology', /\b(?:RO|UV|UF|TDS)(?:\s*\+\s*(?:RO|UV|UF|TDS|pH)\b)+/i],
+    ['Stages', /\b\d{1,2}[\s-]*stages?\b/i],
+    ['Capacity', /\b\d+(?:\.\d+)?\s*(?:ml|litres?|liters?|ltr|kg|l)\b/i],
+    ['Power', /\b\d+(?:\.\d+)?\s*(?:w|watts?)\b/i],
+    ['Screen size', /\b\d+(?:\.\d+)?\s*(?:["”″]|-?\s?inch(?:es)?\b)/i],
+    ['Size', /\b\d+(?:\.\d+)?\s*(?:cm|mm)\b/i],
+    ['Memory', /\b\d+\s*GB(?:\s*RAM)?\s*\+\s*\d+\s*GB(?:\s*ROM)?/i],
+    ['Battery', /\b\d+(?:\.\d+)?\s*(?:mah|h(?:rs?|ours?)?)\b(?:\s*battery)?/i],
+    ['Energy rating', /\b[1-5]\s*star\b/i],
+    ['Suction', /\b\d+\s*m(?:3|³)\/hr/i],
+    ['Material', /stainless steel|toughened glass|vegan leather|\bleather\b|non-?stick|\bplastic\b|\bcotton\b/i],
+    ['Pack', /\b(?:pack|set) of \d+\b/i],
+    ['Warranty', /\b\d+\s*(?:years?|yrs?)\s*(?:\w+\s*)?warranty/i],
+  ];
+  function productFacts(d) {
+    const title = String((d && d.title) || '');
+    const facts = {};
+    FACT_RULES.forEach(([name, re]) => {
+      const m = title.match(re);
+      if (m) facts[name] = m[0].replace(/\s+/g, ' ').trim();
+    });
+    return facts;
+  }
+  function productHighlights(d) {
+    const parts = String((d && d.title) || '').split(/\s*[|,]\s*/).slice(1).map((t) => t.replace(/[(){}[\]]/g, '').trim());
+    // The last part is often cut off in the middle of a word.
+    const shown = Object.values(productFacts(d)).map((v) => v.toLowerCase());
+    return parts.slice(0, -1).filter((t) => t.length > 3 && t.length <= 48 && !shown.some((v) => t.toLowerCase().startsWith(v))).slice(0, 4);
+  }
+
+  function findSimilarDeals(baseDeal, limit = 4) {
+    const type = productType(baseDeal);
+    if (!type) return [];
+    const facts = productFacts(baseDeal);
+    const score = (d) => {
+      const f = productFacts(d);
+      return Object.keys(facts).filter((k) => f[k]).length + (d.brand !== baseDeal.brand ? 1 : 0) + (d._priceAsOf ? 1 : 0);
+    };
+    return getAllDeals()
+      .filter((d) => d && d.asin && d.asin !== baseDeal.asin && !d.expired && !d.price_spiked && productType(d) === type)
+      .sort((x, y) => score(y) - score(x))
+      .slice(0, limit);
   }
 
   function renderCompareTray() {
@@ -875,11 +943,12 @@
     `).join('');
 
     const emptyHint = items.length === 1
-      ? `<div class="bb-compare-empty-slot">Pick 1 more deal or auto-match rival</div>`
+      ? `<div class="bb-compare-empty-slot">${findSimilarDeals(items[0], 1).length ? 'Pick one more, or we choose a similar one' : 'Pick one more product to compare'}</div>`
       : '';
 
     slots.innerHTML = slotHtml + emptyHint;
-    goBtn.textContent = items.length >= 2 ? 'Compare 2 Deals →' : 'Auto-Match & Compare →';
+    goBtn.textContent = items.length >= 2 ? 'Compare 2 products →' : 'Compare with a similar one →';
+    goBtn.hidden = items.length === 1 && !findSimilarDeals(items[0], 1).length;
 
     slots.querySelectorAll('[data-remove-compare]').forEach((b) => {
       b.addEventListener('click', () => toggleCompareAsin(b.getAttribute('data-remove-compare')));
@@ -889,24 +958,38 @@
   function getComparePair() {
     const pair = studio.compareAsins.map(getDealByAsin).filter(Boolean);
     if (pair.length === 1) {
-      const rival = findSuggestedRival(pair[0]);
+      const rival = findSimilarDeals(pair[0], 1)[0];
       if (rival) {
-        studio.compareAsins = [pair[0].asin, rival.asin];
-        saveCompareList();
-        syncCompareButtons();
-        renderCompareTray();
+        setComparePair(pair[0].asin, rival.asin);
         return [pair[0], rival];
       }
     }
     return pair.slice(0, 2);
   }
 
-  function scoreForCompare(d) {
-    const eff = Number(d.effective_price || d.list_price) || 0;
-    const mrp = d.mrp_verified !== false && d.mrp > eff ? Number(d.mrp) : 0;
-    const disc = mrp > eff ? Math.round(d.effective_discount_pct || d.discount_pct || ((mrp - eff) / mrp) * 100) : 0;
-    const rating = Number(d.rating) || 4.0;
-    return disc * 1.4 + rating * 10 + (d.brand_tier === 'tier1' ? 8 : 0);
+  function setComparePair(a, b) {
+    studio.compareAsins = [a, b];
+    saveCompareList();
+    syncCompareButtons();
+    renderCompareTray();
+  }
+
+  // One sentence we can stand behind: only checked prices of the same kind of product are ranked.
+  function compareVerdict(a, b) {
+    const [ta, tb] = [productType(a), productType(b)];
+    const [pa, pb] = [Number(a.effective_price) || 0, Number(b.effective_price) || 0];
+    if (ta && tb && ta !== tb) return { text: `These are different kinds of product (${ta} and ${tb}), so a direct comparison says little.`, cheaper: -1 };
+    if (!pa || !pb) return { text: 'Open both on Amazon to compare today\'s prices. We only show a price we checked in the last 24 hours.', cheaper: -1 };
+    if (pa === pb) return { text: 'Both had the same price when we checked.', cheaper: -1 };
+    return { text: `Option ${pa < pb ? 'A' : 'B'} was ${formatInr(Math.abs(pa - pb))} cheaper when we checked.`, cheaper: ta && ta === tb ? (pa < pb ? 0 : 1) : -1 };
+  }
+
+  function compareRows(a, b) {
+    const [fa, fb] = [productFacts(a), productFacts(b)];
+    const rows = [['Brand', a.brand, b.brand]];
+    FACT_RULES.forEach(([name]) => { if (fa[name] || fb[name]) rows.push([name, fa[name], fb[name]]); });
+    if (a.rating || b.rating) rows.push(['Rating', a.rating ? `${a.rating} out of 5` : '', b.rating ? `${b.rating} out of 5` : '']);
+    return rows;
   }
 
   function openCompareModal() {
@@ -915,44 +998,50 @@
     if (pair.length < 2) return;
 
     const [a, b] = pair;
-    const scoreA = scoreForCompare(a);
-    const scoreB = scoreForCompare(b);
-    const winnerIdx = scoreA >= scoreB ? 0 : 1;
+    const verdict = compareVerdict(a, b);
+    const both = [a, b];
+    const tag = (i) => (i === 0 ? 'bb-compare-a' : 'bb-compare-b');
+    const link = (d, i) => escapeHtml(affiliateUrl(d, tag(i)));
+    const cells = (fn) => both.map((d, i) => `<td role="cell">${fn(d, i)}</td>`).join('');
+    const row = (name, html, cls = '') => `<tr role="row" class="${cls}"><th role="rowheader" scope="row">${name}</th>${html}</tr>`;
+    const missing = '<span class="bb-cmp-missing">Not in the title</span>';
 
-    const renderCol = (d, idx, tagSuffix) => {
-      const eff = Number(d.effective_price || d.list_price) || 0;
-      const mrp = d.mrp_verified !== false && d.mrp > eff ? Number(d.mrp) : 0;
-      const disc = mrp > eff ? Math.round(d.effective_discount_pct || d.discount_pct || ((mrp - eff) / mrp) * 100) : 0;
-      const sav = mrp > eff ? Math.max(0, mrp - eff) : 0;
-      const net = eff > 0 ? Math.round(eff * 0.95) : 0;
-      const isWin = idx === winnerIdx;
-      return `
-        <div class="bb-cmp-card ${isWin ? 'is-winner' : ''}">
-          <div class="bb-cmp-kicker">
-            <span>Option ${idx === 0 ? 'A' : 'B'}</span>
-            ${isWin ? '<span class="bb-cmp-win-tag">Best Value Pick</span>' : ''}
-          </div>
-          <a href="${escapeHtml(affiliateUrl(d, tagSuffix))}" target="_blank" rel="sponsored nofollow noopener" class="bb-cmp-stage">
-            <img src="${escapeHtml(d.image_url)}" alt="${escapeHtml(d.title)}" referrerpolicy="no-referrer">
-          </a>
-          <a href="${escapeHtml(affiliateUrl(d, tagSuffix))}" target="_blank" rel="sponsored nofollow noopener" class="bb-cmp-title">${escapeHtml(cleanTitle(d.title, 74))}</a>
-          <div class="bb-cmp-metrics">
-            <div class="bb-cmp-row"><span>Deal Price</span><strong class="bb-cmp-price">${escapeHtml(formatInr(eff))}</strong></div>
-            <div class="bb-cmp-row"><span>MRP / Savings</span><span>${mrp > eff ? `${escapeHtml(formatInr(mrp))} · Save ${escapeHtml(formatInr(sav))}` : 'See Amazon'}</span></div>
-            <div class="bb-cmp-row"><span>Discount</span><strong>${disc > 0 ? `${disc}% OFF` : '—'}</strong></div>
-            <div class="bb-cmp-row"><span>Amazon Pay 5% Net</span><strong>${escapeHtml(formatInr(net))}</strong></div>
-            <div class="bb-cmp-row"><span>Rating</span><span>${d.rating ? `${d.rating}★` : 'Verified Seller'}</span></div>
-          </div>
-          <a href="${escapeHtml(affiliateUrl(d, tagSuffix))}" target="_blank" rel="sponsored nofollow noopener" class="bb-studio-buy-primary" style="margin-top:auto;">
-            ${isWin ? 'Buy Best Value on Amazon ↗' : `Buy Option ${idx === 0 ? 'A' : 'B'} on Amazon ↗`}
-          </a>
-        </div>
-      `;
-    };
+    const head = both.map((d, i) => `
+      <th role="columnheader" scope="col">
+        <span class="bb-cmp-kicker">Option ${i === 0 ? 'A' : 'B'}${verdict.cheaper === i ? ' <span class="bb-cmp-win-tag">Lower price</span>' : ''}</span>
+        <a href="${link(d, i)}" target="_blank" rel="sponsored nofollow noopener" class="bb-cmp-stage" tabindex="-1" aria-hidden="true"><img src="${escapeHtml(d.image_url)}" alt="" referrerpolicy="no-referrer"></a>
+        <a href="${link(d, i)}" target="_blank" rel="sponsored nofollow noopener" class="bb-cmp-title">${escapeHtml(cleanTitle(d.title, 74))}</a>
+      </th>`).join('');
 
+    const price = cells((d) => (d.effective_price > 0
+      ? `<strong class="bb-cmp-price">${escapeHtml(formatInr(d.effective_price))}</strong>${d.mrp > d.effective_price ? `<small>MRP ${escapeHtml(formatInr(d.mrp))}</small>` : ''}<small>as of ${escapeHtml(d._priceAsOf)}</small>`
+      : 'Check on Amazon'));
+    const facts = compareRows(a, b).map(([name, va, vb]) => row(name, [va, vb].map((v) => `<td role="cell">${v ? escapeHtml(v) : missing}</td>`).join(''),
+      va && vb && String(va).toLowerCase().replace(/\s/g, '') !== String(vb).toLowerCase().replace(/\s/g, '') ? 'is-different' : '')).join('');
+    const lists = both.map(productHighlights);
+    const highlights = lists.some((l) => l.length)
+      ? row('Also in the title', lists.map((l) => `<td role="cell">${l.length ? `<ul>${l.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>` : missing}</td>`).join('')) : '';
+    const chart = row('90-day price chart', cells((d) => `<a href="/deal/${encodeURIComponent(d.asin)}.html">See price history</a>`));
+    const buy = row('Buy', cells((d, i) => `<a href="${link(d, i)}" target="_blank" rel="sponsored nofollow noopener" class="bb-studio-buy-primary">See Option ${i === 0 ? 'A' : 'B'} on Amazon ↗</a>`), 'bb-cmp-buy');
+
+    const similar = findSimilarDeals(a, 6).filter((d) => d.asin !== b.asin).slice(0, 4);
     const body = document.getElementById('bbCompareBody');
     if (body) {
-      body.innerHTML = `<div class="bb-cmp-grid">${renderCol(a, 0, 'bb-compare-a')}${renderCol(b, 1, 'bb-compare-b')}</div>`;
+      body.innerHTML = `
+        <p class="bb-cmp-verdict" role="status">${escapeHtml(verdict.text)}</p>
+        <table class="bb-cmp-table" role="table" aria-labelledby="bbCompareModalTitle">
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td>${head}</tr></thead>
+          <tbody role="rowgroup">${row('Price', price)}${facts}${highlights}${chart}${buy}</tbody>
+        </table>
+        ${similar.length ? `<h3 class="bb-cmp-similar-head">Compare Option A with</h3><div class="bb-cmp-similar">${similar.map((d) => `
+          <button type="button" data-compare-with="${escapeHtml(d.asin)}"><img src="${escapeHtml(d.image_url)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${escapeHtml(cleanTitle(d.title, 48))}</span></button>`).join('')}</div>` : ''}`;
+      body.querySelectorAll('[data-compare-with]').forEach((btn) => btn.addEventListener('click', () => {
+        setComparePair(a.asin, btn.getAttribute('data-compare-with'));
+        openCompareModal();
+        const dialog = document.querySelector('.bb-compare-dialog');
+        if (dialog) dialog.scrollTop = 0;
+        document.getElementById('bbCompareCloseBtn')?.focus();
+      }));
     }
     const fb = document.getElementById('bbCompareFeedback');
     if (fb) fb.textContent = '';
@@ -1030,7 +1119,7 @@
       const disc = mrp > eff ? Math.round(d.effective_discount_pct || d.discount_pct || ((mrp - eff) / mrp) * 100) : 0;
 
       ctx.fillStyle = '#34d399';
-      ctx.font = '800 54px Outfit, system-ui, sans-serif';
+      ctx.font = `800 ${eff > 0 ? 54 : 34}px Outfit, system-ui, sans-serif`;
       ctx.fillText(formatInr(eff), x + 24, 560);
 
       if (disc > 0) {
@@ -1040,7 +1129,7 @@
       }
       ctx.fillStyle = '#94a3b8';
       ctx.font = '500 20px Outfit, system-ui, sans-serif';
-      ctx.fillText(`Amazon Pay ICICI Net: ${formatInr(Math.round(eff * 0.95))}`, x + 24, 634);
+      ctx.fillText(eff > 0 ? `Price as of ${d._priceAsOf}` : "We show only prices checked today", x + 24, 634);
     };
 
     await drawHalf(a, 48, 'OPTION A');
@@ -1057,7 +1146,7 @@
 
     ctx.fillStyle = '#94a3b8';
     ctx.font = '500 18px Outfit, system-ui, sans-serif';
-    const foot = 'Compare live Amazon India drops at bharatbazaro.com';
+    const foot = 'Compare Amazon India products at bharatbazaro.com';
     ctx.fillText(foot, (1200 - ctx.measureText(foot).width) / 2, 692);
 
     const ok = downloadCanvasPng(canvas, `bharatbazaro-compare-${a.asin}-vs-${b.asin}.png`);
@@ -1189,7 +1278,7 @@
       const eff = formatInr(d.effective_price || d.list_price);
       const disc = d.effective_discount_pct || d.discount_pct || 0;
       const url = affiliateUrl(d, 'bb-shopper-wa-card');
-      const text = `Check this verified Amazon India drop: ${cleanTitle(d.title, 76)} at ${eff}${disc ? ` (${disc}% OFF)` : ''}!\n\nBuy directly on Amazon:\n${url}\n\nFound on BharatBazaro.com`;
+      const text = `Check this on Amazon India: ${cleanTitle(d.title, 76)} at ${eff}${disc ? ` (${disc}% OFF)` : ''}!\n\nBuy directly on Amazon:\n${url}\n\nFound on BharatBazaro.com`;
       const waHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
       const a = document.createElement('a');
       a.href = waHref;
@@ -1214,7 +1303,7 @@
       if (pair.length < 2) return;
       const [a, b] = pair;
       const msg = [
-        `Help me pick between these 2 Amazon India deals:`,
+        `Help me pick between these 2 products on Amazon India:`,
         ``,
         `Option A: ${cleanTitle(a.title, 58)} — ${formatInr(a.effective_price || a.list_price)}`,
         affiliateUrl(a, 'bb-compare-wa-a'),
@@ -1222,7 +1311,7 @@
         `Option B: ${cleanTitle(b.title, 58)} — ${formatInr(b.effective_price || b.list_price)}`,
         affiliateUrl(b, 'bb-compare-wa-b'),
         ``,
-        `Which one is better value?`
+        `Which one would you buy?`
       ].join('\n');
       const link = document.createElement('a');
       link.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
@@ -1253,6 +1342,7 @@
     openCard: (asin) => openStudioModal(asin, 'card'),
     toggleCompare: toggleCompareAsin,
     openCompare: openCompareModal,
+    compare: { productType, productFacts, compareVerdict, compareRows },
     syncButtons: () => {
       ensureShellMounted();
       syncCompareButtons();

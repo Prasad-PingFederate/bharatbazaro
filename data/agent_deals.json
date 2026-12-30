@@ -5,9 +5,9 @@
   "marketplace": "India (INR) — Amazon India direct + approved partner stores",
   "currency": "INR",
   "locale": "en-IN",
-  "updated_at": "2026-12-30T10:15:10Z",
+  "updated_at": "2026-12-30T10:16:13Z",
   "refresh_interval_minutes": 15,
-  "total_verified_deals": 6,
+  "total_verified_deals": 7,
   "anti_synthetic_mrp_filter": true,
   "bank_offer_guidance": {
     "amazon_pay_icici_prime": "5% unlimited cashback on eligible orders (no minimum cart)",
@@ -97,6 +97,25 @@
       "verdict_label": "Price checked",
       "deal_page_url": "https://bharatbazaro.com/deal/B0866B1P6B.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0866B1P6B?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
+      "asin": "B08VNY6TMH",
+      "title": "Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle | Free Pan India Installation| Front Suspension and Disc Brake (26T, SEA Green Black)",
+      "brand": "Leader",
+      "category": "Home & Kitchen",
+      "price_inr": 6938,
+      "price_checked_at_epoch": 1798625766,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 6591,
+      "historical_min_inr": 6938,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B08VNY6TMH.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B08VNY6TMH?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
     {
       "asin": "B08BVJYLZ3",

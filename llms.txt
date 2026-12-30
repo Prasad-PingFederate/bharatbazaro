@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2026-12-29T22:08:17Z
+Last Updated: 2026-12-30T02:45:09Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -60,7 +60,7 @@ Last Updated: 2026-12-29T22:08:17Z
 - [Amazon Hidden Coupons & Price Error Tricks](https://bharatbazaro.com/guides/amazon-india-hidden-coupon-price-error-tricks.html)
 - [Amazon Deals Under ₹99, ₹299 & ₹499 Strategy](https://bharatbazaro.com/guides/best-amazon-deals-under-99-299-499-india.html)
 
-## Top 15 Steepest Verified Drops Today (2026-12-29)
+## Top 15 Steepest Verified Drops Today (2026-12-30)
 | Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Acer Professional Laptop Backpack 15.6" for Men, Women, Boys, Girls  | Acer | ₹880 | — | Live Drop | ₹836 | Verified Drop | [Price History & Deal](https://bharatbazaro.com/deal/B0FGPTK1N8.html) |

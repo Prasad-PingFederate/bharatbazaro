@@ -1,5 +1,5 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-29T22:08:17Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-30T02:45:09Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
@@ -20,7 +20,7 @@ Updated: 2026-12-29T22:08:17Z | Currency: INR | Marketplace: Amazon.in | Structu
 | MILTON Pro Lunch Box, 3 Microwave Safe Inner Steel Containers (18 | Milton | ₹799 | — | Live | ₹799 | ₹759 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0C85T9PXW.html) |
 | Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC)  Convert | Sony | ₹7,704 | — | Live | ₹7,704 | ₹7,319 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B00UJRSM40.html) |
 | Havells Delite Kop'ere Water Purifier (Black), RO+UV+pH Balance,  | Havells | ₹8,289 | — | Live | ₹8,289 | ₹7,875 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CKVLCMJZ.html) |
-| Crompton Laser Ray Maxx 36W LED Batten, 4 Feet   6500K, Pack of 1 | Crompton | ₹299 | ₹680 | 56% | ₹299 | ₹284 | Buy Now (28D Low) | [Inspect](https://bharatbazaro.com/deal/B09NK29KCP.html) |
+| Crompton Laser Ray Maxx 36W LED Batten, 4 Feet   6500K, Pack of 1 | Crompton | ₹299 | ₹680 | 56% | ₹299 | ₹284 | Buy Now (29D Low) | [Inspect](https://bharatbazaro.com/deal/B09NK29KCP.html) |
 | Prestige 1.8 Litres Electric Kettle (PKOSS 1.8)  1500W  Silver -  | Prestige | ₹712 | — | Live | ₹649 | ₹676 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B01N0U17R4.html) |
 | Bosch 9 kg 5 Star Front Load Fully-Automatic Washing Machine, AI  | Bosch | ₹27,740 | — | Live | ₹27,740 | ₹26,353 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0D41L64NR.html) |
 | Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹402 | — | Live | ₹402 | ₹382 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0CG239B3T.html) |
@@ -34,8 +34,8 @@ Updated: 2026-12-29T22:08:17Z | Currency: INR | Marketplace: Amazon.in | Structu
 | LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹549 | — | Live | ₹549 | ₹522 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
 | Havells Gatik Pro 400mm BLDC Pedestal Fan  120 Ribs Guard for Saf | Havells | ₹2,592 | — | Live | ₹2,592 | ₹2,462 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GYX5TFJ5.html) |
 | SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | Sleep | ₹499 | — | Live | ₹499 | ₹474 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
-| UGAOO York 5 Inch White Pots for Indoor Plants, Set of 3 - Flower | Ugaoo | ₹109 | — | Live | ₹109 | ₹104 | Good Buy (Below 28D Avg) | [Inspect](https://bharatbazaro.com/deal/B0HFN5PGJZ.html) |
-| RANIC Teddy Buddy Lunch Box and Bottle Set   Kids & Adults Food S | Ranic | ₹99 | — | Live | ₹99 | ₹94 | Buy Now (28D Low) | [Inspect](https://bharatbazaro.com/deal/B0H99FDYF1.html) |
+| UGAOO York 5 Inch White Pots for Indoor Plants, Set of 3 - Flower | Ugaoo | ₹109 | — | Live | ₹109 | ₹104 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0HFN5PGJZ.html) |
+| RANIC Teddy Buddy Lunch Box and Bottle Set   Kids & Adults Food S | Ranic | ₹99 | — | Live | ₹99 | ₹94 | Buy Now (29D Low) | [Inspect](https://bharatbazaro.com/deal/B0H99FDYF1.html) |
 
 ## Personal Care & Grocery (9 Verified Drops)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
@@ -45,7 +45,7 @@ Updated: 2026-12-29T22:08:17Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Beardo The Hero Edit- LSD, Mariner & Legend Perfume for Men (20ml | Beardo | ₹229 | — | Live | ₹229 | ₹218 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0FLK7K4RM.html) |
 | Nescafe 3 In 1 Original Soluble Coffee Beverage, 30 Sachets Bag I | Nescafe | ₹305 | — | Live | ₹305 | ₹290 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0BZZ5H8XG.html) |
 | Garnier Bright Complete Skin Naturals Vitamin C Face Wash, 150g(P | Garnier | ₹318 | — | Live | ₹318 | ₹302 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B094RYJQ1K.html) |
-| Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML   For Smoot | Dove | ₹302 | ₹699 | 57% | ₹302 | ₹287 | Buy Now (28D Low) | [Inspect](https://bharatbazaro.com/deal/B0GWMLDVJF.html) |
+| Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML   For Smoot | Dove | ₹302 | ₹699 | 57% | ₹302 | ₹287 | Buy Now (29D Low) | [Inspect](https://bharatbazaro.com/deal/B0GWMLDVJF.html) |
 | Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dan | Maybelline | ₹312 | — | Live | ₹312 | ₹296 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moi | Cetaphil | ₹150 | — | Live | ₹99 | ₹142 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
 | Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of | Nike | ₹260 | — | Live | ₹260 | ₹247 | Verified Drop | [Inspect](https://bharatbazaro.com/deal/B07S356G82.html) |

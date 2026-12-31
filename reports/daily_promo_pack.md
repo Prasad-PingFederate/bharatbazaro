@@ -15,20 +15,20 @@
 👉 Price chart: https://bharatbazaro.com/deal/B0D4QWY4S4.html
 🛒 Check live price: https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbp*
+3️⃣ *HP Travel Plus 22L 16-inch Laptop Bag*
+💰 Tracked Price: *₹2,499* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0F9F8D46V.html
+🛒 Check live price: https://www.amazon.in/dp/B0F9F8D46V?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+4️⃣ *Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbp*
 💰 Tracked Price: *₹89* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0CDPJ565Q.html
 🛒 Check live price: https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *Sorath 4-in-1 Storage Container!*
+5️⃣ *Sorath 4-in-1 Storage Container!*
 💰 Tracked Price: *₹158* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0C9M9K6LD.html
 🛒 Check live price: https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
-
-5️⃣ *Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | *
-💰 Tracked Price: *₹2,849* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0GK6PQ3W8.html
-🛒 Check live price: https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -52,9 +52,9 @@ Today's checks 👇 🧵
 📉 ₹879
 🔗 https://bharatbazaro.com/deal/B0D4QWY4S4.html
 
-3/ Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI 
-📉 ₹89
-🔗 https://bharatbazaro.com/deal/B0CDPJ565Q.html
+3/ HP Travel Plus 22L 16-inch Laptop Bag
+📉 ₹2,499
+🔗 https://bharatbazaro.com/deal/B0F9F8D46V.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -71,9 +71,9 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | :--- | :--- | :--- | :--- | :--- |
 | Pigeon by Stovekraft Edge Carbon Knife Set 6  | ₹989 | ₹940 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0CG239B3T.html) |
 | SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | ₹879 | ₹835 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | ₹2,499 | ₹2,374 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
 | Ant Esports AEH0105 HDMI Cable 4K High-Speed  | ₹89 | ₹85 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |
 | Sorath 4-in-1 Storage Container! | ₹158 | ₹150 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |
-| Havells 1200mm Ambrose DX BLDC Motor Ceiling  | ₹2,849 | ₹2,707 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 

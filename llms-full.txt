@@ -1,20 +1,10 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-31T11:39:59Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-31T14:00:15Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
-
-## Home & Kitchen (6 checked prices)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Standard by Havells Vertex Neo 4 Star 15L Storage Water Heater(Ge | Standard | ₹6,490 | — | — | ₹6,490 | ₹6,166 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FS17S4WK.html) |
-| Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹989 | — | — | ₹989 | ₹940 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CG239B3T.html) |
-| LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹599 | — | — | ₹599 | ₹569 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
-| Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cyc | Leader | ₹6,938 | — | — | ₹6,938 | ₹6,591 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
-| Lifelong Mixer Grinder for Kitchen   3 Jar 500Watt Mixie with Chu | Lifelong | ₹1,499 | — | — | ₹1,499 | ₹1,424 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F93Z2PRJ.html) |
-| SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | Sleep | ₹879 | — | — | ₹879 | ₹835 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
 
 ## Laptops & Computing (4 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
@@ -24,28 +14,25 @@ Updated: 2026-12-31T11:39:59Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Niku 750 ml Holi Pichkari Water Gun Water Tank for Kids Boys Girl | Niku | ₹161 | — | — | ₹161 | ₹153 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GM2KVRZS.html) |
 | Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps wit | Ant Esports | ₹89 | — | — | ₹89 | ₹85 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |
 
-## Personal Care & Grocery (4 checked prices)
+## Home & Kitchen (3 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of | Nike | ₹510 | — | — | ₹510 | ₹484 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07S356G82.html) |
+| Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹989 | — | — | ₹989 | ₹940 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CG239B3T.html) |
+| LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹599 | — | — | ₹599 | ₹569 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
+| Lifelong Mixer Grinder for Kitchen   3 Jar 500Watt Mixie with Chu | Lifelong | ₹1,499 | — | — | ₹1,499 | ₹1,424 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F93Z2PRJ.html) |
+
+## Personal Care & Grocery (3 checked prices)
+| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Garnier Bright Complete Skin Naturals Vitamin C Face Wash, 150g(P | Garnier | ₹440 | — | — | ₹440 | ₹418 | Price checked | [Inspect](https://bharatbazaro.com/deal/B094RYJQ1K.html) |
 | Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, Dry T | Patanjali | ₹297 | — | — | ₹297 | ₹282 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FCS5BSGX.html) |
-| Himalaya All Skin Sunprotect+ Ultra-Light Sunscreen Cream SPF 50 | Himalaya | ₹122 | — | — | ₹122 | ₹116 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F2MYJNCG.html) |
+| Himalaya Anti-Hair Fall Cream | Himalaya | ₹78 | — | — | ₹78 | ₹74 | Price checked | [Inspect](https://bharatbazaro.com/deal/B01MQ0K2DW.html) |
 
-## Audio & Headphones (1 checked prices)
+## Audio & Headphones (2 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in E | Sony | ₹6,375 | — | — | ₹6,375 | ₹6,056 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-
-## Electronics & Audio (1 checked prices)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Havells Trimmer Special Guarantee Bt4001 | Havells | ₹699 | — | — | ₹699 | ₹664 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GNRN5619.html) |
-
-## Mobiles & Accessories (1 checked prices)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Samsung Original Type Cable Meter | Samsung | ₹323 | — | — | ₹323 | ₹307 | Price checked | [Inspect](https://bharatbazaro.com/deal/B008FWZ5MS.html) |
+| Oneplus Wireless Neckband Playback Enhancement | Oneplus | ₹1,890 | — | — | ₹1,890 | ₹1,796 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FBRGKXHG.html) |
 
 ## Fashion & Footwear (1 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |

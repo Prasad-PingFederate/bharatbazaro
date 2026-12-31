@@ -10,25 +10,25 @@
 👉 Price chart: https://bharatbazaro.com/deal/B0CG239B3T.html
 🛒 Check live price: https://www.amazon.in/dp/B0CG239B3T?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-2️⃣ *HP Travel Plus 22L 16-inch Laptop Bag*
+2️⃣ *Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 138 cm) | *
+💰 Tracked Price: *₹4,986* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0D4LR117P.html
+🛒 Check live price: https://www.amazon.in/dp/B0D4LR117P?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+3️⃣ *HP Travel Plus 22L 16-inch Laptop Bag*
 💰 Tracked Price: *₹2,499* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0F9F8D46V.html
 🛒 Check live price: https://www.amazon.in/dp/B0F9F8D46V?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbp*
+4️⃣ *Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbp*
 💰 Tracked Price: *₹89* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0CDPJ565Q.html
 🛒 Check live price: https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, *
+5️⃣ *Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, *
 💰 Tracked Price: *₹297* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0FCS5BSGX.html
 🛒 Check live price: https://www.amazon.in/dp/B0FCS5BSGX?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
-
-5️⃣ *Lifelong Mixer Grinder for Kitchen | 3 Jar 500Watt Mixie wit*
-💰 Tracked Price: *₹1,499* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0F93Z2PRJ.html
-🛒 Check live price: https://www.amazon.in/dp/B0F93Z2PRJ?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -48,13 +48,13 @@ Today's checks 👇 🧵
 📉 ₹989
 🔗 https://bharatbazaro.com/deal/B0CG239B3T.html
 
-2/ HP Travel Plus 22L 16-inch Laptop Bag
+2/ Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 
+📉 ₹4,986
+🔗 https://bharatbazaro.com/deal/B0D4LR117P.html
+
+3/ HP Travel Plus 22L 16-inch Laptop Bag
 📉 ₹2,499
 🔗 https://bharatbazaro.com/deal/B0F9F8D46V.html
-
-3/ Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI 
-📉 ₹89
-🔗 https://bharatbazaro.com/deal/B0CDPJ565Q.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -70,10 +70,10 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | Product | Tracked Price | Card 5% Net | Verified MRP | Chart & Details |
 | :--- | :--- | :--- | :--- | :--- |
 | Pigeon by Stovekraft Edge Carbon Knife Set 6  | ₹989 | ₹940 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0CG239B3T.html) |
+| Study Desk with 8 Shelves (L 122 cm X B 61 cm | ₹4,986 | ₹4,737 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0D4LR117P.html) |
 | HP Travel Plus 22L 16-inch Laptop Bag | ₹2,499 | ₹2,374 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
 | Ant Esports AEH0105 HDMI Cable 4K High-Speed  | ₹89 | ₹85 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |
 | Patanjali UV Pro Advance Sun Defence Cream SP | ₹297 | ₹282 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0FCS5BSGX.html) |
-| Lifelong Mixer Grinder for Kitchen   3 Jar 50 | ₹1,499 | ₹1,424 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F93Z2PRJ.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 

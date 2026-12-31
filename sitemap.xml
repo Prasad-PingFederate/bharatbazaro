@@ -469,13 +469,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bharatbazaro.com/deals/2026-12-31.html</loc>
+    <loc>https://bharatbazaro.com/deals/2027-01-01.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://bharatbazaro.com/deal/B0CG239B3T.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bharatbazaro.com/deal/B0D4LR117P.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -518,12 +524,6 @@
   </url>
   <url>
     <loc>https://bharatbazaro.com/deal/B0CDPJ565Q.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bharatbazaro.com/deal/B0F2237QFM.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -668,12 +668,6 @@
   </url>
   <url>
     <loc>https://bharatbazaro.com/deal/B0CKVLCMJZ.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bharatbazaro.com/deal/B0D4LR117P.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -830,6 +824,12 @@
   </url>
   <url>
     <loc>https://bharatbazaro.com/deal/B0GHXYQ318.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bharatbazaro.com/deal/B0HFN5PGJZ.html</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

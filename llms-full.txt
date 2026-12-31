@@ -1,5 +1,5 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-31T14:00:15Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2026-12-31T19:00:05Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
@@ -14,11 +14,12 @@ Updated: 2026-12-31T14:00:15Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Niku 750 ml Holi Pichkari Water Gun Water Tank for Kids Boys Girl | Niku | ₹161 | — | — | ₹161 | ₹153 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GM2KVRZS.html) |
 | Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps wit | Ant Esports | ₹89 | — | — | ₹89 | ₹85 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |
 
-## Home & Kitchen (3 checked prices)
+## Home & Kitchen (4 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹989 | — | — | ₹989 | ₹940 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CG239B3T.html) |
 | LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹599 | — | — | ₹599 | ₹569 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
+| Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 138 cm)   Multi | Study | ₹4,986 | — | — | ₹4,986 | ₹4,737 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0D4LR117P.html) |
 | Lifelong Mixer Grinder for Kitchen   3 Jar 500Watt Mixie with Chu | Lifelong | ₹1,499 | — | — | ₹1,499 | ₹1,424 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F93Z2PRJ.html) |
 
 ## Personal Care & Grocery (3 checked prices)
@@ -33,8 +34,3 @@ Updated: 2026-12-31T14:00:15Z | Currency: INR | Marketplace: Amazon.in | Structu
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in E | Sony | ₹6,375 | — | — | ₹6,375 | ₹6,056 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
 | Oneplus Wireless Neckband Playback Enhancement | Oneplus | ₹1,890 | — | — | ₹1,890 | ₹1,796 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FBRGKXHG.html) |
-
-## Fashion & Footwear (1 checked prices)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Lifelong Toiletry Bag for Men & Women   Vegan Leather Travel Pouc | Lifelong | ₹229 | — | — | ₹229 | ₹218 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F2237QFM.html) |

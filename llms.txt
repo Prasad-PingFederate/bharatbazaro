@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2026-12-31T14:00:15Z
+Last Updated: 2026-12-31T19:00:05Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -70,9 +70,9 @@ Last Updated: 2026-12-31T14:00:15Z
 | Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹989 | — | — | ₹940 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0CG239B3T.html) |
 | LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹599 | — | — | ₹569 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
 | Garnier Bright Complete Skin Naturals Vitamin C Face Wash, 150g(Pack | Garnier | ₹440 | — | — | ₹418 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B094RYJQ1K.html) |
+| Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 138 cm)   Multipur | Study | ₹4,986 | — | — | ₹4,737 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0D4LR117P.html) |
 | Lifelong Mixer Grinder for Kitchen   3 Jar 500Watt Mixie with Chutne | Lifelong | ₹1,499 | — | — | ₹1,424 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F93Z2PRJ.html) |
 | Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, Dry Touc | Patanjali | ₹297 | — | — | ₹282 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FCS5BSGX.html) |
-| Lifelong Toiletry Bag for Men & Women   Vegan Leather Travel Pouch   | Lifelong | ₹229 | — | — | ₹218 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F2237QFM.html) |
 | Niku 750 ml Holi Pichkari Water Gun Water Tank for Kids Boys Girls   | Niku | ₹161 | — | — | ₹153 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GM2KVRZS.html) |
 | Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps with E | Ant Esports | ₹89 | — | — | ₹85 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |
 | Himalaya Anti-Hair Fall Cream | Himalaya | ₹78 | — | — | ₹74 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B01MQ0K2DW.html) |

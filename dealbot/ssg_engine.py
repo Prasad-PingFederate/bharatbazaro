@@ -1205,6 +1205,13 @@ def analytics_tags() -> str:
         parts.append(f'<meta name="google-site-verification" content="{html_lib.escape(verify)}" />')
     has_ga = bool(re.fullmatch(r"G-[A-Z0-9]{4,16}", ga) and ga != "G-BHARATBAZARO")
     has_aw = bool(re.fullmatch(r"AW-[0-9]{6,14}", aw_id))
+    # Google Ads goal "Outbound click": counts clicks to Amazon. It only sends a signal; the link stays as it is.
+    label = os.getenv("GOOGLE_ADS_CLICK_LABEL", "supUCMyz-9gdEMyAycYD").strip()
+    ads_conversion = (
+        f"    if (/(^|\\.)amazon\\./.test(a.hostname)) gtag('event', 'conversion', {{ 'send_to': '{aw_id}/{label}' }});\n"
+        if has_aw and re.fullmatch(r"[A-Za-z0-9_-]{10,40}", label)
+        else ""
+    )
     if has_ga:
         parts.append(
             f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
@@ -1218,6 +1225,7 @@ def analytics_tags() -> str:
             "  var a = e.target.closest('a[href*=\"amazon.\"],a[href*=\"linksredirect.com\"],a[href*=\"clnk.in\"],a[href*=\"flipkart.\"],a[href*=\"myntra.\"],a[href*=\"ajio.\"],a[href*=\"croma.\"],a[href*=\"nykaa.\"],a[href*=\"tatacliq.\"],a[href*=\"plumgoodness.\"],a[href*=\"oppo.\"],a[href*=\"realme.\"]');\n"
             "  if (a && typeof gtag === 'function') {\n"
             "    gtag('event', 'affiliate_click', { 'event_category': 'outbound', 'event_label': a.href });\n"
+            f"{ads_conversion}"
             "  }\n"
             "});\n"
             "</script>"
@@ -1234,6 +1242,7 @@ def analytics_tags() -> str:
             "  var a = e.target.closest('a[href*=\"amazon.\"],a[href*=\"linksredirect.com\"],a[href*=\"clnk.in\"],a[href*=\"flipkart.\"],a[href*=\"myntra.\"],a[href*=\"ajio.\"],a[href*=\"croma.\"],a[href*=\"nykaa.\"],a[href*=\"tatacliq.\"],a[href*=\"plumgoodness.\"],a[href*=\"oppo.\"],a[href*=\"realme.\"]');\n"
             "  if (a && typeof gtag === 'function') {\n"
             "    gtag('event', 'affiliate_click', { 'event_category': 'outbound', 'event_label': a.href });\n"
+            f"{ads_conversion}"
             "  }\n"
             "});\n"
             "</script>"

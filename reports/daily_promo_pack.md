@@ -5,30 +5,30 @@
 🚨 *TODAY'S TRACKED INDIA PRICE DROPS (31 Dec 2026)* 🚨
 ⚡ *Checked against logged price history by BharatBazaro.com*
 
-1️⃣ *PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb*
-💰 Tracked Price: *₹560* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0866B1P6B.html
-🛒 Check live price: https://www.amazon.in/dp/B0866B1P6B?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
-
-2️⃣ *Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black)*
+1️⃣ *Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black)*
 💰 Tracked Price: *₹989* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0CG239B3T.html
 🛒 Check live price: https://www.amazon.in/dp/B0CG239B3T?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *SLEEP REVOLUTION: CareFoam Orthopedic Pillow!*
+2️⃣ *SLEEP REVOLUTION: CareFoam Orthopedic Pillow!*
 💰 Tracked Price: *₹879* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0D4QWY4S4.html
 🛒 Check live price: https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *Morisons Baby Dreams Feeding Bottle & Accessory Cleaner | An*
-💰 Tracked Price: *₹249* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B081VGBCYY.html
-🛒 Check live price: https://www.amazon.in/dp/B081VGBCYY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
-
-5️⃣ *Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbp*
+3️⃣ *Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbp*
 💰 Tracked Price: *₹89* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0CDPJ565Q.html
 🛒 Check live price: https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+4️⃣ *Sorath 4-in-1 Storage Container!*
+💰 Tracked Price: *₹158* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0C9M9K6LD.html
+🛒 Check live price: https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+5️⃣ *Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home | *
+💰 Tracked Price: *₹2,849* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0GK6PQ3W8.html
+🛒 Check live price: https://www.amazon.in/dp/B0GK6PQ3W8?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -44,17 +44,17 @@ We filter out suspicious back-calculated MRPs and track real historical prices a
 
 Today's checks 👇 🧵
 
-1/ PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bu
-📉 ₹560
-🔗 https://bharatbazaro.com/deal/B0866B1P6B.html
-
-2/ Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (
+1/ Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (
 📉 ₹989
 🔗 https://bharatbazaro.com/deal/B0CG239B3T.html
 
-3/ SLEEP REVOLUTION: CareFoam Orthopedic Pillow!
+2/ SLEEP REVOLUTION: CareFoam Orthopedic Pillow!
 📉 ₹879
 🔗 https://bharatbazaro.com/deal/B0D4QWY4S4.html
+
+3/ Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI 
+📉 ₹89
+🔗 https://bharatbazaro.com/deal/B0CDPJ565Q.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -69,11 +69,11 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 
 | Product | Tracked Price | Card 5% Net | Verified MRP | Chart & Details |
 | :--- | :--- | :--- | :--- | :--- |
-| PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Sma | ₹560 | ₹532 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0866B1P6B.html) |
 | Pigeon by Stovekraft Edge Carbon Knife Set 6  | ₹989 | ₹940 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0CG239B3T.html) |
 | SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | ₹879 | ₹835 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
-| Morisons Baby Dreams Feeding Bottle & Accesso | ₹249 | ₹237 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B081VGBCYY.html) |
 | Ant Esports AEH0105 HDMI Cable 4K High-Speed  | ₹89 | ₹85 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |
+| Sorath 4-in-1 Storage Container! | ₹158 | ₹150 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |
+| Havells 1200mm Ambrose DX BLDC Motor Ceiling  | ₹2,849 | ₹2,707 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 
@@ -85,7 +85,7 @@ Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale 
 ## 4. 🎬 YouTube Shorts / Instagram Reels Script (Drives Branded Google Searches)
 ```text
 Hook (0–3s): "Stop paying fake sale MRPs in India! Check this before Republic Day Sale 2027."
-Proof (3–15s): "Checked today on BharatBazaro: PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart  at ₹560. Check the price and coupons on Amazon before you pay."
+Proof (3–15s): "Checked today on BharatBazaro: Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs at ₹989. Check the price and coupons on Amazon before you pay."
 CTA (15–22s): "Search 'BharatBazaro 2027 Festival Calendar' or open bharatbazaro.com/sales/index.html to track Sankranti, Republic Day, Holi & Diwali prices early."
 Description link: https://bharatbazaro.com/sales/index.html?utm_source=youtube&utm_medium=shorts&utm_campaign=fest2027
 ```

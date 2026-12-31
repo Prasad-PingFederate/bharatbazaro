@@ -1,8 +1,8 @@
-# Daily Viral Social Media & Off-Site Mention Pack — 30 Dec 2026
+# Daily Viral Social Media & Off-Site Mention Pack — 31 Dec 2026
 
 ## 1. 📲 WhatsApp & Telegram Channel Broadcast
 ```text
-🚨 *TODAY'S TRACKED INDIA PRICE DROPS (30 Dec 2026)* 🚨
+🚨 *TODAY'S TRACKED INDIA PRICE DROPS (31 Dec 2026)* 🚨
 ⚡ *Checked against logged price history by BharatBazaro.com*
 
 1️⃣ *PHILIPS WiZ 10W E27 Wi-Fi & Bluetooth LED Smart Bulb*
@@ -38,7 +38,7 @@
 
 ## 2. 🐦 X (Twitter) Deals Thread
 ```text
-⚡ 3 VERIFIED INDIA PRICE DROPS TODAY (30 Dec 2026)
+⚡ 3 VERIFIED INDIA PRICE DROPS TODAY (31 Dec 2026)
 
 We filter out suspicious back-calculated MRPs and track real historical prices at BharatBazaro.com.
 
@@ -63,7 +63,7 @@ Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali):
 
 ## 3. 🤖 Reddit / DesiDime Value-First Post (/r/dealsindia, /r/IndianShoppingDeals)
 ```markdown
-### Price-Check Roundup (30 Dec 2026): Verified Drops + 2027 Indian Sale Calendar
+### Price-Check Roundup (31 Dec 2026): Verified Drops + 2027 Indian Sale Calendar
 
 Tracked prices below exclude synthetic/back-calculated MRPs (always double-check live cart price & clip-on coupons):
 

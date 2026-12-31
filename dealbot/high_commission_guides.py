@@ -14,6 +14,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote_plus
 
 SITE = "https://bharatbazaro.com"
 AMAZON_TAG = "dammaiprasad-21"
@@ -25,14 +26,6 @@ PLUM_CL_URL = (
     "https://linksredirect.com/?cid=343988&source=linkkit&subid=bb_guide_plum_7771"
     "&url=https%3A%2F%2Fplumgoodness.com%2F"
 )
-
-
-def _money(val: Any) -> str:
-    try:
-        n = int(round(float(val)))
-        return f"₹{n:,}" if n > 0 else "Check price"
-    except (TypeError, ValueError):
-        return "Check price"
 
 
 def _amazon_url(asin: str, subtag: str) -> str:
@@ -61,259 +54,474 @@ def _build_guide_configs() -> List[Dict[str, Any]]:
         {
             "slug": "best-ro-water-purifiers-india-2026",
             "nav_label": "RO Purifiers",
-            "eyebrow": "Home & Kitchen Buying Guide · India 2027",
             "title": "Best RO Water Purifiers India 2027 | BharatBazaro",
-            "h1": "Best RO Water Purifiers in India (2027)",
-            "subtitle": (
-                "Side-by-side comparison of 4 RO+UV and RO+UF water purifiers for Indian borewell, "
-                "tanker, and municipal water — real specs, water-source fit & buying checklist."
-            ),
-            "accent": "#22d3ee",
-            "accent_soft": "rgba(34, 211, 238, 0.14)",
-            "accent_glow": "rgba(6, 182, 212, 0.18)",
+            "h1": "Best RO water purifiers for home",
+            "subtitle": "4 popular models compared by what matters: tank, hot water, minerals and your water type.",
+            "accent": "#0e7490",
+            "accent_soft": "#e0f2fe",
+            "accent_glow": "rgba(14, 116, 144, 0.08)",
             "subtag": "bb-guide-ro",
             "partner_banner": None,
+            # Facts below stand in the product titles on Amazon. Do not add claims that we cannot check.
             "products": [
                 {
                     "asin": "B0H2F9KKP9",
-                    "short_name": "Aquaguard Aspire Blaze RO+UV",
-                    "badge": "Best Overall · Instant Hot Water",
-                    "best_for": "Families wanting hot & ambient purified water",
-                    "stages": "RO + UV + Dual SS Tank",
-                    "water_type": "Borewell, Tanker & Municipal",
-                    "why": "Pairs stainless steel dual storage with instant hot-water dispensing for tea, cooking, and baby formula.",
-                    "pros": ["Dual stainless steel tank avoids plastic aftertaste", "Instant hot water saves kettle clutter", "Strong nationwide service network"],
-                    "cons": ["Higher upfront investment than basic RO units"],
+                    "short_name": "Aquaguard Aspire Blaze",
+                    "need": "Instant hot water",
+                    "facts": ["RO + UV", "10 stages", "2 steel tanks"],
+                    "why": "Hot and normal drinking water from one machine. Handy for tea, coffee and instant food.",
+                    "pros": ["Instant hot water, no kettle needed", "Two stainless steel tanks", "Copper and alkaline boost"],
+                    "cons": ["Heating water uses extra electricity", "The tank size is not in the title: check it on Amazon"],
                 },
                 {
                     "asin": "B0CKVLCMJZ",
-                    "short_name": "Havells Delite Kop'ere RO+UV",
-                    "badge": "Best Value · 7-Stage pH Balance",
-                    "best_for": "Medium households (3–5 people)",
-                    "stages": "7 Stages · RO + UV + pH Balance (6.5L)",
-                    "water_type": "High-TDS & Municipal Water",
-                    "why": "Balances pH after RO purification so drinking water tastes noticeably smoother without paying premium flagship prices.",
-                    "pros": ["7-stage purification with pH balancer", "Compact 6.5L modern matte black body", "Balanced mineral taste after RO"],
-                    "cons": ["No instant hot-water mode"],
+                    "short_name": "Havells Delite Kop'ere",
+                    "need": "Steel tank",
+                    "facts": ["RO + UV", "7 stages", "6.5 L steel tank"],
+                    "why": "Stores water in stainless steel and adds copper, zinc and minerals back after RO.",
+                    "pros": ["6.5 L stainless steel tank", "Adds copper, zinc and minerals", "pH balance after RO"],
+                    "cons": ["No hot water"],
                 },
                 {
                     "asin": "B0F8QC2Z7C",
-                    "short_name": "Havells Aquas Neo RO+UF",
-                    "badge": "Best Mid-Budget · Magnesium Enriched",
-                    "best_for": "Apartments with moderate-to-high TDS",
-                    "stages": "RO + UF + Magnesium Cartridge",
-                    "water_type": "Borewell & Mixed Water",
-                    "why": "Re-mineralises water with vital magnesium after UF filtration while keeping filter replacement costs reasonable.",
-                    "pros": ["Magnesium-enriched healthier taste", "Lower electricity & AMC footprint", "Solid brand warranty support"],
-                    "cons": ["No UV stage if water tank sits unclean for weeks"],
+                    "short_name": "Havells Aquas Neo",
+                    "need": "Saves water",
+                    "facts": ["RO + UF", "7 stages", "7 L tank"],
+                    "why": "RO purifiers waste some water. The seller promises significant water savings with this one.",
+                    "pros": ["Significant water savings, says the seller", "Adds magnesium", "BIS approved, says the seller"],
+                    "cons": ["No UV lamp, only RO and UF", "No hot water"],
                 },
                 {
                     "asin": "B098ZPRGGZ",
-                    "short_name": "Ewer 12-Stage RO+UV+UF+TDS",
-                    "badge": "Budget Pick · 12-Stage TDS Control",
-                    "best_for": "Renters, bachelors & budget setups",
-                    "stages": "12 Stages · RO+UV+UF+TDS + Mineral",
-                    "water_type": "High-TDS Borewell & Tanker",
-                    "why": "Full RO+UV+UF+TDS control stack at a fraction of tier-1 flagship pricing — strong value when you verify local installer availability.",
-                    "pros": ["Includes TDS controller for high-TDS water", "Includes UV, UF & mineral cartridge", "Works for high-TDS tanker supply"],
-                    "cons": ["Smaller service footprint than Aquaguard/Havells"],
+                    "short_name": "Ewer 12 Stage RO",
+                    "need": "Big tank",
+                    "facts": ["RO + UV + UF", "12 stages", "12 L tank"],
+                    "why": "The largest tank of the four, with a TDS controller to adjust the taste.",
+                    "pros": ["12 L tank, good for bigger families", "TDS controller", "Mineral cartridge"],
+                    "cons": ["Less known brand: ask about service in your area first", "No hot water"],
                 },
             ],
+            "compare_heads": ["Aquaguard Blaze", "Havells Delite", "Havells Aquas", "Ewer 12"],
+            "compare_rows": [
+                ("Cleaning", ["RO+UV", "RO+UV", "RO+UF", "RO+UV +UF"]),
+                ("Stages", ["10", "7", "7", "12"]),
+                ("Tank", ["2 tanks", "6.5 L", "7 L", "12 L"]),
+                ("Steel tank", ["yes", "yes", "", ""]),
+                ("Hot water", ["yes", "", "", ""]),
+                ("Minerals", ["yes", "yes", "yes", "yes"]),
+                ("TDS control", ["", "", "", "yes"]),
+            ],
+            "guide_title": "What does your water need?",
+            "guide_lead": "Measure the TDS of your water. It shows how much is dissolved in it.",
+            "guide_rows": [
+                ("TDS below 200", "RO is often not needed. A UV or UF purifier may be enough, and it wastes hardly any water."),
+                ("TDS 200 to 500", "RO is optional. Choose it if your water tastes salty or leaves white marks."),
+                ("TDS above 500", "Choose RO. This is common with borewell and tanker water."),
+            ],
+            "goes_with": [
+                {"search": "tds meter for drinking water", "short_name": "TDS meter", "why": "Shows in seconds if you need RO at all"},
+                {"asin": "B0B176J8V5", "short_name": "Pigeon steel bottles, 2 x 900 ml", "why": "Take your clean water with you"},
+                {"asin": "B01N0U17R4", "short_name": "Prestige kettle, 1.8 L", "why": "Hot water, if your purifier has none"},
+                {"asin": "B0C85T9PXW", "short_name": "Milton lunch box with steel bottle", "why": "For office, with a 750 ml bottle"},
+            ],
+            "more_guides": [
+                ("Geysers", "/compare/best-water-heaters-geysers-india-2026.html"),
+                ("Mixer grinders", "/compare/best-mixer-grinders-kitchen-appliances-india.html"),
+                ("All buying guides", "/compare/index.html"),
+            ],
             "buying_points": [
-                ("Check your water TDS first", "Use a ₹200 TDS meter: under 200 ppm only needs UV/UF; 300–1,500+ ppm (borewell/tanker) needs RO with a TDS controller."),
-                ("Prefer mineral or stainless-steel tanks", "Basic RO strips calcium and magnesium. Look for pH balance, copper/magnesium cartridges, or SS tanks for better taste."),
-                ("Compare yearly AMC filter costs", "Budget ₹2,500–₹4,500 per year for sediment, carbon, and RO membrane swaps before picking any model."),
-                ("Inspect 90-day price history", "Purifiers routinely swing ₹2,000–₹4,000 between sale days and regular weeks — tap each product's history chart below."),
+                ("RO, UV or UF?", "RO removes dissolved salts, so it helps with hard or salty water. UV kills germs. UF filters out fine dirt and many germs, but not salts."),
+                ("Choose the right tank size", "6 to 7 litres suits most small families. For more people, or if the power often goes out, look for 10 litres or more."),
+                ("Ask about the yearly filter cost", "Filters and the RO membrane must be replaced regularly. Ask the brand for the yearly cost before you buy. A cheap purifier can cost more over time."),
+                ("Check service in your area", "Enter your PIN code on Amazon to see delivery and installation. Then check that the brand has a service centre near you."),
             ],
             "faqs": [
-                ("Which RO water purifier is best for high-TDS borewell water in India?", "Models with RO+UV+TDS control (like the Aquaguard Aspire Blaze or Havells Delite Kop'ere) safely reduce high TDS while restoring balanced minerals and taste."),
-                ("Is a stainless steel tank worth paying extra for?", "Yes if you plan to keep the purifier 5+ years — stainless steel resists biofilm buildup, odor, and plastic leaching compared to standard ABS tanks."),
-                ("How often should I replace RO filters in India?", "Sediment and pre-carbon filters generally need replacement every 6–12 months; RO membranes typically last 18–24 months depending on feed-water TDS."),
+                ("Which purifier is best for borewell water?", "Measure the TDS first. Above 500, choose an RO model. The sellers of the Havells Delite Kop'ere and the Havells Aquas Neo list borewell and tanker water as suitable. The Ewer has a TDS controller."),
+                ("What is a good TDS level for drinking water?", "The Indian drinking water standard (IS 10500) gives 500 mg per litre as the acceptable limit. Very low TDS is not automatically better: the water can taste flat."),
+                ("How often do I need to replace the filters?", "It depends on your water and how much you use. Many purifiers have a filter change alert. The brand's manual gives the exact time for your model."),
+                ("Why do you not show prices here?", "Prices on Amazon can change several times a day. The button takes you to today's real price."),
             ],
         },
         {
             "slug": "best-sofas-home-furniture-india-2026",
             "nav_label": "Sofas & Furniture",
-            "eyebrow": "Living Room & Home Office Guide · India 2027",
             "title": "Best Sofas & Furniture Deals India 2027 | BharatBazaro",
-            "h1": "Best Sofas & Home Furniture in India (2027)",
-            "subtitle": (
-                "Curated living room sofas, solid-wood beds, study desks, and ergonomic chairs "
-                "compared on materials, room fit, and current Amazon India value."
-            ),
-            "accent": "#f59e0b",
-            "accent_soft": "rgba(245, 158, 11, 0.14)",
-            "accent_glow": "rgba(217, 119, 6, 0.18)",
+            "h1": "Best sofas and furniture for home",
+            "subtitle": "A sofa, a king size bed, a study desk and an office chair, with the facts you need before ordering.",
+            "accent": "#92400e",
+            "accent_soft": "#fef3c7",
+            "accent_glow": "rgba(146, 64, 14, 0.07)",
             "subtag": "bb-guide-sofa",
             "partner_banner": {
-                "kicker": "#ad · Official Furniture Partner",
-                "title": "Browse 10,000+ Sofas, Beds & Decor on Pepperfry",
-                "desc": "Compare fabric L-shaped sofas, leatherette recliners, engineered-wood beds, and study tables with delivery & assembly across Indian cities.",
-                "cta": "Explore Pepperfry Furniture ↗",
+                "kicker": "#ad · Furniture partner",
+                "title": "More choice on Pepperfry",
+                "desc": "Sofas, recliners, beds and study tables in more sizes and fabrics.",
+                "cta": "See Pepperfry furniture ↗",
                 "url": PEPPERFRY_CL_URL,
-                "accent": "#fb923c",
             },
             "products": [
                 {
                     "asin": "B0BRNCBF1Y",
-                    "short_name": "AMATA Marino 3-Seater Velvet Sofa",
-                    "badge": "Best Statement Sofa · Suede Velvet",
-                    "best_for": "2BHK/3BHK living rooms wanting plush seating",
-                    "stages": "3-Seater · Suede Velvet + 2 Cushions",
-                    "water_type": "Ocean Blue · Soft Finish",
-                    "why": "Rich suede velvet upholstery and included throw cushions lift a neutral living room immediately at a sharp discount off MRP.",
-                    "pros": ["Eye-catching ocean blue velvet fabric", "Includes 2 matching cushions", "Generous 3-seater footprint for guests"],
-                    "cons": ["Velvet requires gentle vacuuming for dust/pets"],
+                    "short_name": "AMATA Marino 3 Seater Sofa",
+                    "need": "Living room",
+                    "facts": ["3 seater", "Suede velvet", "3 year warranty"],
+                    "why": "Ocean blue velvet sofa with two cushions, so the set looks complete from day one.",
+                    "pros": ["Two cushions included", "3 year warranty, says the seller"],
+                    "cons": ["Velvet shows dust and pet hair: vacuum it gently"],
                 },
                 {
                     "asin": "B0GWTFHKQZ",
-                    "short_name": "King Size Solid Wood Minimalist Bed",
-                    "badge": "Best Bedroom Upgrade · Solid Wood",
-                    "best_for": "Master bedrooms seeking durable framing",
-                    "stages": "King Size · Solid Wood Frame",
-                    "water_type": "Minimalist Modern Finish",
-                    "why": "Solid-wood frames outlast particle-board beds in humid Indian climates and hold heavy orthopedic mattresses without creaking.",
-                    "pros": ["Solid wood longevity over MDF/particle board", "Clean minimalist profile fits modern rooms", "Pairs well with ICICI 5% card cashback"],
-                    "cons": ["Heavy frame — check doorway clearance before delivery"],
+                    "short_name": "King Size Solid Wood Bed",
+                    "need": "Bedroom",
+                    "facts": ["King size", "Solid wood", "78 x 72 inches"],
+                    "why": "Simple, modern double bed in a walnut finish. Fits a standard 78 x 72 inch mattress.",
+                    "pros": ["Solid wood", "Walnut finish suits most rooms"],
+                    "cons": ["Heavy: check your door and lift first", "The title does not mention a mattress or storage"],
                 },
                 {
                     "asin": "B0D4LR117P",
-                    "short_name": "Study Desk with 8 Storage Shelves",
-                    "badge": "Best WFH & Student Desk",
-                    "best_for": "Compact home offices & study corners",
-                    "stages": "122 × 61 × 138 cm · 8 Shelves",
-                    "water_type": "Multi-purpose Storage Desk",
-                    "why": "Combines a generous 4-foot desktop with vertical shelving so books, monitors, and printers stay neatly organized off the floor.",
-                    "pros": ["Large 122 cm surface fits dual monitors", "8 integrated shelves save separate bookcase", "Practical under-₹3,500 value"],
-                    "cons": ["Takes 45–60 minutes to assemble cleanly"],
+                    "short_name": "Study Desk with 8 Shelves",
+                    "need": "Study and work",
+                    "facts": ["122 x 61 cm", "8 shelves", "Engineered wood"],
+                    "why": "Desk and book shelf in one, so books and files stay off the table.",
+                    "pros": ["8 shelves built in", "Wide 122 cm top"],
+                    "cons": ["138 cm high: measure your wall first", "Engineered wood: keep it dry"],
                 },
                 {
                     "asin": "B0DWFP38DG",
-                    "short_name": "Da URBAN Dysen Ergonomic Mesh Chair",
-                    "badge": "Best Budget WFH Chair",
-                    "best_for": "Daily 4–8 hour laptop/desk work",
-                    "stages": "Mid-Back Mesh · Breathable Support",
-                    "water_type": "Home Office · Adjustable Height",
-                    "why": "Breathable mesh back stays cool during Indian summers while keeping entry-level ergonomic seating under ₹1,000 on deal days.",
-                    "pros": ["Breathable mesh beats sweaty faux leather", "Compact mid-back glides under small desks", "Very low entry price on flash sales"],
-                    "cons": ["No headrest for tall users leaning back"],
+                    "short_name": "Da URBAN Dysen Office Chair",
+                    "need": "Office chair",
+                    "facts": ["Mesh back", "Mid back", "1 year warranty"],
+                    "why": "The mesh back lets air through, which helps in Indian summers.",
+                    "pros": ["Tilt lock", "1 year warranty"],
+                    "cons": ["Mid back: no head support"],
                 },
             ],
+            "guide_title": "Measure before you order",
+            "guide_lead": "Size is the easiest thing to get wrong. Two minutes with a tape saves a lot of trouble.",
+            "guide_rows": [
+                ("Sofa", "Measure your door, lift and stairs as well as the room. A 3 seater must fit through all of them."),
+                ("Bed", "A king size bed of 78 x 72 inches is about 198 x 183 cm. Leave space to walk on both sides."),
+                ("Desk", "Keep about 75 cm free behind the desk so the chair can move."),
+                ("Chair", "Your feet should be flat on the floor. Check the seat height on the product page."),
+            ],
+            "goes_with": [
+                {"asin": "B0F2MYGF8M", "short_name": "Crompton rechargeable table lamp", "why": "For the study desk, works without a cable"},
+                {"asin": "B0CKZGGRT4", "short_name": "Zebronics laptop stand", "why": "Raises the screen, better for your neck"},
+                {"asin": "B0D4QWY4S4", "short_name": "CareFoam orthopedic pillow", "why": "For the new bed"},
+                {"asin": "B0GW8LX7S8", "short_name": "LED writing board with pen", "why": "Notes and to-do lists on the desk"},
+            ],
+            "more_guides": [
+                ("RO purifiers", "/compare/best-ro-water-purifiers-india-2026.html"),
+                ("Room heaters and blankets", "/compare/best-winter-room-heaters-blankets-india-2026.html"),
+                ("All buying guides", "/compare/index.html"),
+            ],
             "buying_points": [
-                ("Measure doorway & lift width first", "Always compare sofa depth and diagonal width against your flat door and elevator before ordering large 3-seaters."),
-                ("Pick fabric for your climate & pets", "Suede velvet looks luxurious in AC rooms; tightly woven linen/cotton blends breathe better and clean faster for daily family use."),
-                ("Prioritize solid wood or powder-coated steel", "In coastal or monsoon-heavy Indian cities, solid wood and sealed metal frames last years longer than raw particle board."),
-                ("Check delivery & assembly inclusion", "Confirm whether carpenter installation is free at delivery — especially for king beds and multi-shelf study desks."),
+                ("Choose the fabric for your home", "Velvet looks rich but shows dust. Woven fabric is easier to clean with children or pets."),
+                ("Know your wood", "Solid wood is strong and heavy. Engineered wood is lighter and cheaper, but water damages it."),
+                ("Ask about assembly", "Check on the product page if someone comes to assemble it, and if that costs extra."),
+                ("Read the return rules", "Big items can have different return rules. Check them before you pay."),
             ],
             "faqs": [
-                ("What is the best sofa fabric for Indian weather and daily use?", "Tightly woven polyester-linen blends handle dust, sweat, and pets best. Suede velvet (like the AMATA Marino) offers a softer luxury look for lower-traffic living rooms."),
-                ("Should I buy furniture on Amazon or Pepperfry?", "Compare both! Amazon often runs flash markdowns and bank card cashbacks on specific models, while Pepperfry offers a much wider catalog of customizable sizes, fabrics, and city assembly."),
-                ("How do I spot a genuine furniture discount?", "Check the 90-day price history link on each product above — many furniture listings advertise inflated MRPs, so historical price tracking protects you from fake sales."),
+                ("Which sofa fabric is easiest to clean?", "Tightly woven fabric is usually easier than velvet. Look for removable, washable covers if you have children or pets."),
+                ("Is solid wood better than engineered wood?", "Solid wood usually lasts longer and can be repaired. Engineered wood costs less and is fine for dry rooms and light use."),
+                ("Why do you not show prices here?", "Prices on Amazon can change several times a day. The button takes you to today's real price."),
             ],
         },
         {
             "slug": "best-plum-skincare-beauty-india-2026",
             "nav_label": "Skincare & Beauty",
-            "eyebrow": "Skincare & Daily Grooming Guide · India 2027",
             "title": "Best Plum Skincare & Beauty Picks 2027 | BharatBazaro",
-            "h1": "Best Skincare & Beauty Picks in India (2027)",
-            "subtitle": (
-                "Clean, dermatologist-friendly skincare routines featuring Plum Goodness (vegan & cruelty-free) "
-                "plus verified daily serum, cleanser, and fragrance deals."
-            ),
-            "accent": "#e879f9",
-            "accent_soft": "rgba(232, 121, 249, 0.14)",
-            "accent_glow": "rgba(192, 132, 252, 0.18)",
+            "h1": "Best skincare and beauty picks",
+            "subtitle": "Serum, face wash, body lotion and perfume gift sets, sorted by what you need.",
+            "accent": "#a21caf",
+            "accent_soft": "#fae8ff",
+            "accent_glow": "rgba(162, 28, 175, 0.07)",
             "subtag": "bb-guide-beauty",
             "partner_banner": {
-                "kicker": "#ad · Featured Beauty Partner",
-                "title": "Shop Official Plum Goodness Skincare & Combos",
-                "desc": "100% vegan, cruelty-free Vitamin C serums, Niacinamide drops, Green Tea oily-skin range, and bestselling skincare kits straight from Plum Goodness.",
-                "cta": "Shop Plum Goodness Official Store ↗",
+                "kicker": "#ad · Beauty partner",
+                "title": "Plum Goodness official store",
+                "desc": "Vegan skincare: vitamin C serums, niacinamide and the green tea range for oily skin.",
+                "cta": "Shop Plum Goodness ↗",
                 "url": PLUM_CL_URL,
-                "accent": "#e879f9",
             },
             "products": [
                 {
                     "asin": "B0CQP46F1H",
-                    "short_name": "L'Oreal Revitalift Hyaluronic Acid Serum",
-                    "badge": "Best Hydration Serum",
-                    "best_for": "Dry, dull, or dehydrated skin",
-                    "stages": "1.5% Hyaluronic Acid · Lightweight",
-                    "water_type": "All Skin Types · Daily AM/PM",
-                    "why": "Micro- and macro-hyaluronic molecules pull water into skin layers without sticky residue under sunscreen or makeup.",
-                    "pros": ["Fast-absorbing non-greasy texture", "Layers cleanly under moisturizer & SPF", "Well-reviewed staple often 45–55% off"],
-                    "cons": ["Always seal with moisturizer so hydration stays locked"],
-                },
-                {
-                    "asin": "B0D6NF542S",
-                    "short_name": "Bombae Scentsutra Perfume Set (3×30ml)",
-                    "badge": "Best Fragrance Gift Set",
-                    "best_for": "Everyday wear & gifting under ₹600",
-                    "stages": "3 × 30 ml Travel-Friendly Trio",
-                    "water_type": "Gift Box · Floral & Warm Notes",
-                    "why": "Three pocket-sized fragrances let you rotate office, casual, and evening scents for less than the price of a single full bottle.",
-                    "pros": ["3 distinct scents in one gift-ready box", "Compact 30ml bottles fit handbags", "Strong per-ml value on discount"],
-                    "cons": ["Lighter longevity than luxury EDP bottles"],
-                },
-                {
-                    "asin": "B0HG97GN9R",
-                    "short_name": "Cetaphil Baby Mild Cleansing Bar (3×100g)",
-                    "badge": "Best Sensitive Skin Cleanser",
-                    "best_for": "Sensitive, dry, or delicate skin barriers",
-                    "stages": "Pack of 3 · Shea Butter · Soap-Free",
-                    "water_type": "Gentle Daily Cleansing",
-                    "why": "Dermatologist-trusted soap-free formula enriched with shea butter cleanses gently without the tight, stripped post-wash feel.",
-                    "pros": ["Soap-free, gentle barrier-safe formula", "Value pack of 3 bars lasts months", "Suitable for babies & sensitive adults"],
-                    "cons": ["Minimal lather compared to harsh sulfate soaps"],
+                    "short_name": "L'Oreal Paris serum set",
+                    "need": "Dry skin",
+                    "facts": ["Face serum", "Hyaluronic acid", "Lightweight"],
+                    "why": "Hyaluronic acid holds water in the skin. Put it on slightly damp skin, then add a cream.",
+                    "pros": ["Lightweight", "Easy to use under a cream"],
+                    "cons": ["The photo shows two bottles: check on Amazon what is included", "Use a cream on top"],
                 },
                 {
                     "asin": "B094RYJQ1K",
-                    "short_name": "Garnier Vitamin C Face Wash (2×150g)",
-                    "badge": "Best Brightening Daily Wash",
-                    "best_for": "Oily/combination skin & dullness",
-                    "stages": "Value Pack · 2 × 150 g Tubes",
-                    "water_type": "Morning & Post-Commute Wash",
-                    "why": "Removes pollution, oil, and sunscreen buildup cleanly after Indian commutes while giving a bright fresh finish.",
-                    "pros": ["Large twin pack cuts cost per wash", "Cleans sunscreen & humidity grease easily", "Easy entry product for simple routines"],
-                    "cons": ["Too stripping for very dry or flaky skin"],
+                    "short_name": "Garnier Vitamin C Face Wash",
+                    "need": "Daily face wash",
+                    "facts": ["Pack of 2", "150 g", "Vitamin C"],
+                    "why": "A daily cleanser for women and men. The seller says it suits all skin types.",
+                    "pros": ["Pack of 2", "For women and men"],
+                    "cons": ["Very dry skin may prefer a milder wash"],
+                },
+                {
+                    "asin": "B0HG97GN9R",
+                    "short_name": "Cetaphil Baby Cleansing Bar",
+                    "need": "Baby skin",
+                    "facts": ["3 x 100 g", "Shea butter", "Hypoallergenic"],
+                    "why": "Mild bar for babies and newborns, with shea butter, avocado oil and olive oil.",
+                    "pros": ["Made for babies", "Pack of 3"],
+                    "cons": ["Ask your doctor first if your baby has a skin problem"],
                 },
                 {
                     "asin": "B0GWMLDVJF",
-                    "short_name": "Dove 14% Pro-Ceramide Body Serum Lotion",
-                    "badge": "Best Winter Body Care",
-                    "best_for": "Dry winter arms, legs & barrier repair",
-                    "stages": "240 ml · Pro-Ceramide Serum Complex",
-                    "water_type": "Daily Post-Shower Hydration",
-                    "why": "Combines lightweight serum absorption with barrier-repairing ceramides so winter dryness softens without heavy grease.",
-                    "pros": ["Non-sticky serum texture absorbs quickly", "Ceramides support rough winter skin", "Usually under ₹350 on deal days"],
-                    "cons": ["Fragrance-sensitive users may prefer unscented"],
+                    "short_name": "Dove Pro-Ceramide Body Lotion",
+                    "need": "Winter body care",
+                    "facts": ["240 ml", "Ceramides", "Non-sticky"],
+                    "why": "Body serum lotion for smooth skin. Best right after a bath, while skin is still damp.",
+                    "pros": ["Lightweight and non-sticky, says the seller"],
+                    "cons": ["For the body, not for the face"],
+                },
+                {
+                    "asin": "B0D6NF542S",
+                    "short_name": "Bombae Scentsutra Perfume Set",
+                    "need": "Gift for women",
+                    "facts": ["3 x 30 ml", "Gift set"],
+                    "why": "Three perfumes in one set. Good when you do not know which scent she likes.",
+                    "pros": ["Three different scents", "Small bottles fit in a handbag"],
+                    "cons": ["Scent is personal: read the reviews first"],
                 },
                 {
                     "asin": "B0CMQMBNBC",
-                    "short_name": "Beardo Perfume Gift Set for Men (4×20ml)",
-                    "badge": "Best Men's Gift Set",
-                    "best_for": "Office, evening & casual fragrance rotation",
-                    "stages": "4 × 20 ml · Whisky Smoke & More",
-                    "water_type": "Gift Box · Long-Wear Notes",
-                    "why": "Four bestselling bold profiles — Whisky Smoke, Godfather, Mariner & Don — packed into an affordable travel-friendly discovery set.",
-                    "pros": ["Try 4 popular scents before buying full size", "Ready-to-gift box under ₹300 on sale", "Ideal for gym bags & travel"],
-                    "cons": ["Strong woody opening — spray lightly indoors"],
+                    "short_name": "Beardo Perfume Gift Set",
+                    "need": "Gift for men",
+                    "facts": ["4 x 20 ml", "Gift set"],
+                    "why": "Whisky Smoke, Godfather, Mariner and Don in one box.",
+                    "pros": ["Four scents to try", "Small bottles for travel"],
+                    "cons": ["Strong scents: one or two sprays are enough"],
                 },
             ],
+            "guide_title": "What does your skin need?",
+            "guide_lead": "You do not need ten products. Start with three: face wash, cream and sunscreen.",
+            "guide_rows": [
+                ("Dry skin", "Mild face wash, a serum with hyaluronic acid, then a rich cream."),
+                ("Oily skin", "Gentle face wash twice a day and a light, oil-free cream. Niacinamide can help."),
+                ("Sensitive skin", "Fewer products, without perfume. Test each new product on a small spot for 24 hours."),
+                ("Every skin", "Sunscreen with SPF 30 or more every morning, also in winter."),
+            ],
+            "goes_with": [
+                {"asin": "B0F2MYJNCG", "short_name": "Himalaya sunscreen SPF 50", "why": "The last step every morning"},
+                {"asin": "B0GHXYQ318", "short_name": "Cetaphil lotion, 59 ml", "why": "For face and body, small travel size"},
+                {"asin": "B07KY9BR2P", "short_name": "Maybelline matte liquid lipstick", "why": "Shade 118 Dancer"},
+                {"asin": "B011C1B2XY", "short_name": "Himalaya neem and turmeric soap", "why": "Pack of 4 for the family"},
+            ],
+            "more_guides": [
+                ("RO purifiers", "/compare/best-ro-water-purifiers-india-2026.html"),
+                ("Gifts under ₹1,000", "/compare/best-secret-santa-christmas-gifts-under-500-1000-india.html"),
+                ("All buying guides", "/compare/index.html"),
+            ],
             "buying_points": [
-                ("Keep routines simple: Cleanse → Treat → Moisturize → SPF", "You do not need 10 products. One gentle face wash, one targeted serum (Vitamin C / Niacinamide / Hyaluronic), a moisturizer, and SPF 50 cover 90% of skin goals."),
-                ("Match actives to your skin type", "Oily/acne-prone skin thrives on Niacinamide or Salicylic Acid (like Plum's Green Tea & Niacinamide ranges); dry skin loves Hyaluronic Acid & Ceramides."),
-                ("Patch-test every new serum", "Apply a pea-sized dot behind your ear or jawline for 24–48 hours before full-face use, especially with Vitamin C or exfoliating acids."),
-                ("Check combo offers directly on official brand stores", "Plum Goodness frequently runs combo pricing, free mini gifts, and seasonal bundles directly on their official store — worth comparing before checkout."),
+                ("Test it first", "Put a little on your inner arm and wait 24 hours before you use a new product on your face."),
+                ("One new product at a time", "Then you know which one helps and which one does not suit you."),
+                ("Check the date and the seller", "Look at the expiry date when it arrives, and buy from the brand or a well rated seller."),
+                ("Give it time", "Most skincare needs several weeks. If your skin burns or gets red, stop and ask a doctor."),
             ],
             "faqs": [
-                ("Is Plum Goodness good for Indian oily and acne-prone skin?", "Yes — Plum's Green Tea and Niacinamide ranges are formulated for humid Indian climates and are 100% vegan and cruelty-free."),
-                ("Can I use Hyaluronic Acid serum and Vitamin C together?", "Yes. Apply Vitamin C first on clean, slightly dry skin in the morning, follow with Hyaluronic Acid on damp skin, lock in with moisturizer, and finish with SPF 50."),
-                ("Why compare official store prices with Amazon?", "Official brand stores like Plum Goodness often bundle free samples or combo discounts, while Amazon sometimes drops individual refills to lower single-unit prices."),
+                ("In which order do I use skincare products?", "From thin to thick: face wash, serum, cream. In the morning, sunscreen comes last."),
+                ("Can I use vitamin C and hyaluronic acid together?", "Yes, most people can. Use vitamin C first, then hyaluronic acid, then a cream. Start slowly if your skin is sensitive."),
+                ("Why do you not show prices here?", "Prices on Amazon can change several times a day. The button takes you to today's real price."),
             ],
         },
     ]
+
+
+def _render_picks_body(cfg: Dict[str, Any], enriched: List[Dict[str, Any]], deals_map: Dict[str, Dict[str, Any]],
+                       buying_cards: str, faq_html: str, today_human: str) -> str:
+    """Page body with the products first. Made for phones: photo, facts and button without scrolling far."""
+    esc = html_lib.escape
+
+    def amazon_link(url: str, css: str, label: str) -> str:
+        return f'<a href="{esc(url, quote=True)}" target="_blank" rel="sponsored nofollow noopener" class="{css}">{label}</a>'
+
+    needs = "".join(f'<a href="#p-{it["asin"]}">{esc(it["need"])}</a>' for it in enriched)
+    picks = "".join(
+        f"""
+      <article class="pk-card" id="p-{it['asin']}">
+        <span class="pk-need">{esc(it['need'])}</span>
+        <div class="pk-img"><img src="{esc(it['img'], quote=True)}" alt="{esc(it['short_name'])}" width="220" height="220" {'fetchpriority="high"' if i < 2 else 'loading="lazy"'} decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';"></div>
+        <div class="pk-text">
+          <h2>{esc(it['short_name'])}</h2>
+          <ul class="pk-facts">{''.join(f'<li>{esc(f)}</li>' for f in it['facts'])}</ul>
+          <p>{esc(it['why'])}</p>
+        </div>
+        {amazon_link(it['amz_url'], 'pk-btn', "See price on Amazon ↗")}
+        <details class="pk-more">
+          <summary>Good points and limits</summary>
+          <ul class="pk-pros">{''.join(f'<li>{esc(x)}</li>' for x in it['pros'])}</ul>
+          <ul class="pk-cons">{''.join(f'<li>{esc(x)}</li>' for x in it['cons'])}</ul>
+          <a href="{it['history_url']}">Price history</a>
+        </details>
+      </article>"""
+        for i, it in enumerate(enriched)
+    )
+
+    def cell(value: str) -> str:
+        if value == "yes":
+            return '<td class="is-yes"><span aria-hidden="true">✓</span><span class="sr">Yes</span></td>'
+        return f"<td>{esc(value)}</td>" if value else '<td class="is-no"><span aria-hidden="true">–</span><span class="sr">Not mentioned</span></td>'
+
+    table = ""
+    if cfg.get("compare_rows"):
+        heads = "".join(f'<th scope="col">{esc(h)}</th>' for h in cfg["compare_heads"])
+        rows = "".join(f'<tr><th scope="row">{esc(name)}</th>{"".join(cell(v) for v in values)}</tr>' for name, values in cfg["compare_rows"])
+        links = "".join(f'<td>{amazon_link(it["amz_url"], "pk-tlink", "Price ↗")}</td>' for it in enriched)
+        table = f"""<h2 class="hc-section-h">Compare at a glance</h2>
+    <table class="pk-table">
+      <thead><tr><td></td>{heads}</tr></thead>
+      <tbody>{rows}<tr><th scope="row">Amazon</th>{links}</tr></tbody>
+    </table>
+"""
+
+    water = "".join(f"<li><strong>{esc(level)}</strong><span>{esc(text)}</span></li>" for level, text in cfg["guide_rows"])
+
+    dash = ' "–" means the title does not mention it.' if table else ""
+    partner = ""
+    pb = cfg.get("partner_banner")
+    if pb:
+        partner = f"""<aside class="hc-partner" aria-label="Partner store">
+      <div class="hc-partner-text"><span class="hc-partner-kicker">{esc(pb['kicker'])}</span>
+        <h2 class="hc-partner-title">{esc(pb['title'])}</h2><p class="hc-partner-desc">{esc(pb['desc'])}</p></div>
+      <a href="{esc(pb['url'], quote=True)}" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="hc-partner-btn">{esc(pb['cta'])}</a>
+    </aside>
+    """
+
+    extras = []
+    for g in cfg["goes_with"]:
+        if g.get("search"):
+            url = f"https://www.amazon.in/s?k={quote_plus(g['search'])}&tag={AMAZON_TAG}&linkCode=ll2&ascsubtag={cfg['subtag']}-extra"
+            img = '<span class="pk-xicon" aria-hidden="true">💧</span>'
+        else:
+            src = str(deals_map.get(g["asin"], {}).get("image_url") or "")
+            if not src or "/images/P/" in src:
+                continue  # no longer in our list
+            url = _amazon_url(g["asin"], f"{cfg['subtag']}-extra")
+            img = f'<img src="{esc(src, quote=True)}" alt="" width="96" height="96" loading="lazy" decoding="async">'
+        inner = f'{img}<strong>{esc(g["short_name"])}</strong><span>{esc(g["why"])}</span><em>See on Amazon ↗</em>'
+        extras.append(amazon_link(url, "pk-extra", inner))
+    guides = "".join(f'<a href="{url}">{esc(name)}</a>' for name, url in cfg["more_guides"])
+
+    return f"""
+    <section class="pk-hero">
+      <h1>{esc(cfg['h1'])}</h1>
+      <p>{esc(cfg['subtitle'])}</p>
+      <nav class="pk-needs" aria-label="Choose by what you need">{needs}</nav>
+    </section>
+
+    <section class="pk-grid{' is-three' if len(enriched) % 4 else ''}" aria-label="Products">{picks}
+    </section>
+
+{partner}{table}<p class="pk-note">Facts come from the product titles on Amazon.{dash} Please check the product page before you buy. Updated {today_human}.</p>
+
+    <h2 class="hc-section-h">{esc(cfg['guide_title'])}</h2>
+    <p class="pk-lead">{esc(cfg['guide_lead'])}</p>
+    <ul class="pk-water">{water}</ul>
+
+    <h2 class="hc-section-h">Goes well with it</h2>
+    <section class="pk-extras" aria-label="Useful extras">{''.join(extras)}</section>
+
+    <h2 class="hc-section-h">Before you buy</h2>
+    <section class="hc-tips" aria-label="Buying tips">
+      {buying_cards}
+    </section>
+
+    <h2 class="hc-section-h">Questions and answers</h2>
+    <section class="hc-faq" aria-label="Questions and answers">
+      {faq_html}
+    </section>
+
+    <nav class="pk-needs pk-guides" aria-label="More buying guides">{guides}</nav>"""
+
+
+# Light colours and the product-first layout. Text contrast is at least 4.5:1 (WCAG AA).
+PICKS_CSS = """
+    :root {
+      --bg: #f4f8fb; --surface: #fff; --surface-2: #eef4f8; --line: #d8e2ea;
+      --text: #0f172a; --muted: #526173; --body: #334155; --cta: #c2410c; --cta-hover: #9a3412; --green: #15803d;
+    }
+    .hc-nav { background: rgba(255,255,255,0.95); }
+    .hc-nav-inner { padding: 10px 16px; flex-wrap: nowrap; }
+    .hc-nav-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .hc-other-link { white-space: nowrap; }
+    .hc-disclosure { background: var(--surface-2); color: var(--muted); }
+    .hc-wrap { padding-top: 18px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pk-hero h1 { font: 800 clamp(1.55rem, 4vw, 2.5rem)/1.15 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; margin: 0 0 6px; }
+    .pk-hero p, .pk-lead { margin: 0 0 12px; color: var(--body); line-height: 1.5; }
+    .pk-needs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pk-needs a { padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.88rem; text-decoration: none; }
+    .pk-guides { margin: 32px 0 0; }
+    .pk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .pk-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 70px; }
+    .pk-card:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+    .pk-need { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 700; font-size: 0.78rem; }
+    .pk-img { display: flex; align-items: center; justify-content: center; height: 190px; }
+    .pk-img img { max-width: 100%; height: 100%; object-fit: contain; }
+    .pk-text { flex: 1; }
+    .pk-text h2 { font-size: 1.08rem; margin: 0 0 8px; line-height: 1.3; }
+    .pk-text p { margin: 8px 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--body); }
+    .pk-facts { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .pk-facts li { padding: 3px 8px; border-radius: 6px; background: var(--surface-2); font-size: 0.78rem; font-weight: 600; }
+    .pk-btn { display: block; padding: 13px 10px; border-radius: 10px; background: var(--cta); color: #fff; font-weight: 700; font-size: 0.92rem; text-align: center; text-decoration: none; }
+    .pk-btn:hover { background: var(--cta-hover); }
+    .pk-more { font-size: 0.85rem; color: var(--body); }
+    .pk-more summary { cursor: pointer; padding: 4px 0; font-weight: 600; color: var(--accent); }
+    .pk-more ul { margin: 6px 0; padding: 0; list-style: none; line-height: 1.6; }
+    .pk-pros li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .pk-cons li::before { content: "! "; color: var(--cta); font-weight: 800; }
+    .pk-table { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); font-size: 0.92rem; }
+    .pk-table th, .pk-table td { padding: 11px 6px; border-bottom: 1px solid var(--line); text-align: center; overflow-wrap: break-word; }
+    .pk-table tbody th { text-align: left; padding-left: 10px; color: var(--muted); font-weight: 600; }
+    .pk-table thead { background: var(--surface-2); }
+    .is-yes { color: var(--green); font-weight: 800; }
+    .is-no { color: var(--muted); }
+    .pk-tlink { color: var(--cta); font-weight: 700; white-space: nowrap; }
+    .pk-note { margin: 8px 0 0; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .pk-water { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .pk-water li { display: flex; gap: 14px; align-items: center; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 10px; line-height: 1.5; }
+    .pk-water strong { flex: 0 0 84px; }
+    .pk-water span { color: var(--body); font-size: 0.92rem; }
+    .pk-extras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .pk-extra { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; text-align: center; text-decoration: none; }
+    .pk-extra img, .pk-xicon { width: 96px; height: 96px; object-fit: contain; }
+    .pk-xicon { font-size: 3.4rem; line-height: 96px; }
+    .pk-extra strong { font-size: 0.9rem; line-height: 1.3; }
+    .pk-extra span:not(.pk-xicon) { font-size: 0.8rem; color: var(--body); line-height: 1.4; }
+    .pk-extra em { margin-top: auto; font-style: normal; font-weight: 700; font-size: 0.85rem; color: var(--cta); }
+    .pk-grid.is-three { grid-template-columns: repeat(3, 1fr); }
+    .hc-partner { background: var(--surface); border-color: var(--accent); margin: 20px 0; padding: 16px 18px; }
+    .hc-partner-kicker { color: var(--accent); }
+    .hc-partner-btn { background: var(--accent); color: #fff; }
+    @media (max-width: 1000px) { .pk-grid, .pk-grid.is-three { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) {
+      .hc-wrap { padding: 14px 14px 48px; }
+      .hc-disclosure { padding: 5px 12px; font-size: 0.68rem; line-height: 1.35; }
+      .hc-section-h { font-size: 1.25rem; margin: 30px 0 12px; }
+      .pk-hero p { font-size: 0.92rem; margin-bottom: 10px; }
+      .pk-needs { gap: 6px; margin-bottom: 12px; }
+      .pk-needs a { padding: 8px 11px; font-size: 0.8rem; }
+      .pk-grid, .pk-grid.is-three { grid-template-columns: 1fr; gap: 12px; }
+      .pk-card { display: grid; grid-template-columns: 112px 1fr; gap: 10px 14px; padding: 12px; }
+      .pk-need { position: absolute; top: 10px; left: 10px; z-index: 1; font-size: 0.7rem; }
+      .pk-img { height: 132px; padding-top: 22px; }
+      .pk-btn, .pk-more { grid-column: 1 / -1; }
+      .pk-text p { font-size: 0.84rem; }
+      .pk-table { font-size: 0.76rem; }
+      .pk-table th, .pk-table td { padding: 10px 3px; }
+      .pk-table tbody th { padding-left: 7px; }
+      .pk-extras { grid-template-columns: 1fr 1fr; }
+    }
+"""
 
 
 def _render_guide_html(
@@ -338,115 +546,17 @@ def _render_guide_html(
         asin = p["asin"].upper()
         d = deals_map.get(asin, {})
         # These pages are not rebuilt every day, so they never show a price: it would soon be wrong.
-        price_num = mrp_num = disc_num = 0
         raw_img = str(d.get("image_url") or d.get("image") or "")
         img = raw_img if (raw_img and "/images/P/" not in raw_img) else "/fallback-deal.svg"
         enriched.append(
             {
                 **p,
                 "asin": asin,
-                "price_num": price_num,
-                "mrp_num": mrp_num,
-                "disc_num": disc_num,
                 "img": img,
                 "amz_url": _amazon_url(asin, subtag),
                 "history_url": f"/deal/{asin}.html",
-                "full_title": str(d.get("title") or p["short_name"]),
             }
         )
-
-    top = enriched[0]
-
-    # Top pick spotlight card
-    top_mrp_html = f'<span class="hc-mrp">{_money(top["mrp_num"])}</span>' if top["mrp_num"] > top["price_num"] > 0 else ""
-    top_disc_html = f'<span class="hc-disc">{top["disc_num"]}% OFF</span>' if top["disc_num"] > 0 else ""
-
-    spotlight_html = f"""
-    <section class="hc-spotlight" aria-label="Editor's Top Pick">
-      <div class="hc-spot-media">
-        <img src="{html_lib.escape(top['img'], quote=True)}" alt="{html_lib.escape(top['short_name'])}" width="320" height="320" loading="eager" decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';">
-      </div>
-      <div class="hc-spot-body">
-        <div class="hc-pill-row">
-          <span class="hc-badge">{html_lib.escape(top['badge'])}</span>
-          {top_disc_html}
-        </div>
-        <h2 class="hc-spot-title">{html_lib.escape(top['short_name'])}</h2>
-        <p class="hc-spot-meta">{html_lib.escape(top['stages'])} · {html_lib.escape(top['water_type'])}</p>
-        <p class="hc-spot-why">{html_lib.escape(top['why'])}</p>
-        <div class="hc-price-row">
-          <span class="hc-price">{_money(top['price_num'])}</span>
-          {top_mrp_html}
-          <span class="hc-price-note">See today's price on Amazon</span>
-        </div>
-        <div class="hc-cta-row">
-          <a href="{html_lib.escape(top['amz_url'], quote=True)}" target="_blank" rel="sponsored nofollow noopener" class="hc-btn-primary">Check Live Price on Amazon ↗</a>
-          <a href="{top['history_url']}" class="hc-btn-ghost">90-Day Price Chart →</a>
-        </div>
-      </div>
-    </section>
-    """
-
-    # Optional official Cuelinks partner banner
-    partner_html = ""
-    pb = cfg.get("partner_banner")
-    if pb:
-        partner_html = f"""
-    <section class="hc-partner" style="--pb-accent:{html_lib.escape(pb['accent'])};" aria-label="Official Brand Partner">
-      <div class="hc-partner-text">
-        <span class="hc-partner-kicker">{html_lib.escape(pb['kicker'])}</span>
-        <h2 class="hc-partner-title">{html_lib.escape(pb['title'])}</h2>
-        <p class="hc-partner-desc">{html_lib.escape(pb['desc'])}</p>
-      </div>
-      <a href="{html_lib.escape(pb['url'], quote=True)}" target="_blank" rel="sponsored nofollow noopener" data-bb-cuelinks="1" class="hc-partner-btn">{html_lib.escape(pb['cta'])}</a>
-    </section>
-        """
-
-    # Product cards grid
-    cards_parts: List[str] = []
-    for idx, item in enumerate(enriched, 1):
-        mrp_s = f'<span class="hc-card-mrp">{_money(item["mrp_num"])}</span>' if item["mrp_num"] > item["price_num"] > 0 else ""
-        disc_s = f'<span class="hc-card-disc">{item["disc_num"]}% OFF</span>' if item["disc_num"] > 0 else ""
-        pros_li = "".join(f"<li>{html_lib.escape(x)}</li>" for x in item["pros"])
-        cons_li = "".join(f"<li>{html_lib.escape(x)}</li>" for x in item["cons"])
-        cards_parts.append(f"""
-        <article class="hc-card">
-          <div class="hc-card-top">
-            <span class="hc-rank">#{idx}</span>
-            <span class="hc-card-badge">{html_lib.escape(item['badge'])}</span>
-          </div>
-          <a href="{item['history_url']}" class="hc-card-imgwrap">
-            <img src="{html_lib.escape(item['img'], quote=True)}" alt="{html_lib.escape(item['short_name'])}" width="220" height="168" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';">
-          </a>
-          <h3 class="hc-card-title">{html_lib.escape(item['short_name'])}</h3>
-          <div class="hc-card-spec">{html_lib.escape(item['stages'])}</div>
-          <p class="hc-card-why">{html_lib.escape(item['why'])}</p>
-          <div class="hc-pros-cons">
-            <div><strong class="hc-pro-h">Pros</strong><ul class="hc-pro-list">{pros_li}</ul></div>
-            <div><strong class="hc-con-h">Keep in mind</strong><ul class="hc-con-list">{cons_li}</ul></div>
-          </div>
-          <div class="hc-card-price">
-            <span class="hc-price-sm">{_money(item['price_num'])}</span>{mrp_s}{disc_s}
-          </div>
-          <div class="hc-card-actions">
-            <a href="{html_lib.escape(item['amz_url'], quote=True)}" target="_blank" rel="sponsored nofollow noopener" class="hc-btn-primary hc-btn-sm">View on Amazon ↗</a>
-            <a href="{item['history_url']}" class="hc-btn-ghost hc-btn-sm">Price History</a>
-          </div>
-        </article>
-        """)
-    cards_grid_html = "\n".join(cards_parts)
-
-    # Comparison table rows (real product facts only — no stale prices or guesses)
-    table_rows = "\n".join(
-        f"<tr data-sort-name='{html_lib.escape(it['short_name'].lower(), quote=True)}'>"
-        f"<td><strong>{html_lib.escape(it['short_name'])}</strong><br><span style='font-size:0.78rem;color:var(--muted);'>{html_lib.escape(it['badge'])}</span></td>"
-        f"<td>{html_lib.escape(it['water_type'])}</td>"
-        f"<td>{html_lib.escape(it['stages'])}</td>"
-        f"<td>{html_lib.escape(it['best_for'])}</td>"
-        f"<td><a href='{html_lib.escape(it['amz_url'], quote=True)}' target='_blank' rel='sponsored nofollow noopener' class='hc-table-link'>Check Price ↗</a></td>"
-        f"</tr>"
-        for it in enriched
-    )
 
     # Buying guide cards
     buying_cards = "\n".join(
@@ -462,6 +572,8 @@ def _render_guide_html(
         f'</details>'
         for i, (q, a) in enumerate(cfg["faqs"])
     )
+
+    body = _render_picks_body(cfg, enriched, deals_map, buying_cards, faq_html, today_human)
 
     other_links = "".join(
         f'<a href="/compare/{o["slug"]}.html" class="hc-other-link{" is-active" if o["slug"] == slug else ""}">{html_lib.escape(o["nav_label"])}</a>'
@@ -513,7 +625,7 @@ def _render_guide_html(
     schema_json = json.dumps(schema_obj, ensure_ascii=False)
 
     return f"""<!DOCTYPE html>
-<html lang="en-IN" data-theme="dark">
+<html lang="en-IN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -608,66 +720,6 @@ def _render_guide_html(
     .hc-wrap {{ max-width: 1160px; margin: 0 auto; padding: 28px 20px 64px; }}
     .hc-crumb {{ font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; }}
     .hc-crumb a {{ color: var(--accent); text-decoration: none; }}
-    .hc-hero {{ max-width: 820px; margin-bottom: 28px; }}
-    .hc-eyebrow {{
-      display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em;
-      text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
-    }}
-    .hc-h1 {{
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.9rem, 4.2vw, 3rem);
-      line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.02em;
-    }}
-    .hc-lead {{ font-size: 1.04rem; line-height: 1.65; color: var(--body); margin: 0 0 18px; }}
-    .hc-trust {{
-      display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 0.84rem; color: var(--muted);
-    }}
-    .hc-trust strong {{ color: var(--text); font-weight: 600; }}
-    .hc-spotlight {{
-      display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 28px;
-      background: linear-gradient(135deg, rgba(23,32,51,0.96), rgba(15,23,42,0.96));
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 24px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.38); margin-bottom: 24px;
-    }}
-    .hc-spot-media {{
-      background: #fff; border-radius: 16px; padding: 22px;
-      display: flex; align-items: center; justify-content: center; min-height: 260px;
-    }}
-    .hc-spot-media img {{ max-width: 100%; max-height: 260px; object-fit: contain; display: block; }}
-    .hc-spot-body {{ display: flex; flex-direction: column; justify-content: center; gap: 12px; }}
-    .hc-pill-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }}
-    .hc-badge {{
-      font-size: 0.76rem; font-weight: 700; color: var(--accent); background: var(--accent-soft);
-      padding: 4px 10px; border-radius: 999px;
-    }}
-    .hc-disc {{
-      font-size: 0.75rem; font-weight: 800; color: #fff; background: #ef4444;
-      padding: 4px 9px; border-radius: 999px;
-    }}
-    .hc-spot-title {{
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-      margin: 0; line-height: 1.25;
-    }}
-    .hc-spot-meta {{ font-size: 0.88rem; color: var(--muted); margin: 0; }}
-    .hc-spot-why {{ font-size: 0.98rem; line-height: 1.65; color: var(--body); margin: 0; }}
-    .hc-price-row {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }}
-    .hc-price {{ font-size: 1.85rem; font-weight: 800; color: var(--green); }}
-    .hc-mrp {{ font-size: 1rem; color: var(--muted); text-decoration: line-through; }}
-    .hc-price-note {{ font-size: 0.78rem; color: var(--muted); width: 100%; }}
-    .hc-cta-row {{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }}
-    .hc-btn-primary {{
-      display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
-      background: var(--cta); color: #fff; font-weight: 700; font-size: 0.94rem;
-      padding: 12px 22px; border-radius: 12px; transition: background 0.16s, transform 0.16s;
-    }}
-    .hc-btn-primary:hover {{ background: var(--cta-hover); transform: translateY(-1px); }}
-    .hc-btn-ghost {{
-      display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--text);
-      font-weight: 600; font-size: 0.92rem; padding: 12px 18px; border-radius: 12px;
-    }}
-    .hc-btn-ghost:hover {{ background: rgba(255,255,255,0.1); }}
-    .hc-btn-sm {{ padding: 10px 14px; font-size: 0.85rem; border-radius: 10px; flex: 1; text-align: center; }}
     .hc-partner {{
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
       background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(17,24,39,0.92));
@@ -685,48 +737,6 @@ def _render_guide_html(
     .hc-section-h {{
       font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; margin: 40px 0 18px;
     }}
-    .hc-grid {{
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px;
-    }}
-    .hc-card {{
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
-      display: flex; flex-direction: column; gap: 12px;
-    }}
-    .hc-card-top {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
-    .hc-rank {{
-      font-weight: 800; font-size: 0.8rem; color: var(--text); background: rgba(255,255,255,0.08);
-      padding: 3px 9px; border-radius: 8px;
-    }}
-    .hc-card-badge {{ font-size: 0.74rem; font-weight: 700; color: var(--accent); text-align: right; }}
-    .hc-card-imgwrap {{
-      background: #fff; border-radius: 12px; padding: 16px; height: 200px;
-      display: flex; align-items: center; justify-content: center;
-    }}
-    .hc-card-imgwrap img {{ max-width: 100%; max-height: 168px; object-fit: contain; }}
-    .hc-card-title {{ font-size: 1.05rem; margin: 0; line-height: 1.35; }}
-    .hc-card-spec {{ font-size: 0.8rem; color: var(--accent); font-weight: 600; }}
-    .hc-card-why {{ font-size: 0.88rem; line-height: 1.55; color: var(--body); margin: 0; }}
-    .hc-pros-cons {{
-      background: var(--surface-2); border-radius: 12px; padding: 12px 14px;
-      display: grid; gap: 8px; font-size: 0.82rem;
-    }}
-    .hc-pro-h {{ color: var(--green); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }}
-    .hc-con-h {{ color: #fbbf24; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }}
-    .hc-pro-list, .hc-con-list {{ margin: 4px 0 0; padding-left: 16px; color: var(--body); line-height: 1.5; }}
-    .hc-card-price {{ display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: auto; }}
-    .hc-price-sm {{ font-size: 1.35rem; font-weight: 800; color: var(--green); }}
-    .hc-card-mrp {{ font-size: 0.86rem; color: var(--muted); text-decoration: line-through; }}
-    .hc-card-disc {{ font-size: 0.72rem; font-weight: 800; color: #fff; background: #ef4444; padding: 2px 7px; border-radius: 6px; }}
-    .hc-card-actions {{ display: flex; gap: 8px; }}
-    .hc-table-wrap {{
-      overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-    }}
-    .hc-table {{ width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.88rem; }}
-    .hc-table th, .hc-table td {{ padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }}
-    .hc-table th {{ color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-2); }}
-    .hc-table tr:last-child td {{ border-bottom: none; }}
-    .hc-td-price {{ color: var(--green); font-weight: 700; white-space: nowrap; }}
-    .hc-table-link {{ color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }}
     .hc-tips {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }}
     .hc-tip-card {{ background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }}
     .hc-tip-num {{ font-size: 0.78rem; font-weight: 800; color: var(--accent); }}
@@ -742,13 +752,10 @@ def _render_guide_html(
     }}
     .hc-footer a {{ color: var(--accent); text-decoration: none; margin: 0 8px; }}
     @media (max-width: 780px) {{
-      .hc-spotlight {{ grid-template-columns: 1fr; padding: 18px; gap: 18px; }}
-      .hc-spot-media {{ min-height: 210px; padding: 16px; }}
       .hc-partner {{ padding: 18px; }}
       .hc-partner-btn {{ width: 100%; text-align: center; }}
-      .hc-cta-row .hc-btn-primary, .hc-cta-row .hc-btn-ghost {{ width: 100%; }}
     }}
-  </style>
+  {PICKS_CSS}</style>
 </head>
 <body>
   <header class="hc-nav">
@@ -768,53 +775,7 @@ def _render_guide_html(
       <a href="/">Home</a> &rsaquo; <a href="/compare/index.html">Comparisons</a> &rsaquo; <span>{html_lib.escape(cfg['nav_label'])} Guide</span>
     </nav>
 
-    <section class="hc-hero">
-      <div class="hc-eyebrow">{html_lib.escape(cfg['eyebrow'])}</div>
-      <h1 class="hc-h1">{html_lib.escape(cfg['h1'])}</h1>
-      <p class="hc-lead">{html_lib.escape(cfg['subtitle'])}</p>
-      <div class="hc-trust">
-        <span>Updated <strong>{today_human}</strong></span>
-        <span><strong>{len(enriched)}</strong> models compared side-by-side</span>
-        <span><strong>Real specs</strong>, pros &amp; cons</span>
-        <span><strong>Live prices</strong> on Amazon checkout</span>
-      </div>
-    </section>
-
-    <h2 id="hc-table" class="hc-section-h" style="margin-top:0;">Real Facts Comparison Table</h2>
-    <div class="hc-table-wrap" style="margin-bottom:28px;">
-      <table class="hc-table" data-bb-sortable="1">
-        <thead>
-          <tr>
-            <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="name" style="all:unset;cursor:pointer;">Model ↕</button></th>
-            <th>Water Source</th>
-            <th>Purification &amp; Key Spec</th>
-            <th>Best For</th>
-            <th>Amazon</th>
-          </tr>
-        </thead>
-        <tbody>
-          {table_rows}
-        </tbody>
-      </table>
-    </div>
-
-    {spotlight_html}
-    {partner_html}
-
-    <h2 class="hc-section-h">Top Picks Compared</h2>
-    <section class="hc-grid" aria-label="Top Product Picks">
-      {cards_grid_html}
-    </section>
-
-    <h2 class="hc-section-h">How to Choose (India Buyer Checklist)</h2>
-    <section class="hc-tips" aria-label="Buyer Checklist">
-      {buying_cards}
-    </section>
-
-    <h2 class="hc-section-h">Frequently Asked Questions</h2>
-    <section class="hc-faq" aria-label="FAQ">
-      {faq_html}
-    </section>
+{body}
   </main>
 
   <footer class="hc-footer">
@@ -833,29 +794,6 @@ def _render_guide_html(
     <p style="margin-top:10px;">Prices &amp; availability on Amazon India and partner stores change frequently. Verify final price, warranty, and delivery details before purchase.</p>
   </footer>
   {cuelinks_tags()}
-  <script>
-  (function(){{
-    var tbl = document.querySelector('table[data-bb-sortable="1"]');
-    if (!tbl || !tbl.tBodies[0]) return;
-    var tbody = tbl.tBodies[0];
-    var state = {{ col: '', dir: 1 }};
-    tbl.querySelectorAll('.cmp-sort-btn').forEach(function(btn){{
-      btn.addEventListener('click', function(){{
-        var col = btn.getAttribute('data-sort-col');
-        state.dir = (state.col === col) ? -state.dir : 1;
-        state.col = col;
-        var rows = Array.prototype.slice.call(tbody.rows);
-        rows.sort(function(a, b){{
-          if (col === 'name') return String(a.getAttribute('data-sort-name')||'').localeCompare(String(b.getAttribute('data-sort-name')||'')) * state.dir;
-          return (Number(a.getAttribute('data-sort-price')||0) - Number(b.getAttribute('data-sort-price')||0)) * state.dir;
-        }});
-        rows.forEach(function(r){{ tbody.appendChild(r); }});
-        tbl.querySelectorAll('th').forEach(function(th){{ th.setAttribute('aria-sort', 'none'); }});
-        if (btn.parentElement) btn.parentElement.setAttribute('aria-sort', state.dir === 1 ? 'ascending' : 'descending');
-      }});
-    }});
-  }})();
-  </script>
   <script defer src="/affiliate_autopilot.js"></script>
 </body>
 </html>

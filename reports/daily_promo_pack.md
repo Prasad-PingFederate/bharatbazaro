@@ -25,10 +25,10 @@
 👉 Price chart: https://bharatbazaro.com/deal/B0CDPJ565Q.html
 🛒 Check live price: https://www.amazon.in/dp/B0CDPJ565Q?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-5️⃣ *Sorath 4-in-1 Storage Container!*
-💰 Tracked Price: *₹158* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0C9M9K6LD.html
-🛒 Check live price: https://www.amazon.in/dp/B0C9M9K6LD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+5️⃣ *Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, *
+💰 Tracked Price: *₹297* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0FCS5BSGX.html
+🛒 Check live price: https://www.amazon.in/dp/B0FCS5BSGX?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -73,7 +73,7 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | ₹879 | ₹835 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
 | HP Travel Plus 22L 16-inch Laptop Bag | ₹2,499 | ₹2,374 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
 | Ant Esports AEH0105 HDMI Cable 4K High-Speed  | ₹89 | ₹85 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |
-| Sorath 4-in-1 Storage Container! | ₹158 | ₹150 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |
+| Patanjali UV Pro Advance Sun Defence Cream SP | ₹297 | ₹282 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0FCS5BSGX.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 

@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2026-12-31T05:07:36Z
+Last Updated: 2026-12-31T11:39:59Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -65,16 +65,16 @@ Last Updated: 2026-12-31T05:07:36Z
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Standard by Havells Vertex Neo 4 Star 15L Storage Water Heater(Geyse | Standard | ₹6,490 | — | — | ₹6,166 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FS17S4WK.html) |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹6,375 | — | — | ₹6,056 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-| Havells 1200mm Ambrose DX BLDC Motor Ceiling Fan for Home   Remote C | Havells | ₹2,849 | — | — | ₹2,707 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GK6PQ3W8.html) |
 | HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹2,499 | — | — | ₹2,374 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
 | HP Campus Core 16 Laptop Backpack - Grey | HP | ₹999 | — | — | ₹949 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FDKJB556.html) |
 | Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹989 | — | — | ₹940 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0CG239B3T.html) |
+| Havells Trimmer Special Guarantee Bt4001 | Havells | ₹699 | — | — | ₹664 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GNRN5619.html) |
+| LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹599 | — | — | ₹569 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
 | Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of 2  | Nike | ₹510 | — | — | ₹484 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07S356G82.html) |
 | Garnier Bright Complete Skin Naturals Vitamin C Face Wash, 150g(Pack | Garnier | ₹440 | — | — | ₹418 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B094RYJQ1K.html) |
+| Samsung Original Type Cable Meter | Samsung | ₹323 | — | — | ₹307 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B008FWZ5MS.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle  | Leader | ₹6,938 | — | — | ₹6,591 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
 | Lifelong Mixer Grinder for Kitchen   3 Jar 500Watt Mixie with Chutne | Lifelong | ₹1,499 | — | — | ₹1,424 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F93Z2PRJ.html) |
-| Kidsmate Cruiser Kick Scooter for Kids with Broad Wheels   3-Wheel S | Kidsmate | ₹899 | — | — | ₹854 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0D4DZ7WL2.html) |
 | SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | Sleep | ₹879 | — | — | ₹835 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
-| Luvlap Diaper 9 14kg Lotion Protection | Luvlap | ₹560 | — | — | ₹532 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B09MVWHJ9J.html) |
 | Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, Dry Touc | Patanjali | ₹297 | — | — | ₹282 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FCS5BSGX.html) |
 | Lifelong Toiletry Bag for Men & Women   Vegan Leather Travel Pouch   | Lifelong | ₹229 | — | — | ₹218 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F2237QFM.html) |

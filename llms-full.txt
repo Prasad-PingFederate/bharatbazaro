@@ -1,23 +1,21 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2026-12-31T19:05:17Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2027-01-01T00:45:55Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
 
-## Laptops & Computing (4 checked prices)
+## Laptops & Computing (3 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹2,499 | — | — | ₹2,499 | ₹2,374 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
 | HP Campus Core 16 Laptop Backpack - Grey | HP | ₹999 | — | — | ₹999 | ₹949 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FDKJB556.html) |
 | Niku 750 ml Holi Pichkari Water Gun Water Tank for Kids Boys Girl | Niku | ₹161 | — | — | ₹161 | ₹153 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GM2KVRZS.html) |
-| Ant Esports AEH0105 HDMI Cable 4K High-Speed HDMI Cord 18Gbps wit | Ant Esports | ₹89 | — | — | ₹89 | ₹85 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CDPJ565Q.html) |
 
-## Home & Kitchen (4 checked prices)
+## Home & Kitchen (3 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Pigeon by Stovekraft Edge Carbon Knife Set 6 Pcs (Black) | Pigeon | ₹989 | — | — | ₹989 | ₹940 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CG239B3T.html) |
 | LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹599 | — | — | ₹599 | ₹569 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
 | Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 138 cm)   Multi | Study | ₹4,986 | — | — | ₹4,986 | ₹4,737 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0D4LR117P.html) |
 | Lifelong Mixer Grinder for Kitchen   3 Jar 500Watt Mixie with Chu | Lifelong | ₹1,499 | — | — | ₹1,499 | ₹1,424 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F93Z2PRJ.html) |

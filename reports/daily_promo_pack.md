@@ -10,25 +10,25 @@
 👉 Price chart: https://bharatbazaro.com/deal/B0D4LR117P.html
 🛒 Check live price: https://www.amazon.in/dp/B0D4LR117P?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-2️⃣ *HP Travel Plus 22L 16-inch Laptop Bag*
-💰 Tracked Price: *₹2,499* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0F9F8D46V.html
-🛒 Check live price: https://www.amazon.in/dp/B0F9F8D46V?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+2️⃣ *LUNCHTIME REVOLUTION: MILTON Dino Pop Bento!*
+💰 Tracked Price: *₹599* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0H7JQ7T7F.html
+🛒 Check live price: https://www.amazon.in/dp/B0H7JQ7T7F?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *Patanjali UV Pro Advance Sun Defence Cream SPF 50 PA+++50g, *
-💰 Tracked Price: *₹297* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0FCS5BSGX.html
-🛒 Check live price: https://www.amazon.in/dp/B0FCS5BSGX?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+3️⃣ *Himalaya Anti-Hair Fall Cream*
+💰 Tracked Price: *₹78* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B01MQ0K2DW.html
+🛒 Check live price: https://www.amazon.in/dp/B01MQ0K2DW?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *Lifelong Mixer Grinder for Kitchen | 3 Jar 500Watt Mixie wit*
-💰 Tracked Price: *₹1,499* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0F93Z2PRJ.html
-🛒 Check live price: https://www.amazon.in/dp/B0F93Z2PRJ?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+4️⃣ *Sony WF-C710NSA | Dual Noise Cancellation Wireless Bluetooth*
+💰 Tracked Price: *₹6,375* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0FCLPQG26.html
+🛒 Check live price: https://www.amazon.in/dp/B0FCLPQG26?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-5️⃣ *Garnier Bright Complete Skin Naturals Vitamin C Face Wash, 1*
-💰 Tracked Price: *₹440* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B094RYJQ1K.html
-🛒 Check live price: https://www.amazon.in/dp/B094RYJQ1K?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+5️⃣ *Oneplus Wireless Neckband Playback Enhancement*
+💰 Tracked Price: *₹1,890* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0FBRGKXHG.html
+🛒 Check live price: https://www.amazon.in/dp/B0FBRGKXHG?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -48,13 +48,13 @@ Today's checks 👇 🧵
 📉 ₹4,986
 🔗 https://bharatbazaro.com/deal/B0D4LR117P.html
 
-2/ HP Travel Plus 22L 16-inch Laptop Bag
-📉 ₹2,499
-🔗 https://bharatbazaro.com/deal/B0F9F8D46V.html
+2/ LUNCHTIME REVOLUTION: MILTON Dino Pop Bento!
+📉 ₹599
+🔗 https://bharatbazaro.com/deal/B0H7JQ7T7F.html
 
-3/ Patanjali UV Pro Advance Sun Defence Cream SPF 50 
-📉 ₹297
-🔗 https://bharatbazaro.com/deal/B0FCS5BSGX.html
+3/ Himalaya Anti-Hair Fall Cream
+📉 ₹78
+🔗 https://bharatbazaro.com/deal/B01MQ0K2DW.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -70,10 +70,10 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | Product | Tracked Price | Card 5% Net | Verified MRP | Chart & Details |
 | :--- | :--- | :--- | :--- | :--- |
 | Study Desk with 8 Shelves (L 122 cm X B 61 cm | ₹4,986 | ₹4,737 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0D4LR117P.html) |
-| HP Travel Plus 22L 16-inch Laptop Bag | ₹2,499 | ₹2,374 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
-| Patanjali UV Pro Advance Sun Defence Cream SP | ₹297 | ₹282 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0FCS5BSGX.html) |
-| Lifelong Mixer Grinder for Kitchen   3 Jar 50 | ₹1,499 | ₹1,424 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F93Z2PRJ.html) |
-| Garnier Bright Complete Skin Naturals Vitamin | ₹440 | ₹418 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B094RYJQ1K.html) |
+| LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | ₹599 | ₹569 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
+| Himalaya Anti-Hair Fall Cream | ₹78 | ₹74 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B01MQ0K2DW.html) |
+| Sony WF-C710NSA   Dual Noise Cancellation Wir | ₹6,375 | ₹6,056 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
+| Oneplus Wireless Neckband Playback Enhancemen | ₹1,890 | ₹1,796 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0FBRGKXHG.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 

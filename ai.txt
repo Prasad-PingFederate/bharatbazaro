@@ -1,5 +1,5 @@
 # ai.txt — AI Search, Answer Engine & Shopping Agent Discovery for BharatBazaro.com
-# Updated: 2027-01-01T00:45:55Z
+# Updated: 2027-01-01T07:43:08Z
 
 User-agent: *
 Allow: /

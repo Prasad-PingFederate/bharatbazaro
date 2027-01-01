@@ -1,10 +1,18 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2027-01-01T20:28:32Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2027-01-01T22:19:17Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
+
+## Home & Kitchen (4 checked prices)
+| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set | Cello | ₹1,718 | — | — | ₹1,718 | ₹1,632 | Price checked | [Inspect](https://bharatbazaro.com/deal/B097PG9JPD.html) |
+| Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cyc | Leader | ₹6,843 | — | — | ₹6,843 | ₹6,501 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
+| Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS Controller & Mi | Ewer | ₹5,527 | — | — | ₹5,527 | ₹5,251 | Price checked | [Inspect](https://bharatbazaro.com/deal/B098ZPRGGZ.html) |
+| Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Healt | Ant Esports | ₹189 | — | — | ₹189 | ₹180 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CP2FPPM5.html) |
 
 ## Personal Care & Grocery (4 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
@@ -13,12 +21,6 @@ Updated: 2027-01-01T20:28:32Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of | Nike | ₹510 | — | — | ₹510 | ₹484 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07S356G82.html) |
 | Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dan | Maybelline | ₹374 | — | — | ₹374 | ₹355 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moi | Cetaphil | ₹249 | — | — | ₹249 | ₹237 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
-
-## Home & Kitchen (2 checked prices)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cyc | Leader | ₹6,843 | — | — | ₹6,843 | ₹6,501 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
-| Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Healt | Ant Esports | ₹189 | — | — | ₹189 | ₹180 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CP2FPPM5.html) |
 
 ## Laptops & Computing (1 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |

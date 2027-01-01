@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2027-01-01T07:43:08Z
+Last Updated: 2027-01-01T14:16:15Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -63,8 +63,10 @@ Last Updated: 2027-01-01T07:43:08Z
 ## Top 15 Steepest Verified Drops Today (2027-01-01)
 | Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹6,375 | — | — | ₹6,056 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-| Oneplus Wireless Neckband Playback Enhancement | Oneplus | ₹1,890 | — | — | ₹1,796 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FBRGKXHG.html) |
-| LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹599 | — | — | ₹569 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹4,218 | — | — | ₹4,007 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| Loreal Paris Extraordinary Nourishing Shampoo | Loreal | ₹565 | — | — | ₹537 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F8R7B3KK.html) |
+| Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of 2  | Nike | ₹510 | — | — | ₹484 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07S356G82.html) |
+| Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dancer | Maybelline | ₹374 | — | — | ₹355 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
+| Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle  | Leader | ₹6,843 | — | — | ₹6,501 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
 | Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 138 cm)   Multipur | Study | ₹4,986 | — | — | ₹4,737 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0D4LR117P.html) |
-| Himalaya Anti-Hair Fall Cream | Himalaya | ₹78 | — | — | ₹74 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B01MQ0K2DW.html) |
+| Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health,  | Ant Esports | ₹189 | — | — | ₹180 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0CP2FPPM5.html) |

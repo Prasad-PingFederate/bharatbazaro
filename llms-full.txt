@@ -1,24 +1,26 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2027-01-01T07:43:08Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2027-01-01T14:16:15Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
 
-## Audio & Headphones (2 checked prices)
+## Personal Care & Grocery (3 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in E | Sony | ₹6,375 | — | — | ₹6,375 | ₹6,056 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-| Oneplus Wireless Neckband Playback Enhancement | Oneplus | ₹1,890 | — | — | ₹1,890 | ₹1,796 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FBRGKXHG.html) |
+| Loreal Paris Extraordinary Nourishing Shampoo | Loreal | ₹565 | — | — | ₹565 | ₹537 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F8R7B3KK.html) |
+| Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of | Nike | ₹510 | — | — | ₹510 | ₹484 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07S356G82.html) |
+| Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dan | Maybelline | ₹374 | — | — | ₹374 | ₹355 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
 
-## Home & Kitchen (2 checked prices)
+## Home & Kitchen (3 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | Lunchtime | ₹599 | — | — | ₹599 | ₹569 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
+| Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cyc | Leader | ₹6,843 | — | — | ₹6,843 | ₹6,501 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
 | Study Desk with 8 Shelves (L 122 cm X B 61 cm X H 138 cm)   Multi | Study | ₹4,986 | — | — | ₹4,986 | ₹4,737 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0D4LR117P.html) |
+| Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Healt | Ant Esports | ₹189 | — | — | ₹189 | ₹180 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CP2FPPM5.html) |
 
-## Personal Care & Grocery (1 checked prices)
+## Laptops & Computing (1 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Himalaya Anti-Hair Fall Cream | Himalaya | ₹78 | — | — | ₹78 | ₹74 | Price checked | [Inspect](https://bharatbazaro.com/deal/B01MQ0K2DW.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹4,218 | — | — | ₹2,499 | ₹4,007 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F9F8D46V.html) |

@@ -10,25 +10,25 @@
 👉 Price chart: https://bharatbazaro.com/deal/B0D4LR117P.html
 🛒 Check live price: https://www.amazon.in/dp/B0D4LR117P?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-2️⃣ *LUNCHTIME REVOLUTION: MILTON Dino Pop Bento!*
-💰 Tracked Price: *₹599* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0H7JQ7T7F.html
-🛒 Check live price: https://www.amazon.in/dp/B0H7JQ7T7F?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+2️⃣ *Maybelline New York Super Stay Matte Ink Liquid Lipstick, 11*
+💰 Tracked Price: *₹374* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B07KY9BR2P.html
+🛒 Check live price: https://www.amazon.in/dp/B07KY9BR2P?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *Himalaya Anti-Hair Fall Cream*
-💰 Tracked Price: *₹78* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B01MQ0K2DW.html
-🛒 Check live price: https://www.amazon.in/dp/B01MQ0K2DW?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+3️⃣ *Loreal Paris Extraordinary Nourishing Shampoo*
+💰 Tracked Price: *₹565* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0F8R7B3KK.html
+🛒 Check live price: https://www.amazon.in/dp/B0F8R7B3KK?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *Sony WF-C710NSA | Dual Noise Cancellation Wireless Bluetooth*
-💰 Tracked Price: *₹6,375* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0FCLPQG26.html
-🛒 Check live price: https://www.amazon.in/dp/B0FCLPQG26?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+4️⃣ *HP Travel Plus 22L 16-inch Laptop Bag*
+💰 Tracked Price: *₹4,218* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0F9F8D46V.html
+🛒 Check live price: https://www.amazon.in/dp/B0F9F8D46V?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-5️⃣ *Oneplus Wireless Neckband Playback Enhancement*
-💰 Tracked Price: *₹1,890* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0FBRGKXHG.html
-🛒 Check live price: https://www.amazon.in/dp/B0FBRGKXHG?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+5️⃣ *Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pa*
+💰 Tracked Price: *₹510* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B07S356G82.html
+🛒 Check live price: https://www.amazon.in/dp/B07S356G82?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -48,13 +48,13 @@ Today's checks 👇 🧵
 📉 ₹4,986
 🔗 https://bharatbazaro.com/deal/B0D4LR117P.html
 
-2/ LUNCHTIME REVOLUTION: MILTON Dino Pop Bento!
-📉 ₹599
-🔗 https://bharatbazaro.com/deal/B0H7JQ7T7F.html
+2/ Maybelline New York Super Stay Matte Ink Liquid Li
+📉 ₹374
+🔗 https://bharatbazaro.com/deal/B07KY9BR2P.html
 
-3/ Himalaya Anti-Hair Fall Cream
-📉 ₹78
-🔗 https://bharatbazaro.com/deal/B01MQ0K2DW.html
+3/ Loreal Paris Extraordinary Nourishing Shampoo
+📉 ₹565
+🔗 https://bharatbazaro.com/deal/B0F8R7B3KK.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -70,10 +70,10 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | Product | Tracked Price | Card 5% Net | Verified MRP | Chart & Details |
 | :--- | :--- | :--- | :--- | :--- |
 | Study Desk with 8 Shelves (L 122 cm X B 61 cm | ₹4,986 | ₹4,737 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0D4LR117P.html) |
-| LUNCHTIME REVOLUTION: MILTON Dino Pop Bento! | ₹599 | ₹569 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0H7JQ7T7F.html) |
-| Himalaya Anti-Hair Fall Cream | ₹78 | ₹74 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B01MQ0K2DW.html) |
-| Sony WF-C710NSA   Dual Noise Cancellation Wir | ₹6,375 | ₹6,056 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-| Oneplus Wireless Neckband Playback Enhancemen | ₹1,890 | ₹1,796 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0FBRGKXHG.html) |
+| Maybelline New York Super Stay Matte Ink Liqu | ₹374 | ₹355 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
+| Loreal Paris Extraordinary Nourishing Shampoo | ₹565 | ₹537 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F8R7B3KK.html) |
+| HP Travel Plus 22L 16-inch Laptop Bag | ₹4,218 | ₹4,007 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| Nike Unisex Patchouli Man + Honey Woman Deodo | ₹510 | ₹484 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B07S356G82.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 

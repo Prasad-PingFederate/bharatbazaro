@@ -331,10 +331,9 @@ def render_featured_partner_ads_html() -> str:
 
 def generate_credit_cards_page(root_dir: Path) -> str:
     """Generate standalone /credit-cards.html with all 6 credit cards, BigRock & gaming partner spotlight."""
-    from dealbot.ssg_engine import analytics_tags, cuelinks_tags
+    from dealbot.ssg_engine import analytics_tags
 
     cards = load_credit_cards(root_dir)
-    cards_html = render_credit_card_items_html(cards, context="page")
     today_human = datetime.now(timezone.utc).strftime("%d %B %Y")
     canonical = "https://bharatbazaro.com/credit-cards.html"
     schema_ld = json.dumps(
@@ -369,9 +368,9 @@ def generate_credit_cards_page(root_dir: Path) -> str:
         ensure_ascii=False,
     )
 
-    page_html = f"""<!DOCTYPE html>
-<html lang="en-IN" data-theme="dark">
-<head>
+    from dealbot.shop_design import CTA_ROW, DISCLOSURE, REL, _page, esc, footer, header
+
+    head = f"""<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -402,96 +401,30 @@ def generate_credit_cards_page(root_dir: Path) -> str:
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">{schema_ld}</script>
   {__import__('dealbot.ssg_engine', fromlist=['speculation_rules_tag']).speculation_rules_tag()}
-</head>
-<body class="bb-cards-page">
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="/" class="brand-logo" aria-label="BharatBazaro Home">
-        <span class="logo-icon">⚡</span>
-        <span class="logo-text">Bharat<span class="brand-accent">Bazaro</span></span>
-      </a>
-      <nav class="bb-cards-nav" aria-label="Primary Navigation">
-        <a href="/" class="footer-link">Live Deals</a>
-        <a href="/coupons.html" class="footer-link">Coupons</a>
-        <a href="/credit-cards.html" class="footer-link" aria-current="page">Credit Cards</a>
-        <a href="/electronics.html" class="footer-link">Electronics</a>
-      </nav>
-    </div>
-  </header>
-  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
-
-  <main class="container bb-cards-main">
-    <section class="bb-cards-hero">
-      <div class="bb-cards-eyebrow">Smart Shopping · Updated {today_human}</div>
-      <h1 class="bb-cards-h1">Compare &amp; Apply Top Credit Cards in India</h1>
-      <p class="bb-cards-lead">Pick the right card to unlock extra 5% Amazon cashback, 10% instant festival discounts, and zero forex markup on travel — all linked directly to official bank application portals.</p>
-    </section>
-
-    <section aria-label="Credit Cards Directory">
-      <div class="bb-cc-grid bb-cc-grid-page">
-{cards_html}
-      </div>
-      <p class="bb-cc-disclosure">#ad Affiliate disclosure: Some bank card application links above are affiliate partner links. BharatBazaro may earn a referral fee at no additional cost to you. Always review annual fees, eligibility, and terms on the official bank website before applying.</p>
-    </section>
-
-    <section class="bb-cards-table-wrap" aria-label="Quick Credit Card Comparison">
-      <h2 class="bb-cc-panel-title" style="margin-bottom:12px;">Quick Comparison: Which Card Fits You?</h2>
-      <div class="bb-table-scroll">
-        <table class="bb-cards-table">
-          <thead>
-            <tr>
-              <th>Card</th>
-              <th>Best For</th>
-              <th>Key Highlight</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Amazon Pay ICICI</strong></td><td>Regular Amazon shoppers</td><td>5% unlimited cashback (Prime) / 3% (non-Prime)</td></tr>
-            <tr><td><strong>HDFC Bank Credit Cards</strong></td><td>Sale discounts &amp; SmartBuy</td><td>Frequent 10% instant sale offers &amp; reward multipliers</td></tr>
-            <tr><td><strong>SBI Card</strong></td><td>Festive sales &amp; online spends</td><td>Amazon Great Indian Festival partner offers &amp; cashback cards</td></tr>
-            <tr><td><strong>Axis Bank Credit Card</strong></td><td>Electronics EMI &amp; dining</td><td>Instant partner discounts &amp; no-cost EMI deals</td></tr>
-            <tr><td><strong>Bank of Baroda Card</strong></td><td>Budget &amp; lifetime-free options</td><td>Digital onboarding &amp; festive discounts on essentials</td></tr>
-            <tr><td><strong>Scapia Credit Card</strong></td><td>Travel &amp; international spends</td><td>Zero forex markup &amp; Scapia travel coins</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    {render_featured_partner_ads_html()}
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-links footer-stores" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
-        <a href="/" class="footer-link">Home</a>
-        <a href="/deals.html" class="footer-link">Deals</a>
-        <a href="/coupons.html" class="footer-link">Coupons</a>
-        <a href="/credit-cards.html" class="footer-link">Credit Cards</a>
-        <a href="/compare/index.html" class="footer-link">Comparisons</a>
-        <a href="/guides/index.html" class="footer-link">Buying Guides</a>
-        <a href="/tools/savings-calculators.html" class="footer-link">Calculators</a>
-        <a href="/affiliate-disclosure.html" class="footer-link">Affiliate Disclosure</a>
-        <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
-        <a href="/terms-of-service.html" class="footer-link">Terms of Service</a>
-      </div>
-      <div class="footer-disclosure">
-        <p><i>#ad Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. BharatBazaro.com also participates in partner affiliate networks (including Cuelinks) and may earn a commission on qualifying card approvals or purchases at no extra cost to you.</i></p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 BharatBazaro.com · All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-  <script defer src="/affiliate_autopilot.js"></script>
-  {cuelinks_tags()}
-</body>
-</html>
-"""
+</head>"""
+    tiles = ""
+    for c in cards:
+        url = str(c.get("tracking_url") or "").strip()
+        text = str(c.get("highlight") or "").split(" Toggle above")[0]
+        if url:
+            button = f'<a class="buy" href="{esc(url)}" {REL} data-bb-cuelinks="1" aria-label="See {esc(c.get("name"))} at the bank">See this card at the bank</a>'
+        else:
+            button = '<a class="buy" href="/deals.html#offers">See offers to use it on</a>'
+        tiles += (f'<article class="bankcard"><p class="note">{esc(c.get("issuer"))}</p><h2>{esc(c.get("name"))}</h2>'
+                  f'<p class="need">{esc(c.get("badge"))}</p><p>{esc(text)}</p>{button}</article>')
+    rows = "".join(f'<tr><th scope="row">{esc(c.get("name"))}</th><td>{esc(c.get("tag"))}</td><td>{esc(c.get("badge"))}</td></tr>' for c in cards)
+    body = (
+        f'{header()}{DISCLOSURE}<main id="main" class="wrap"><div class="intro"><h1>Credit cards for online shopping</h1>'
+        f'<p>{len(cards)} cards, and what each one is good for. Read the yearly fee and the rules on the bank page before you apply.</p></div>'
+        f'<p class="note">Bank links are partner links. We may earn a fee at no extra cost to you.</p><div class="bankcards">{tiles}</div>'
+        f'<section class="prose"><h2>Side by side</h2><div class="scroll" tabindex="0" role="region" aria-label="Card comparison"><table><thead><tr>'
+        f'<th scope="col">Card</th><th scope="col">Good for</th><th scope="col">Main benefit</th></tr></thead><tbody>{rows}</tbody></table></div></section>'
+        f'{CTA_ROW}</main>{footer()}'
+    )
+    page_html = _page(head, body, "list")
     dest = root_dir / "credit-cards.html"
     dest.write_text(page_html, encoding="utf-8")
     return canonical

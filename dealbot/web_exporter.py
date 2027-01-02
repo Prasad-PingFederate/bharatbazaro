@@ -770,7 +770,7 @@ def process_remote_deals_feed(
 
         score = epc if epc > 0 else 78.0
         trending_score = score
-        is_loot = bool((eff_disc_pct >= 55 and mrp_verified and savings >= 500) or score >= 85)
+        is_loot = bool(eff_disc_pct >= 55 and mrp_verified and savings >= 500)
         buy_conf = int(min(99, max(75, int(74 + min(24, eff_disc_pct * 0.35 + (6 if brand_tier == "tier1" else 0))))))
 
         # Parse timestamp safely so last_verified_at_epoch is always a valid int
@@ -926,7 +926,7 @@ def process_remote_deals_feed(
                         "historical_avg": None,
                         "historical_max": s_mrp if s_mrp > s_price else None,
                         "tracked_days": 1,
-                        "is_loot": bool((s_disc >= 55 and s_mrp_ver and s_sav >= 500) or s_score >= 85),
+                        "is_loot": bool(s_disc >= 55 and s_mrp_ver and s_sav >= 500),
                         "is_diwali_steal": False,
                         "is_cookie_magnet": bool(s_price <= 499),
                         "is_daily_essential": bool(s_cat in ("Home & Kitchen", "Personal Care & Grocery")),

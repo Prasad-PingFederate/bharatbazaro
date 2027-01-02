@@ -12,33 +12,33 @@ from dealbot.price_freshness import PRICE_GUARD_SNIPPET
 logger = logging.getLogger(__name__)
 
 BRAND_PAGES = (
-    ("boat", "boAt", ("boat",), "boAt earbuds, headphones, smartwatches & soundbar deals on Amazon India—check live prices and coupons on Amazon."),
-    ("samsung", "Samsung", ("samsung",), "Today's verified Samsung Galaxy phones, tablets, SSDs, monitors & smart TVs on Amazon India with tracked price drop history."),
-    ("havells", "Havells", ("havells",), "Verified Havells fans, geysers, irons, induction cooktops & home appliances on Amazon India at today's lowest tracked prices."),
-    ("oneplus", "OnePlus", ("oneplus", "one plus"), "Real OnePlus & Nord smartphones, earbuds, tablets & accessories on Amazon India — only verified discounts and price drops."),
-    ("sony", "Sony", ("sony",), "Track verified Amazon India price drops on Sony WH/WF headphones, Bravia TVs, speakers & cameras updated live every hour."),
-    ("philips", "Philips", ("philips",), "Best Philips trimmers, grooming kits, air fryers, irons & home appliances on Amazon India—check live prices on Amazon."),
-    ("xiaomi", "Xiaomi", ("xiaomi", "redmi", "poco"), "Verified Amazon India deals on Xiaomi, Redmi & Poco smartphones, power banks, earbuds & smart TVs updated throughout the day."),
-    ("apple", "Apple", ("apple", "iphone", "ipad", "airpods", "macbook"), "Live Amazon India price drop tracker for Apple iPhone, iPad, MacBook, AirPods & accessories with verified bank and MRP checks."),
-    ("milton", "Milton", ("milton",), "Verified Milton thermosteel flasks, insulated bottles, tiffins & kitchenware deals on Amazon India updated live every day."),
-    ("prestige", "Prestige", ("prestige",), "Best Prestige pressure cookers, induction cooktops, mixer grinders & cookware deals on Amazon India—check live prices on Amazon."),
-    ("puma", "Puma", ("puma",), "Verified Amazon India discounts on Puma running shoes, sneakers, sportswear, backpacks & apparel updated live every hour."),
-    ("lifelong", "Lifelong", ("lifelong",), "Verified Lifelong home appliances, mixer grinders, massage guns, humidifiers & kitchen cookware price drops on Amazon India."),
-    ("crompton", "Crompton", ("crompton",), "Best Crompton ceiling fans, dry irons, water heaters, LED battens & home appliances on Amazon India—check live prices on Amazon."),
-    ("pigeon", "Pigeon", ("pigeon", "stovekraft"), "Verified Pigeon by Stovekraft cookware, stainless bottles, kettles & kitchen essentials on Amazon India at lowest tracked prices."),
-    ("wonderchef", "Wonderchef", ("wonderchef",), "Top Wonderchef Nutri-Blend mixer grinders, cookware sets & kitchen appliances on Amazon India—check live prices on Amazon."),
-    ("zebronics", "Zebronics", ("zebronics",), "Verified Zebronics soundbars, keyboards, speakers & PC accessories on Amazon India with live price drop tracking."),
-    ("amazon-basics", "Amazon Basics", ("amazon basics", "amazonbasics"), "Verified Amazon Basics cables, home safes, kitchenware & everyday essentials on Amazon India with tracked price drops."),
-    ("fire-boltt", "Fire-Boltt", ("fire-boltt", "fire boltt", "fireboltt"), "Today's verified Fire-Boltt smartwatch deals on Amazon India with Bluetooth calling, AMOLED displays & tracked lowest prices."),
-    ("beardo", "Beardo", ("beardo",), "Verified Beardo grooming kits, perfumes, trimmers & men's skincare deals on Amazon India with live discounts & coupons."),
-    ("hp", "HP", ("hp", "hewlett"), "Live Amazon India price drops on HP laptops, printers, keyboards, mice & accessories with bank offer and MRP verification."),
-    ("timex", "Timex", ("timex",), "Verified Timex analog & chronograph watch deals for men and women on Amazon India with tracked historical price drops."),
-    ("bata", "Bata", ("bata",), "Best Bata formal shoes, sneakers, sandals & footwear discounts on Amazon India updated live with verified price checks."),
-    ("cello", "Cello", ("cello",), "Verified Cello water bottles, casserole sets, lunch boxes & home storage deals on Amazon India with live price drops."),
-    ("cetaphil", "Cetaphil", ("cetaphil",), "Verified Cetaphil gentle cleansers, moisturisers & skincare deals on Amazon India with tracked lowest prices & coupons."),
-    ("van-heusen", "Van Heusen", ("van heusen",), "Verified Van Heusen shirts, trousers, innerwear & fashion deals on Amazon India updated live with discount checks."),
-    ("acer", "Acer", ("acer",), "Live Amazon India price drops on Acer laptops, monitors & gaming accessories with verified discounts and bank offers."),
-    ("ant-esports", "Ant Esports", ("ant esports",), "Verified Ant Esports gaming keyboards, mice, cabinets & PC gear on Amazon India with tracked historical price drops."),
+    ("boat", "boAt", ("boat",), "boAt earbuds, headphones, smart watches and speakers on Amazon India. See today's price on Amazon before you buy."),
+    ("samsung", "Samsung", ("samsung",), "Samsung Galaxy phones, tablets, SSDs, monitors and smart TVs on Amazon India. See today's price on Amazon before you buy."),
+    ("havells", "Havells", ("havells",), "Havells fans, geysers, irons, induction cooktops and home appliances on Amazon India. See today's price on Amazon before you buy."),
+    ("oneplus", "OnePlus", ("oneplus", "one plus"), "OnePlus and Nord phones, earbuds, tablets and accessories on Amazon India. See today's price on Amazon before you buy."),
+    ("sony", "Sony", ("sony",), "Sony headphones, Bravia TVs, speakers and cameras on Amazon India. See today's price on Amazon before you buy."),
+    ("philips", "Philips", ("philips",), "Philips trimmers, grooming kits, air fryers, irons and home appliances on Amazon India. See today's price on Amazon before you buy."),
+    ("xiaomi", "Xiaomi", ("xiaomi", "redmi", "poco"), "Xiaomi, Redmi and Poco phones, power banks, earbuds and smart TVs on Amazon India. See today's price on Amazon before you buy."),
+    ("apple", "Apple", ("apple", "iphone", "ipad", "airpods", "macbook"), "Apple iPhone, iPad, MacBook, AirPods and accessories on Amazon India. See today's price on Amazon before you buy."),
+    ("milton", "Milton", ("milton",), "Milton flasks, insulated bottles, tiffins and kitchenware on Amazon India. See today's price on Amazon before you buy."),
+    ("prestige", "Prestige", ("prestige",), "Prestige pressure cookers, induction cooktops, mixer grinders and cookware on Amazon India. See today's price on Amazon before you buy."),
+    ("puma", "Puma", ("puma",), "Puma running shoes, sneakers, sportswear and backpacks on Amazon India. See today's price on Amazon before you buy."),
+    ("lifelong", "Lifelong", ("lifelong",), "Lifelong mixer grinders, massage guns, humidifiers and home appliances on Amazon India. See today's price on Amazon before you buy."),
+    ("crompton", "Crompton", ("crompton",), "Crompton ceiling fans, dry irons, water heaters and LED battens on Amazon India. See today's price on Amazon before you buy."),
+    ("pigeon", "Pigeon", ("pigeon", "stovekraft"), "Pigeon cookware, steel bottles, kettles and kitchen basics on Amazon India. See today's price on Amazon before you buy."),
+    ("wonderchef", "Wonderchef", ("wonderchef",), "Wonderchef Nutri-Blend mixers, cookware sets and kitchen appliances on Amazon India. See today's price on Amazon before you buy."),
+    ("zebronics", "Zebronics", ("zebronics",), "Zebronics soundbars, keyboards, speakers and PC accessories on Amazon India. See today's price on Amazon before you buy."),
+    ("amazon-basics", "Amazon Basics", ("amazon basics", "amazonbasics"), "Amazon Basics cables, home safes, kitchenware and everyday basics on Amazon India. See today's price on Amazon before you buy."),
+    ("fire-boltt", "Fire-Boltt", ("fire-boltt", "fire boltt", "fireboltt"), "Fire-Boltt smart watches with Bluetooth calling and AMOLED displays on Amazon India. See today's price on Amazon before you buy."),
+    ("beardo", "Beardo", ("beardo",), "Beardo grooming kits, perfumes, trimmers and skincare for men on Amazon India. See today's price on Amazon before you buy."),
+    ("hp", "HP", ("hp", "hewlett"), "HP laptops, printers, keyboards, mice and bags on Amazon India. See today's price on Amazon before you buy."),
+    ("timex", "Timex", ("timex",), "Timex analog and chronograph watches for men and women on Amazon India. See today's price on Amazon before you buy."),
+    ("bata", "Bata", ("bata",), "Bata formal shoes, sneakers and sandals on Amazon India. See today's price on Amazon before you buy."),
+    ("cello", "Cello", ("cello",), "Cello water bottles, casserole sets, lunch boxes and dinner sets on Amazon India. See today's price on Amazon before you buy."),
+    ("cetaphil", "Cetaphil", ("cetaphil",), "Cetaphil cleansers, moisturisers and baby care on Amazon India. See today's price on Amazon before you buy."),
+    ("van-heusen", "Van Heusen", ("van heusen",), "Van Heusen shirts, trousers and innerwear on Amazon India. See today's price on Amazon before you buy."),
+    ("acer", "Acer", ("acer",), "Acer laptops, monitors, backpacks and accessories on Amazon India. See today's price on Amazon before you buy."),
+    ("ant-esports", "Ant Esports", ("ant esports",), "Ant Esports gaming keyboards, mice, cabinets and PC gear on Amazon India. See today's price on Amazon before you buy."),
 )
 
 SITE = "https://bharatbazaro.com"
@@ -97,33 +97,18 @@ def get_active_brands(deals: Optional[List[Dict[str, Any]]] = None, min_deals: i
 
 def _brand_editorial_and_faq(name: str, slug: str, matched: List[Dict[str, Any]], today_human: str):
     """Build unique, genuinely useful brand buying-guide HTML + FAQPage schema items."""
-    prices = [
-        int(round(float(d.get("effective_price") or d.get("list_price") or d.get("price") or 0)))
-        for d in matched
-    ]
-    prices = [p for p in prices if p > 0]
-    discounts = [int(round(_deal_discount(d))) for d in matched if _deal_discount(d) > 0]
-    min_price = min(prices) if prices else 0
-    max_disc = max(discounts) if discounts else 0
-    avg_disc = int(round(sum(discounts) / len(discounts))) if discounts else 0
-
-    # No current price in FAQ text/schema (crawler-cached); point to Amazon instead.
-    min_price_txt = "today's price on Amazon"
-    disc_txt = f"up to {max_disc}% off" if max_disc > 0 else "curated Amazon India picks"
-    avg_txt = f"{avg_disc}% average markdown" if avg_disc > 0 else "tracked markdowns"
-
     faqs = [
         (
-            f"How does BharatBazaro verify {name} price drops on Amazon India?",
-            f"Every {name} listing on this page is tracked continuously by our self-hosted 90-day price history radar on Amazon.in. We compare today's effective selling price against recorded historical lows and verified MRP so inflated fake discounts are filtered out automatically.",
+            f"Where do I see today's {name} price?",
+            "On Amazon. The button under each product takes you there. We show a price here only if we checked it in the last 24 hours, with the time of the check.",
         ),
         (
-            f"How can I save extra on {name} deals today ({today_human})?",
-            f"Click any verified {name} product page to inspect its 90-day interactive price chart, check for clip-on Amazon checkbox coupons before adding to cart, and stack eligible Indian bank instant discounts (Amazon Pay ICICI 5% unlimited cashback, SBI, or HDFC card offers) at checkout.",
+            f"How can I pay less for {name} products?",
+            "Look for a coupon box next to the price on Amazon and tick it before you add the product to your cart. Then check if your bank has an offer on the payment page.",
         ),
         (
-            f"What if a {name} product I want is above my budget right now?",
-            f"Open the product page on BharatBazaro to check details, or click through to Amazon India for the live price. You can also join our Telegram and WhatsApp channels for newly spotted {name} deals.",
+            f"Why are only some {name} products here?",
+            f"This page is a small selection. The button at the top opens all {name} products on Amazon.",
         ),
     ]
 
@@ -137,14 +122,10 @@ def _brand_editorial_and_faq(name: str, slug: str, matched: List[Dict[str, Any]]
 
     editorial_html = f"""
     <section style="margin-top:36px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;">
-      <h2 style="font-size:20px;margin:0 0 12px;color:#f8fafc;">{name} Amazon India Price Tracker &amp; Buying Guide ({today_human})</h2>
-      <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0 0 14px;">
-        BharatBazaro is currently tracking <strong>{len(matched)} verified {name} deal{'s' if len(matched) != 1 else ''}</strong> on Amazon India, with savings {disc_txt} ({avg_txt}). Unlike static coupon blogs that leave expired prices online for weeks, our autonomous radar refreshes Amazon India listings throughout the day and removes out-of-stock or overpriced items automatically.
-      </p>
-      <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0 0 18px;">
-        Before buying any {name} product, tap the deal title above to open its dedicated <strong>90-day interactive price trend chart</strong>, check whether the current price sits near its lowest recorded level, and view net effective pricing with Indian credit card cashback and clip-on coupons. Looking for budget picks across other brands? Explore our <a href="/under-499.html" style="color:#38bdf8;">Under ₹499 Store</a>, <a href="/home.html" style="color:#38bdf8;">Home &amp; Kitchen Loots</a>, <a href="/beauty.html" style="color:#38bdf8;">Beauty &amp; Grooming Deals</a>, or <a href="/coupons.html" style="color:#38bdf8;">Hidden Amazon Coupons</a>.
-      </p>
-      <h3 style="font-size:16px;margin:0 0 12px;color:#fbbf24;">Frequently Asked Questions — {name} Deals on Amazon.in</h3>
+      <h2>Before you buy {name}</h2>
+      <p>Compare the model number with the one on the box, and read on Amazon who sells the product and who gives the warranty. The MRP is only the highest allowed price, so compare the real price with similar products.</p>
+      <p>More to look at: <a href="/under-499.html">Under ₹499</a>, <a href="/home.html">Home and kitchen</a>, <a href="/beauty.html">Beauty</a> and <a href="/coupons.html">Coupons</a>.</p>
+      <h3 style="font-size:16px;margin:0 0 12px;color:#fbbf24;">Questions about {name}</h3>
       <div style="display:grid;gap:12px;">
         {faq_cards}
       </div>
@@ -177,6 +158,7 @@ def _shell(
     robots: str = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     active_brands: Optional[List[Dict[str, Any]]] = None,
     editorial_html: str = "",
+    top_link: str = "",
 ) -> str:
     import html as html_lib
     from dealbot.ssg_engine import analytics_tags
@@ -232,6 +214,7 @@ def _shell(
     <p class="hub-lead">{html_lib.escape(subtitle)}</p>
     <p class="hub-byline"><span>Updated {today_human} IST</span><a href="/deals/{today_slug}.html">Today's page</a></p>
   </div>
+  {top_link}
   <section class="shelf" aria-label="Products">
     <h2>Picks to check</h2>
     <div class="grid">{clean_cards}</div>
@@ -270,21 +253,12 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     active_brands = get_active_brands(ranked)
     urls: List[str] = []
 
+    from dealbot.shop_design import REL, amazon_search_url, esc
+
     brand_dir = root_dir / "brand"
     brand_dir.mkdir(parents=True, exist_ok=True)
     for slug, name, tokens, desc in BRAND_PAGES:
         matched = [d for d in ranked if _brand_hit(d, tokens)][:24]
-        amz_brand_url = f"https://www.amazon.in/s?k={slug}&rh=p_72%3A1318476031&s=review-rank&tag={AMAZON_TAG}&linkCode=ll2&ascsubtag=bb-brand-{slug}"
-        amz_50_url = f"https://www.amazon.in/s?k={slug}&rh=p_72%3A1318476031%2Cp_8%3A50-95&tag={AMAZON_TAG}&linkCode=ll2&ascsubtag=bb-brand-{slug}-50"
-        brand_cta_box = (
-            f'<div style="grid-column:1/-1;background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #f59e0b;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">'
-            f'<div><div style="font-size:16px;font-weight:800;color:#fbbf24;">🛒 Looking for more {name} deals on Amazon India?</div>'
-            f'<div style="font-size:13px;color:#cbd5e1;margin-top:4px;">Unlock the full Amazon.in {name} catalog pre-filtered for 4★ &amp; Above customer ratings and current deals.</div></div>'
-            f'<div style="display:flex;flex-wrap:wrap;gap:10px;">'
-            f'<a href="{amz_brand_url}" target="_blank" rel="nofollow sponsored noopener" style="background:#f97316;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;">Shop All 4★+ {name} on Amazon ↗</a>'
-            f'<a href="{amz_50_url}" target="_blank" rel="nofollow sponsored noopener" style="background:#059669;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:8px;text-decoration:none;">🔥 50%+ OFF {name} Loots ↗</a>'
-            f'</div></div>'
-        )
         canonical = f"{SITE}/brand/{slug}.html"
         if matched:
             cards = "\n".join(_seo_card(d, i, subtag="bb-brand") for i, d in enumerate(matched))
@@ -319,7 +293,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
             if list_items:
                 schema_graph.append({
                     "@type": "ItemList",
-                    "name": f"Verified {name} Deals on Amazon India",
+                    "name": f"{name} products on Amazon India",
                     "numberOfItems": len(list_items),
                     "itemListElement": list_items,
                 })
@@ -333,8 +307,8 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
         else:
             # 0-deal brand shell: keep accessible for users, mark noindex so Google never throttles crawl budget on empty hubs
             cards = (
-                f'<p>No tracked {name} listing right now — browse <a href="/">all {len(ranked)} listings</a>.</p>' if False else f'<p style="grid-column:1/-1;">No tracked {name} flash price drop in this batch — use the buttons above to browse live 4★+ {name} discounts on Amazon.in, or '
-                f'<a href="/" style="color:#38bdf8;">browse all {len(ranked)} verified deals on our live radar</a>.</p>'
+                f'<p>No tracked {name} listing right now — browse <a href="/">all {len(ranked)} listings</a>.</p>' if False else f'<p style="grid-column:1/-1;">We have no {name} product on our shelf right now. The button above opens all {name} products on Amazon, or '
+                f'<a href="/" style="color:#38bdf8;">look at our other products</a>.</p>'
             )
             editorial_html = ""
             schema = json.dumps(
@@ -373,6 +347,8 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
                 robots=robots_meta,
                 active_brands=active_brands,
                 editorial_html=editorial_html,
+                top_link=(f'<p class="center"><a class="buy wide" href="{esc(amazon_search_url(name, f"bb-brand-{slug}-all"))}" {REL}>'
+                          f'All {esc(name)} products on Amazon</a></p>'),
             ),
             encoding="utf-8",
         )
@@ -380,7 +356,8 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     daily_dir = root_dir / "deals"
     daily_dir.mkdir(parents=True, exist_ok=True)
     archive_dates = sorted(
-        (p.stem for p in daily_dir.glob("*.html") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem) and p.stem != today_slug),
+        (p.stem for p in daily_dir.glob("*.html") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem) and p.stem != today_slug
+         and p.stem >= "2027-01-02"),  # older days have the old design and lead to /deals.html (vercel.json)
         reverse=True,
     )
     archive_links_html = ""
@@ -411,9 +388,9 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
     ]
     daily_editorial = f"""
     <section style="margin-top:36px;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;">
-      <h2 style="font-size:20px;margin:0 0 12px;color:#f8fafc;">Daily Amazon India Price Drop Digest — {today_human}</h2>
+      <h2 style="font-size:20px;margin:0 0 12px;color:#f8fafc;">Products on our shelf, {today_human}</h2>
       <p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin:0;">
-        This daily roundup highlights the top 24 conversion-ranked Amazon India price drops verified by BharatBazaro's 24/7 self-hosted price history engine on {today_human}. Each listing links to a dedicated 90-day price chart page where you can inspect lowest recorded prices, stackable clip-on coupons, and Indian bank instant discount breakdowns.
+        24 products from our shelf on {today_human}. We show a price only if we checked it in the last 24 hours. The price on Amazon applies.
       </p>
     </section>{archive_links_html}
     """

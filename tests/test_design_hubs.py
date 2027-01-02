@@ -81,7 +81,7 @@ def test_g21_amazon_links_and_disclosure_order():
         rel_name = path.relative_to(ROOT).as_posix()
 
         amz_pos = raw.find('href="https://www.amazon.in/')
-        disc_pos = raw.find("#ad As an Amazon Associate")
+        disc_pos = raw.find("As an Amazon Associate I earn from qualifying purchases.")
         assert disc_pos != -1, f"Missing disclosure in {rel_name}"
         if amz_pos != -1:
             assert disc_pos < amz_pos, f"Disclosure must come before first Amazon link in {rel_name}"

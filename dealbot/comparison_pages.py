@@ -1,7 +1,7 @@
 """
 BharatBazaro — High-Commission Indian Buyer Comparison Hubs Generator.
 Generates 10 deeply researched, side-by-side comparison guides under /compare/*.html
-targeting high-intent, lower-competition Indian shopping queries in 6%-9% Amazon India
+targeting high-intent, lower-competition Indian shopping queries in Amazon India
 commission categories (Home & Kitchen, Winter Appliances, Footwear, Grooming, Gifts).
 
 Built specifically to satisfy Google's Helpful Content, Reviews, and E-E-A-T signals:
@@ -35,7 +35,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-water-heaters-geysers-india-2026",
         "short_label": "Water Heaters & Geysers (10L vs 15L)",
-        "category_badge": "Winter Appliances · 6–8% High-Value Picks",
+        "category_badge": "Winter Appliances · Our Picks",
         "title": "Best Geysers & Water Heaters India 2027 | BharatBazaro",
         "h1": "Best Storage Water Heaters & Geysers in India (2027)",
         "meta_desc": "Compare Havells 10L & 15L 4-Star and 5-Star geysers in India for winter 2027. Check BEE ratings, tank warranty, high-rise bar pressure & live drops.",
@@ -73,7 +73,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-electric-kettles-cookware-under-1500-india",
         "short_label": "Electric Kettles & Cookware Under ₹1,500",
-        "category_badge": "Home & Kitchen · 6–9% Commission Picks",
+        "category_badge": "Home & Kitchen · Our Picks",
         "title": "Best Kettles & Cookware Under ₹1,500 (2027) | BharatBazaro",
         "h1": "Best Electric Kettles & Non-Stick Cookware Under ₹1,500 (2027)",
         "meta_desc": "Compare Milton electric kettles, 5-piece non-stick cookware sets & iron kadhais under ₹1,500 in India with verified prices, pros, cons & history.",
@@ -139,7 +139,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-mixer-grinders-kitchen-appliances-india",
         "short_label": "Mixer Grinders & Kitchen Appliances",
-        "category_badge": "Kitchen Appliances · 6–8% Commission Picks",
+        "category_badge": "Kitchen Appliances · Our Picks",
         "title": "Best Mixer Grinders Under ₹2,500 (2027) | BharatBazaro",
         "h1": "Best Mixer Grinders & Kitchen Appliances Under ₹2,500 (2027)",
         "meta_desc": "Compare 500W–750W mixer grinders, kettles & kitchen appliances under ₹2,500 in India. Motor wattage, steel jars, overload safety & live deals.",
@@ -177,7 +177,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-massage-guns-home-fitness-india",
         "short_label": "Massage Guns & Home Fitness Gear",
-        "category_badge": "Health & Wellness · 6–9% Commission Picks",
+        "category_badge": "Health & Wellness · Our Picks",
         "title": "Best Massage Guns Under ₹1,500 India 2027 | BharatBazaro",
         "h1": "Best Percussion Massage Guns Under ₹1,500 in India (2027)",
         "meta_desc": "Compare percussion massage guns, scalp massagers & recovery tools in India. Real stall force, battery life, heads & verified Amazon India drops.",
@@ -233,7 +233,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-running-shoes-sneakers-under-2000-india",
         "short_label": "Running Shoes & Sneakers Under ₹2,000",
-        "category_badge": "Fashion & Footwear · 7–9% Commission Picks",
+        "category_badge": "Fashion & Footwear · Our Picks",
         "title": "Best Running Shoes Under ₹2,000 India 2027 | BharatBazaro",
         "h1": "Best Running Shoes & Casual Sneakers Under ₹2,000 (2027)",
         "meta_desc": "Compare Puma, adidas, Bata & Impakto running shoes and sneakers under ₹2,000 in India. Cushioning, UK sizing guide & verified 55–85% price drops.",
@@ -289,7 +289,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-lunch-boxes-thermosteel-flasks-india",
         "short_label": "Lunch Boxes & Insulated Steel Bottles",
-        "category_badge": "Kitchen Storage · 6–9% Commission Picks",
+        "category_badge": "Kitchen Storage · Our Picks",
         "title": "Best Lunch Boxes & Steel Flasks India 2027 | BharatBazaro",
         "h1": "Best Leakproof Lunch Boxes & Steel Bottles Under ₹1,000 (2027)",
         "meta_desc": "Compare leakproof office tiffins, microwave-safe lunch boxes & stainless steel bottles from Milton, Pigeon & Cello under ₹1,000 on Amazon India.",
@@ -317,7 +317,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-dry-irons-home-appliances-under-1500-india",
         "short_label": "Dry Irons & Everyday Home Appliances",
-        "category_badge": "Home Appliances · 6–8% Commission Picks",
+        "category_badge": "Home Appliances · Our Picks",
         "title": "Best Dry Irons Under ₹1,500 India 2027 | BharatBazaro",
         "h1": "Best Dry Irons & Home Appliances Under ₹1,500 in India (2027)",
         "meta_desc": "Compare 1000W non-stick dry irons from Crompton, Havells, Philips & Lifelong under ₹1,500 in India. ISI mark, soleplate glide & warranty.",

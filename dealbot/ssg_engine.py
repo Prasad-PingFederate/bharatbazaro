@@ -225,7 +225,7 @@ def render_ssr_disclosure_banner() -> str:
         '<div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);'
         'border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;'
         'text-align:center;font-size:0.78rem;color:#cbd5e1;">'
-        '#ad As an Amazon Associate I earn from qualifying purchases. '
+        'As an Amazon Associate I earn from qualifying purchases. '
         'We also participate in affiliate partner programs (including Cuelinks) '
         'and may earn a commission at no extra cost to you.</div>'
     )

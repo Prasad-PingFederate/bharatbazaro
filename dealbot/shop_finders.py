@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from dealbot.shop_design import (
-    CTA, DISCLOSURE, REL, SITE, _faq_html, _image, _page, amazon_search_url, buy_url, card, esc, footer, header,
+    CTA, DISCLOSURE, REL, SITE, _faq_html, _image, _page, amazon_search_url, buy_url, card, esc, footer, header, offers_html,
     price_html, showable,
 )
 from dealbot.price_freshness import scope_attr
@@ -40,7 +40,7 @@ FINDERS: List[Dict[str, Any]] = [
         "guide": "sofas-home-furniture", "models_title": "{n} pieces for a new room", "tips_title": "Measure before you order",
     },
     {
-        "file": "watches.html", "code": "watch", "label": "Watches", "search": "analog watch",
+        "file": "watches.html", "code": "watch", "offers": ("watches", "womenwatch", "smartwatch"), "label": "Watches", "search": "analog watch",
         "title": "Watches for men and women: by budget and brand | BharatBazaro",
         "description": "Choose an analog watch by budget or brand: Titan, Fastrack, Casio, Timex, Fossil or Seiko. Links to today's prices on Amazon India.",
         "h1": "Watches for men and women", "lead": "Choose your budget. You see all matching analog watches on Amazon.",
@@ -57,7 +57,7 @@ FINDERS: List[Dict[str, Any]] = [
                  ("Why does not every watch show a price?", "We show a price only if we checked it in the last 24 hours. The button takes you to today's real price.")],
     },
     {
-        "file": "trolley-bags.html", "code": "trolley", "label": "Trolley bags", "search": "trolley bag",
+        "file": "trolley-bags.html", "code": "trolley", "offers": ("trolley", "backpacks"), "label": "Trolley bags", "search": "trolley bag",
         "title": "Trolley bags for travel: by budget and size | BharatBazaro",
         "description": "Choose a trolley bag by budget or size: cabin, medium, large or a set of three. Links to today's prices on Amazon India.",
         "h1": "Trolley bags for your next trip", "lead": "Choose your budget. You see all matching trolley bags on Amazon.",
@@ -141,6 +141,7 @@ def render_finder(finder: Dict[str, Any], all_deals: List[Dict[str, Any]]) -> st
         f'<p>{finder["lead"]}</p><div class="budgets">{budgets}</div></div></div>'
         f'<div class="awning" aria-hidden="true"></div><main id="main" class="wrap">'
         f'<section class="brands"><h2>{finder["chips_title"]}</h2><div class="chipset">{chips}</div></section>'
+        + (offers_html(finder["offers"], tag[:-1]) if finder.get("offers") else "")
         + (f"<section><h2>{title}</h2>{products}</section>" if found else "")
         + f'<section class="water"><h2>{finder["tips_title"]}</h2><p>{esc(guide.get("guide_lead", ""))}</p><ul>{tips}</ul></section>'
         f'{_table(guide)}{_faq_html(faqs)}</main>'

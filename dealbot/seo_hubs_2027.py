@@ -1656,7 +1656,7 @@ def _build_guides_index(root_dir: Path) -> str:
       <span aria-current="page">Buying Guides</span>
     </nav>
     <section class="hub-hero">
-      <span class="hub-eyebrow">Evergreen Research · Zero Filler</span>
+      <span class="hub-eyebrow">Buying guides</span>
       <h1>{html_lib.escape(h1)}</h1>
       <p class="hub-lead">Deep, practical shopping playbooks written specifically for Indian buyers — covering fake-MRP verification, hidden GST on No-Cost EMIs, ICICI/SBI/HDFC card stacking, clip-box coupons, and category buying strategies.</p>
       <div class="hub-meta-bar">

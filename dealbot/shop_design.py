@@ -78,12 +78,76 @@ SHELF_LINK = {
 TILE_PHOTO = {"home": r"sofa|chair|lamp", "clothes": r"shirt|kurta", "kitchen": r"mixer|cookware|kettle", "bags": r"trolley|kamiliant|backpack"}
 TILES = (("beauty", "Beauty"), ("watches", "Watches"), ("shoes", "Shoes"), ("clothes", "Clothes"),
          ("bags", "Bags"), ("kitchen", "Kitchen"), ("water", "Water purifiers"), ("home", "Home"))
-NAV = (("Beauty", "/beauty.html"), ("Fashion", "/fashion.html"), ("Home and kitchen", "/home.html"),
+NAV = (("Offers", "/deals.html"), ("Beauty", "/beauty.html"), ("Fashion", "/fashion.html"), ("Home and kitchen", "/home.html"),
        ("Water purifiers", "/water-purifiers.html"), ("Electronics", "/electronics.html"), ("Guides", "/compare/index.html"))
+# Discount lists on Amazon: key -> (name, search words, discounts). 70 only where Amazon had a good number of
+# products at 70% or more when we looked (2 January 2027); the others get 50.
+OFFERS: Dict[str, Tuple[str, str, Tuple[int, ...]]] = {
+    "makeup": ("Makeup", "makeup", (70, 50)),
+    "skincare": ("Skincare", "skin care", (70, 50)),
+    "perfume": ("Perfume", "perfume", (70, 50)),
+    "facewash": ("Face wash", "face wash", (50,)),
+    "hairoil": ("Hair oil", "hair oil", (50,)),
+    "handbags": ("Handbags", "handbags for women", (70, 50)),
+    "backpacks": ("Backpacks", "backpack", (70, 50)),
+    "trolley": ("Trolley bags", "trolley bag", (50,)),
+    "watches": ("Watches", "analog watches", (70, 50)),
+    "womenwatch": ("Women's watches", "watches for women", (70, 50)),
+    "smartwatch": ("Smart watches", "smart watch", (50,)),
+    "kurtis": ("Kurtis", "kurti for women", (70, 50)),
+    "shirts": ("Men's shirts", "shirts for men", (70, 50)),
+    "jeans": ("Men's jeans", "jeans for men", (50,)),
+    "menshoes": ("Men's shoes", "shoes for men", (50,)),
+    "sandals": ("Women's sandals", "sandals for women", (50,)),
+    "curtains": ("Curtains", "curtains", (70, 50)),
+    "clocks": ("Wall clocks", "wall clock", (70, 50)),
+    "bedsheets": ("Bedsheets", "bedsheet double bed", (50,)),
+    "storage": ("Kitchen storage", "kitchen storage containers", (50,)),
+    "toys": ("Toys", "toys for kids", (70, 50)),
+}
+PAGE_OFFERS: Dict[str, Tuple[str, ...]] = {
+    "index.html": ("makeup", "handbags", "watches", "kurtis", "backpacks", "toys"),
+    "deals.html": tuple(OFFERS),
+    "beauty.html": ("makeup", "skincare", "perfume", "facewash", "hairoil"),
+    "fashion.html": ("watches", "womenwatch", "handbags", "backpacks", "kurtis", "shirts", "jeans", "menshoes", "sandals"),
+    "home.html": ("curtains", "clocks", "bedsheets", "storage", "toys"),
+    "electronics.html": ("smartwatch", "backpacks"),
+    "grocery.html": ("skincare", "facewash", "hairoil"),
+    "coupons.html": ("makeup", "skincare", "handbags", "watches", "kurtis", "shirts"),
+}
+# Product page: lists that fit the shelf of the product.
+SHELF_OFFERS: Dict[str, Tuple[str, ...]] = {
+    "beauty": ("makeup", "skincare", "perfume"), "watches": ("watches", "womenwatch", "smartwatch"), "shoes": ("menshoes", "sandals", "backpacks"),
+    "clothes": ("shirts", "kurtis", "jeans"), "bags": ("backpacks", "handbags", "trolley"), "home": ("curtains", "clocks", "bedsheets"),
+    "kitchen": ("storage", "bedsheets", "curtains"),
+}
+# Sale, brand, guide, comparison, tool and daily pages: the first rule that fits the address wins. () means no board,
+# because we have no list that fits, or because the page warns about discounts counted from a wrong MRP.
+_HOME_OFFERS = PAGE_OFFERS["index.html"]
+_OFFER_RULES: List[Tuple[str, Tuple[str, ...]]] = [
+    (r"/guides/how-to-spot-fake-mrp|/compare/best-(?:bldc|earbuds|massage|ro-water|smart-home|water-heaters|winter|dry-irons)", ()),
+    (r"/guides/best-(?:earbuds|mobile)", ()),
+    (r"/brand/(?:timex|fire-boltt|boat)", ("watches", "womenwatch", "smartwatch")),
+    (r"/brand/(?:bata|puma)|running-shoes", ("menshoes", "sandals", "backpacks")),
+    (r"/brand/van-heusen", ("shirts", "jeans", "kurtis")),
+    (r"/brand/(?:beardo|cetaphil)|skincare", ("makeup", "skincare", "perfume", "facewash", "hairoil")),
+    (r"/brand/(?:acer|hp)\.", ("backpacks", "smartwatch")),
+    (r"/brand/(?:cello|milton|pigeon|prestige|wonderchef)|kettles|lunch-boxes|mixer|home-kitchen", ("storage", "bedsheets", "curtains")),
+    (r"/brand/", ()),
+    (r"backpacks-luggage", ("backpacks", "trolley", "handbags")),
+    (r"smartwatches-analog", ("watches", "womenwatch", "smartwatch")),
+    (r"sofas-home", ("curtains", "clocks", "bedsheets")),
+    (r"valentine", ("perfume", "watches", "womenwatch", "handbags", "makeup")),
+    (r"rakhi|secret-santa", ("perfume", "watches", "handbags", "toys", "makeup")),
+    (r"wedding|navratri|ugadi|onam|diwali", ("kurtis", "handbags", "makeup", "perfume", "watches", "curtains")),
+    (r"winter-appliances", ("curtains", "bedsheets", "clocks")),
+    (r"/tools/|/(?:guides|compare)/index", _HOME_OFFERS[:3]),  # people came for something else here: a short board
+    (r"/(?:sales|guides|compare|deals)/", _HOME_OFFERS),
+]
 FINDERS_ON_PAGE = {"home.html": ["wp", "sofa"], "fashion.html": ["watch", "trolley"]}
 PAGE_HEADINGS = {
-    "index.html": ("Find your product on Amazon India", "Pick a shelf or search. You go straight to the product on Amazon."),
-    "deals.html": ("Today's finds on Amazon India", "The newest products on our shelves."),
+    "index.html": ("Find your product on Amazon India", "Pick a discount or search. You go straight to Amazon."),
+    "deals.html": ("Today's offers on Amazon India", "Pick a discount and see the list on Amazon. The newest products on our shelves are below."),
     "electronics.html": ("Computers, audio and gadgets", "Monitors, keyboards, speakers and useful small things."),
     "home.html": ("Home and kitchen", "Cookware, appliances, furniture and things for every room."),
     "fashion.html": ("Watches, shoes, bags and clothes", "Known brands, sorted by shelf."),
@@ -172,8 +236,10 @@ def buy_url(deal: Dict[str, Any], subtag: str) -> Tuple[str, str]:
     return resolve_deal_affiliate_url(deal, subtag=subtag, tag=AMAZON_TAG), ""
 
 
-def amazon_search_url(words: str, subtag: str, max_price: Optional[int] = None) -> str:
+def amazon_search_url(words: str, subtag: str, max_price: Optional[int] = None, min_off: Optional[int] = None) -> str:
+    """min_off=70 uses Amazon's own filter for products with 70% off or more."""
     cap = f"&high-price={int(max_price)}" if max_price else ""
+    cap += f"&pct-off={int(min_off)}-" if min_off else ""
     return f"https://www.amazon.in/s?k={quote_plus(words)}{cap}&tag={AMAZON_TAG}&linkCode=ll2&ascsubtag={subtag}"
 
 
@@ -215,6 +281,35 @@ def search_form(subtag: str, label: str = "Search Amazon.in") -> str:
     )
 
 
+def offers_html(keys: Iterable[str], subtag: str, all_link: bool = True) -> str:
+    """Board with Amazon's own discount lists. We name no product and no price here, so nothing can be out of date."""
+    rows = ""
+    for key in keys:
+        name, words, steps = OFFERS[key]
+        links = "".join(
+            f'<a class="off{" hot" if off >= 70 else ""}" href="{esc(amazon_search_url(words, f"{subtag}-{key}-off{off}", min_off=off))}" {REL} '
+            f'aria-label="{esc(name)}, {off}%+ off on Amazon">{off}%+ off</a>' for off in steps)
+        rows += f"<li><span>{esc(name)}</span>{links}</li>"
+    more = '<a href="/deals.html#offers">All offers</a>' if all_link else ""
+    return (f'<section class="offers" id="offers"><div class="shelf-top"><h2>Big discounts on Amazon</h2>{more}</div><ul>{rows}</ul>'
+            '<p class="note">Each button opens Amazon\'s own list. Amazon counts the discount from the MRP, and offers change during the day.</p></section>')
+
+
+def add_offers(body: str, path: str) -> str:
+    """Put the board that fits this address after the page title and its first sentences. Safe to run twice."""
+    keys = next((k for rx, k in _OFFER_RULES if re.search(rx, path)), ())
+    title_end = body.find("</h1>")
+    if not keys or title_end < 0 or 'id="offers"' in body:
+        return body
+    spot = re.search(r"</section>|<section\b", body[title_end:])
+    if not spot:
+        return body
+    at = title_end + (spot.end() if spot.group(0) == "</section>" else spot.start())
+    folder, _, slug = path.strip("/").partition("/")
+    words = [w for w in re.split(r"[^a-z0-9]+", slug.replace(".html", "")) if w not in ("best", "amazon", "india", "sale", "the", "how", "to")]
+    return body[:at] + offers_html(keys, f'bb-{folder}-{"-".join(words[:2])}'[:30].rstrip("-")) + body[at:]
+
+
 def header(nav: bool = True) -> str:
     links = "".join(f'<a href="{href}">{name}</a>' for name, href in NAV)
     return (
@@ -225,14 +320,16 @@ def header(nav: bool = True) -> str:
     )
 
 
-DISCLOSURE = '<p class="bb-ssr-disclosure">#ad As an Amazon Associate I earn from qualifying purchases.</p>'
+DISCLOSURE = '<p class="bb-ssr-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>'
+
+CTA_ROW = '<p class="center"><a class="buy wide" href="/deals.html#offers">See today\'s offers on Amazon</a></p>'
 
 
 def footer(extra: str = "") -> str:
     from dealbot.ssg_engine import JOIN_ALERTS_TELEGRAM_URL, cuelinks_tags
     cols = (
         ("Shop", [("Beauty", "/beauty.html"), ("Fashion", "/fashion.html"), ("Home and kitchen", "/home.html"),
-                  ("Daily essentials", "/grocery.html"), ("Electronics", "/electronics.html"), ("Today's finds", "/deals.html"),
+                  ("Daily essentials", "/grocery.html"), ("Electronics", "/electronics.html"), ("Today's offers", "/deals.html"),
                   ("Coupons", "/coupons.html"), ("Credit cards", "/credit-cards.html")]),
         ("By budget", [(f"Under \u20b9{n}", f"/under-{n}.html") for n in (99, 199, 299, 499, 999)]),
         ("Help to choose", [("All comparisons", "/compare/index.html"), ("Buying guides", "/guides/index.html"),
@@ -270,6 +367,9 @@ def _modern_head(head: str) -> str:
 
 
 def _page(head: str, body: str, body_class: str) -> str:
+    address = re.search(r'<link rel="canonical" href="https://bharatbazaro\.com(/(?:sales|brand|guides|compare|tools|deals)/[^"]+)"', head)
+    if address:
+        body = add_offers(body, address.group(1))
     return (f'<!DOCTYPE html>\n<html lang="en-IN" data-theme="light">\n{_modern_head(head)}\n'
             f'<body class="{body_class}">\n{body}\n</body>\n</html>\n')
 
@@ -382,6 +482,8 @@ def render_list_page(
         parts.insert(0, PLUM_STRIP)
     if fn == "coupons.html":
         parts.append(BIGROCK_STRIP)
+    if fn in PAGE_OFFERS:
+        parts.insert(0, offers_html(PAGE_OFFERS[fn], subtag, all_link=fn != "deals.html"))
     words = SHELF_SEARCH.get(groups[0][0], "") if groups else ""
     more = amazon_search_url(words or "daily essentials", subtag + "-all", cap)
     parts.append(f'<p class="center"><a class="buy wide" href="{esc(more)}" {REL}>'
@@ -425,6 +527,7 @@ def _home_body(groups: List[Tuple[str, List[Dict[str, Any]]]], all_deals: List[D
     return (
         f'{header()}<div class="stall">{DISCLOSURE}<div class="wrap"><h1>{title}</h1><p>{lead}</p>{search_form("bb-home-search")}</div></div>'
         f'<div class="awning" aria-hidden="true"></div><main id="main" class="wrap">'
+        f'{offers_html(PAGE_OFFERS["index.html"], "bb-home")}'
         f'<nav class="tiles" aria-label="Shelves">{tiles}</nav>'
         f'<nav class="chips" aria-label="By budget">{budgets}</nav>{"".join(rows)}'
         f'<section class="guides"><h2>Not sure which one to buy?</h2><p>Short guides that compare a few good models.</p>'
@@ -537,7 +640,9 @@ def render_product_page(deal: Dict[str, Any], related_deals: List[Dict[str, Any]
         f'{"" if expired else main_cta}{similar}'
         + (f'<ul class="facts">{facts}</ul>' if facts else "")
         + (f'<p class="full">{esc(full)}</p>' if len(full) > len(name) + 4 else "")
-        + f'</div></article>{related if expired else ""}{history}{_faq_html(faqs)}{"" if expired else related}'
+        + f'</div></article>{related if expired else ""}'
+        + (offers_html(SHELF_OFFERS[shelf], f"bb-seo-{shelf}") if shelf in SHELF_OFFERS else "")
+        + f'{history}{_faq_html(faqs)}{"" if expired else related}'
         f'<section class="again"><h2>Looking for something else?</h2>{search_form("bb-seo-search")}</section></main>{bar}{footer()}'
     )
     return _page(head, body, "item")

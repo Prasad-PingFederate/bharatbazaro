@@ -21,6 +21,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import quote_plus
 
 from dealbot.price_freshness import PRICE_GUARD_SNIPPET, PRICE_NOTE, fresh_scope_attr, price_asof_html, price_asof_label, price_epoch, price_is_fresh
 
@@ -43,6 +44,16 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
         "exclude_kw": ["kadhai", "shoe", "sneaker", "slipper", "bottle", "lunch", "watch", "earbud"],
         "min_price": 800,
         "max_price": 25000,
+        "quick_find": {
+            "heading": "Browse more geysers by budget or brand (opens Amazon)",
+            "query": "geyser",
+            "budgets": [
+                ("Under ₹5,000", 5000),
+                ("Under ₹8,000", 8000),
+                ("Under ₹12,000", 12000),
+            ],
+            "brands": ["Havells", "Crompton", "Bajaj", "Racold", "AO Smith", "V-Guard"],
+        },
         "buying_checklist_title": "How to Choose the Right Geyser for Indian Bathrooms (2027 Checklist)",
         "buying_checklist": [
             ("Tank Capacity (10L vs 15L vs 25L)", "Choose 10L for 1–2 people or bucket baths, 15L for a family of 3–4 using a shower, and 25L only for bathtubs or very cold northern winters (Delhi, Chandigarh, Dehradun)."),
@@ -99,6 +110,16 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
         "exclude_kw": ["shoe", "sneaker", "watch", "earbud", "brief", "slipper"],
         "min_price": 450,
         "max_price": 8000,
+        "quick_find": {
+            "heading": "Browse more room heaters by budget or brand (opens Amazon)",
+            "query": "room heater",
+            "budgets": [
+                ("Under ₹1,500", 1500),
+                ("Under ₹3,000", 3000),
+                ("Under ₹5,000", 5000),
+            ],
+            "brands": ["Bajaj", "Havells", "Usha", "Orpat", "Beurer", "Orient"],
+        },
         "buying_checklist_title": "Winter Bedroom Safety & Electricity-Saving Guide (India)",
         "buying_checklist": [
             ("Electric Underblanket vs Fan Heater Power Bill", "An electric underblanket uses only 55W–65W (0.5 units for an entire 8-hour night = ~₹4/night!), compared to a 2000W room heater consuming 16 units (~₹120/night)."),
@@ -127,6 +148,16 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
         "exclude_kw": ["massager", "dumbbell", "shoe", "sneaker", "watch", "earbud", "toiletry", "humidifier", "yoga"],
         "min_price": 450,
         "max_price": 3500,
+        "quick_find": {
+            "heading": "Browse more mixer grinders by budget or brand (opens Amazon)",
+            "query": "mixer grinder",
+            "budgets": [
+                ("Under ₹2,000", 2000),
+                ("Under ₹3,500", 3500),
+                ("Under ₹5,000", 5000),
+            ],
+            "brands": ["Lifelong", "Wonderchef", "Pigeon", "Philips", "Bajaj", "Prestige"],
+        },
         "buying_checklist_title": "Indian Mixer Grinder & Small Appliance Buying Checklist",
         "buying_checklist": [
             ("500W vs 750W Motor Selection", "A 500W mixer grinder handles chutneys, smoothies, and light spice grinding for 1–3 people. If you grind soaked urad dal/idli batter or whole turmeric weekly, step up to 750W."),
@@ -544,12 +575,56 @@ def get_comparison_hub_links() -> List[Dict[str, str]]:
     ]
 
 
+def _render_quick_find_html(hub: Dict[str, Any], subtag: str) -> str:
+    """Render compact Amazon search filter chips (budget & brand) for selected hubs."""
+    qf = hub.get("quick_find")
+    if not qf:
+        return ""
+    query = str(qf.get("query") or "").strip()
+    if not query:
+        return ""
+    heading = html_lib.escape(str(qf.get("heading") or "Browse more options (opens Amazon)"))
+    find_subtag = f"{subtag}-find"
+    buttons: List[str] = []
+    for label, limit in qf.get("budgets") or []:
+        url = (
+            f"https://www.amazon.in/s?k={quote_plus(query)}"
+            f"&high-price={int(limit)}"
+            f"&tag={PARTNER_TAG}&linkCode=ll2&ascsubtag={find_subtag}"
+        )
+        buttons.append(
+            f'<a href="{html_lib.escape(url, quote=True)}" target="_blank" '
+            f'rel="sponsored nofollow noopener" class="cmp-find-chip cmp-find-budget">'
+            f'{html_lib.escape(str(label))}</a>'
+        )
+    for brand in (qf.get("brands") or [])[:6]:
+        brand_q = f"{brand} {query}"
+        url = (
+            f"https://www.amazon.in/s?k={quote_plus(brand_q)}"
+            f"&tag={PARTNER_TAG}&linkCode=ll2&ascsubtag={find_subtag}"
+        )
+        buttons.append(
+            f'<a href="{html_lib.escape(url, quote=True)}" target="_blank" '
+            f'rel="sponsored nofollow noopener" class="cmp-find-chip">'
+            f'{html_lib.escape(str(brand))}</a>'
+        )
+    if not buttons:
+        return ""
+    return (
+        f'<section class="cmp-find-bar" aria-label="{heading}">'
+        f'<h2 class="cmp-find-title">{heading}</h2>'
+        f'<div class="cmp-find-chips">{"".join(buttons)}</div>'
+        f'</section>'
+    )
+
+
 def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str, Any]]) -> str:
     slug = hub["slug"]
     canonical = f"https://bharatbazaro.com/compare/{slug}.html"
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     today_human = datetime.now(timezone.utc).strftime("%d %B %Y")
     subtag = f"bb-cmp-{slug[:18]}"
+    quick_find_html = _render_quick_find_html(hub, subtag)
 
     # Pick 3 verdict heroes
     best_overall = matched_deals[0] if matched_deals else None
@@ -834,6 +909,29 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
     .cmp-sort-btn {{ all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: inherit; font-weight: inherit; text-transform: inherit; }}
     .cmp-sort-btn:hover {{ color: #fff; }}
     .cmp-share-btn {{ background: rgba(30,41,59,0.9); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }}
+    .cmp-find-bar {{ margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.22); }}
+    .cmp-find-title {{ font-size: 0.8rem; font-weight: 700; color: #e2e8f0; margin: 0 0 8px; line-height: 1.3; }}
+    .cmp-find-chips {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+    .cmp-find-chip {{ display: inline-block; padding: 5px 10px; border-radius: 999px; background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.28); color: #f8fafc; font-size: 0.76rem; font-weight: 700; text-decoration: none; white-space: nowrap; }}
+    .cmp-find-chip:hover {{ border-color: #fbbf24; color: #fbbf24; }}
+    .cmp-find-budget {{ background: rgba(245,158,11,0.16); border-color: rgba(251,191,36,0.45); color: #fde68a; }}
+    @media (max-width: 700px) {{
+      .cmp-wrap {{ margin: 8px auto 48px; padding: 0 12px; }}
+      .cmp-crumb {{ margin-bottom: 6px; font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+      .cmp-hero {{ padding: 12px 14px; margin-bottom: 8px; border-radius: 14px; }}
+      .cmp-badge {{ font-size: 0.66rem; margin-bottom: 3px; }}
+      .cmp-hero h1 {{ font-size: 1.22rem; line-height: 1.18; margin: 0 0 5px; }}
+      .cmp-hero p {{ font-size: 0.8rem; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }}
+      .cmp-byline {{ margin-top: 6px; padding-top: 6px; gap: 6px 10px; font-size: 0.72rem; }}
+      .cmp-method-strip {{ display: none; }}
+      .cmp-toc {{ margin: 0 0 8px; padding: 6px 8px; gap: 6px; position: static; flex-wrap: nowrap; overflow-x: auto; }}
+      .cmp-toc a {{ font-size: 0.72rem; padding: 4px 8px; white-space: nowrap; flex: 0 0 auto; }}
+      .cmp-find-bar {{ margin: 0 0 10px; padding: 8px 10px; }}
+      .cmp-find-title {{ font-size: 0.74rem; margin: 0 0 6px; }}
+      .cmp-find-chips {{ flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }}
+      .cmp-find-chip {{ padding: 5px 9px; font-size: 0.73rem; flex: 0 0 auto; }}
+      .cmp-verdict-card {{ padding: 12px; gap: 7px; }}
+    }}
   </style>
 </head>
 <body>
@@ -890,6 +988,8 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
       <a href="#faq">FAQs</a>
       <a href="#more-guides">More Guides</a>
     </nav>
+
+    {quick_find_html}
 
     <section id="verdicts" aria-label="Quick Top Verdicts">
       <div class="cmp-verdict-grid">

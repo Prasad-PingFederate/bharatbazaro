@@ -832,7 +832,7 @@ def _render_festival_deal_card(d: Dict[str, Any], idx: int, subtag: str) -> str:
     badge = (
         f'<span class="bb-fresh-only" style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px;">{disc}% OFF</span>'
         if disc > 0 and price_is_fresh(d)
-        else '<span style="background:#059669;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px;">VERIFIED DROP</span>'
+        else ""
     )
     brand = html_lib.escape(str(d.get("brand") or d.get("category") or "Verified Store"))
     return (

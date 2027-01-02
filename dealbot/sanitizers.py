@@ -59,7 +59,7 @@ CAMPAIGNS = [
         "id": "diwali",
         "start": "2026-10-15T00:00:00+05:30",
         "end": "2026-11-12T23:59:59+05:30",
-        "badge": "Verified Drop",
+        "badge": "DIWALI DEAL",
         "cta": "Check Price on Amazon",
     },
 ]
@@ -74,7 +74,7 @@ def get_active_campaign(now: Optional[datetime] = None) -> Dict[str, str]:
             return {"id": camp["id"], "badge": camp["badge"], "cta": camp["cta"]}
     return {
         "id": "evergreen",
-        "badge": "VERIFIED DROP",
+        "badge": "",
         "cta": "Grab Deal on Amazon",
     }
 

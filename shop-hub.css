@@ -91,7 +91,7 @@
 .hub-table thead th { background: #f4f7f7; color: var(--ink); font-weight: 700; }
 .hub-table a { color: var(--teal2); font-weight: 700; text-decoration: none; }
 .hub-table a:hover { text-decoration: underline; }
-.hub-table-btn {
+a.hub-table-btn, .hub-table a.hub-table-btn, td a.hub-table-btn {
   display: inline-flex;
   align-items: center;
   padding: 7px 12px;

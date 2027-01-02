@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2027-01-02 18:35 IST",
-  "generated_at_epoch": 1798895106,
+  "generated_at_ist": "2027-01-02 20:19 IST",
+  "generated_at_epoch": 1798901376,
   "top_loot_summary": [
     {
       "asin": "B00UJRSM40",
@@ -45,20 +45,6 @@
       "coupon_text": null
     },
     {
-      "asin": "B01BM9V2K4",
-      "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black)",
-      "effective_price": 13199,
-      "price_verified_at_epoch": 1798881070,
-      "mrp": 0,
-      "discount_pct": 0,
-      "savings_inr": 0,
-      "brand": "JBL",
-      "category": "Audio & Headphones",
-      "affiliate_url": "https://www.amazon.in/dp/B01BM9V2K4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
-      "deal_url": "https://bharatbazaro.com/deal/B01BM9V2K4.html",
-      "coupon_text": null
-    },
-    {
       "asin": "B00416Q5KI",
       "title": "TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network Wi-Fi Adapter for PC Desktop and Laptops. Supports Win10/8.1/8/7/XP, Linux 2.6.24-4.9.60, Mac OS 10.9-10.15 (TL-WN822N)",
       "effective_price": 739,
@@ -70,6 +56,20 @@
       "category": "Laptops & Computing",
       "affiliate_url": "https://www.amazon.in/dp/B00416Q5KI?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
       "deal_url": "https://bharatbazaro.com/deal/B00416Q5KI.html",
+      "coupon_text": null
+    },
+    {
+      "asin": "B0BRNCBF1Y",
+      "title": "AMATA Marino 3 Seater Ocean Blue Suede Velvet Fabric Sofa Set with Two Cushions Perfect for Home Office Guests Living Room (01 Blue, 3 Seater)(3 Year Warranty)",
+      "effective_price": 15999,
+      "price_verified_at_epoch": 1798901370,
+      "mrp": 0,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "brand": "Amata",
+      "category": "Home & Kitchen",
+      "affiliate_url": "https://www.amazon.in/dp/B0BRNCBF1Y?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
+      "deal_url": "https://bharatbazaro.com/deal/B0BRNCBF1Y.html",
       "coupon_text": null
     }
   ],
@@ -103,9 +103,9 @@
     "rating": null,
     "review_count": null,
     "rating_verified": false,
-    "epc_score": 180.34,
-    "score": 180.34,
-    "trending_score": 180.34,
+    "epc_score": 34.29,
+    "score": 34.29,
+    "trending_score": 34.29,
     "buy_confidence": 93,
     "price_context": "normal",
     "historical_min": 249,
@@ -128,16 +128,16 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798895041,
+    "posted_at_epoch": 1798901359,
     "price_verified_at_epoch": 1798835306,
-    "last_verified_at_epoch": 1798895041,
-    "last_verified_at_ist": "2027-01-02 18:35 IST",
+    "last_verified_at_epoch": 1798901359,
+    "last_verified_at_ist": "2027-01-02 20:19 IST",
     "age_hours": 0.1,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2027-01-02T13:05:06Z",
-    "updated_at_epoch": 1798895041,
-    "updated_at_ist": "2027-01-02 18:35 IST",
+    "updated_at": "2027-01-02T14:49:35Z",
+    "updated_at_epoch": 1798901359,
+    "updated_at_ist": "2027-01-02 20:19 IST",
     "is_price_drop": false,
     "facts": [
       {
@@ -175,9 +175,9 @@
     "rating": null,
     "review_count": null,
     "rating_verified": false,
-    "epc_score": 327.89,
-    "score": 327.89,
-    "trending_score": 327.89,
+    "epc_score": 67.03,
+    "score": 67.03,
+    "trending_score": 67.03,
     "buy_confidence": 98,
     "price_context": "normal",
     "historical_min": 17047,
@@ -200,16 +200,16 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798895041,
+    "posted_at_epoch": 1798901359,
     "price_verified_at_epoch": 1798881061,
-    "last_verified_at_epoch": 1798895041,
-    "last_verified_at_ist": "2027-01-02 18:35 IST",
+    "last_verified_at_epoch": 1798901359,
+    "last_verified_at_ist": "2027-01-02 20:19 IST",
     "age_hours": 0.1,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2027-01-02T13:05:06Z",
-    "updated_at_epoch": 1798895041,
-    "updated_at_ist": "2027-01-02 18:35 IST",
+    "updated_at": "2027-01-02T14:49:35Z",
+    "updated_at_epoch": 1798901359,
+    "updated_at_ist": "2027-01-02 20:19 IST",
     "is_price_drop": false,
     "facts": [
       {
@@ -228,12 +228,12 @@
       "deal_url": "https://bharatbazaro.com/deal/B0GFMLL5X7.html"
     },
     "electronics": {
-      "asin": "B01BM9V2K4",
-      "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black)",
-      "effective_price": 13199,
-      "price_verified_at_epoch": 1798881070,
+      "asin": "B00416Q5KI",
+      "title": "TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network Wi-Fi Adapter for PC Desktop and Laptops. Supports Win10/8.1/8/7/XP, Linux 2.6.24-4.9.60, Mac OS 10.9-10.15 (TL-WN822N)",
+      "effective_price": 739,
+      "price_verified_at_epoch": 1798881057,
       "discount_pct": 0,
-      "deal_url": "https://bharatbazaro.com/deal/B01BM9V2K4.html"
+      "deal_url": "https://bharatbazaro.com/deal/B00416Q5KI.html"
     },
     "home": {
       "asin": "B00UJRSM40",
@@ -261,7 +261,7 @@
     }
   },
   "market_stats": {
-    "total_deals": 188,
+    "total_deals": 187,
     "loot_count": 0,
     "max_discount_pct": 0,
     "total_savings_inr": 0

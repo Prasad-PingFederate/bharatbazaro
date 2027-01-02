@@ -1,12 +1,12 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2027-01-02T13:05:12Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2027-01-02T14:49:41Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
 
-## Home & Kitchen (13 checked prices)
+## Home & Kitchen (14 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC)  Convert | Sony | ₹17,047 | — | — | ₹17,047 | ₹16,195 | Price checked | [Inspect](https://bharatbazaro.com/deal/B00UJRSM40.html) |
@@ -15,15 +15,16 @@ Updated: 2027-01-02T13:05:12Z | Currency: INR | Marketplace: Amazon.in | Structu
 | MILTON plastic Oyster Jr. Gift Set PU Insulated Casserole, Set of | Milton | ₹899 | — | — | ₹899 | ₹854 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0DDKMR1LT.html) |
 | Crompton DeskJoy 5W Rechargeable LED Table Lamp | Crompton | ₹500 | — | — | ₹500 | ₹475 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F2MYGF8M.html) |
 | Judge by Prestige Sparkle Stainless Steel Baby Spoon | Judge | ₹195 | — | — | ₹195 | ₹185 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0DN6FVPZ8.html) |
+| AMATA Marino 3 Seater Ocean Blue Suede Velvet Fabric Sofa Set wit | Amata | ₹15,999 | — | — | ₹15,999 | ₹15,199 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0BRNCBF1Y.html) |
 | EPIC STEAL: Cult Walking Pad Treadmill! | Epic | ₹9,499 | — | — | ₹9,499 | ₹9,024 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FN4K4MPY.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cyc | Leader | ₹6,843 | — | — | ₹6,843 | ₹6,501 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
 | Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS Controller & Mi | Ewer | ₹5,527 | — | — | ₹5,527 | ₹5,251 | Price checked | [Inspect](https://bharatbazaro.com/deal/B098ZPRGGZ.html) |
+| Amazon Basics Leather Organiser Transparent | Amazon Basics | ₹579 | — | — | ₹579 | ₹550 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0DZ2XKDCB.html) |
 | Crackles Stylish Embossed Space Themed Water Jelly Large Capacity | Crackles | ₹479 | — | — | ₹479 | ₹455 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08QN8JKPL.html) |
 | SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | Sleep | ₹466 | — | — | ₹466 | ₹443 | Below 2D Avg | [Inspect](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
-| Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Healt | Ant Esports | ₹189 | — | — | ₹189 | ₹180 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CP2FPPM5.html) |
 | Sorath 4-in-1 Storage Container! | Amazon | ₹158 | — | — | ₹158 | ₹150 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0C9M9K6LD.html) |
 
-## Personal Care & Grocery (7 checked prices)
+## Personal Care & Grocery (8 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Nescafe 3 In 1 Original Soluble Coffee Beverage, 30 Sachets Bag I | Nescafe | ₹378 | — | — | ₹378 | ₹359 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0BZZ5H8XG.html) |
@@ -32,14 +33,8 @@ Updated: 2027-01-02T13:05:12Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moi | Cetaphil | ₹249 | — | — | ₹249 | ₹237 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
 | Vim Bar - 200gm X 4   New Superfast Vim Dishwash Bar - Removes bu | Vim | ₹84 | — | — | ₹84 | ₹80 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0C7CD6S9F.html) |
 | Herbigiri Herbal Vanila & Honey Hair Conditioner - 840ML | Herbigiri | ₹578 | — | — | ₹578 | ₹549 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07874GHW2.html) |
+| French Essence Triumph Body Spray for Men   Long Lasting Deodoran | French | ₹159 | — | — | ₹159 | ₹151 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0C7MZVQ2P.html) |
 | Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with V | Himalaya | ₹136 | — | — | ₹136 | ₹129 | Price checked | [Inspect](https://bharatbazaro.com/deal/B011C1B2XY.html) |
-
-## Fashion & Footwear (3 checked prices)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Safari Pentagon Polypropylene Wheeling Suitcase | Safari | ₹5,199 | — | — | ₹5,199 | ₹4,939 | Price checked | [Inspect](https://bharatbazaro.com/deal/B097G96VT8.html) |
-| Kamiliant by American Tourister 3 Pc Harrier Edge 8W Set 56 Cm, 6 | Kamiliant | ₹4,999 | — | — | ₹4,999 | ₹4,749 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GPQKGRYC.html) |
-| Safari Trolley Polypropylene Wheeling Suitcase | Safari | ₹1,899 | — | — | ₹1,899 | ₹1,804 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F67JMW19.html) |
 
 ## Laptops & Computing (3 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
@@ -59,3 +54,8 @@ Updated: 2027-01-02T13:05:12Z | Currency: INR | Marketplace: Amazon.in | Structu
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Spea | JBL | ₹13,199 | — | — | ₹13,199 | ₹12,539 | Price checked | [Inspect](https://bharatbazaro.com/deal/B01BM9V2K4.html) |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in E | Sony | ₹6,199 | — | — | ₹6,199 | ₹5,889 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
+
+## Fashion & Footwear (1 checked prices)
+| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Kamiliant by American Tourister 3 Pc Harrier Edge 8W Set 56 Cm, 6 | Kamiliant | ₹4,999 | — | — | ₹4,999 | ₹4,749 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GPQKGRYC.html) |

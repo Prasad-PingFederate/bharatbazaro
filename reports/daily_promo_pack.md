@@ -20,15 +20,15 @@
 👉 Price chart: https://bharatbazaro.com/deal/B0GHXYQ318.html
 🛒 Check live price: https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired*
-💰 Tracked Price: *₹13,199* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B01BM9V2K4.html
-🛒 Check live price: https://www.amazon.in/dp/B01BM9V2K4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
-
-5️⃣ *TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network W*
+4️⃣ *TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network W*
 💰 Tracked Price: *₹739* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B00416Q5KI.html
 🛒 Check live price: https://www.amazon.in/dp/B00416Q5KI?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+5️⃣ *AMATA Marino 3 Seater Ocean Blue Suede Velvet Fabric Sofa Se*
+💰 Tracked Price: *₹15,999* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0BRNCBF1Y.html
+🛒 Check live price: https://www.amazon.in/dp/B0BRNCBF1Y?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -72,8 +72,8 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | Sony E Mount Full-Frame Ultra-Wide Converter  | ₹17,047 | ₹16,195 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B00UJRSM40.html) |
 | Cello Opalware Dazzle Series Lush Fiesta 35 P | ₹1,718 | ₹1,632 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B097PG9JPD.html) |
 | Cetaphil Moisturising Lotion 59 ml for Face & | ₹249 | ₹237 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
-| JBL Control One PRO (Pair) Commercial Sound W | ₹13,199 | ₹12,539 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B01BM9V2K4.html) |
 | TP-Link USB WiFi Dongle 300Mbps High Gain Wir | ₹739 | ₹702 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B00416Q5KI.html) |
+| AMATA Marino 3 Seater Ocean Blue Suede Velvet | ₹15,999 | ₹15,199 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0BRNCBF1Y.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 

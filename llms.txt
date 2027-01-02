@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2027-01-02T13:05:12Z
+Last Updated: 2027-01-02T14:49:41Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -77,4 +77,4 @@ Last Updated: 2027-01-02T13:05:12Z
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moistu | Cetaphil | ₹249 | — | — | ₹237 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
 | Judge by Prestige Sparkle Stainless Steel Baby Spoon | Judge | ₹195 | — | — | ₹185 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0DN6FVPZ8.html) |
 | Vim Bar - 200gm X 4   New Superfast Vim Dishwash Bar - Removes burnt | Vim | ₹84 | — | — | ₹80 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0C7CD6S9F.html) |
-| EPIC STEAL: Cult Walking Pad Treadmill! | Epic | ₹9,499 | — | — | ₹9,024 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FN4K4MPY.html) |
+| AMATA Marino 3 Seater Ocean Blue Suede Velvet Fabric Sofa Set with T | Amata | ₹15,999 | — | — | ₹15,199 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0BRNCBF1Y.html) |

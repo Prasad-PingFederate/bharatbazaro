@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2027-01-02T10:09:23Z
+Last Updated: 2027-01-02T10:57:39Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -67,14 +67,14 @@ Last Updated: 2027-01-02T10:09:23Z
 | JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speaker | JBL | ₹13,199 | — | — | ₹12,539 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B01BM9V2K4.html) |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹6,199 | — | — | ₹5,889 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
 | HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹4,218 | — | — | ₹4,007 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| Philips Hair Straightener Brush Thermoprotect | Philips | ₹2,799 | — | — | ₹2,659 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07Q2ZM5LS.html) |
 | Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set | Cello | ₹1,718 | — | — | ₹1,632 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B097PG9JPD.html) |
 | Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of 2  | Nike | ₹510 | — | — | ₹484 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07S356G82.html) |
 | Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dancer | Maybelline | ₹374 | — | — | ₹355 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moistu | Cetaphil | ₹249 | — | — | ₹237 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
+| Sleep Company Orthopedic Doctor Recommended Queen | Sleep | ₹15,490 | — | — | ₹14,716 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0G35N4LWW.html) |
 | EPIC STEAL: Cult Walking Pad Treadmill! | Epic | ₹9,499 | — | — | ₹9,024 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FN4K4MPY.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle  | Leader | ₹6,843 | — | — | ₹6,501 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
 | Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS Controller & Miner | Ewer | ₹5,527 | — | — | ₹5,251 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B098ZPRGGZ.html) |
-| Pampers Premium Care Diapers Medium | Pampers | ₹858 | — | — | ₹815 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07F2X8BHM.html) |
-| LEDO Womens Organizer Watches Leather | Ledo | ₹782 | — | — | ₹743 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0BTTNR391.html) |
 | TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network Wi-Fi Ada | Amazon | ₹739 | — | — | ₹702 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B00416Q5KI.html) |
-| Luvlap Diaper 12 17kg Lotion Protection | Luvlap | ₹588 | — | — | ₹559 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B09MVWPC23.html) |
+| Herbigiri Herbal Vanila & Honey Hair Conditioner - 840ML | Herbigiri | ₹578 | — | — | ₹549 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07874GHW2.html) |

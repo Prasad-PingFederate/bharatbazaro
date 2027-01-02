@@ -1,20 +1,21 @@
 # BharatBazaro — Full Verified Amazon India Deals Catalog (LLM & Shopping Agent Index)
-Updated: 2027-01-02T10:09:23Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
+Updated: 2027-01-02T10:57:39Z | Currency: INR | Marketplace: Amazon.in | Structured JSON: https://bharatbazaro.com/data/agent_deals.json
 
 ## Quick Bank & Coupon Stacking Rules (India)
 - **Amazon Pay ICICI Credit Card (Prime):** 5% unlimited cashback on every order, zero minimum cart value.
 - **Major Sale Instant Discount (SBI / HDFC / Axis):** 10% instant discount (typically up to ₹1,500–₹3,500) on orders ₹1,500+ during Great Republic Day Sale 2027 and festive events.
 - **Clip-on Amazon Coupons:** Always check the green coupon checkbox on the Amazon product page before adding to cart.
 
-## Home & Kitchen (10 checked prices)
+## Home & Kitchen (11 checked prices)
 | Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC)  Convert | Sony | ₹17,047 | — | — | ₹17,047 | ₹16,195 | Price checked | [Inspect](https://bharatbazaro.com/deal/B00UJRSM40.html) |
+| Philips Hair Straightener Brush Thermoprotect | Philips | ₹2,799 | — | — | ₹2,799 | ₹2,659 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07Q2ZM5LS.html) |
 | Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set | Cello | ₹1,718 | — | — | ₹1,718 | ₹1,632 | Price checked | [Inspect](https://bharatbazaro.com/deal/B097PG9JPD.html) |
+| Sleep Company Orthopedic Doctor Recommended Queen | Sleep | ₹15,490 | — | — | ₹15,490 | ₹14,716 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0G35N4LWW.html) |
 | EPIC STEAL: Cult Walking Pad Treadmill! | Epic | ₹9,499 | — | — | ₹9,499 | ₹9,024 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0FN4K4MPY.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cyc | Leader | ₹6,843 | — | — | ₹6,843 | ₹6,501 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
 | Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS Controller & Mi | Ewer | ₹5,527 | — | — | ₹5,527 | ₹5,251 | Price checked | [Inspect](https://bharatbazaro.com/deal/B098ZPRGGZ.html) |
-| Pampers Premium Care Diapers Medium | Pampers | ₹858 | — | — | ₹858 | ₹815 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07F2X8BHM.html) |
 | Crackles Stylish Embossed Space Themed Water Jelly Large Capacity | Crackles | ₹479 | — | — | ₹479 | ₹455 | Price checked | [Inspect](https://bharatbazaro.com/deal/B08QN8JKPL.html) |
 | SLEEP REVOLUTION: CareFoam Orthopedic Pillow! | Sleep | ₹466 | — | — | ₹466 | ₹443 | Below 2D Avg | [Inspect](https://bharatbazaro.com/deal/B0D4QWY4S4.html) |
 | Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Healt | Ant Esports | ₹189 | — | — | ₹189 | ₹180 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0CP2FPPM5.html) |
@@ -26,7 +27,7 @@ Updated: 2027-01-02T10:09:23Z | Currency: INR | Marketplace: Amazon.in | Structu
 | Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of | Nike | ₹510 | — | — | ₹510 | ₹484 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07S356G82.html) |
 | Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dan | Maybelline | ₹374 | — | — | ₹374 | ₹355 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moi | Cetaphil | ₹249 | — | — | ₹249 | ₹237 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
-| Luvlap Diaper 12 17kg Lotion Protection | Luvlap | ₹588 | — | — | ₹588 | ₹559 | Price checked | [Inspect](https://bharatbazaro.com/deal/B09MVWPC23.html) |
+| Herbigiri Herbal Vanila & Honey Hair Conditioner - 840ML | Herbigiri | ₹578 | — | — | ₹578 | ₹549 | Price checked | [Inspect](https://bharatbazaro.com/deal/B07874GHW2.html) |
 | Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with V | Himalaya | ₹136 | — | — | ₹136 | ₹129 | Price checked | [Inspect](https://bharatbazaro.com/deal/B011C1B2XY.html) |
 
 ## Audio & Headphones (2 checked prices)
@@ -40,8 +41,3 @@ Updated: 2027-01-02T10:09:23Z | Currency: INR | Marketplace: Amazon.in | Structu
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹4,218 | — | — | ₹2,499 | ₹4,007 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
 | TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network Wi-Fi  | Amazon | ₹739 | — | — | ₹739 | ₹702 | Price checked | [Inspect](https://bharatbazaro.com/deal/B00416Q5KI.html) |
-
-## Fashion & Footwear (1 checked prices)
-| Product | Brand | Price | MRP | Discount | Tracked Low | ICICI 5% Net | Verdict | Page |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| LEDO Womens Organizer Watches Leather | Ledo | ₹782 | — | — | ₹782 | ₹743 | Price checked | [Inspect](https://bharatbazaro.com/deal/B0BTTNR391.html) |

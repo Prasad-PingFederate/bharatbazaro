@@ -5,9 +5,9 @@
   "marketplace": "India (INR) — Amazon India direct + approved partner stores",
   "currency": "INR",
   "locale": "en-IN",
-  "updated_at": "2027-01-02T09:07:48Z",
+  "updated_at": "2027-01-02T09:11:16Z",
   "refresh_interval_minutes": 15,
-  "total_verified_deals": 9,
+  "total_verified_deals": 13,
   "anti_synthetic_mrp_filter": true,
   "bank_offer_guidance": {
     "amazon_pay_icici_prime": "5% unlimited cashback on eligible orders (no minimum cart)",
@@ -41,6 +41,44 @@
     "https://bharatbazaro.com/sales/wedding-season-black-friday-year-end-2027.html"
   ],
   "deals": [
+    {
+      "asin": "B00UJRSM40",
+      "title": "Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Convertor for FE 28mm F2 Lens",
+      "brand": "Sony",
+      "category": "Home & Kitchen",
+      "price_inr": 17047,
+      "price_checked_at_epoch": 1798881061,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 16195,
+      "historical_min_inr": 17047,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B00UJRSM40.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B00UJRSM40?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
+      "asin": "B01BM9V2K4",
+      "title": "JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speakers (Black)",
+      "brand": "JBL",
+      "category": "Audio & Headphones",
+      "price_inr": 13199,
+      "price_checked_at_epoch": 1798881070,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 12539,
+      "historical_min_inr": 13199,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B01BM9V2K4.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B01BM9V2K4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
     {
       "asin": "B0F9F8D46V",
       "title": "HP Travel Plus 22L 16-inch Laptop Bag",
@@ -194,6 +232,25 @@
       "amazon_affiliate_url": "https://www.amazon.in/dp/B098ZPRGGZ?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     },
     {
+      "asin": "B00416Q5KI",
+      "title": "TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network Wi-Fi Adapter for PC Desktop and Laptops. Supports Win10/8.1/8/7/XP, Linux 2.6.24-4.9.60, Mac OS 10.9-10.15 (TL-WN822N)",
+      "brand": "Amazon",
+      "category": "Laptops & Computing",
+      "price_inr": 739,
+      "price_checked_at_epoch": 1798881057,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 702,
+      "historical_min_inr": 739,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B00416Q5KI.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B00416Q5KI?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
       "asin": "B0CP2FPPM5",
       "title": "Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health, Fitness, Shop,Home Baking & Cooking with Large LCD Display,Tare Function, OverLoad Indicator, Weigh Up to 10Kgs, 30 Months Warranty",
       "brand": "Ant Esports",
@@ -211,6 +268,25 @@
       "verdict_label": "Price checked",
       "deal_page_url": "https://bharatbazaro.com/deal/B0CP2FPPM5.html",
       "amazon_affiliate_url": "https://www.amazon.in/dp/B0CP2FPPM5?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
+    },
+    {
+      "asin": "B011C1B2XY",
+      "title": "Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Value Pack Save Rs.20",
+      "brand": "Himalaya",
+      "category": "Personal Care & Grocery",
+      "price_inr": 136,
+      "price_checked_at_epoch": 1798881067,
+      "mrp_inr": null,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "icici_5pct_net_inr": 129,
+      "historical_min_inr": 136,
+      "historical_avg_inr": null,
+      "coupon_discount_inr": 0,
+      "verdict": "price_checked",
+      "verdict_label": "Price checked",
+      "deal_page_url": "https://bharatbazaro.com/deal/B011C1B2XY.html",
+      "amazon_affiliate_url": "https://www.amazon.in/dp/B011C1B2XY?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-agent"
     }
   ]
 }

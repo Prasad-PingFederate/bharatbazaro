@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2027-01-02T09:07:48Z
+Last Updated: 2027-01-02T09:11:16Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -63,6 +63,8 @@ Last Updated: 2027-01-02T09:07:48Z
 ## Top 15 Steepest Verified Drops Today (2027-01-02)
 | Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC)  Convertor  | Sony | ₹17,047 | — | — | ₹16,195 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B00UJRSM40.html) |
+| JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speaker | JBL | ₹13,199 | — | — | ₹12,539 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B01BM9V2K4.html) |
 | HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹4,218 | — | — | ₹4,007 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
 | Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set | Cello | ₹1,718 | — | — | ₹1,632 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B097PG9JPD.html) |
 | Loreal Paris Extraordinary Nourishing Shampoo | Loreal | ₹565 | — | — | ₹537 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F8R7B3KK.html) |
@@ -71,4 +73,6 @@ Last Updated: 2027-01-02T09:07:48Z
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moistu | Cetaphil | ₹249 | — | — | ₹237 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
 | Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle  | Leader | ₹6,843 | — | — | ₹6,501 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
 | Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS Controller & Miner | Ewer | ₹5,527 | — | — | ₹5,251 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B098ZPRGGZ.html) |
+| TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network Wi-Fi Ada | Amazon | ₹739 | — | — | ₹702 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B00416Q5KI.html) |
 | Ant Esports AEKS100 Kitchen Weighing Machine/Food Scale for Health,  | Ant Esports | ₹189 | — | — | ₹180 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0CP2FPPM5.html) |
+| Himalaya Herbals Neem and Turmeric Soap, 125gm (Pack of 4) with Valu | Himalaya | ₹136 | — | — | ₹129 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B011C1B2XY.html) |

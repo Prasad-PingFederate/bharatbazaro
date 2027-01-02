@@ -5,30 +5,30 @@
 🚨 *TODAY'S TRACKED INDIA PRICE DROPS (02 Jan 2027)* 🚨
 ⚡ *Checked against logged price history by BharatBazaro.com*
 
-1️⃣ *Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set*
+1️⃣ *Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC) |Co*
+💰 Tracked Price: *₹17,047* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B00UJRSM40.html
+🛒 Check live price: https://www.amazon.in/dp/B00UJRSM40?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+2️⃣ *Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set*
 💰 Tracked Price: *₹1,718* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B097PG9JPD.html
 🛒 Check live price: https://www.amazon.in/dp/B097PG9JPD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-2️⃣ *Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydratin*
+3️⃣ *Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydratin*
 💰 Tracked Price: *₹249* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0GHXYQ318.html
 🛒 Check live price: https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *Maybelline New York Super Stay Matte Ink Liquid Lipstick, 11*
-💰 Tracked Price: *₹374* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B07KY9BR2P.html
-🛒 Check live price: https://www.amazon.in/dp/B07KY9BR2P?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+4️⃣ *JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired*
+💰 Tracked Price: *₹13,199* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B01BM9V2K4.html
+🛒 Check live price: https://www.amazon.in/dp/B01BM9V2K4?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *Loreal Paris Extraordinary Nourishing Shampoo*
-💰 Tracked Price: *₹565* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0F8R7B3KK.html
-🛒 Check live price: https://www.amazon.in/dp/B0F8R7B3KK?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
-
-5️⃣ *HP Travel Plus 22L 16-inch Laptop Bag*
-💰 Tracked Price: *₹4,218* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0F9F8D46V.html
-🛒 Check live price: https://www.amazon.in/dp/B0F9F8D46V?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+5️⃣ *TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network W*
+💰 Tracked Price: *₹739* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B00416Q5KI.html
+🛒 Check live price: https://www.amazon.in/dp/B00416Q5KI?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -44,17 +44,17 @@ We filter out suspicious back-calculated MRPs and track real historical prices a
 
 Today's checks 👇 🧵
 
-1/ Cello Opalware Dazzle Series Lush Fiesta 35 Piece 
+1/ Sony E Mount Full-Frame Ultra-Wide Converter (SEL0
+📉 ₹17,047
+🔗 https://bharatbazaro.com/deal/B00UJRSM40.html
+
+2/ Cello Opalware Dazzle Series Lush Fiesta 35 Piece 
 📉 ₹1,718
 🔗 https://bharatbazaro.com/deal/B097PG9JPD.html
 
-2/ Cetaphil Moisturising Lotion 59 ml for Face & Body
+3/ Cetaphil Moisturising Lotion 59 ml for Face & Body
 📉 ₹249
 🔗 https://bharatbazaro.com/deal/B0GHXYQ318.html
-
-3/ Maybelline New York Super Stay Matte Ink Liquid Li
-📉 ₹374
-🔗 https://bharatbazaro.com/deal/B07KY9BR2P.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -69,11 +69,11 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 
 | Product | Tracked Price | Card 5% Net | Verified MRP | Chart & Details |
 | :--- | :--- | :--- | :--- | :--- |
+| Sony E Mount Full-Frame Ultra-Wide Converter  | ₹17,047 | ₹16,195 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B00UJRSM40.html) |
 | Cello Opalware Dazzle Series Lush Fiesta 35 P | ₹1,718 | ₹1,632 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B097PG9JPD.html) |
 | Cetaphil Moisturising Lotion 59 ml for Face & | ₹249 | ₹237 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
-| Maybelline New York Super Stay Matte Ink Liqu | ₹374 | ₹355 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
-| Loreal Paris Extraordinary Nourishing Shampoo | ₹565 | ₹537 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F8R7B3KK.html) |
-| HP Travel Plus 22L 16-inch Laptop Bag | ₹4,218 | ₹4,007 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
+| JBL Control One PRO (Pair) Commercial Sound W | ₹13,199 | ₹12,539 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B01BM9V2K4.html) |
+| TP-Link USB WiFi Dongle 300Mbps High Gain Wir | ₹739 | ₹702 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B00416Q5KI.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 
@@ -85,7 +85,7 @@ Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale 
 ## 4. 🎬 YouTube Shorts / Instagram Reels Script (Drives Branded Google Searches)
 ```text
 Hook (0–3s): "Stop paying fake sale MRPs in India! Check this before Republic Day Sale 2027."
-Proof (3–15s): "Checked today on BharatBazaro: Cello Opalware Dazzle Series Lush Fiesta 35 Piec at ₹1,718. Check the price and coupons on Amazon before you pay."
+Proof (3–15s): "Checked today on BharatBazaro: Sony E Mount Full-Frame Ultra-Wide Converter (SE at ₹17,047. Check the price and coupons on Amazon before you pay."
 CTA (15–22s): "Search 'BharatBazaro 2027 Festival Calendar' or open bharatbazaro.com/sales/index.html to track Sankranti, Republic Day, Holi & Diwali prices early."
 Description link: https://bharatbazaro.com/sales/index.html?utm_source=youtube&utm_medium=shorts&utm_campaign=fest2027
 ```

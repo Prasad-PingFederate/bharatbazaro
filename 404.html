@@ -1,55 +1,14 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en-IN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Opening Deal — BharatBazaro</title>
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #0b1120;
-      color: #f8fafc;
-    }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: #111827;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 16px;
-      padding: 26px 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    h1 { font-size: 1.15rem; margin: 0 0 8px; }
-    p { font-size: 0.9rem; color: #94a3b8; margin: 0 0 18px; line-height: 1.5; }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      text-decoration: none;
-      margin-bottom: 10px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-    }
-    .btn-alt {
-      background: rgba(148, 163, 184, 0.14);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.26);
-    }
-    .disc { font-size: 0.74rem; color: #64748b; margin-top: 8px; }
-  </style>
+  <meta name="theme-color" content="#064e5b">
+  <title>Page Not Found — BharatBazaro</title>
+  <link rel="stylesheet" href="/shop.css">
+  <link rel="stylesheet" href="/shop-hub.css">
+  <script defer src="/shop.js"></script>
   <script>
     (function () {
       var ACTIVE_TAG = 'dammaiprasad-21';
@@ -122,13 +81,18 @@
     })();
   </script>
 </head>
-<body>
-  <main class="card" id="bbCard">
-    <h1 id="bbTitle">Page Not Found</h1>
-    <p id="bbMsg">This deal link may have expired or moved. Browse today's steepest verified Amazon India price drops below.</p>
-    <a id="bbPrimaryBtn" class="btn" href="/">Explore Today's Live Deals &rarr;</a>
-    <a class="btn btn-alt" href="/deals.html">Today's Top Verified Deals</a>
-    <div class="disc">As an Amazon Associate I earn from qualifying purchases.</div>
+<body class="hub">
+  <header class="top"><div class="wrap"><a class="logo" href="/">Bharat<b>Bazaro</b></a></div></header>
+  <p class="bb-ssr-disclosure">#ad As an Amazon Associate I earn from qualifying purchases.</p>
+  <main id="main" class="wrap">
+    <div class="hub-404" id="bbCard">
+      <h1 id="bbTitle">Page not found</h1>
+      <p id="bbMsg">This link may have moved or expired. Browse our home page or current finds below.</p>
+      <div class="hub-404-actions">
+        <a id="bbPrimaryBtn" class="buy" href="/">Go to BharatBazaro home</a>
+        <a class="hub-btn-secondary" href="/deals.html">Browse today's finds</a>
+      </div>
+    </div>
   </main>
   <script>
     (function () {
@@ -136,17 +100,16 @@
         var title = document.getElementById('bbTitle');
         var msg = document.getElementById('bbMsg');
         var btn = document.getElementById('bbPrimaryBtn');
-        if (title) title.textContent = 'Opening Verified Deal…';
-        if (msg) msg.textContent = 'Taking you directly to the store. Tap below if the app does not open automatically.';
+        if (title) title.textContent = 'Opening store link';
+        if (msg) msg.textContent = 'Taking you directly to the store. Tap below if it does not open automatically.';
         if (btn) {
           btn.href = window.__bbResolvedTarget;
           btn.rel = 'sponsored nofollow noopener';
-          btn.textContent = window.__bbResolvedAsin ? 'Open Deal in Amazon App ↗' : 'Continue to Store ↗';
+          btn.textContent = window.__bbResolvedAsin ? 'Open on Amazon' : 'Continue to store';
         }
       }
     })();
   </script>
-  <script src="/conversion_engine.js" defer></script>
   <!-- BB-CUELINKS-START -->
   <script>window.BB_CUELINKS_CHANNEL_ID = "343988"; window.BB_CUELINKS_CID = "343988";</script>
   <script defer src="/cuelinks_loader.js"></script>

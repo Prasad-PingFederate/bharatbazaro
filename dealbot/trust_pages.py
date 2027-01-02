@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html as html_lib
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -49,6 +50,8 @@ def _render_trust_shell(
     schema_type: str,
     extra_schema: Optional[Dict] = None,
 ) -> str:
+    from dealbot.shop_design import DISCLOSURE, _page, footer, header
+
     canonical = f"https://bharatbazaro.com/{filename}"
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     today_human = datetime.now(timezone.utc).strftime("%d %B %Y")
@@ -96,12 +99,11 @@ def _render_trust_shell(
         ],
     }
 
-    return f"""<!DOCTYPE html>
-<html lang="en-IN" data-theme="dark">
-<head>
+    head = f"""<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#064e5b">
   {_get_analytics_tags()}
   <title>{html_lib.escape(title)}</title>
   <meta name="description" content="{html_lib.escape(description)}">
@@ -129,94 +131,43 @@ def _render_trust_shell(
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
+  <link rel="stylesheet" href="/shop-hub.css">
+  <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False).replace("<", "\\u003c")}</script>
   {__import__('dealbot.ssg_engine', fromlist=['speculation_rules_tag']).speculation_rules_tag()}
-  <style>
-    .trust-wrap {{ max-width: 860px; margin: 36px auto 64px; padding: 0 20px; }}
-    .trust-breadcrumb {{ font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }}
-    .trust-breadcrumb a {{ color: var(--text-secondary); text-decoration: none; }}
-    .trust-hero {{ background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 18px; padding: 30px; margin-bottom: 24px; }}
-    .trust-eyebrow {{ display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fbbf24; margin-bottom: 10px; }}
-    .trust-hero h1 {{ font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.7rem, 3.2vw, 2.35rem); line-height: 1.2; color: #f8fafc; margin: 0 0 12px; }}
-    .trust-hero p {{ font-size: 1.02rem; line-height: 1.65; color: #cbd5e1; margin: 0; }}
-    .trust-meta {{ margin-top: 14px; font-size: 0.82rem; color: #94a3b8; }}
-    .trust-card {{ background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 16px; padding: 26px; margin-bottom: 18px; }}
-    .trust-card h2 {{ font-size: 1.22rem; font-weight: 700; color: #f8fafc; margin: 0 0 12px; }}
-    .trust-card p, .trust-card li {{ color: #cbd5e1; line-height: 1.7; font-size: 0.96rem; }}
-    .trust-card ul, .trust-card ol {{ padding-left: 20px; margin: 10px 0 0; display: grid; gap: 8px; }}
-    .trust-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }}
-    .trust-mini {{ background: rgba(30, 41, 59, 0.65); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 16px; }}
-    .trust-mini h3 {{ font-size: 0.98rem; color: #fbbf24; margin: 0 0 6px; }}
-    .trust-mini p {{ font-size: 0.88rem; margin: 0; color: #cbd5e1; }}
-    .trust-nav-links {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }}
-    .trust-nav-links a {{ padding: 9px 14px; border-radius: 10px; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(148, 163, 184, 0.25); color: #e2e8f0; text-decoration: none; font-size: 0.88rem; font-weight: 600; }}
-    .trust-nav-links a:hover {{ border-color: #fbbf24; color: #fbbf24; }}
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner container">
-      <a href="/" class="brand-logo" aria-label="BharatBazaro Home">
-        <span class="brand-icon">⚡</span>
-        <div class="brand-text">
-          <span class="brand-name">Bharat<span class="brand-accent">Bazaro</span></span>
-          <span class="brand-badge">VERIFIED DEALS</span>
-        </div>
-      </a>
-      <div class="header-actions">
-        <a href="/sales/index.html" class="btn" style="background:rgba(30,41,59,0.9);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🎉 2027 Calendar</a>
-        <a href="/deals.html" class="btn" style="background:rgba(30,41,59,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.28);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🔥 Live Deals</a>
-        <a href="/under-499.html" class="btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🔥 Top Deals</a>
-      </div>
-    </div>
-  </header>
-  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
+</head>"""
 
-  <main class="trust-wrap">
-    <nav class="trust-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a> <span>›</span> <span>{html_lib.escape(h1)}</span>
-    </nav>
+    body_clean = re.sub(r'\s+style="[^"]*"', "", body_html)
+    body = f"""{header()}
+{DISCLOSURE}
+<main id="main" class="trust-wrap">
+  <nav class="trust-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span>/</span> <span>{html_lib.escape(h1)}</span>
+  </nav>
 
-    <section class="trust-hero">
-      <span class="trust-eyebrow">{html_lib.escape(eyebrow)}</span>
-      <h1>{html_lib.escape(h1)}</h1>
-      <p>{html_lib.escape(lead)}</p>
-      <div class="trust-meta">Last reviewed &amp; updated: {today_human} · BharatBazaro Editorial Desk, India</div>
-    </section>
+  <section class="trust-hero">
+    <span class="trust-eyebrow">{html_lib.escape(eyebrow)}</span>
+    <h1>{html_lib.escape(h1)}</h1>
+    <p>{html_lib.escape(lead)}</p>
+    <div class="trust-meta">Last reviewed &amp; updated: {today_human} · BharatBazaro Editorial Desk, India</div>
+  </section>
 
-    {body_html}
+  {body_clean}
 
-    <nav class="trust-nav-links" aria-label="Trust and Transparency Pages">
-      <a href="/compare/index.html">Buyer Comparisons</a>
-      <a href="/guides/index.html">Buying Guides</a>
-      <a href="/tools/savings-calculators.html">Savings Calculators</a>
-      <a href="/about.html">About BharatBazaro</a>
-      <a href="/editorial-policy.html">Editorial &amp; Verification Policy</a>
-      <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
-      <a href="/contact.html">Contact Us</a>
-      <a href="/privacy-policy.html">Privacy Policy</a>
-      <a href="/terms-of-service.html">Terms of Service</a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-disclosure">
-        <p><i>#ad Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you. Prices and availability on Amazon.in can change at any time.</i></p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 BharatBazaro India · Independent Amazon Price Verification &amp; Buyer Comparison Guides</p>
-      </div>
-    </div>
-  </footer>
-  {_cuelinks_tags()}
-  <script src="/affiliate_autopilot.js" defer></script>
-</body>
-</html>
-"""
+  <nav class="trust-nav-links" aria-label="Trust and Transparency Pages">
+    <a href="/compare/index.html">Buyer Comparisons</a>
+    <a href="/guides/index.html">Buying Guides</a>
+    <a href="/tools/savings-calculators.html">Savings Calculators</a>
+    <a href="/about.html">About BharatBazaro</a>
+    <a href="/editorial-policy.html">Editorial &amp; Verification Policy</a>
+    <a href="/affiliate-disclosure.html">Affiliate Disclosure</a>
+    <a href="/contact.html">Contact Us</a>
+    <a href="/privacy-policy.html">Privacy Policy</a>
+    <a href="/terms-of-service.html">Terms of Service</a>
+  </nav>
+</main>
+{footer()}"""
+    return _page(head, body, "hub")
 
 
 def generate_trust_pages(root_dir: Path) -> List[str]:

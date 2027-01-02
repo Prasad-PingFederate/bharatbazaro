@@ -12,6 +12,7 @@ organic SEO rankings and paid Google Search Quality Score safely.
 import html as html_lib
 import json
 import logging
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -27,7 +28,7 @@ PARTNER_TAG = "dammaiprasad-21"
 CUELINKS_PARTNERS: Dict[str, Dict[str, str]] = {
     "plum": {
         "label": "Plum Goodness Skincare & Gift Sets",
-        "tag": "Beauty Partner · Up to 15% Off Combos",
+        "tag": "Skincare guide & brand shop",
         "url": "https://linksredirect.com/?cid=343988&subid=bb_fest_plum_7771&url=https%3A%2F%2Fplumgoodness.com%2F",
     },
     "ajio_gram": {
@@ -277,7 +278,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
             ),
             (
                 "How do I get instant alerts when Republic Day 2027 price drops go live?",
-                "Join BharatBazaro's free Telegram and WhatsApp live radar channels or set a target price drop alert on any product's price chart page. Our automated engine scans continuously and posts verified drops immediately.",
+                "Join BharatBazaro's free Telegram and WhatsApp live radar channels or set a target price drop alert on any product's price chart page. Our automated engine scans continuously and shares updates when prices change.",
             ),
         ],
     },
@@ -703,7 +704,7 @@ FESTIVAL_HUBS: List[Dict[str, Any]] = [
         "priority_categories": ["home & kitchen", "fashion & footwear", "personal care & grocery", "audio & headphones"],
         "intro": (
             "November and December combine peak Indian wedding season, global Black Friday (Friday, November 26, 2027) and Cyber Monday beauty/tech "
-            "markdowns, plus winter appliance clearance across geysers and electric blankets. Track verified drops on cabin trolley luggage, "
+            "markdowns, plus winter appliance clearance across geysers and electric blankets. Browse cabin trolley luggage, "
             "housewarming kitchen sets, bridal/grooming skincare, watches, and winter heating gear here."
         ),
         "playbook_rows": [
@@ -832,7 +833,7 @@ def _render_festival_deal_card(d: Dict[str, Any], idx: int, subtag: str) -> str:
     badge = (
         f'<span class="bb-fresh-only" style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px;">{disc}% OFF</span>'
         if disc > 0 and price_is_fresh(d)
-        else '<span style="background:#059669;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:12px;">VERIFIED DROP</span>'
+        else ""
     )
     brand = html_lib.escape(str(d.get("brand") or d.get("category") or "Verified Store"))
     return (
@@ -858,6 +859,47 @@ def _render_festival_deal_card(d: Dict[str, Any], idx: int, subtag: str) -> str:
     )
 
 
+def _strip_emoji(text: str) -> str:
+    """Remove decorative emoji/symbols while keeping normal text and ₹."""
+    return re.sub(r"[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u23FF\u2460-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+", "", str(text or "")).strip()
+
+
+def _clean_text(text: str) -> str:
+    s = re.sub(r"verified (?:amazon india )?price drops?", "current listings", str(text or ""), flags=re.I)
+    s = re.sub(r"verified drops?", "current listings", s, flags=re.I)
+    s = re.sub(r"loot alerts?", "updates", s, flags=re.I)
+    return _strip_emoji(s)
+
+
+def _short_lead(text: str) -> str:
+    cleaned = _clean_text(text)
+    parts = re.split(r"(?<=[.!?])\s+", cleaned.strip())
+    return " ".join(parts[:2]).strip()
+
+
+PLUM_GUIDE_SLUGS = {
+    "index",
+    "valentines-day-gifts-india-2027",
+    "holi-sale-offers-india-2027",
+    "raksha-bandhan-rakhi-gifts-india-2027",
+    "christmas-secret-santa-gifts-india-2026",
+    "wedding-season-black-friday-year-end-2027",
+    "diwali-dhanteras-festive-sale-2027",
+}
+
+
+def _plum_guide_box_html(slug: str) -> str:
+    """G15: link the skincare guide from gift and festival pages (never call it a deal)."""
+    if slug not in PLUM_GUIDE_SLUGS:
+        return ""
+    return (
+        '<aside class="hub-plum-box" aria-label="Skincare guide">'
+        '<p>Looking for skincare or fragrance gift sets? Browse our skincare guide.</p>'
+        '<a href="/compare/best-plum-skincare-beauty-india-2026.html">Skincare guide</a>'
+        '</aside>'
+    )
+
+
 def _render_partner_strip(partner_keys: List[str]) -> str:
     items = []
     for key in partner_keys:
@@ -865,33 +907,32 @@ def _render_partner_strip(partner_keys: List[str]) -> str:
         if not p:
             continue
         items.append(
-            f'<a href="{html_lib.escape(p["url"], quote=True)}" target="_blank" rel="sponsored nofollow noopener" '
-            f'style="display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:10px;background:#0f172a;border:1px solid #334155;text-decoration:none;">'
-            f'<span style="font-size:11px;font-weight:700;color:#fbbf24;">#ad · {html_lib.escape(p["tag"])}</span>'
-            f'<span style="font-size:13.5px;font-weight:800;color:#f8fafc;">{html_lib.escape(p["label"])} ↗</span>'
+            f'<a class="hub-partner-card" href="{html_lib.escape(p["url"], quote=True)}" target="_blank" rel="sponsored nofollow noopener">'
+            f'<span class="hub-partner-tag">#ad - {html_lib.escape(_clean_text(p["tag"]))}</span>'
+            f'<span class="hub-partner-name">{html_lib.escape(_clean_text(p["label"]))}</span>'
             f'</a>'
         )
     if not items:
         return ""
     return (
-        '<section aria-label="Partner Festive Stores" style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:20px;margin-bottom:28px;">'
-        '<h2 style="font-size:18px;margin:0 0 6px;color:#f8fafc;">🤝 More Verified Partner Festive Stores</h2>'
-        '<p style="font-size:13px;color:#94a3b8;margin:0 0 12px;">Compare direct brand festive bundles alongside tracked marketplace price drops (affiliate links marked #ad):</p>'
-        f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">{"".join(items)}</div>'
+        '<section class="hub-section" aria-label="Partner stores">'
+        '<h2>Partner stores</h2>'
+        f'<div class="hub-partner-grid">{"".join(items)}</div>'
         '</section>'
     )
 
 
 def _generate_calendar_index_page(sales_dir: Path, today_human: str, now_iso: str) -> str:
     """Generate /sales/index.html — Master Indian Festival Sale Calendar 2027 Hub."""
-    from dealbot.ssg_engine import analytics_tags, cuelinks_tags
+    from dealbot.ssg_engine import analytics_tags
+    from dealbot.shop_design import DISCLOSURE, _faq_html, _page, footer, header
 
     canonical = f"{SITE}/sales/index.html"
     page_title = "India Festival Sale Calendar 2027 — Dates | BharatBazaro"
-    page_h1 = "India Festival Sale Calendar 2027 — Every Major Shopping Event, Dates & Deal Picks"
+    page_h1 = "India Festival Sale Calendar 2027"
     meta_desc = (
         "2027 Indian festival sale calendar: Republic Day, Sankranti, Valentine's, Holi, Ugadi, Summer, Freedom, Rakhi, Onam, Navratri, "
-        "Diwali & Black Friday."
+        "Diwali and Black Friday."
     )
     meta_kw = (
         "indian festival sale calendar 2027, upcoming online sales india 2027, republic day sale 2027, holi sale 2027, "
@@ -905,52 +946,51 @@ def _generate_calendar_index_page(sales_dir: Path, today_human: str, now_iso: st
     for idx, hub in enumerate(FESTIVAL_HUBS, 1):
         hub_url = f"/sales/{hub['slug']}.html"
         hub_canon = f"{SITE}{hub_url}"
+        label = _clean_text(hub["short_label"])
         status_txt = (
-            "Wrapped / Archive"
+            "Archive"
             if hub.get("active_until", "2027-12-31") < today_iso
-            else ("LIVE / NEXT UP" if idx <= 5 else "Indexed Early")
+            else ("Upcoming" if idx <= 5 else "Planned")
         )
-        status_color = "#94a3b8" if status_txt == "Wrapped / Archive" else ("#34d399" if "LIVE" in status_txt else "#fbbf24")
+        status_cls = "hub-status-live" if status_txt == "Upcoming" else "hub-status-wait"
         rows_html.append(
             f'<tr>'
-            f'<td style="padding:12px 14px;border:1px solid #334155;white-space:nowrap;color:#38bdf8;font-weight:700;">{html_lib.escape(hub.get("month_label", ""))}</td>'
-            f'<td style="padding:12px 14px;border:1px solid #334155;font-weight:700;"><a href="{hub_url}" style="color:#f8fafc;text-decoration:none;">{html_lib.escape(hub["short_label"])}</a></td>'
-            f'<td style="padding:12px 14px;border:1px solid #334155;color:#cbd5e1;">{html_lib.escape(hub["expected_window"])}</td>'
-            f'<td style="padding:12px 14px;border:1px solid #334155;color:{status_color};font-weight:800;white-space:nowrap;">{status_txt}</td>'
+            f'<td>{html_lib.escape(_clean_text(hub.get("month_label", "")))}</td>'
+            f'<td><a href="{hub_url}">{html_lib.escape(label)}</a></td>'
+            f'<td>{html_lib.escape(_clean_text(hub["expected_window"]))}</td>'
+            f'<td class="{status_cls}">{status_txt}</td>'
             f'</tr>'
         )
         cards_html.append(
-            f'<a href="{hub_url}" style="display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;background:#1e293b;border:1px solid #334155;text-decoration:none;">'
-            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
-            f'<span style="font-size:11px;font-weight:800;color:#fbbf24;">{html_lib.escape(hub.get("month_label", "").upper())}</span>'
-            f'<span style="font-size:11px;font-weight:800;color:{status_color};">{status_txt}</span></div>'
-            f'<div style="font-size:16px;font-weight:800;color:#f8fafc;">{html_lib.escape(hub["short_label"])} →</div>'
-            f'<div style="font-size:13px;color:#cbd5e1;line-height:1.5;">{html_lib.escape(hub["meta_desc"][:135])}...</div>'
+            f'<a class="hub-cal-card" href="{hub_url}">'
+            f'<span class="hub-cal-top"><span>{html_lib.escape(_clean_text(hub.get("month_label", "")))}</span><span>{status_txt}</span></span>'
+            f'<span class="hub-cal-title">{html_lib.escape(label)}</span>'
+            f'<span class="hub-cal-desc">{html_lib.escape(_clean_text(hub["meta_desc"])[:125])}</span>'
             f'</a>'
         )
         list_items.append({
             "@type": "ListItem",
             "position": idx,
-            "name": hub["h1"],
+            "name": _clean_text(hub["h1"]),
             "url": hub_canon,
         })
 
     calendar_faqs = [
         (
             "What are the biggest online shopping festivals in India during 2027?",
-            "The biggest 2027 shopping windows are Republic Day Sales (mid-Jan), Great Summer Sales & Akshaya Tritiya (early-mid May), Independence Day Freedom Sales (Aug 7–15), Navratri/Durga Puja Wave 1 (Sep 30 – Oct 9), Diwali & Dhanteras (Oct 27–31), and Black Friday / Winter Clearance (Nov–Dec).",
+            "The biggest 2027 shopping windows are Republic Day Sales (mid-Jan), Great Summer Sales and Akshaya Tritiya (early-mid May), Independence Day Sales (Aug 7-15), Navratri/Durga Puja (Sep 30 - Oct 9), Diwali and Dhanteras (Oct 27-31), and Black Friday / Winter Clearance (Nov-Dec).",
         ),
         (
             "When do Diwali and Dhanteras fall in 2027?",
             "In 2027, Dhanteras falls on Wednesday, October 27, Diwali (Lakshmi Puja) is Friday, October 29, Bhai Dooj is Sunday, October 31, and Chhath Puja is Thursday, November 4, 2027.",
         ),
         (
-            "Why does BharatBazaro publish festival sale pages months ahead of each festival?",
-            "Tracking product prices 4–12 weeks ahead of a festival lets shoppers compare genuine historical lows against fake 'festive MRP hikes'—and gives you an evergreen hub to set drop alerts before lightning deals sell out.",
+            "Why does BharatBazaro publish festival pages ahead of each festival?",
+            "Publishing each page ahead of time keeps one steady address for every seasonal event and lets shoppers read buying notes before a sale starts.",
         ),
         (
-            "How do I avoid inflated fake discounts during Indian festival sales?",
-            "Open any deal page on BharatBazaro to inspect its 90-day price history chart, compare average vs lowest selling price, clip any green checkbox coupon, and stack eligible bank card cashback.",
+            "How do I check whether a festival discount is real?",
+            "Always compare the live checkout price on Amazon and check coupon checkboxes before ordering. Prices and stock change often.",
         ),
     ]
 
@@ -988,140 +1028,93 @@ def _generate_calendar_index_page(sales_dir: Path, today_human: str, now_iso: st
         ],
     }, indent=2, ensure_ascii=False)
 
-    faq_blocks = "\n".join(
-        f'<details open style="background:#0f172a;border:1px solid #334155;border-radius:12px;padding:16px 18px;">'
-        f'<summary style="font-weight:700;color:#f8fafc;cursor:pointer;font-size:15px;">{html_lib.escape(q)}</summary>'
-        f'<p style="color:#cbd5e1;font-size:14px;line-height:1.65;margin:10px 0 0;">{html_lib.escape(a)}</p>'
-        f'</details>'
-        for q, a in calendar_faqs
-    )
-
-    page_html = f"""<!DOCTYPE html>
-<html lang="en-IN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    head = f"""<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html_lib.escape(page_title)}</title>
-  <meta name="description" content="{html_lib.escape(meta_desc)}" />
-  <meta name="keywords" content="{html_lib.escape(meta_kw)}" />
-  <meta name="geo.region" content="IN" />
-  <link rel="canonical" href="{canonical}" />
-  <link rel="alternate" hreflang="en-IN" href="{canonical}" />
-  <link rel="alternate" hreflang="x-default" href="{canonical}" />
-  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml" />
-  <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="{SITE}/data/festival_calendar_2027.json" />
-  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="description" content="{html_lib.escape(meta_desc)}">
+  <meta name="keywords" content="{html_lib.escape(meta_kw)}">
+  <meta name="geo.region" content="IN">
+  <meta name="theme-color" content="#064e5b">
+  <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="en-IN" href="{canonical}">
+  <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml">
+  <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="{SITE}/data/festival_calendar_2027.json">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   {analytics_tags()}
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_IN" />
-  <meta property="og:url" content="{canonical}" />
-  <meta property="og:title" content="{html_lib.escape(page_title)}" />
-  <meta property="og:description" content="{html_lib.escape(meta_desc)}" />
-  <meta property="og:image" content="{SITE}/og-banner.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{html_lib.escape(page_title)}" />
-  <meta name="twitter:description" content="{html_lib.escape(meta_desc)}" />
-  <meta name="twitter:image" content="{SITE}/og-banner.png" />
-  <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">
-{schema_json}
-  </script>
-</head>
-<body style="background:#0f172a;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;margin:0;">
-  <header style="background:#1e293b;border-bottom:1px solid #334155;padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-    <a href="/" style="color:#f97316;font-size:22px;font-weight:900;text-decoration:none;">⚡ BharatBazaro</a>
-    <nav style="display:flex;flex-wrap:wrap;gap:14px;font-size:14px;">
-      <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All Live Deals</a>
-      <a href="/home.html" style="color:#e2e8f0;text-decoration:none;">Home &amp; Kitchen</a>
-      <a href="/beauty.html" style="color:#e2e8f0;text-decoration:none;">Beauty</a>
-      <a href="/fashion.html" style="color:#e2e8f0;text-decoration:none;">Fashion</a>
-      <a href="/under-499.html" style="color:#e2e8f0;text-decoration:none;">Under ₹499</a>
-      <a href="/coupons.html" style="color:#34d399;text-decoration:none;font-weight:700;">Hidden Coupons</a>
-    </nav>
-  </header>
-  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:title" content="{html_lib.escape(page_title)}">
+  <meta property="og:description" content="{html_lib.escape(meta_desc)}">
+  <meta property="og:image" content="{SITE}/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html_lib.escape(page_title)}">
+  <meta name="twitter:description" content="{html_lib.escape(meta_desc)}">
+  <meta name="twitter:image" content="{SITE}/og-banner.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/shop-hub.css">
+  <script type="application/ld+json">{schema_json}</script>
+</head>"""
 
-  <main style="max-width:1200px;margin:0 auto;padding:24px;">
-    <nav aria-label="Breadcrumb" style="font-size:13px;color:#94a3b8;margin-bottom:14px;">
-      <a href="/" style="color:#38bdf8;text-decoration:none;">Home</a> &gt;
-      <span style="color:#e2e8f0;">2027 India Festival Sale Calendar</span>
-    </nav>
+    body = f"""{header()}
+{DISCLOSURE}
+<main id="main" class="wrap">
+  <nav class="hub-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span>/</span>
+    <span>2027 Festival Calendar</span>
+  </nav>
 
-    <section style="background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid rgba(245,158,11,0.45);border-radius:16px;padding:28px;margin-bottom:28px;">
-      <div style="display:inline-block;background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);font-size:12px;font-weight:800;padding:4px 10px;border-radius:6px;margin-bottom:12px;">
-        FULL 2027 INDIA SHOPPING ROADMAP • UPDATED {today_human.upper()} IST
-      </div>
-      <h1 style="font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.22;margin:0 0 12px;color:#f8fafc;">{html_lib.escape(page_h1)}</h1>
-      <p style="color:#cbd5e1;font-size:15px;line-height:1.7;margin:0;">
-        Plan smarter across every Indian festival in 2027—from Sankranti, Pongal &amp; Republic Day to Holi, Ugadi, Summer Sales, Raksha Bandhan, Onam, Navratri, Diwali, and Black Friday. Every hub below tracks real 90-day price history, bank cashback rules, and live verified drops so you never fall for inflated festive MRPs.
-      </p>
-    </section>
+  <div class="hub-head">
+    <h1>{html_lib.escape(page_h1)}</h1>
+    <p class="hub-lead">Key Indian festival shopping dates for 2027, from Sankranti and Republic Day to Diwali and Black Friday.</p>
+    <p class="hub-byline"><span>Updated {today_human}</span><a href="/editorial-policy.html">How we choose</a></p>
+  </div>
 
-    <section style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;margin-bottom:32px;">
-      <h2 style="font-size:20px;margin:0 0 14px;color:#f8fafc;">📅 Month-by-Month 2027 Indian Festival &amp; Sale Schedule</h2>
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:14px;">
-          <thead>
-            <tr style="background:#0f172a;text-align:left;">
-              <th style="padding:12px 14px;border:1px solid #334155;color:#94a3b8;">Window</th>
-              <th style="padding:12px 14px;border:1px solid #334155;color:#94a3b8;">Festival / Sale Hub</th>
-              <th style="padding:12px 14px;border:1px solid #334155;color:#94a3b8;">Key Dates (IST)</th>
-              <th style="padding:12px 14px;border:1px solid #334155;color:#94a3b8;">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {"".join(rows_html)}
-          </tbody>
-        </table>
-      </div>
-    </section>
+  {_plum_guide_box_html("index")}
 
-    <section style="margin-bottom:32px;">
-      <h2 style="font-size:22px;margin:0 0 16px;color:#f8fafc;">🧭 Browse All {len(FESTIVAL_HUBS)} Festival Sale Hubs</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;">
-        {"".join(cards_html)}
-      </div>
-    </section>
+  <section class="hub-section" aria-label="Festival hubs">
+    <h2>Browse festival pages</h2>
+    <div class="hub-cal-grid">{"".join(cards_html)}</div>
+  </section>
 
-    {_render_partner_strip(["pepperfry", "plum", "ajio_gram", "boat", "tatacliq"])}
+  <section class="hub-section" aria-label="Month-by-month schedule">
+    <h2>Month-by-month 2027 schedule</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Festival schedule table">
+      <table class="hub-table">
+        <thead>
+          <tr>
+            <th scope="col">Window</th>
+            <th scope="col">Event</th>
+            <th scope="col">Key dates</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>{"".join(rows_html)}</tbody>
+      </table>
+    </div>
+  </section>
 
-    <section style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;">
-      <h2 style="font-size:20px;margin:0 0 14px;color:#f8fafc;">❓ Frequently Asked Questions — 2027 Festive Shopping</h2>
-      <div style="display:grid;gap:12px;">
-        {faq_blocks}
-      </div>
-    </section>
-  </main>
+  {_render_partner_strip(["pepperfry", "plum", "ajio_gram", "boat", "tatacliq"])}
 
-  <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
-    <p>As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you. Festival dates follow standard Indian 2027 Panchang calendars; marketplace sale dates are estimates based on prior years until officially announced.</p>
-    <p style="margin-top:8px;">
-      <a href="/" style="color:#38bdf8;">Home</a> |
-      <a href="/deals.html" style="color:#38bdf8;">All Deals</a> |
-      <a href="/compare/best-water-heaters-geysers-india-2026.html" style="color:#38bdf8;">Buyer Comparisons</a> |
-      <a href="/about.html" style="color:#38bdf8;">About</a> |
-      <a href="/affiliate-disclosure.html" style="color:#38bdf8;">Disclosure</a> |
-      <a href="/privacy-policy.html" style="color:#38bdf8;">Privacy</a> |
-      <a href="/contact.html" style="color:#38bdf8;">Contact</a>
-    </p>
-  </footer>
-  {cuelinks_tags()}
-  <script src="/affiliate_autopilot.js" defer></script>
-</body>
-</html>
-"""
-    (sales_dir / "index.html").write_text(page_html, encoding="utf-8")
+  {_faq_html(calendar_faqs, title="Questions")}
+</main>
+{footer()}"""
+
+    (sales_dir / "index.html").write_text(_page(head, body, "hub"), encoding="utf-8")
     logger.info("Generated master festival calendar hub: %s (%s seasonal hubs)", canonical, len(FESTIVAL_HUBS))
     return canonical
 
 
 def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, root_dir: Optional[Path] = None) -> List[str]:
     """Generate /sales/index.html and all /sales/*.html festival hub pages, returning canonical URLs for sitemap.xml."""
-    from dealbot.ssg_engine import _is_valid_amazon_asin, _ssg_clean_title, _ssg_is_placeholder_title, analytics_tags, cuelinks_tags
+    from dealbot.ssg_engine import _is_valid_amazon_asin, _ssg_clean_title, _ssg_is_placeholder_title, analytics_tags
+    from dealbot.shop_design import DISCLOSURE, _faq_html, _page, card, footer, header
 
     if root_dir is None:
         root_dir = Path(__file__).resolve().parent.parent
@@ -1151,27 +1144,32 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
     for hub in FESTIVAL_HUBS:
         slug = hub["slug"]
         canonical = f"{SITE}/sales/{slug}.html"
-        ranked = sorted(valid_deals, key=lambda d: _score_deal_for_festival(d, hub), reverse=True)[:12]
-        cards_html = "\n".join(
-            _render_festival_deal_card(d, i, hub["subtag"]) for i, d in enumerate(ranked)
-        )
+        title_clean = _clean_text(hub["title"])
+        h1_clean = _clean_text(hub["h1"])
+        meta_desc_clean = _clean_text(hub["meta_desc"])
+        short_label_clean = _clean_text(hub["short_label"])
+        lead_text = _short_lead(hub["intro"])
 
-        # Clean Summary-Page ItemList (points to /deal/{asin}.html, zero Product-snippet warnings)
+        ranked = sorted(valid_deals, key=lambda d: _score_deal_for_festival(d, hub), reverse=True)[:12]
+        cards_html = "".join(card(d, hub["subtag"], eager=(i < 2)) for i, d in enumerate(ranked))
+
         list_items = [
             {
                 "@type": "ListItem",
                 "position": idx,
-                "name": _ssg_clean_title(d.get("title") or "Verified Deal"),
+                "name": _clean_text(_ssg_clean_title(d.get("title") or "Listing")),
                 "url": f"{SITE}/deal/{str(d.get('asin') or '').strip().upper()}.html",
             }
             for idx, d in enumerate(ranked, 1)
         ]
 
+        clean_faqs = [(_clean_text(q), _clean_text(a)) for q, a in hub["faqs"]]
+
         schema_graph = [
             {
                 "@type": "Article",
-                "headline": hub["h1"],
-                "description": hub["meta_desc"],
+                "headline": h1_clean,
+                "description": meta_desc_clean,
                 "image": [f"{SITE}/og-banner.png"],
                 "datePublished": "2026-12-05T08:00:00+05:30",
                 "dateModified": now.isoformat(),
@@ -1189,7 +1187,7 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
                     {"@type": "ListItem", "position": 2, "name": "Festival Sale Calendar 2027", "item": f"{SITE}/sales/index.html"},
-                    {"@type": "ListItem", "position": 3, "name": hub["short_label"], "item": canonical},
+                    {"@type": "ListItem", "position": 3, "name": short_label_clean, "item": canonical},
                 ],
             },
             {
@@ -1200,207 +1198,136 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
                         "name": q,
                         "acceptedAnswer": {"@type": "Answer", "text": a},
                     }
-                    for q, a in hub["faqs"]
+                    for q, a in clean_faqs
                 ],
             },
         ]
         if list_items:
             schema_graph.append({
                 "@type": "ItemList",
-                "name": hub["h1"],
+                "name": h1_clean,
                 "numberOfItems": len(list_items),
                 "itemListElement": list_items,
             })
 
-        schema_json = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, indent=2, ensure_ascii=False)
+        schema_json = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, indent=2, ensure_ascii=False).replace("<", "\\u003c")
 
-        table_rows = "\n".join(
-            f'<tr><td style="padding:12px 14px;border:1px solid #334155;font-weight:700;color:#f8fafc;">{html_lib.escape(r[0])}</td>'
-            f'<td style="padding:12px 14px;border:1px solid #334155;color:#cbd5e1;">{html_lib.escape(r[1])}</td>'
-            f'<td style="padding:12px 14px;border:1px solid #334155;color:#34d399;font-weight:700;white-space:nowrap;">{html_lib.escape(r[2])}</td>'
-            f'<td style="padding:12px 14px;border:1px solid #334155;color:#fbbf24;">{html_lib.escape(r[3])}</td></tr>'
+        table_rows = "".join(
+            f'<tr><td><strong>{html_lib.escape(_clean_text(r[0]))}</strong></td>'
+            f'<td>{html_lib.escape(_clean_text(r[1]))}</td>'
+            f'<td>{html_lib.escape(_clean_text(r[2]))}</td>'
+            f'<td>{html_lib.escape(_clean_text(r[3]))}</td></tr>'
             for r in hub["playbook_rows"]
         )
 
-        faq_blocks = "\n".join(
-            f'<details open style="background:#0f172a;border:1px solid #334155;border-radius:12px;padding:16px 18px;">'
-            f'<summary style="font-weight:700;color:#f8fafc;cursor:pointer;font-size:15px;">{html_lib.escape(q)}</summary>'
-            f'<p style="color:#cbd5e1;font-size:14px;line-height:1.65;margin:10px 0 0;">{html_lib.escape(a)}</p>'
-            f'</details>'
-            for q, a in hub["faqs"]
-        )
-
         other_fest_links = (
-            '<a href="/sales/index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;'
-            'background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);color:#fbbf24;font-weight:800;font-size:12.5px;text-decoration:none;">'
-            '📅 Full 2027 Calendar</a>'
+            '<a class="hub-link-chip" href="/sales/index.html">All 2027 dates</a>'
             + "".join(
-                f'<a href="/sales/{other["slug"]}.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;'
-                f'background:{"rgba(16,185,129,0.18)" if other["slug"] == slug else "rgba(30,41,59,0.85)"};'
-                f'border:1px solid {"#10b981" if other["slug"] == slug else "#334155"};'
-                f'color:{"#34d399" if other["slug"] == slug else "#e2e8f0"};font-weight:700;font-size:12.5px;text-decoration:none;">'
-                f'{html_lib.escape(other["short_label"])}</a>'
+                f'<a class="hub-link-chip{" hub-link-active" if other["slug"] == slug else ""}" href="/sales/{other["slug"]}.html">'
+                f'{html_lib.escape(_clean_text(other["short_label"]))}</a>'
                 for other in FESTIVAL_HUBS
             )
         )
 
         partner_strip = _render_partner_strip(hub.get("partners", ["pepperfry", "plum", "ajio_gram"]))
 
-        page_html = f"""<!DOCTYPE html>
-<html lang="en-IN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html_lib.escape(hub["title"])}</title>
-  <meta name="description" content="{html_lib.escape(hub["meta_desc"])}" />
-  <meta name="keywords" content="{html_lib.escape(hub["keywords"])}" />
-  <meta name="geo.region" content="IN" />
-  <link rel="canonical" href="{canonical}" />
-  <link rel="alternate" hreflang="en-IN" href="{canonical}" />
-  <link rel="alternate" hreflang="x-default" href="{canonical}" />
-  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml" />
-  <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="{SITE}/data/festival_calendar_2027.json" />
-  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        head = f"""<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html_lib.escape(title_clean)}</title>
+  <meta name="description" content="{html_lib.escape(meta_desc_clean)}">
+  <meta name="keywords" content="{html_lib.escape(_clean_text(hub["keywords"]))}">
+  <meta name="geo.region" content="IN">
+  <meta name="theme-color" content="#064e5b">
+  <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="en-IN" href="{canonical}">
+  <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml">
+  <link rel="alternate" type="application/json" title="2027 Indian Festival Sale Calendar JSON" href="{SITE}/data/festival_calendar_2027.json">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   {analytics_tags()}
-  <meta property="og:type" content="article" />
-  <meta property="og:locale" content="en_IN" />
-  <meta property="og:url" content="{canonical}" />
-  <meta property="og:title" content="{html_lib.escape(hub["title"])}" />
-  <meta property="og:description" content="{html_lib.escape(hub["meta_desc"])}" />
-  <meta property="og:image" content="{SITE}/og-banner.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{html_lib.escape(hub["title"])}" />
-  <meta name="twitter:description" content="{html_lib.escape(hub["meta_desc"])}" />
-  <meta name="twitter:image" content="{SITE}/og-banner.png" />
-  <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="stylesheet" href="/style.css" />
-  <script type="application/ld+json">
-{schema_json}
-  </script>
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:title" content="{html_lib.escape(title_clean)}">
+  <meta property="og:description" content="{html_lib.escape(meta_desc_clean)}">
+  <meta property="og:image" content="{SITE}/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html_lib.escape(title_clean)}">
+  <meta name="twitter:description" content="{html_lib.escape(meta_desc_clean)}">
+  <meta name="twitter:image" content="{SITE}/og-banner.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/shop-hub.css">
+  <script type="application/ld+json">{schema_json}</script>
   {PRICE_GUARD_SNIPPET}
-</head>
-<body style="background:#0f172a;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;margin:0;">
-  <header style="background:#1e293b;border-bottom:1px solid #334155;padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-    <a href="/" style="color:#f97316;font-size:22px;font-weight:900;text-decoration:none;">⚡ BharatBazaro</a>
-    <nav style="display:flex;flex-wrap:wrap;gap:14px;font-size:14px;">
-      <a href="/" style="color:#e2e8f0;text-decoration:none;font-weight:600;">All Live Deals</a>
-      <a href="/sales/index.html" style="color:#fbbf24;text-decoration:none;font-weight:700;">2027 Calendar</a>
-      <a href="/home.html" style="color:#e2e8f0;text-decoration:none;">Home &amp; Kitchen</a>
-      <a href="/beauty.html" style="color:#e2e8f0;text-decoration:none;">Beauty</a>
-      <a href="/fashion.html" style="color:#e2e8f0;text-decoration:none;">Fashion</a>
-      <a href="/under-499.html" style="color:#e2e8f0;text-decoration:none;">Under ₹499</a>
-      <a href="/coupons.html" style="color:#34d399;text-decoration:none;font-weight:700;">Hidden Coupons</a>
-    </nav>
-  </header>
-  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
+</head>"""
 
-  <main style="max-width:1200px;margin:0 auto;padding:24px;">
-    <nav aria-label="Breadcrumb" style="font-size:13px;color:#94a3b8;margin-bottom:14px;">
-      <a href="/" style="color:#38bdf8;text-decoration:none;">Home</a> &gt;
-      <a href="/sales/index.html" style="color:#38bdf8;text-decoration:none;">Festival Sale Calendar 2027</a> &gt;
-      <span style="color:#e2e8f0;">{html_lib.escape(hub["short_label"])}</span>
-    </nav>
+        body = f"""{header()}
+{DISCLOSURE}
+<main id="main" class="wrap">
+  <nav class="hub-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span>/</span>
+    <a href="/sales/index.html">Festival Calendar</a> <span>/</span>
+    <span>{html_lib.escape(short_label_clean)}</span>
+  </nav>
 
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
-      {other_fest_links}
+  <div class="hub-head">
+    <h1>{html_lib.escape(h1_clean)}</h1>
+    <p class="hub-lead">{html_lib.escape(lead_text)}</p>
+    <p class="hub-byline"><span>Updated {today_human}</span><a href="/editorial-policy.html">How we choose</a></p>
+  </div>
+
+  <section class="shelf" aria-label="Matching products">
+    <h2>Picks to check</h2>
+    <div class="grid">{cards_html}</div>
+  </section>
+
+  {_plum_guide_box_html(slug)}
+
+  <div class="hub-meta">
+    <div class="hub-meta-card">
+      <div class="hub-meta-label">Expected window</div>
+      <div class="hub-meta-val">{html_lib.escape(_clean_text(hub["expected_window"]))}</div>
     </div>
+    <div class="hub-meta-card">
+      <div class="hub-meta-label">Card and cashback notes</div>
+      <div class="hub-meta-val">{html_lib.escape(_clean_text(hub["bank_offer"]))}</div>
+    </div>
+  </div>
 
-    <section style="background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid rgba(245,158,11,0.45);border-radius:16px;padding:26px;margin-bottom:28px;">
-      <div style="display:inline-block;background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);font-size:12px;font-weight:800;padding:4px 10px;border-radius:6px;letter-spacing:0.04em;margin-bottom:12px;">
-        {html_lib.escape(hub["badge"])} • UPDATED {today_human.upper()} IST
-      </div>
-      <h1 style="font-size:clamp(1.5rem,2.8vw,2.15rem);line-height:1.25;margin:0 0 12px;color:#f8fafc;">{html_lib.escape(hub["h1"])}</h1>
-      <p style="color:#cbd5e1;font-size:15px;line-height:1.7;margin:0 0 18px;">{html_lib.escape(hub["intro"])}</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:18px;">
-        <div style="background:rgba(15,23,42,0.75);border:1px solid #334155;border-radius:10px;padding:12px 14px;">
-          <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">📅 Sale Window</div>
-          <div style="font-size:14px;font-weight:700;color:#38bdf8;margin-top:4px;">{html_lib.escape(hub["expected_window"])}</div>
-        </div>
-        <div style="background:rgba(15,23,42,0.75);border:1px solid #334155;border-radius:10px;padding:12px 14px;">
-          <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;">💳 Bank &amp; Cashback Stack</div>
-          <div style="font-size:14px;font-weight:700;color:#34d399;margin-top:4px;">{html_lib.escape(hub["bank_offer"])}</div>
-        </div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
-        <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" style="background:#0284c7;color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px;text-decoration:none;">⚡ Get Instant Festival Alerts on Telegram</a>
-        <a href="https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px;text-decoration:none;">💬 Join WhatsApp Loot Alerts</a>
-        <a href="/coupons.html" style="background:rgba(30,41,59,0.9);border:1px solid #475569;color:#f8fafc;font-weight:700;font-size:14px;padding:11px 18px;border-radius:10px;text-decoration:none;">🎟️ Browse Hidden Coupons</a>
-      </div>
-    </section>
+  <section class="hub-section" aria-label="Category guide">
+    <h2>Category breakdown</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Category breakdown table">
+      <table class="hub-table">
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">What to check</th>
+            <th scope="col">Typical range</th>
+            <th scope="col">Tip</th>
+          </tr>
+        </thead>
+        <tbody>{table_rows}</tbody>
+      </table>
+    </div>
+  </section>
 
-    <section style="margin-bottom:36px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
-        <h2 style="font-size:22px;margin:0;color:#f8fafc;">🔥 Live Verified Pre-Sale &amp; Matching Deals ({today_human})</h2>
-        <span style="font-size:13px;color:#94a3b8;">Auto-refreshed from our 24/7 India price drop radar</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
-        {cards_html}
-      </div>
-    </section>
+  {partner_strip}
 
-    {partner_strip}
+  {_faq_html(clean_faqs, title="Questions")}
 
-    <section style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;margin-bottom:32px;">
-      <h2 style="font-size:20px;margin:0 0 14px;color:#f8fafc;">📊 Category-Wise Savings &amp; Stacking Playbook</h2>
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:14px;">
-          <thead>
-            <tr style="background:#0f172a;text-align:left;">
-              <th style="padding:12px 14px;border:1px solid #334155;color:#94a3b8;">Category</th>
-              <th style="padding:12px 14px;border:1px solid #334155;color:#94a3b8;">Top Products to Track</th>
-              <th style="padding:12px 14px;border:1px solid #334155;color:#94a3b8;">Expected Drop</th>
-              <th style="padding:12px 14px;border:1px solid #334155;color:#94a3b8;">Pro Tip</th>
-            </tr>
-          </thead>
-          <tbody>
-            {table_rows}
-          </tbody>
-        </table>
-      </div>
-    </section>
+  <section class="hub-section" aria-label="More festival pages">
+    <h2>Other 2027 festival pages</h2>
+    <div class="hub-links">{other_fest_links}</div>
+  </section>
+</main>
+{footer()}"""
 
-    <section style="background:#1e293b;border:1px solid #334155;border-radius:14px;padding:24px;margin-bottom:32px;">
-      <h2 style="font-size:20px;margin:0 0 14px;color:#f8fafc;">❓ Frequently Asked Questions</h2>
-      <div style="display:grid;gap:12px;">
-        {faq_blocks}
-      </div>
-    </section>
-
-    <section aria-label="Today's Direct Deals and Coupons" style="background:linear-gradient(135deg,rgba(22,163,74,0.12),rgba(15,23,42,0.9));border:1px solid rgba(74,222,128,0.35);border-radius:14px;padding:22px;margin-bottom:16px;">
-      <h2 style="font-size:18px;margin:0 0 8px;color:#f8fafc;">🛒 Didn't see your exact item? Unlock Today's Live Deals &amp; Coupons</h2>
-      <p style="font-size:13.5px;color:#cbd5e1;margin:0 0 14px;">Explore today's live lightning drops, free clip-on coupons, or our complete 2027 Indian festival calendar:</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a href="https://www.amazon.in/gp/goldbox?tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-goldbox-sales" target="_blank" rel="sponsored nofollow noopener" style="padding:10px 16px;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;font-size:13.5px;text-decoration:none;">⚡ Today's Lightning Deals ↗</a>
-        <a href="https://www.amazon.in/b?node=15325111031&amp;tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-coupons-sales" target="_blank" rel="sponsored nofollow noopener" style="padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid #475569;color:#fbbf24;font-weight:700;font-size:13.5px;text-decoration:none;">🎟️ Clip Free Coupons ↗</a>
-        <a href="/sales/index.html" style="padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid #475569;color:#e2e8f0;font-weight:700;font-size:13.5px;text-decoration:none;">📅 Full 2027 Festival Calendar</a>
-      </div>
-    </section>
-  </main>
-
-  <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
-    <p>As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you. Prices, bank discounts, and availability are subject to change.</p>
-    <p style="margin-top:8px;">
-      <a href="/" style="color:#38bdf8;">Home</a> |
-      <a href="/sales/index.html" style="color:#38bdf8;">2027 Festival Calendar</a> |
-      <a href="/deals.html" style="color:#38bdf8;">All Deals</a> |
-      <a href="/compare/best-water-heaters-geysers-india-2026.html" style="color:#38bdf8;">Buyer Comparisons</a> |
-      <a href="/about.html" style="color:#38bdf8;">About</a> |
-      <a href="/editorial-policy.html" style="color:#38bdf8;">Editorial Policy</a> |
-      <a href="/affiliate-disclosure.html" style="color:#38bdf8;">Disclosure</a> |
-      <a href="/privacy-policy.html" style="color:#38bdf8;">Privacy</a> |
-      <a href="/terms-of-service.html" style="color:#38bdf8;">Terms</a> |
-      <a href="/contact.html" style="color:#38bdf8;">Contact</a>
-    </p>
-  </footer>
-  {cuelinks_tags()}
-  <script src="/affiliate_autopilot.js" defer></script>
-</body>
-</html>
-"""
-        (sales_dir / f"{slug}.html").write_text(page_html, encoding="utf-8")
+        (sales_dir / f"{slug}.html").write_text(_page(head, body, "hub"), encoding="utf-8")
         generated_urls.append(canonical)
         logger.info("Generated festival SEO hub: %s (%s live deals)", canonical, len(ranked))
 

@@ -1210,7 +1210,7 @@ def generate_festival_hub_pages(deals: Optional[List[Dict[str, Any]]] = None, ro
                 "itemListElement": list_items,
             })
 
-        schema_json = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, indent=2, ensure_ascii=False)
+        schema_json = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, indent=2, ensure_ascii=False).replace("<", "\\u003c")
 
         table_rows = "".join(
             f'<tr><td><strong>{html_lib.escape(_clean_text(r[0]))}</strong></td>'

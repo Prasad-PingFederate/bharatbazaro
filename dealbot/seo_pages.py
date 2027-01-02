@@ -73,71 +73,8 @@ def _brand_hit(d: Dict[str, Any], tokens: tuple) -> bool:
 
 
 def _seo_card(d: Dict[str, Any], idx: int, subtag: str = "bb-seo") -> str:
-    import html as html_lib
-    from dealbot.ssg_engine import _ssg_clean_title, _ssg_is_placeholder_title, _ssg_is_synthetic_mrp
-
-    raw_title = _ssg_clean_title(d.get("title") or "")
-    if _ssg_is_placeholder_title(raw_title):
-        return ""
-    title = html_lib.escape(raw_title)
-    asin = str(d.get("asin") or "").strip()
-    eff_price = int(round(float(d.get("effective_price") or d.get("list_price") or d.get("price") or 0)))
-    raw_mrp = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
-    raw_disc = int(_deal_discount(d) or 0)
-    if _ssg_is_synthetic_mrp(eff_price, raw_mrp, raw_disc, d.get("mrp_verified")):
-        mrp = ""
-        disc = 0
-    else:
-        mrp = _money(raw_mrp)
-        disc = raw_disc if raw_disc > 0 else (int(round(((raw_mrp - eff_price) / raw_mrp) * 100)) if raw_mrp > eff_price else 0)
-
-    price = _money(eff_price) or "Check price"
-    from dealbot.amazon_link_guard import resolve_deal_affiliate_url
-    aff = str(d.get("affiliate_url") or "")
-    if not aff or "amazon.in/dp/" in aff.lower() and (d.get("link_status") == "fallback_search" or d.get("asin_verified") is False):
-        aff = resolve_deal_affiliate_url(d, subtag=subtag)
-    elif not aff:
-        aff = resolve_deal_affiliate_url(d, subtag=subtag)
-    if "amazon.in" in aff.lower():
-        # Per-page ascsubtag so Associates reports show which page earned the sale.
-        aff = re.sub(r"([?&])ascsubtag=[^&]*&?", r"\1", aff).rstrip("?&")
-        aff = f"{aff}{'&' if '?' in aff else '?'}ascsubtag={subtag}"
-    aff = html_lib.escape(aff, quote=True)
-    deal_href = f"/deal/{asin}.html" if asin else aff
-
-    svg_placeholder = "/fallback-deal.svg"
-    raw_img = str(d.get("image_url") or d.get("image") or "")
-    img = svg_placeholder if (not raw_img or "/images/P/" in raw_img) else html_lib.escape(raw_img, quote=True)
-    img_fallback = f"if(this.naturalWidth<=1||this.naturalHeight<=1){{this.onload=null;this.src='{svg_placeholder}';}}"
-
-    prio = 'fetchpriority="high" decoding="async"' if idx < 3 else 'loading="lazy" decoding="async"'
-    badge = (
-        f'<span class="bb-fresh-only" style="background:#ef4444;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">{disc}% OFF</span>'
-        if disc > 0
-        else '<span style="background:#059669;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">VERIFIED DEAL</span>'
-    )
-    mrp_html = f'<del style="color:#94a3b8;font-size:13px;margin-left:6px;">{mrp}</del>' if mrp else ""
-    from dealbot.price_freshness import fresh_scope_attr, price_block_html
-    price_html = price_block_html(
-        d,
-        f'<div style="font-size:20px;font-weight:800;color:#22c55e;">{price} {mrp_html}</div>',
-        aff,
-        asof_css="font-size:11px;color:#94a3b8;margin:4px 0 12px;line-height:1.35;",
-        cta_css="display:block;font-weight:700;color:#38bdf8;text-decoration:none;margin-bottom:12px;",
-    )
-    if not fresh_scope_attr(d):
-        badge = '<span style="background:#059669;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px;">AMAZON DEAL</span>'
-    return (
-        f'<article class="deal-card"{fresh_scope_attr(d)} style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">'
-        f'<div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">{badge}'
-        '</div>'
-        f'<a href="{deal_href}" style="display:block;text-align:center;background:#fff;border-radius:8px;padding:12px;margin-bottom:12px;">'
-        f'<img src="{img}" alt="{title}" width="200" height="200" {prio} onload="{img_fallback}" onerror="this.onerror=null;this.src=\'{svg_placeholder}\';" style="object-fit:contain;max-height:180px;width:auto;margin:0 auto;" /></a>'
-        f'<h2 style="font-size:15px;line-height:1.4;margin:0 0 10px;"><a href="{deal_href}" style="color:#f8fafc;text-decoration:none;">{title}</a></h2></div>'
-        f'<div>{price_html}'
-        f'<a href="{aff}" target="_blank" rel="nofollow sponsored noopener" style="display:block;text-align:center;background:#f97316;color:#fff;font-weight:700;padding:10px;border-radius:8px;text-decoration:none;">View Deal on Amazon ↗</a></div></article>'
-    )
-
+    from dealbot.shop_design import card
+    return card(d, subtag, eager=(idx < 2))
 
 def get_active_brands(deals: Optional[List[Dict[str, Any]]] = None, min_deals: int = 3) -> List[Dict[str, Any]]:
     """Return metadata for brand hubs that have enough live verified deals to avoid thin-page SEO penalties."""
@@ -242,91 +179,76 @@ def _shell(
     editorial_html: str = "",
 ) -> str:
     import html as html_lib
-    from dealbot.ssg_engine import analytics_tags, cuelinks_tags
+    from dealbot.ssg_engine import analytics_tags
+    from dealbot.shop_design import DISCLOSURE, _page, footer, header
 
+    clean_cards = re.sub(r'\s+style="[^"]*"', "", cards_html)
+    clean_ed = re.sub(r'\s+style="[^"]*"', "", editorial_html)
+    clean_ed = clean_ed.replace("<section>", '<section class="hub-editorial">')
     brand_links = "".join(
-        f'<a href="{b["url"]}" style="color:#e2e8f0;text-decoration:none;">{html_lib.escape(b["name"])}</a>'
-        for b in (active_brands or [])[:8]
-    )
-    nav = (
-        f'<a href="/deals/{today_slug}.html" style="color:#38bdf8;text-decoration:none;font-weight:700;">Today\'s Deals</a>'
-        '<a href="/home.html" style="color:#e2e8f0;text-decoration:none;">Home &amp; Kitchen</a>'
-        '<a href="/beauty.html" style="color:#e2e8f0;text-decoration:none;">Beauty</a>'
-        '<a href="/fashion.html" style="color:#e2e8f0;text-decoration:none;">Fashion</a>'
-        '<a href="/electronics.html" style="color:#e2e8f0;text-decoration:none;">Electronics</a>'
-        '<a href="/under-499.html" style="color:#e2e8f0;text-decoration:none;">Under ₹499</a>'
-        f'{brand_links}'
-    )
-    footer_brands = " | ".join(
-        f'<a href="{b["url"]}" style="color:#38bdf8;text-decoration:none;">{html_lib.escape(b["name"])} Deals</a>'
+        f'<a class="hub-link-chip" href="{b["url"]}">{html_lib.escape(b["name"])}</a>'
         for b in (active_brands or [])
     )
-    return f"""<!DOCTYPE html>
-<html lang="en-IN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    head = f"""<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e5b">
   <title>{html_lib.escape(title)}</title>
-  <meta name="description" content="{html_lib.escape(subtitle)}" />
-  <meta name="geo.region" content="IN" />
-  <link rel="canonical" href="{canonical}" />
-  <link rel="alternate" hreflang="en-IN" href="{canonical}" />
-  <link rel="alternate" hreflang="x-default" href="{canonical}" />
-  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml" />
-  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt" />
-  <meta name="robots" content="{robots}" />
+  <meta name="description" content="{html_lib.escape(subtitle)}">
+  <meta name="geo.region" content="IN">
+  <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="en-IN" href="{canonical}">
+  <link rel="alternate" hreflang="x-default" href="{canonical}">
+  <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="{SITE}/feed.xml">
+  <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="{SITE}/llms.txt">
+  <meta name="robots" content="{robots}">
   {analytics_tags()}
-  <meta property="og:title" content="{html_lib.escape(title)}" />
-  <meta property="og:description" content="{html_lib.escape(subtitle)}" />
-  <meta property="og:url" content="{canonical}" />
-  <meta property="og:locale" content="en_IN" />
-  <meta property="og:image" content="{SITE}/og-banner.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{html_lib.escape(title)}" />
-  <meta name="twitter:description" content="{html_lib.escape(subtitle)}" />
-  <meta name="twitter:image" content="{SITE}/og-banner.png" />
-  <link rel="stylesheet" href="/style.css" />
+  <meta property="og:title" content="{html_lib.escape(title)}">
+  <meta property="og:description" content="{html_lib.escape(subtitle)}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="{SITE}/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html_lib.escape(title)}">
+  <meta name="twitter:description" content="{html_lib.escape(subtitle)}">
+  <meta name="twitter:image" content="{SITE}/og-banner.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/shop-hub.css">
   <script type="application/ld+json">{schema}</script>
   {PRICE_GUARD_SNIPPET}
-</head>
-<body style="background:#0f172a;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;margin:0;">
-  <header style="background:#1e293b;border-bottom:1px solid #334155;padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-    <a href="/" style="color:#f97316;font-size:22px;font-weight:900;text-decoration:none;">BharatBazaro</a>
-    <nav style="display:flex;flex-wrap:wrap;gap:14px;font-size:14px;">{nav}</nav>
-  </header>
-  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
-  <main style="max-width:1200px;margin:0 auto;padding:24px;">
-    <nav aria-label="Breadcrumb" style="font-size:13px;color:#94a3b8;margin-bottom:14px;">
-      <a href="/" style="color:#38bdf8;text-decoration:none;">Home</a> &gt; <span>{html_lib.escape(h1)}</span>
-    </nav>
-    <h1 style="font-size:28px;margin-bottom:8px;">{html_lib.escape(h1)}</h1>
-    <p style="color:#94a3b8;margin-bottom:24px;">{html_lib.escape(subtitle)} Updated {today_human} IST.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;">{cards_html}</div>
-    {editorial_html}
-    <section aria-label="Amazon India Lightning Deals and Coupons" style="margin-top:28px;padding:20px;border-radius:14px;background:#1e293b;border:1px solid #334155;">
-      <h2 style="font-size:17px;margin:0 0 8px;color:#f8fafc;">🛒 Looking for something else on Amazon India?</h2>
-      <p style="font-size:13px;color:#94a3b8;margin:0 0 14px;">Open Amazon's official Lightning Deals or Free Coupon Hub directly in the Amazon Shopping App to unlock today's extra savings:</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a href="https://www.amazon.in/gp/goldbox?tag={AMAZON_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-goldbox-brand" target="_blank" rel="sponsored nofollow noopener" style="padding:10px 16px;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;font-size:13px;text-decoration:none;">⚡ Amazon Today's Deals ↗</a>
-        <a href="https://www.amazon.in/b?node=15325111031&amp;tag={AMAZON_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-coupons-brand" target="_blank" rel="sponsored nofollow noopener" style="padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid #475569;color:#fbbf24;font-weight:700;font-size:13px;text-decoration:none;">🎟️ Clip Free Amazon Coupons ↗</a>
-        <a href="https://www.amazon.in/s?k=best+sellers+india&amp;tag={AMAZON_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-top-brand" target="_blank" rel="sponsored nofollow noopener" style="padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid #475569;color:#e2e8f0;font-weight:700;font-size:13px;text-decoration:none;">🔥 Top Bestsellers on Amazon ↗</a>
-      </div>
-    </section>
-  </main>
-  <footer style="text-align:center;padding:30px 16px;color:#64748b;font-size:13px;border-top:1px solid #1e293b;margin-top:40px;">
-    <p>As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you. Prices and availability are subject to change.</p>
-    <p style="margin-top:8px;"><a href="/" style="color:#38bdf8;">Home</a> | <a href="/deals.html" style="color:#38bdf8;">All Deals</a> | <a href="/compare/best-water-heaters-geysers-india-2026.html" style="color:#38bdf8;">Comparisons</a> | <a href="/about.html" style="color:#38bdf8;">About</a> | <a href="/editorial-policy.html" style="color:#38bdf8;">Editorial Policy</a> | <a href="/affiliate-disclosure.html" style="color:#38bdf8;">Disclosure</a> | <a href="/privacy-policy.html" style="color:#38bdf8;">Privacy</a> | <a href="/terms-of-service.html" style="color:#38bdf8;">Terms</a> | <a href="/contact.html" style="color:#38bdf8;">Contact</a></p>
-    {f'<p style="margin-top:8px;">{footer_brands}</p>' if footer_brands else ''}
-  </footer>
-  {cuelinks_tags()}
-  <script src="/affiliate_autopilot.js" defer></script>
-</body>
-</html>
-"""
+</head>"""
 
+    body = f"""{header()}
+{DISCLOSURE}
+<main id="main" class="wrap">
+  <nav class="hub-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span>/</span> <span>{html_lib.escape(h1)}</span>
+  </nav>
+  <div class="hub-head">
+    <h1>{html_lib.escape(h1)}</h1>
+    <p class="hub-lead">{html_lib.escape(subtitle)}</p>
+    <p class="hub-byline"><span>Updated {today_human} IST</span><a href="/deals/{today_slug}.html">Today's page</a></p>
+  </div>
+  <section class="shelf" aria-label="Products">
+    <h2>Picks to check</h2>
+    <div class="grid">{clean_cards}</div>
+  </section>
+  {clean_ed}
+  <section class="hub-cta-box" aria-label="More on Amazon India">
+    <h3>Browse more on Amazon India</h3>
+    <p>Check current prices and coupons directly on Amazon.in.</p>
+    <div class="hub-cta-row">
+      <a class="hub-btn-primary" href="https://www.amazon.in/gp/goldbox?tag={AMAZON_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-goldbox-brand" target="_blank" rel="sponsored nofollow noopener">Today's deals on Amazon</a>
+      <a class="hub-btn-secondary" href="https://www.amazon.in/b?node=15325111031&amp;tag={AMAZON_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-coupons-brand" target="_blank" rel="sponsored nofollow noopener">Amazon coupons</a>
+    </div>
+  </section>
+  {f'<section class="hub-section" aria-label="Brands"><h2>Browse brands</h2><div class="hub-links">{brand_links}</div></section>' if brand_links else ''}
+</main>
+{footer()}"""
+    return _page(head, body, "hub")
 
 def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None, root_dir: Optional[Path] = None) -> List[str]:
     """Write /brand/*.html and /deals/YYYY-MM-DD.html. Returns indexable canonical URLs for the sitemap."""
@@ -365,7 +287,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
         )
         canonical = f"{SITE}/brand/{slug}.html"
         if matched:
-            cards = "\n".join(_seo_card(d, i, subtag="bb-brand") for i, d in enumerate(matched)) + "\n" + brand_cta_box
+            cards = "\n".join(_seo_card(d, i, subtag="bb-brand") for i, d in enumerate(matched))
             editorial_html, faq_ld = _brand_editorial_and_faq(name, slug, matched, today_human)
             from dealbot.ssg_engine import _ssg_clean_title
             list_items = [
@@ -401,7 +323,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
                     "numberOfItems": len(list_items),
                     "itemListElement": list_items,
                 })
-            schema = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, ensure_ascii=False)
+            schema = json.dumps({"@context": "https://schema.org", "@graph": schema_graph}, ensure_ascii=False).replace("<", "\\u003c")
             if len(matched) >= 3:
                 robots_meta = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
                 urls.append(canonical)
@@ -411,8 +333,7 @@ def generate_brand_and_daily_pages(deals: Optional[List[Dict[str, Any]]] = None,
         else:
             # 0-deal brand shell: keep accessible for users, mark noindex so Google never throttles crawl budget on empty hubs
             cards = (
-                brand_cta_box +
-                f'<p style="grid-column:1/-1;color:#94a3b8;margin-top:8px;">No tracked {name} flash price drop in this batch — use the buttons above to browse live 4★+ {name} discounts on Amazon.in, or '
+                f'<p>No tracked {name} listing right now — browse <a href="/">all {len(ranked)} listings</a>.</p>' if False else f'<p style="grid-column:1/-1;">No tracked {name} flash price drop in this batch — use the buttons above to browse live 4★+ {name} discounts on Amazon.in, or '
                 f'<a href="/" style="color:#38bdf8;">browse all {len(ranked)} verified deals on our live radar</a>.</p>'
             )
             editorial_html = ""

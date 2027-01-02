@@ -816,7 +816,7 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/shop-hub.css">
-  <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
+  <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False).replace("<", "\\u003c")}</script>
   {_get_speculation_rules()}
   {PRICE_GUARD_SNIPPET}
 </head>"""

@@ -230,12 +230,13 @@ def _render_page_shell(
 })();
 </script>"""
 
-    return f"""<!DOCTYPE html>
-<html lang="en-IN" data-theme="dark">
-<head>
+    from dealbot.shop_design import DISCLOSURE, _page, footer, header
+
+    head = f"""<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#064e5b">
   {_analytics_tags()}
   <title>{esc_title}</title>
   <meta name="description" content="{esc_desc}">
@@ -265,137 +266,22 @@ def _render_page_shell(
   <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
+  <link rel="stylesheet" href="/shop-hub.css">
+  <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False).replace("<", "\\u003c")}</script>
   {_speculation_rules_tag()}
-  <style>
-    .hub-wrap {{ max-width: 1120px; margin: 26px auto 68px; padding: 0 18px; }}
-    .hub-article-wrap {{ max-width: 940px; margin: 26px auto 68px; padding: 0 18px; }}
-    .hub-nav-row {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
-    .hub-nav-link {{ padding: 7px 11px; border-radius: 9px; font-size: 0.84rem; font-weight: 600; color: #cbd5e1; text-decoration: none; border: 1px solid transparent; transition: border-color 150ms, color 150ms, background 150ms; }}
-    .hub-nav-link:hover, .hub-nav-link.is-active {{ color: #fbbf24; border-color: rgba(245,158,11,0.42); background: rgba(245,158,11,0.1); }}
-    .hub-crumb {{ display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; color: #94a3b8; margin-bottom: 14px; }}
-    .hub-crumb a {{ color: #cbd5e1; text-decoration: none; }}
-    .hub-crumb a:hover {{ color: #fbbf24; }}
-    .hub-hero {{ background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(24,36,56,0.82)); border: 1px solid rgba(148,163,184,0.22); border-radius: 20px; padding: 28px; margin-bottom: 22px; }}
-    .hub-eyebrow {{ display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #fbbf24; margin-bottom: 9px; }}
-    .hub-hero h1 {{ font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.65rem, 3.2vw, 2.38rem); line-height: 1.18; color: #f8fafc; margin: 0 0 12px; }}
-    .hub-lead {{ font-size: 1rem; line-height: 1.66; color: #cbd5e1; margin: 0; max-width: 78ch; }}
-    .hub-meta-bar {{ margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(148,163,184,0.16); display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; font-size: 0.82rem; color: #94a3b8; }}
-    .hub-meta-bar a {{ color: #38bdf8; text-decoration: none; font-weight: 600; }}
-    .hub-share-btn {{ cursor: pointer; background: rgba(30,41,59,0.9); color: #f8fafc; border: 1px solid rgba(148,163,184,0.3); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; }}
-    .hub-share-btn:hover {{ border-color: #fbbf24; color: #fbbf24; }}
-    .hub-stat-strip {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }}
-    .hub-stat {{ background: rgba(15,23,42,0.72); border: 1px solid rgba(148,163,184,0.18); border-radius: 14px; padding: 14px 16px; }}
-    .hub-stat-val {{ font-size: 1.38rem; font-weight: 800; color: #34d399; line-height: 1.2; }}
-    .hub-stat-lbl {{ font-size: 0.8rem; color: #94a3b8; margin-top: 4px; }}
-    .hub-controls {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }}
-    .hub-search {{ flex: 1 1 240px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.28); background: #0e1628; color: #f8fafc; font-size: 0.92rem; }}
-    .hub-search:focus {{ outline: 2px solid rgba(251,191,36,0.45); border-color: #fbbf24; }}
-    .hub-pills {{ display: flex; flex-wrap: wrap; gap: 7px; }}
-    .hub-pill {{ cursor: pointer; padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; background: rgba(30,41,59,0.78); border: 1px solid rgba(148,163,184,0.22); }}
-    .hub-pill.is-active, .hub-pill:hover {{ color: #090d16; background: #fbbf24; border-color: #fbbf24; }}
-    .hub-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 15px; }}
-    .hub-card {{ background: rgba(15,23,42,0.78); border: 1px solid rgba(148,163,184,0.2); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: border-color 160ms, transform 160ms; }}
-    .hub-card:hover {{ border-color: rgba(251,191,36,0.5); transform: translateY(-2px); }}
-    .hub-card-tag {{ display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #38bdf8; margin-bottom: 6px; }}
-    .hub-card h2, .hub-card h3 {{ font-size: 1.04rem; line-height: 1.36; color: #f8fafc; margin: 0 0 8px; }}
-    .hub-card h2 a, .hub-card h3 a {{ color: inherit; text-decoration: none; }}
-    .hub-card p {{ font-size: 0.88rem; line-height: 1.58; color: #cbd5e1; margin: 0; }}
-    .hub-card-cta {{ display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; color: #fbbf24; text-decoration: none; }}
-    .hub-toc {{ position: sticky; top: 10px; z-index: 12; display: flex; flex-wrap: wrap; gap: 8px; background: rgba(11,17,32,0.94); backdrop-filter: blur(10px); border: 1px solid rgba(148,163,184,0.22); border-radius: 12px; padding: 10px 12px; margin-bottom: 22px; }}
-    .hub-toc a {{ font-size: 0.81rem; font-weight: 600; color: #e2e8f0; text-decoration: none; padding: 5px 10px; border-radius: 8px; background: rgba(30,41,59,0.75); border: 1px solid rgba(148,163,184,0.16); }}
-    .hub-toc a:hover {{ color: #fbbf24; border-color: rgba(251,191,36,0.45); }}
-    .hub-section {{ background: rgba(15,23,42,0.68); border: 1px solid rgba(148,163,184,0.18); border-radius: 16px; padding: 24px; margin-bottom: 20px; scroll-margin-top: 76px; }}
-    .hub-section h2 {{ font-family: 'Fraunces', Georgia, serif; font-size: 1.38rem; color: #f8fafc; margin: 0 0 12px; line-height: 1.28; }}
-    .hub-section h3 {{ font-size: 1.03rem; color: #fbbf24; margin: 18px 0 8px; }}
-    .hub-section p, .hub-section li {{ color: #cbd5e1; line-height: 1.72; font-size: 0.95rem; }}
-    .hub-section ul, .hub-section ol {{ padding-left: 20px; margin: 8px 0 0; display: grid; gap: 8px; }}
-    .hub-callout {{ background: rgba(16,185,129,0.1); border-left: 4px solid #34d399; border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 0.91rem; color: #e2e8f0; line-height: 1.6; }}
-    .hub-warn {{ background: rgba(245,158,11,0.11); border-left: 4px solid #fbbf24; border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 0.9rem; color: #fde68a; line-height: 1.6; }}
-    .hub-table-wrap {{ overflow-x: auto; border-radius: 12px; border: 1px solid rgba(148,163,184,0.2); margin: 14px 0; }}
-    .hub-table {{ width: 100%; border-collapse: collapse; font-size: 0.87rem; }}
-    .hub-table th {{ text-align: left; padding: 11px 13px; background: rgba(30,41,59,0.92); color: #fbbf24; font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.04em; }}
-    .hub-table td {{ padding: 10px 13px; border-top: 1px solid rgba(148,163,184,0.14); color: #e2e8f0; vertical-align: top; }}
-    .hub-faq {{ background: rgba(15,23,42,0.7); border: 1px solid rgba(148,163,184,0.18); border-radius: 12px; padding: 13px 16px; margin-bottom: 10px; }}
-    .hub-faq summary {{ cursor: pointer; font-weight: 700; color: #f8fafc; font-size: 0.95rem; list-style: none; }}
-    .hub-faq summary::-webkit-details-marker {{ display: none; }}
-    .hub-faq summary::before {{ content: "+ "; color: #fbbf24; font-weight: 800; }}
-    .hub-faq[open] summary::before {{ content: "− "; }}
-    .hub-faq p {{ margin: 10px 0 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.65; }}
-    .hub-cross-strip {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }}
-    .hub-chip-link {{ padding: 9px 14px; border-radius: 10px; background: rgba(30,41,59,0.84); border: 1px solid rgba(148,163,184,0.24); color: #e2e8f0; font-size: 0.85rem; font-weight: 600; text-decoration: none; }}
-    .hub-chip-link:hover {{ border-color: #fbbf24; color: #fbbf24; }}
-    .hub-cta-box {{ background: linear-gradient(135deg, rgba(16,185,129,0.13), rgba(245,158,11,0.11)); border: 1px solid rgba(16,185,129,0.34); border-radius: 16px; padding: 20px; margin: 22px 0; }}
-    .hub-cta-box h3 {{ margin: 0 0 8px; color: #f8fafc; font-size: 1.05rem; }}
-    .hub-cta-box p {{ margin: 0 0 13px; color: #cbd5e1; font-size: 0.89rem; }}
-    .hub-cta-row {{ display: flex; flex-wrap: wrap; gap: 10px; }}
-    .hub-btn-primary {{ display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 10px; background: #10b981; color: #052e16; font-weight: 800; font-size: 0.84rem; text-decoration: none; }}
-    .hub-btn-secondary {{ display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px; background: rgba(15,23,42,0.8); color: #f8fafc; border: 1px solid rgba(148,163,184,0.34); font-weight: 700; font-size: 0.84rem; text-decoration: none; }}
-    .hub-empty {{ color: #94a3b8; font-size: 0.92rem; padding: 18px; text-align: center; border: 1px dashed rgba(148,163,184,0.3); border-radius: 12px; }}
-    @media (max-width: 680px) {{
-      .hub-hero {{ padding: 20px; }}
-      .hub-section {{ padding: 18px; }}
-      .hub-toc {{ position: static; }}
-    }}
-    {extra_css}
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner container">
-      <a href="/" class="brand-logo" aria-label="BharatBazaro Home">
-        <span class="brand-icon">⚡</span>
-        <div class="brand-text">
-          <span class="brand-name">Bharat<span class="brand-accent">Bazaro</span></span>
-          <span class="brand-badge">VERIFIED DEALS</span>
-        </div>
-      </a>
-      <nav class="hub-nav-row" aria-label="Primary Navigation">
-        {nav_html}
-      </nav>
-    </div>
-  </header>
-  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
+</head>"""
 
-  {body_html}
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-links" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:12px;">
-        <a href="/" class="footer-link">Home</a>
-        <a href="/deals.html" class="footer-link">Live Deals</a>
-        <a href="/compare/index.html" class="footer-link">Comparisons</a>
-        <a href="/guides/index.html" class="footer-link">Buying Guides</a>
-        <a href="/tools/index.html" class="footer-link">Tools &amp; Calculators</a>
-        <a href="/sales/index.html" class="footer-link">2027 Sale Calendar</a>
-        <a href="/credit-cards.html" class="footer-link">Credit Cards</a>
-        <a href="/about.html" class="footer-link">About</a>
-        <a href="/editorial-policy.html" class="footer-link">Editorial Policy</a>
-        <a href="/affiliate-disclosure.html" class="footer-link">Disclosure</a>
-        <a href="/privacy-policy.html" class="footer-link">Privacy</a>
-        <a href="/terms-of-service.html" class="footer-link">Terms</a>
-        <a href="/contact.html" class="footer-link">Contact</a>
-        <a href="{TELEGRAM_URL}" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram</a>
-      </div>
-      <div class="footer-disclosure">
-        <p><i>#ad Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you. Calculator outputs are mathematical estimates based solely on your inputs and publicly explained rules — verify final checkout amounts on Amazon.in or your bank portal before paying.</i></p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 BharatBazaro India · Independent Price Verification, Buying Guides &amp; Shopping Calculators</p>
-      </div>
-    </div>
-  </footer>
-  {share_script}
-  {extra_js}
-  {_cuelinks_tags()}
-  <script src="/affiliate_autopilot.js" defer></script>
-</body>
-</html>
-"""
-
+    body_clean = re.sub(r'\s+style="[^"]*"', "", body_html)
+    body_clean = re.sub(r'\s+style=\'[^\']*\'', "", body_clean)
+    body_clean = body_clean.replace("<main ", '<main id="main" ', 1) if 'id="main"' not in body_clean else body_clean
+    body = f"""{header()}
+{DISCLOSURE}
+{body_clean}
+{share_script}
+{extra_js}
+{footer()}"""
+    return _page(head, body, "hub")
 
 def _extract_meta(path: Path) -> Dict[str, str]:
     txt = path.read_text(encoding="utf-8", errors="replace")

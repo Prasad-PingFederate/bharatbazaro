@@ -5,6 +5,7 @@ comparison tables, pre-rendered live deal widgets, and embedded BazarAI shopping
 """
 
 import json
+import re
 import logging
 import os
 from datetime import datetime
@@ -318,223 +319,108 @@ def render_guide_html(spec: Dict[str, Any], deals: List[Dict[str, Any]], root_di
         ]
     }
 
-    # Render comparison table
-    table_head = "".join(
-        f"<th style='padding: 10px 14px; text-align: left; background: var(--bg-input); border: 1px solid var(--border-card); font-size: 0.85rem;'>{h}</th>"
-        for h in spec["comparison_headers"]
+    from dealbot.shop_design import DISCLOSURE, _faq_html, _page, card, footer, header
+
+    def _strip_e(s: str) -> str:
+        return re.sub(r"[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u23FF\u2460-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+", "", str(s or "")).strip()
+
+    clean_h1 = _strip_e(spec["h1"])
+    clean_title = _strip_e(spec["title"])
+    clean_desc = _strip_e(spec["meta_desc"])
+    clean_intro = _strip_e(spec["intro"])
+
+    # Clean cards via shop_design.card() (no inline styles, 24h price rule enforced)
+    cards_html = "".join(card(d, "bb-guide", eager=(idx < 2)) for idx, d in enumerate(display_deals))
+
+    table_head = "".join(f"<th scope='col'>{html_lib.escape(_strip_e(h))}</th>" for h in spec["comparison_headers"])
+    table_rows = "".join(
+        "<tr>" + "".join(f"<td>{re.sub(r'\s+style=\"[^\"]*\"', '', str(col))}</td>" for col in row) + "</tr>"
+        for row in spec["comparison_rows"]
     )
-    row_html_list = []
-    for row in spec["comparison_rows"]:
-        cols_html = "".join(
-            f"<td style='padding: 10px 14px; border: 1px solid var(--border-card); font-size: 0.85rem;'>{col}</td>"
-            for col in row
-        )
-        row_html_list.append(f"<tr>{cols_html}</tr>")
-    table_rows = "".join(row_html_list)
+    faq_pairs = [(_strip_e(f["q"]), _strip_e(f["a"])) for f in spec["faqs"]]
 
-    faqs_html = "".join(
-        f"""
-        <div style="margin-bottom: 16px; padding: 16px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-md);">
-          <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">❓ {f['q']}</h3>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">{f['a']}</p>
-        </div>
-        """
-        for f in spec["faqs"]
-    )
+    from dealbot.ssg_engine import analytics_tags
 
-    from dealbot.ssg_engine import analytics_tags, cuelinks_tags
-
-    html_content = f"""<!DOCTYPE html>
-<html lang="en-IN" data-theme="dark">
-<head>
+    head = f"""<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e5b">
   {analytics_tags()}
-  <title>{spec['title']}</title>
-  <meta name="description" content="{spec['meta_desc']}">
-  <meta name="keywords" content="{spec['keywords']}">
+  <title>{html_lib.escape(clean_title)}</title>
+  <meta name="description" content="{html_lib.escape(clean_desc)}">
+  <meta name="keywords" content="{html_lib.escape(spec['keywords'])}">
   <meta name="geo.region" content="IN">
   <link rel="canonical" href="{canonical_url}">
   <link rel="alternate" hreflang="en-IN" href="{canonical_url}">
   <link rel="alternate" hreflang="x-default" href="{canonical_url}">
   <link rel="alternate" type="application/rss+xml" title="BharatBazaro Live Deals RSS" href="https://bharatbazaro.com/feed.xml">
   <link rel="alternate" type="text/plain" title="BharatBazaro LLM Catalog" href="https://bharatbazaro.com/llms.txt">
-
-  <!-- OpenGraph -->
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="{spec['title']}">
-  <meta property="og:description" content="{spec['meta_desc']}">
+  <meta property="og:title" content="{html_lib.escape(clean_title)}">
+  <meta property="og:description" content="{html_lib.escape(clean_desc)}">
   <meta property="og:url" content="{canonical_url}">
   <meta property="og:image" content="https://bharatbazaro.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{spec['title']}">
-  <meta name="twitter:description" content="{spec['meta_desc']}">
+  <meta name="twitter:title" content="{html_lib.escape(clean_title)}">
+  <meta name="twitter:description" content="{html_lib.escape(clean_desc)}">
   <meta name="twitter:image" content="https://bharatbazaro.com/og-banner.png">
-
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-
-  <!-- Schema.org JSON-LD -->
-  <script type="application/ld+json">
-  {json.dumps(schema_article, indent=2)}
-  </script>
-  <script type="application/ld+json">
-  {json.dumps(schema_faq, indent=2)}
-  </script>
-  <script type="application/ld+json">
-  {json.dumps(schema_breadcrumb, indent=2)}
-  </script>
+  <link rel="stylesheet" href="/shop-hub.css">
+  <script type="application/ld+json">{json.dumps(schema_article, ensure_ascii=False).replace("<", "\\u003c")}</script>
+  <script type="application/ld+json">{json.dumps(schema_faq, ensure_ascii=False).replace("<", "\\u003c")}</script>
+  <script type="application/ld+json">{json.dumps(schema_breadcrumb, ensure_ascii=False).replace("<", "\\u003c")}</script>
   {PRICE_GUARD_SNIPPET}
-</head>
-<body>
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner container">
-      <a href="/" class="brand-logo" title="BharatBazaro — Home">
-        <div class="brand-icon-wrap"><span class="brand-bolt">⚡</span></div>
-        <div class="brand-text">
-          <span class="brand-name">Bharat<span class="brand-accent">Bazaro</span></span>
-          <span class="brand-badge">24/7 AI RADAR</span>
-        </div>
-      </a>
-      <div class="header-actions">
-        <a href="/" class="btn btn-secondary" style="font-size: 0.85rem; padding: 6px 14px; text-decoration: none; border-radius: var(--radius-full);">← Back to Live Deals</a>
-        <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" class="btn btn-telegram"><span>Join Telegram</span></a>
-        <a href="https://chat.whatsapp.com/GspHsCGTRm29orUszbuvh3?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><span>Join WhatsApp</span></a>
-      </div>
+</head>"""
+
+    body = f"""{header()}
+{DISCLOSURE}
+<main id="main" class="hub-article-wrap">
+  <nav class="hub-crumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span>/</span>
+    <a href="/guides/index.html">Guides</a> <span>/</span>
+    <span>{html_lib.escape(clean_h1)}</span>
+  </nav>
+
+  <article>
+    <div class="hub-head">
+      <h1>{html_lib.escape(clean_h1)}</h1>
+      <p class="hub-lead">{html_lib.escape(clean_intro)}</p>
+      <p class="hub-byline"><span>Updated {datetime.now().strftime('%B %Y')}</span><a href="/editorial-policy.html">How we choose</a></p>
     </div>
-  </header>
-  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
 
-  <main class="container" style="max-width: 900px; margin: 30px auto; padding: 0 16px;">
-    <!-- Breadcrumbs -->
-    <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
-      <a href="/" style="color: #38bdf8; text-decoration: none;">Home</a> &gt; 
-      <a href="/guides/index.html" style="color: #38bdf8; text-decoration: none;">Guides</a> &gt; 
-      <span>{spec['h1']}</span>
-    </nav>
+    <section class="shelf" aria-label="Curated picks">
+      <h2>Picks to check</h2>
+      <div class="grid">{cards_html}</div>
+    </section>
 
-    <article>
-      <header style="margin-bottom: 24px;">
-        <span style="font-size: 2.2rem;">{spec['icon']}</span>
-        <h1 style="font-size: 1.85rem; font-weight: 800; line-height: 1.3; margin: 12px 0; color: var(--text-main);">{spec['h1']}</h1>
-        <p style="font-size: 0.95rem; color: var(--text-secondary);">By <b>BharatBazaro Deal Intelligence Team</b> • Updated {datetime.now().strftime('%B %Y')} • 24/7 Price Drop Radar</p>
-      </header>
-
-      <div style="background: var(--bg-card); border-left: 4px solid #10b981; padding: 16px 20px; border-radius: 4px; margin-bottom: 28px;">
-        <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-main); margin: 0;">{spec['intro']}</p>
+    <section class="hub-section" aria-label="Comparison matrix">
+      <h2>Quick comparison</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparison table">
+        <table class="hub-table">
+          <thead><tr>{table_head}</tr></thead>
+          <tbody>{table_rows}</tbody>
+        </table>
       </div>
+    </section>
 
-      <!-- Live Verified Deals Carousel/Grid -->
-      <section style="margin-bottom: 36px;">
-        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 16px; color: var(--text-main);">🔥 Curated Deals for this Guide (check live price on Amazon)</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-          {''.join(deal_cards_html)}
-        </div>
-      </section>
+    {_faq_html(faq_pairs, title="Questions")}
 
-      <!-- Comparison Matrix -->
-      <section style="margin-bottom: 36px;">
-        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 14px; color: var(--text-main);">📊 Quick Comparison & Savings Strategy Matrix</h2>
-        <div style="overflow-x: auto;">
-          <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
-            <thead><tr>{table_head}</tr></thead>
-            <tbody>{table_rows}</tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Frequently Asked Questions (FAQPage) -->
-      <section style="margin-bottom: 40px;">
-        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 18px; color: var(--text-main);">💡 Frequently Asked Questions & Deal Tricks</h2>
-        {faqs_html}
-      </section>
-
-      <!-- 24-Hour Amazon Cart Cookie Capture Strip -->
-      <section aria-label="More Amazon India offers" style="margin: 0 0 28px; padding: 18px 20px; border-radius: 14px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.1)); border: 1px solid rgba(16, 185, 129, 0.3);">
-        <div style="font-size: 0.96rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">🛍️ Browse Today’s Live Amazon India Deals &amp; Coupons</div>
-        <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.55;">Unlock Amazon’s live Lightning Deals, hidden clip-box coupons, and today’s bestselling picks directly on Amazon India.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <a href="https://www.amazon.in/gp/goldbox?tag={partner_tag}&amp;linkCode=ll1&amp;ascsubtag=bb-guide-goldbox" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: #10b981; color: #052e16; font-weight: 800; font-size: 0.82rem; padding: 9px 14px; border-radius: 9px; text-decoration: none;">⚡ Amazon Today’s Lightning Deals ↗</a>
-          <a href="https://www.amazon.in/gp/coupons?tag={partner_tag}&amp;linkCode=ll1&amp;ascsubtag=bb-guide-coupons" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(15, 23, 42, 0.75); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); font-weight: 700; font-size: 0.82rem; padding: 9px 14px; border-radius: 9px; text-decoration: none;">🎟️ Clip Free Amazon Coupons ↗</a>
-          <a href="https://www.amazon.in/s?k=best+sellers+india&amp;tag={partner_tag}&amp;linkCode=ll1&amp;ascsubtag=bb-guide-top" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); font-weight: 700; font-size: 0.82rem; padding: 9px 14px; border-radius: 9px; text-decoration: none;">🔥 Top Bestsellers on Amazon ↗</a>
-        </div>
-      </section>
-
-      <!-- Affiliate Disclaimer -->
-      <div style="padding: 14px 18px; background: var(--bg-input); border: 1px solid var(--border-card); border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 30px;">
-        <b>Affiliate Disclosure:</b> As an Amazon Associate I earn from qualifying purchases. BharatBazaro participates in the Amazon Associates Programme. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. All prices, coupon checkmarks, and stock levels are verified autonomously by our 24/7 radar.
+    <section class="hub-cta-box" aria-label="More Amazon India offers">
+      <h3>Browse more on Amazon India</h3>
+      <p>Check current prices and coupons directly on Amazon.in.</p>
+      <div class="hub-cta-row">
+        <a class="hub-btn-primary" href="https://www.amazon.in/gp/goldbox?tag={partner_tag}&amp;linkCode=ll1&amp;ascsubtag=bb-guide-goldbox" target="_blank" rel="sponsored nofollow noopener">Today's deals on Amazon</a>
+        <a class="hub-btn-secondary" href="https://www.amazon.in/gp/coupons?tag={partner_tag}&amp;linkCode=ll1&amp;ascsubtag=bb-guide-coupons" target="_blank" rel="sponsored nofollow noopener">Amazon coupons</a>
       </div>
-    </article>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <span class="brand-logo-small">⚡ Bharat<span class="brand-accent">Bazaro</span></span>
-          <p class="footer-tagline">24/7 AI-Powered Deal Radar &amp; Amazon Price Error Discovery Engine.</p>
-        </div>
-        <div class="footer-links">
-          <a href="/" class="footer-link">🏠 Home</a>
-          <a href="/deals.html" class="footer-link">🔥 Deals</a>
-          <a href="/coupons.html" class="footer-link">🎟️ Coupons</a>
-          <a href="/sales/index.html" class="footer-link">🎉 2027 Festival Calendar</a>
-          <a href="/compare/best-water-heaters-geysers-india-2026.html" class="footer-link">⚖️ Comparisons</a>
-          <a href="/about.html" class="footer-link">About</a>
-          <a href="/editorial-policy.html" class="footer-link">Editorial Policy</a>
-          <a href="/affiliate-disclosure.html" class="footer-link">Disclosure</a>
-          <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
-          <a href="/terms-of-service.html" class="footer-link">Terms of Service</a>
-          <a href="/contact.html" class="footer-link">Contact</a>
-          <a href="https://t.me/Flash_Deals_Flipkart_Amazon" target="_blank" rel="noopener noreferrer" class="footer-link">📲 Telegram</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ⚡ BazarAI — AI Discounts & Coupon Finder Widget -->
-  <div id="bazaro-chat-launcher" class="bazaro-chat-launcher" role="button" tabindex="0" title="⚡ Ask BazarAI • Discounts Finder">
-    <span class="radar-dot">🟢</span>
-    <span class="launcher-icon">⚡</span>
-    <span class="launcher-text">Ask BazarAI • Discounts Finder</span>
-  </div>
-
-  <div id="bazaro-chat-drawer" class="bazaro-chat-drawer" role="dialog" aria-modal="true" style="display: none;">
-    <div class="bazaro-chat-header">
-      <div class="bazaro-header-title">
-        <span class="bazaro-avatar">⚡</span>
-        <div>
-          <div class="bazaro-title-text">⚡ BazarAI — AI Discounts & Coupon Finder</div>
-          <div class="bazaro-status-text">🟢 Online 24/7 • Finds Lowest Prices, Hidden Coupons &amp; Tracked Price Charts</div>
-        </div>
-      </div>
-      <div class="bazaro-header-actions">
-        <button id="bazaro-close-btn" class="bazaro-ctrl-btn" title="Close Chat">✕</button>
-      </div>
-    </div>
-    <div id="bazaro-chat-messages" class="bazaro-chat-messages"></div>
-    <div class="bazaro-chat-input-bar">
-      <input type="text" id="bazaro-user-input" class="bazaro-input-field" placeholder="Ask for deals, coupons, or paste Amazon URL..." autocomplete="off">
-      <button id="bazaro-send-btn" class="bazaro-send-btn" title="Send Message">➤</button>
-    </div>
-  </div>
-
-  <script src="/decision_models/decision.js" defer></script>
-  <script src="/bazaro_ai.js" defer></script>
-  {cuelinks_tags()}
-  <script src="/affiliate_autopilot.js" defer></script>
-</body>
-</html>
-"""
-    return html_content
+    </section>
+  </article>
+</main>
+{footer()}"""
+    return _page(head, body, "hub")
 
 
 def generate_all_guides(deals: List[Dict[str, Any]], root_dir: Optional[Path] = None) -> List[Path]:

@@ -250,3 +250,103 @@
   .cmp-find-chips { flex-wrap: wrap; gap: 7px; }
   .hub-section, .shelf { padding-block: 10px; }
 }
+
+/* G22 shared light-theme classes for guides/, tools/, brand/, deals/, trust pages & 404 */
+.hub-wrap, .hub-article-wrap, .trust-wrap { max-width: 1040px; margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-left)) 40px; }
+.trust-wrap, .hub-article-wrap { max-width: 860px; }
+.hub-crumb, .trust-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; color: var(--soft); margin-bottom: 10px; }
+.hub-crumb a, .trust-breadcrumb a { color: var(--teal2); text-decoration: none; }
+.hub-hero, .trust-hero { padding: 16px 18px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 16px; background: #f8fafa; }
+.hub-eyebrow, .trust-eyebrow { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pink); margin-bottom: 6px; }
+.hub-hero h1, .trust-hero h1 { font-size: clamp(23px, 5vw, 38px); color: var(--ink); margin: 0 0 8px; }
+.hub-hero p, .trust-hero p { font-size: 16px; line-height: 1.5; color: var(--soft); margin: 0; max-width: 72ch; }
+.hub-meta-bar, .trust-meta { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.hub-meta-bar a, .trust-meta a { color: var(--teal2); font-weight: 700; text-decoration: none; }
+.hub-share-btn { cursor: pointer; background: #fff; color: var(--teal); border: 1.5px solid var(--teal2); padding: 6px 12px; border-radius: 10px; font: 700 13px Mukta, "Segoe UI", sans-serif; }
+.hub-stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.hub-stat { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.hub-stat-val { font-size: 22px; font-weight: 700; color: var(--teal); line-height: 1.2; }
+.hub-stat-lbl { font-size: 13px; color: var(--soft); margin-top: 2px; }
+.hub-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.hub-search { flex: 1 1 220px; height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--teal2); background: #fff; color: var(--ink); font: inherit; }
+.hub-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-pill { cursor: pointer; padding: 6px 12px; border-radius: 10px; font: 700 13px Mukta, "Segoe UI", sans-serif; color: var(--teal); background: #fff; border: 1.5px solid var(--line); }
+.hub-pill.is-active, .hub-pill:hover { color: #fff; background: var(--teal); border-color: var(--teal); }
+.hub-grid, .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.hub-card, .trust-mini { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.hub-card-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--pink); display: block; margin-bottom: 4px; }
+.hub-card h2, .hub-card h3, .trust-mini h3 { font-size: 18px; line-height: 1.28; color: var(--ink); margin: 0 0 6px; }
+.hub-card h2 a, .hub-card h3 a { color: var(--teal2); text-decoration: none; }
+.hub-card p, .trust-mini p { font-size: 14px; line-height: 1.48; color: var(--soft); margin: 0; }
+.hub-card-cta { font-size: 14px; font-weight: 700; color: var(--teal2); text-decoration: none; }
+.hub-toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; padding: 8px 10px; border-radius: 12px; background: var(--tint); }
+.hub-toc a { font-size: 13px; font-weight: 700; color: var(--teal); text-decoration: none; padding: 5px 10px; border-radius: 8px; background: #fff; border: 1px solid #f2dfa8; }
+.trust-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; background: #fff; }
+.trust-card h2 { font-size: 21px; color: var(--ink); margin: 0 0 10px; }
+.trust-card p, .trust-card li, .hub-section p, .hub-section li { color: var(--ink); line-height: 1.6; font-size: 16px; }
+.trust-card ul, .trust-card ol, .hub-section ul, .hub-section ol { padding-left: 20px; margin: 8px 0 0; display: grid; gap: 6px; }
+.trust-card a, .hub-section p a, .hub-section li a { color: var(--teal2); font-weight: 700; }
+.trust-nav-links, .hub-cross-strip, .hub-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.trust-nav-links a, .hub-chip-link { padding: 7px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--teal2); text-decoration: none; font-size: 14px; font-weight: 700; }
+.hub-callout { background: #eef7f8; border-left: 4px solid var(--teal2); border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-size: 15px; color: var(--ink); }
+.hub-warn { background: var(--tint); border-left: 4px solid var(--gold); border-radius: 8px; padding: 12px 14px; margin: 12px 0; font-size: 15px; color: var(--ink); }
+.hub-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); margin: 12px 0; }
+.hub-faq { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.hub-faq summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 16px; padding-block: 10px; }
+.hub-faq p { margin: 0 0 12px; font-size: 15px; color: var(--soft); }
+.hub-cta-box { background: var(--tint); border-radius: 14px; padding: 18px; margin: 18px 0; }
+.hub-cta-box h3 { margin: 0 0 6px; color: var(--ink); font-size: 18px; }
+.hub-cta-box p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+.hub-btn-primary { display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 10px; background: var(--gold); color: #231a00; font-weight: 700; font-size: 14px; text-decoration: none; }
+.hub-btn-secondary { display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 10px; background: #fff; color: var(--teal); border: 1.5px solid var(--teal2); font-weight: 700; font-size: 14px; text-decoration: none; }
+.hub-empty { color: var(--soft); font-size: 15px; padding: 16px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+.hub-lead-box { border-left: 4px solid var(--teal2); background: #f4f9fa; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+.hub-editorial { border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 22px; background: #f8fafa; }
+.hub-editorial h2 { margin-bottom: 10px; }
+.hub-editorial h3 { margin: 14px 0 8px; font-size: 18px; }
+.hub-editorial p { margin-bottom: 10px; font-size: 15px; }
+.hub-404 { max-width: 440px; margin: 48px auto; padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; text-align: center; }
+.hub-404 h1 { font-size: 26px; margin-bottom: 10px; }
+.hub-404 p { color: var(--soft); margin-bottom: 16px; }
+.hub-404-actions { display: grid; gap: 10px; }
+
+/* Calculators (light theme, preserves all element IDs & JS logic) */
+.calc-card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 20px; background: #fff; }
+.calc-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.calc-head h2 { font-size: 22px; color: var(--ink); margin: 0; }
+.calc-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--pink); display: block; margin-bottom: 2px; }
+.calc-sub { font-size: 15px; color: var(--soft); margin: 0 0 14px; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.calc-field { display: flex; flex-direction: column; gap: 4px; }
+.calc-field label { font-size: 13px; font-weight: 700; color: var(--ink); }
+.calc-field input, .calc-field select { padding: 9px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: 700 15px Mukta, "Segoe UI", sans-serif; }
+.calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--teal2); border-color: var(--teal2); }
+.calc-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.calc-kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #f8fafa; }
+.calc-kpi-lbl { font-size: 12px; color: var(--soft); font-weight: 700; text-transform: uppercase; }
+.calc-kpi-val { font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.calc-kpi-val.is-green { color: var(--teal); }
+.calc-kpi-val.is-amber { color: #8a5a00; }
+.calc-kpi-val.is-red { color: var(--pink); }
+.calc-verdict { padding: 10px 14px; border-radius: 10px; font-size: 15px; font-weight: 700; margin-bottom: 10px; border: 1px solid var(--line); background: #f4f9fa; color: var(--ink); }
+.calc-verdict.is-good { background: #e8f5f1; border-color: #9bd0c2; color: #0c4d3a; }
+.calc-verdict.is-warn { background: var(--tint); border-color: #f2dfa8; color: #5c3d00; }
+.calc-verdict.is-bad { background: #fde8ef; border-color: #f3b8cb; color: #7d0b38; }
+.calc-bars { display: grid; gap: 8px; margin-top: 10px; }
+.calc-bar-row { display: grid; grid-template-columns: 110px 1fr 82px; gap: 8px; align-items: center; font-size: 13px; }
+.calc-bar-track { height: 12px; background: #e9efef; border-radius: 999px; overflow: hidden; }
+.calc-bar-fill { height: 100%; border-radius: 999px; background: var(--teal2); }
+.calc-bar-fill.is-amber { background: var(--gold); }
+.calc-bar-fill.is-red { background: var(--pink); }
+.calc-card-list { display: grid; gap: 8px; margin-top: 10px; }
+.calc-card-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafa; }
+.calc-card-row.is-best { background: #e8f5f1; border-color: var(--teal2); }
+.calc-preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.calc-preset { cursor: pointer; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--teal); font: 700 13px Mukta, "Segoe UI", sans-serif; }
+.calc-preset:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+.calc-copy-btn { cursor: pointer; padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--teal2); background: #fff; color: var(--teal); font: 700 13px Mukta, "Segoe UI", sans-serif; }
+.calc-note { font-size: 13px; color: var(--soft); margin-top: 8px; }
+.calc-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.calc-tbl th, .calc-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.calc-tbl thead th { background: #f4f7f7; }
+@media (max-width: 600px) { .calc-bar-row { grid-template-columns: 88px 1fr 70px; } }

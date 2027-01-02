@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2027-01-02 22:27 IST",
-  "generated_at_epoch": 1798909026,
+  "generated_at_ist": "2027-01-02 22:45 IST",
+  "generated_at_epoch": 1798910148,
   "top_loot_summary": [
     {
       "asin": "B00UJRSM40",
@@ -31,6 +31,20 @@
       "coupon_text": null
     },
     {
+      "asin": "B0GWMLDVJF",
+      "title": "Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML | For Smooth Skin & Skin Barrier Protection | Lightweight',' Non-Sticky Texture Online",
+      "effective_price": 524,
+      "price_verified_at_epoch": 1798910147,
+      "mrp": 0,
+      "discount_pct": 0,
+      "savings_inr": 0,
+      "brand": "Dove",
+      "category": "Personal Care & Grocery",
+      "affiliate_url": "https://www.amazon.in/dp/B0GWMLDVJF?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
+      "deal_url": "https://bharatbazaro.com/deal/B0GWMLDVJF.html",
+      "coupon_text": null
+    },
+    {
       "asin": "B0GHXYQ318",
       "title": "Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moisturizer for Normal & Dry Skin, Dermatologist Recommended",
       "effective_price": 249,
@@ -56,20 +70,6 @@
       "category": "Laptops & Computing",
       "affiliate_url": "https://www.amazon.in/dp/B00416Q5KI?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
       "deal_url": "https://bharatbazaro.com/deal/B00416Q5KI.html",
-      "coupon_text": null
-    },
-    {
-      "asin": "B0BRNCBF1Y",
-      "title": "AMATA Marino 3 Seater Ocean Blue Suede Velvet Fabric Sofa Set with Two Cushions Perfect for Home Office Guests Living Room (01 Blue, 3 Seater)(3 Year Warranty)",
-      "effective_price": 15999,
-      "price_verified_at_epoch": 1798901370,
-      "mrp": 0,
-      "discount_pct": 0,
-      "savings_inr": 0,
-      "brand": "Amata",
-      "category": "Home & Kitchen",
-      "affiliate_url": "https://www.amazon.in/dp/B0BRNCBF1Y?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-grid",
-      "deal_url": "https://bharatbazaro.com/deal/B0BRNCBF1Y.html",
       "coupon_text": null
     }
   ],
@@ -128,16 +128,16 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798908174,
+    "posted_at_epoch": 1798910112,
     "price_verified_at_epoch": 1798835306,
-    "last_verified_at_epoch": 1798908174,
-    "last_verified_at_ist": "2027-01-02 22:27 IST",
-    "age_hours": 0.2,
+    "last_verified_at_epoch": 1798910112,
+    "last_verified_at_ist": "2027-01-02 22:45 IST",
+    "age_hours": 0.1,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2027-01-02T16:57:06Z",
-    "updated_at_epoch": 1798908174,
-    "updated_at_ist": "2027-01-02 22:27 IST",
+    "updated_at": "2027-01-02T17:15:48Z",
+    "updated_at_epoch": 1798910112,
+    "updated_at_ist": "2027-01-02 22:45 IST",
     "is_price_drop": false,
     "facts": [
       {
@@ -200,16 +200,16 @@
     "price_spiked": false,
     "posted_to_telegram": true,
     "video_eligible": false,
-    "posted_at_epoch": 1798908174,
+    "posted_at_epoch": 1798910112,
     "price_verified_at_epoch": 1798881061,
-    "last_verified_at_epoch": 1798908174,
-    "last_verified_at_ist": "2027-01-02 22:27 IST",
-    "age_hours": 0.2,
+    "last_verified_at_epoch": 1798910112,
+    "last_verified_at_ist": "2027-01-02 22:45 IST",
+    "age_hours": 0.1,
     "is_new": true,
     "is_fresh": true,
-    "updated_at": "2027-01-02T16:57:06Z",
-    "updated_at_epoch": 1798908174,
-    "updated_at_ist": "2027-01-02 22:27 IST",
+    "updated_at": "2027-01-02T17:15:48Z",
+    "updated_at_epoch": 1798910112,
+    "updated_at_ist": "2027-01-02 22:45 IST",
     "is_price_drop": false,
     "facts": [
       {
@@ -252,16 +252,16 @@
       "deal_url": "https://bharatbazaro.com/deal/B0GPQKGRYC.html"
     },
     "grocery": {
-      "asin": "B0GHXYQ318",
-      "title": "Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moisturizer for Normal & Dry Skin, Dermatologist Recommended",
-      "effective_price": 249,
-      "price_verified_at_epoch": 1798835306,
+      "asin": "B0GWMLDVJF",
+      "title": "Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML | For Smooth Skin & Skin Barrier Protection | Lightweight',' Non-Sticky Texture Online",
+      "effective_price": 524,
+      "price_verified_at_epoch": 1798910147,
       "discount_pct": 0,
-      "deal_url": "https://bharatbazaro.com/deal/B0GHXYQ318.html"
+      "deal_url": "https://bharatbazaro.com/deal/B0GWMLDVJF.html"
     }
   },
   "market_stats": {
-    "total_deals": 187,
+    "total_deals": 188,
     "loot_count": 0,
     "max_discount_pct": 0,
     "total_savings_inr": 0

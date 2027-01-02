@@ -15,20 +15,20 @@
 👉 Price chart: https://bharatbazaro.com/deal/B097PG9JPD.html
 🛒 Check live price: https://www.amazon.in/dp/B097PG9JPD?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-3️⃣ *Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydratin*
+3️⃣ *Dove 14% Pro-Ceramide Complex Body Serum Lotion 240ML | For *
+💰 Tracked Price: *₹524* (check live price on merchant page)
+👉 Price chart: https://bharatbazaro.com/deal/B0GWMLDVJF.html
+🛒 Check live price: https://www.amazon.in/dp/B0GWMLDVJF?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
+
+4️⃣ *Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydratin*
 💰 Tracked Price: *₹249* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B0GHXYQ318.html
 🛒 Check live price: https://www.amazon.in/dp/B0GHXYQ318?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
-4️⃣ *TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network W*
+5️⃣ *TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network W*
 💰 Tracked Price: *₹739* (check live price on merchant page)
 👉 Price chart: https://bharatbazaro.com/deal/B00416Q5KI.html
 🛒 Check live price: https://www.amazon.in/dp/B00416Q5KI?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
-
-5️⃣ *AMATA Marino 3 Seater Ocean Blue Suede Velvet Fabric Sofa Se*
-💰 Tracked Price: *₹15,999* (check live price on merchant page)
-👉 Price chart: https://bharatbazaro.com/deal/B0BRNCBF1Y.html
-🛒 Check live price: https://www.amazon.in/dp/B0BRNCBF1Y?tag=dammaiprasad-21&linkCode=ll1&ascsubtag=bb-social
 
 🎉 *2027 Festival Sale Calendar:* https://bharatbazaro.com/sales/index.html
 🔥 *More live drops:* https://bharatbazaro.com/
@@ -52,9 +52,9 @@ Today's checks 👇 🧵
 📉 ₹1,718
 🔗 https://bharatbazaro.com/deal/B097PG9JPD.html
 
-3/ Cetaphil Moisturising Lotion 59 ml for Face & Body
-📉 ₹249
-🔗 https://bharatbazaro.com/deal/B0GHXYQ318.html
+3/ Dove 14% Pro-Ceramide Complex Body Serum Lotion 24
+📉 ₹524
+🔗 https://bharatbazaro.com/deal/B0GWMLDVJF.html
 
 Full 2027 Indian Festival Sale Calendar (Sankranti, Republic Day, Holi, Diwali): https://bharatbazaro.com/sales/index.html
 ```
@@ -71,9 +71,9 @@ Tracked prices below exclude synthetic/back-calculated MRPs (always double-check
 | :--- | :--- | :--- | :--- | :--- |
 | Sony E Mount Full-Frame Ultra-Wide Converter  | ₹17,047 | ₹16,195 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B00UJRSM40.html) |
 | Cello Opalware Dazzle Series Lush Fiesta 35 P | ₹1,718 | ₹1,632 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B097PG9JPD.html) |
+| Dove 14% Pro-Ceramide Complex Body Serum Loti | ₹524 | ₹498 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0GWMLDVJF.html) |
 | Cetaphil Moisturising Lotion 59 ml for Face & | ₹249 | ₹237 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
 | TP-Link USB WiFi Dongle 300Mbps High Gain Wir | ₹739 | ₹702 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B00416Q5KI.html) |
-| AMATA Marino 3 Seater Ocean Blue Suede Velvet | ₹15,999 | ₹15,199 | Check live MRP | [Price history](https://bharatbazaro.com/deal/B0BRNCBF1Y.html) |
 
 Upcoming festival comparison hubs (zero login, free): [2027 India Festival Sale Calendar on BharatBazaro](https://bharatbazaro.com/sales/index.html)
 

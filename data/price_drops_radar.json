@@ -1,8 +1,8 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2027-01-02T16:57:05.951740+00:00",
-  "tracked_asins": 63,
-  "drops_detected": 1,
+  "updated_at": "2027-01-02T17:15:47.822061+00:00",
+  "tracked_asins": 65,
+  "drops_detected": 2,
   "drops": [
     {
       "asin": "B0D4QWY4S4",
@@ -18,7 +18,23 @@
       "is_all_time_low": true,
       "tracked_days": 2,
       "affiliate_url": "https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1",
-      "detected_at": "2027-01-02T16:57:05.951631+00:00"
+      "detected_at": "2027-01-02T17:15:47.822035+00:00"
+    },
+    {
+      "asin": "B0D4DZ7WL2",
+      "title": "Kidsmate Cruiser Kick Scooter for Kids with Broad Wheels | 3-Wheel Skate Scooter for Boys ",
+      "category": "kids",
+      "current_price": 799,
+      "previous_price": 899,
+      "tracked_median": 849,
+      "tracked_min": 799,
+      "mrp": 899,
+      "drop_vs_tracked_pct": 11,
+      "discount_pct": 11,
+      "is_all_time_low": true,
+      "tracked_days": 2,
+      "affiliate_url": "https://www.amazon.in/dp/B0D4DZ7WL2?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2027-01-02T17:15:47.822026+00:00"
     }
   ]
 }

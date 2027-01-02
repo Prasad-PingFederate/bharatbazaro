@@ -1,22 +1,22 @@
 {
-  "checked_at": "2027-01-02T09:10:22.846938+00:00",
+  "checked_at": "2027-01-02T10:40:31.743691+00:00",
   "cid": "343988",
   "mode": "keyless_cid_only",
   "overall_ok": true,
   "html_pages": {
-    "ok_count": 490,
-    "total_count": 490,
+    "ok_count": 493,
+    "total_count": 493,
     "root_ok_count": 20,
     "root_total": 20,
     "root_bad_pages": [],
-    "non_root_ok_count": 470,
-    "non_root_total": 470,
+    "non_root_ok_count": 473,
+    "non_root_total": 473,
     "non_root_bad_pages": [],
     "non_root_bad_count": 0,
     "by_dir": {
       "deal": {
-        "ok": 381,
-        "total": 381,
+        "ok": 384,
+        "total": 384,
         "bad": 0
       },
       "brand": {

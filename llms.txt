@@ -2,7 +2,7 @@
 
 > BharatBazaro autonomously tracks, verifies, and publishes real India price drops against logged price history, filtering out synthetic back-calculated MRPs and pairing direct merchant links with bank cashback guidance and buyer comparisons.
 
-Last Updated: 2027-01-02T10:57:39Z
+Last Updated: 2027-01-02T13:05:12Z
 
 ## Machine-Readable Feeds for AI Search & Shopping Agents (Grok, ChatGPT, Perplexity, Claude, Gemini)
 - Agent Discovery Card (A2A): https://bharatbazaro.com/.well-known/agent-card.json
@@ -63,18 +63,18 @@ Last Updated: 2027-01-02T10:57:39Z
 ## Top 15 Steepest Verified Drops Today (2027-01-02)
 | Product | Brand | Today's Price | Verified MRP | Discount | ICICI 5% Net | Verdict | Link |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| PHILIPS 138 cm (55 inches) 4K Ultra HD QLED Smart QD-Mini LED Google | Philips | ₹44,999 | — | — | ₹42,749 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0G6LTHMLF.html) |
 | Sony E Mount Full-Frame Ultra-Wide Converter (SEL075UWC)  Convertor  | Sony | ₹17,047 | — | — | ₹16,195 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B00UJRSM40.html) |
 | JBL Control One PRO (Pair) Commercial Sound Wall Mount Wired Speaker | JBL | ₹13,199 | — | — | ₹12,539 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B01BM9V2K4.html) |
+| Standard by Havells Vertex Neo 4 Star 15L Storage Water Heater(Geyse | Standard | ₹6,490 | — | — | ₹6,166 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FS17S4WK.html) |
 | Sony WF-C710NSA   Dual Noise Cancellation Wireless Bluetooth in Ear  | Sony | ₹6,199 | — | — | ₹5,889 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FCLPQG26.html) |
-| HP Travel Plus 22L 16-inch Laptop Bag | HP | ₹4,218 | — | — | ₹4,007 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F9F8D46V.html) |
-| Philips Hair Straightener Brush Thermoprotect | Philips | ₹2,799 | — | — | ₹2,659 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07Q2ZM5LS.html) |
 | Cello Opalware Dazzle Series Lush Fiesta 35 Piece Dinner Set | Cello | ₹1,718 | — | — | ₹1,632 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B097PG9JPD.html) |
-| Nike Unisex Patchouli Man + Honey Woman Deodorant Spray - Pack of 2  | Nike | ₹510 | — | — | ₹484 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07S356G82.html) |
+| MILTON plastic Oyster Jr. Gift Set PU Insulated Casserole, Set of 3  | Milton | ₹899 | — | — | ₹854 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0DDKMR1LT.html) |
+| Crompton DeskJoy 5W Rechargeable LED Table Lamp | Crompton | ₹500 | — | — | ₹475 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0F2MYGF8M.html) |
+| Nescafe 3 In 1 Original Soluble Coffee Beverage, 30 Sachets Bag Inst | Nescafe | ₹378 | — | — | ₹359 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0BZZ5H8XG.html) |
 | Maybelline New York Super Stay Matte Ink Liquid Lipstick, 118 Dancer | Maybelline | ₹374 | — | — | ₹355 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07KY9BR2P.html) |
+| Beardo The Hero Edit- LSD, Mariner & Legend Perfume for Men (20ml x  | Beardo | ₹310 | — | — | ₹294 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FLK7K4RM.html) |
 | Cetaphil Moisturising Lotion 59 ml for Face & Body, Hydrating Moistu | Cetaphil | ₹249 | — | — | ₹237 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0GHXYQ318.html) |
-| Sleep Company Orthopedic Doctor Recommended Queen | Sleep | ₹15,490 | — | — | ₹14,716 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0G35N4LWW.html) |
+| Judge by Prestige Sparkle Stainless Steel Baby Spoon | Judge | ₹195 | — | — | ₹185 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0DN6FVPZ8.html) |
+| Vim Bar - 200gm X 4   New Superfast Vim Dishwash Bar - Removes burnt | Vim | ₹84 | — | — | ₹80 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0C7CD6S9F.html) |
 | EPIC STEAL: Cult Walking Pad Treadmill! | Epic | ₹9,499 | — | — | ₹9,024 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B0FN4K4MPY.html) |
-| Leader Gladiator 26t Mountain Bike Multispeed (21 Speed) Gear Cycle  | Leader | ₹6,843 | — | — | ₹6,501 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B08VNY6TMH.html) |
-| Ewer 12 Stage RO Water Purifier with RO+UV+UF+TDS Controller & Miner | Ewer | ₹5,527 | — | — | ₹5,251 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B098ZPRGGZ.html) |
-| TP-Link USB WiFi Dongle 300Mbps High Gain Wireless Network Wi-Fi Ada | Amazon | ₹739 | — | — | ₹702 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B00416Q5KI.html) |
-| Herbigiri Herbal Vanila & Honey Hair Conditioner - 840ML | Herbigiri | ₹578 | — | — | ₹549 | Price checked | [Price History & Deal](https://bharatbazaro.com/deal/B07874GHW2.html) |

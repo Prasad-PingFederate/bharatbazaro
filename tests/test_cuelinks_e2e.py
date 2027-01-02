@@ -333,7 +333,7 @@ def test_full_python_pipeline_in_temp_sandbox(monkeypatch):
         assert convert_url_via_api("https://plumgoodness.com/collections/serums", session=mock_session) == "https://clnk.in/plum-serum"
 
         sim_deals = [
-            {"asin": "B0BS1QCFHX", "retailer": "Amazon", "title": "Sony WH-1000XM5 Headphones", "effective_price": 24990, "mrp": 34990, "discount_pct": 29, "category": "electronics", "affiliate_url": amz.monetized_url},
+            {"asin": "B0BS1QCFHX", "retailer": "Amazon", "title": "Sony WH-1000XM5 Headphones", "effective_price": 24990, "mrp": 34990, "discount_pct": 29, "category": "electronics", "image_url": "https://m.media-amazon.com/images/I/a.jpg", "affiliate_url": amz.monetized_url},
             {"asin": "cl-plum-1001", "retailer": "Plum Goodness", "title": "Plum Vitamin C Serum 35% Off", "effective_price": 519, "mrp": 799, "discount_pct": 35, "category": "beauty", "affiliate_url": deals[0].url},
             {"asin": "cl-tatacliq-1002", "retailer": "TataCliq", "title": "Tata Cliq Watch Sale 40% Off", "effective_price": 1799, "mrp": 2999, "discount_pct": 40, "category": "fashion", "affiliate_url": deals[1].url},
         ]
@@ -342,14 +342,13 @@ def test_full_python_pipeline_in_temp_sandbox(monkeypatch):
         for name in ("index.html", "home.html", "beauty.html", "fashion.html", "electronics.html"):
             txt = (tmp / name).read_text(encoding="utf-8")
             assert f'window.BB_CUELINKS_CID = "{EXPECTED_CID}"' in txt
-            assert 'id="bbPartnerStores"' in txt
             assert 'src="/cuelinks_loader.js"' in txt
 
         beauty_txt = (tmp / "beauty.html").read_text(encoding="utf-8")
-        assert "Plum Goodness" in beauty_txt
+        assert "Skincare from Plum" in beauty_txt
         assert f"linksredirect.com/?cid={EXPECTED_CID}" in beauty_txt
-        assert "Homepage only" in (tmp / "home.html").read_text(encoding="utf-8")
-        assert "Val: 47%" in (tmp / "home.html").read_text(encoding="utf-8")
+        home_txt = (tmp / "index.html").read_text(encoding="utf-8")
+        assert home_txt.count('src="/cuelinks_loader.js"') == 1
         assert "amazon.in/dp/B0BS1QCFHX?tag=dammaiprasad-21" in (tmp / "electronics.html").read_text(encoding="utf-8")
 
 

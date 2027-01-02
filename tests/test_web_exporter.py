@@ -181,7 +181,7 @@ def test_programmatic_seo_price_stores_and_rss_feed(tmp_path):
             "coupon_discount": 20,
             "coupon_text": "Apply ₹20 coupon",
             "affiliate_url": "https://www.amazon.in/dp/B0TEST9901?tag=dammaiprasad-21&linkCode=ll1",
-            "image_url": "https://m.media-amazon.com/images/P/B0TEST9901.jpg",
+            "image_url": "https://m.media-amazon.com/images/I/B0TEST9901.jpg",
             "is_loot": True,
             "buy_confidence": 95,
             "updated_at": 1700000000,
@@ -198,7 +198,7 @@ def test_programmatic_seo_price_stores_and_rss_feed(tmp_path):
             "brand": "Portronics",
             "category": "Electronics & Audio",
             "affiliate_url": "https://www.amazon.in/dp/B0TEST2991?tag=dammaiprasad-21&linkCode=ll1",
-            "image_url": "https://m.media-amazon.com/images/P/B0TEST2991.jpg",
+            "image_url": "https://m.media-amazon.com/images/I/B0TEST2991.jpg",
             "is_loot": False,
             "buy_confidence": 85,
             "updated_at": 1700000000,
@@ -214,7 +214,7 @@ def test_programmatic_seo_price_stores_and_rss_feed(tmp_path):
         assert p_file.exists(), f"{page} was not generated!"
         content = p_file.read_text(encoding="utf-8")
         assert "BharatBazaro" in content
-        assert 'article class="deal-card' in content
+        assert 'article class="card' in content
 
     # 2. Verify Programmatic Deal pages exist
     deal_dir = tmp_path / "deal"
@@ -269,6 +269,7 @@ def test_bazar_ai_briefing_and_widget_export(tmp_path):
             "buy_confidence": 92,
             "price_verified_at_epoch": int(time.time()),
             "affiliate_url": "https://www.amazon.in/dp/B0BAZAR001?tag=dammaiprasad-21&linkCode=ll1",
+            "image_url": "https://m.media-amazon.com/images/I/B0BAZAR001.jpg",
         },
         {
             "asin": "B0BAZAR002",
@@ -285,6 +286,7 @@ def test_bazar_ai_briefing_and_widget_export(tmp_path):
             "buy_confidence": 88,
             "price_verified_at_epoch": int(time.time()),
             "affiliate_url": "https://www.amazon.in/dp/B0BAZAR002?tag=dammaiprasad-21&linkCode=ll1",
+            "image_url": "https://m.media-amazon.com/images/I/B0BAZAR002.jpg",
         }
     ]
     stats = {"total_live_deals": 2, "loot_count": 1, "max_discount_pct": 67, "total_savings_available": 10400}
@@ -297,20 +299,19 @@ def test_bazar_ai_briefing_and_widget_export(tmp_path):
     assert briefing["market_stats"]["loot_count"] == 1
     assert briefing["best_under_299"]["asin"] == "B0BAZAR002"
 
-    # 2. Test widget inclusion across generated pages
+    # 2. The shop design (January 2027) has no chat widget: a visitor sees products and a search box instead
     pre_render_all_pages(deals, stats, root_dir=tmp_path)
     for page in ["index.html", "deals.html", "under-99.html", "coupons.html"]:
         content = (tmp_path / page).read_text(encoding="utf-8")
-        assert 'id="bazaroAiWidget"' in content
-        assert "⚡ Ask BazarAI • Discounts Finder" in content
-        assert "bazaro_ai.js" in content
+        assert "bazaro_ai.js" not in content
+        assert "dammaiprasad-21" in content  # in the links, or in the search box if nothing fits the page
 
     # Check deal page
     deal_file = tmp_path / "deal" / "B0BAZAR001.html"
     assert deal_file.exists()
     deal_html = deal_file.read_text(encoding="utf-8")
-    assert 'id="bazaroAiWidget"' in deal_html
-    assert "bazaro_ai.js" in deal_html
+    assert "bazaro_ai.js" not in deal_html
+    assert "amazon.in/dp/B0BAZAR001?tag=dammaiprasad-21" in deal_html
 
 
 def test_brand_detection_precision_and_lead_words():

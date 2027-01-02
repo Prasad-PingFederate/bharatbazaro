@@ -157,6 +157,11 @@ def _replace_ascsubtag(url: str, subtag: str) -> str:
         return f"{s}{sep}ascsubtag={subtag}"
 
 
+def json_for_script(data: Any, indent: Optional[int] = None) -> str:
+    """JSON for a <script> block. A product title with "</script>" in it can not end the block."""
+    return json.dumps(data, indent=indent, ensure_ascii=False).replace("<", "\\u003c")
+
+
 def speculation_rules_tag() -> str:
     """Emit progressive-enhancement Speculation Rules API prefetch (excludes affiliate/api/admin routes)."""
     rules = {
@@ -433,7 +438,7 @@ PAGE_CONFIGS = [
         "filename": "collections/under-499.html",
         "title": "Top Amazon Deals Under ₹499 — Tech & Fashion | BharatBazaro",
         "canonical": "https://bharatbazaro.com/under-499.html",
-        "meta_description": "Top Amazon India loot deals under ₹499. 50%–85% off Bluetooth earbuds, watches, power banks, and branded accessories.",
+        "meta_description": "Products under ₹499 on Amazon India: gifts, grooming, kitchen and accessories. Check today's price on Amazon.",
         "meta_keywords": "deals under 499 india, gifts under 499, curated steals under 500 india",
         "hero_title": 'Best Steals <span class="gradient-text">Under ₹499</span>',
         "hero_subtitle": "High-value steals on Bluetooth earphones, smart accessories, home tools, and fashion under ₹499.",
@@ -445,11 +450,11 @@ PAGE_CONFIGS = [
     },
     {
         "filename": "collections/loot-of-the-day.html",
-        "title": "Loot of the Day — 70%–90% Off Flash Deals | BharatBazaro",
+        "title": "Today's finds on Amazon India | BharatBazaro",
         "canonical": "https://bharatbazaro.com/deals.html",
-        "meta_description": "Today's top viral loot deals and screaming price drops on Amazon India. 70% to 90% off deals updated live every 30 minutes.",
+        "meta_description": "Products from Amazon India, sorted for you. Check today's price on Amazon before you buy.",
         "meta_keywords": "loot of the day india, flash deals today india, steepest price drops india",
-        "hero_title": 'Loot of the Day <span class="gradient-text">(70%–90% Off)</span>',
+        "hero_title": "Today's finds",
         "hero_subtitle": "Hand-picked deals, budget finds, and daily offers—confirm the live price on Amazon before checkout.",
         "category_slug": None,
         "initial_filter": "loot",
@@ -990,7 +995,7 @@ def build_structured_data(page_cfg: dict, page_deals: list) -> str:
         "@context": "https://schema.org",
         "@graph": graph
     }
-    return f'<script type="application/ld+json">\n{json.dumps(data, indent=2, ensure_ascii=False)}\n  </script>'
+    return f'<script type="application/ld+json">\n{json_for_script(data, indent=2)}\n  </script>'
 
 
 def _disc(d: Dict[str, Any]) -> float:
@@ -1830,204 +1835,119 @@ def render_join_alerts_strip_html() -> str:
 
 CORE_PAGE_EDITORIAL: Dict[str, Dict[str, Any]] = {
     "deals.html": {
-        "heading": "How BharatBazaro Ranks Today's Steepest Verified Loot Deals",
-        "intro": (
-            "Our loot feed filters out synthetic back-calculated MRPs and unverified coupon spam so genuinely sharp drops rise first. "
-            "Compare each listing's tracked low against historical averages, tick any green clip-on coupon checkbox on the merchant page, "
-            "and stack eligible 5%–10% bank card offers before flash inventory sells out."
-        ),
-        "links": [
-            ("/sales/index.html", "2027 Festival Sale Calendar"),
-            ("/coupons.html", "Hidden Coupon Finder"),
-            ("/editorial-policy.html", "How We Reject Fake MRPs"),
-        ],
+        "heading": "How this page works",
+        "intro": "We collect products from Amazon India and sort them on shelves. We show a price only if we checked it in the last 24 hours, together with the time of the check.",
+        "links": [("/sales/index.html", "Festival sales 2027"), ("/coupons.html", "Coupons"), ("/editorial-policy.html", "How we choose")],
         "faqs": [
-            ("How often are loot deals on this page refreshed?", "Our automated radar scans and refreshes active listings roughly every 15 minutes, rotating expired or out-of-stock offers out automatically."),
-            ("Why do some deals omit a percentage-off badge?", "Whenever an upstream feed sends a mathematically back-calculated MRP with a non-retail ending, we suppress the strikethrough MRP rather than showing an inflated fake discount."),
+            ("Why do some products have no price?", "Prices on Amazon change often. If our last check is older than 24 hours, we leave the price out. The button takes you to today's price."),
+            ("Do I pay more if I buy through your link?", "No. You pay the normal Amazon price. Amazon pays us a small commission for some purchases."),
         ],
     },
     "home.html": {
-        "heading": "Smart Home & Kitchen Buying Guide for Indian Households",
-        "intro": (
-            "Home & Kitchen upgrades—storage geysers, RO+UV water purifiers, BLDC ceiling fans, mixer grinders, and multi-cooker kettles—"
-            "deliver the biggest real rupee savings across Indian winter, Sankranti, Pongal, Ugadi, and Diwali sales. Check 8-bar pressure ratings "
-            "for high-rise flats, BEE 5-Star power savings, and tank/motor warranty terms before checkout."
-        ),
+        "heading": "Before you buy for your home",
+        "intro": "Measure the place first, then look at the power use and the warranty. For bigger appliances, check on the product page if installation is included.",
         "links": [
-            ("/compare/best-water-heaters-geysers-india-2026.html", "10L vs 15L Geysers Compared"),
-            ("/compare/best-ro-water-purifiers-india-2026.html", "RO Water Purifiers Compared"),
-            ("/compare/best-mixer-grinders-kitchen-appliances-india.html", "Mixer Grinders Compared"),
-            ("/compare/best-bldc-ceiling-fans-led-lighting-india-2027.html", "BLDC Fans & Smart LEDs"),
-            ("/compare/best-dry-irons-home-appliances-under-1500-india.html", "Dry Irons Under ₹1,500"),
-            ("/compare/best-electric-kettles-cookware-under-1500-india.html", "Kettles & Cookware Under ₹1,500"),
-            ("/compare/best-winter-room-heaters-blankets-india-2026.html", "Electric Blankets & Humidifiers"),
+            ("/compare/best-water-heaters-geysers-india-2026.html", "Geysers"),
+            ("/compare/best-ro-water-purifiers-india-2026.html", "Water purifiers"),
+            ("/compare/best-sofas-home-furniture-india-2026.html", "Sofas and furniture"),
+            ("/compare/best-mixer-grinders-kitchen-appliances-india.html", "Mixer grinders"),
+            ("/compare/best-bldc-ceiling-fans-led-lighting-india-2027.html", "Fans and lights"),
+            ("/compare/best-dry-irons-home-appliances-under-1500-india.html", "Irons"),
+            ("/compare/best-electric-kettles-cookware-under-1500-india.html", "Kettles and cookware"),
+            ("/compare/best-winter-room-heaters-blankets-india-2026.html", "Room heaters and blankets"),
         ],
         "faqs": [
-            ("What should I check before buying a kitchen appliance online in India?", "Verify motor wattage (750W copper motors handle Indian spices best), stainless-steel jar quality, local brand service-center availability, and installation inclusion."),
-            ("When are home appliances cheapest in India?", "Major drops cluster around mid-January Republic Day sales, early May Summer Cooling sales, early September Onam/Ganesh Chaturthi, and late September–October Navratri/Diwali waves."),
+            ("What should I check before I buy a kitchen appliance online?", "Look at the wattage, the material of the jars or plates, the warranty, and if the brand has a service centre near you."),
+            ("Who installs a geyser or a water purifier?", "That depends on the brand and the seller. The product page says if installation is included and if it costs extra."),
         ],
     },
     "electronics.html": {
-        "heading": "Electronics, Audio & Laptop Gear Buying Checklist (India)",
-        "intro": (
-            "From ANC wireless earbuds and soundbars to laptop backpacks, metal drives, and gaming peripherals, electronics prices swing rapidly "
-            "around product refreshes and quarterly sales. Always verify warranty coverage, codec/connectivity specs, and logged historical lows "
-            "so you never overpay right before a price cut."
-        ),
+        "heading": "Before you buy electronics",
+        "intro": "Check the exact model number, the ports and the warranty. Small differences in the name can mean a different product.",
         "links": [
-            ("/guides/best-earbuds-headphones-deals-india.html", "Earbuds & Headphones Guide"),
-            ("/compare/best-earbuds-headphones-speakers-india-2027.html", "ANC Earbuds & Soundbars Compared"),
-            ("/compare/best-smart-home-led-bulbs-security-safes-india.html", "Smart Bulbs & Safes Compared"),
-            ("/compare/best-laptop-backpacks-luggage-india-2027.html", "Laptop Backpacks & Trolleys"),
-            ("/brand/sony.html", "Sony Price Drops"),
-            ("/brand/zebronics.html", "Zebronics Deals"),
+            ("/guides/best-earbuds-headphones-deals-india.html", "Earbuds and headphones"),
+            ("/compare/best-earbuds-headphones-speakers-india-2027.html", "Earbuds and soundbars"),
+            ("/compare/best-smart-home-led-bulbs-security-safes-india.html", "Smart bulbs and safes"),
+            ("/compare/best-laptop-backpacks-luggage-india-2027.html", "Laptop bags"),
+            ("/brand/sony.html", "Sony"), ("/brand/zebronics.html", "Zebronics"),
         ],
         "faqs": [
-            ("How do I tell if an earbuds or headphones discount is real?", "Compare today's selling price with the 30-to-90-day tracked low on its BharatBazaro chart rather than relying on the printed MRP."),
-            ("Are bank card offers worth stacking on electronics?", "Yes—during major Indian sales, instant 10% credit/debit card discounts and no-cost EMI frequently cut another ₹1,000–₹3,500 off mid-range and flagship electronics."),
+            ("How do I know if a discount is real?", "Do not trust the crossed-out price alone. Compare the same model in other shops before you pay."),
+            ("Do bank card offers work on electronics?", "Sometimes, mostly during big sales. Amazon shows the offers for your card on the product page and at checkout."),
         ],
     },
     "fashion.html": {
-        "heading": "Branded Footwear, Watches & Ethnic Fashion Savings Guide",
-        "intro": (
-            "Fashion, running shoes, analog watches, sling bags, and travel luggage routinely post steep clearance markdowns during end-of-season "
-            "windows (late December–January, June, and October festive waves). Check seller authenticity, size exchange windows, and fabric/sole specs "
-            "before placing orders."
-        ),
+        "heading": "Before you buy shoes, watches and bags",
+        "intro": "Look at the size chart of the brand, not only the number. Read the return rules before you pay, because they differ by product.",
         "links": [
-            ("/compare/best-running-shoes-sneakers-under-2000-india.html", "Running Shoes Under ₹2,000"),
-            ("/compare/best-smartwatches-analog-watches-india-2027.html", "Smartwatches & Analog Watches"),
-            ("/compare/best-laptop-backpacks-luggage-india-2027.html", "Laptop Backpacks & Trolleys"),
-            ("/sales/wedding-season-black-friday-year-end-2027.html", "Wedding & Trolley Deals"),
-            ("/brand/puma.html", "Puma Deals"),
+            ("/compare/best-running-shoes-sneakers-under-2000-india.html", "Running shoes"),
+            ("/compare/best-smartwatches-analog-watches-india-2027.html", "Watches"),
+            ("/compare/best-laptop-backpacks-luggage-india-2027.html", "Backpacks and trolley bags"),
+            ("/sales/wedding-season-black-friday-year-end-2027.html", "Wedding season"), ("/brand/puma.html", "Puma"),
         ],
         "faqs": [
-            ("When do branded sneakers and watches hit their lowest prices in India?", "End-of-season clearance (late December to mid-January and late May to June) plus Navratri/Diwali fashion waves generally offer the deepest genuine markdowns."),
-            ("Should I check return policies on discounted footwear and ethnic wear?", "Always confirm free size exchange or 7–10 day return eligibility on the merchant page—especially on heavy clearance discounts."),
+            ("What if the shoes do not fit?", "Many shoes can be exchanged or returned, but not all. The product page shows the rule for the size you choose."),
+            ("How do I find my shoe size?", "Stand on paper, mark heel and longest toe, and measure the distance in cm. Compare it with the size chart of the brand."),
         ],
     },
     "grocery.html": {
-        "heading": "Daily Essentials & Pantry Value-Pack Stacking Guide",
-        "intro": (
-            "Household staples, dry fruits, soaps, oral care, and personal essentials reward quantity-pack comparisons and recurring-delivery coupons. "
-            "Calculate the effective per-100g or per-unit price before ordering, and stack clip-on checkbox coupons with 5% cashback cards."
-        ),
-        "links": [
-            ("/coupons.html", "Hidden Clip-On Coupons"),
-            ("/under-299.html", "Value Packs Under ₹299"),
-            ("/beauty.html", "Beauty & Skincare Deals"),
-        ],
+        "heading": "Save on things you buy every month",
+        "intro": "Compare the price for 100 g or for one piece, not the price of the pack. A bigger pack is not always cheaper.",
+        "links": [("/coupons.html", "Coupons"), ("/under-299.html", "Under \u20b9299"), ("/beauty.html", "Beauty and skincare")],
         "faqs": [
-            ("How can I lower monthly grocery bills on online orders?", "Buy multipack combos during the first week of the month, enable Subscribe & Save only on repeat staples you definitely use, and verify price per gram."),
-            ("Can coupons stack with Subscribe & Save discounts?", "In many categories, first-delivery clip-on checkbox coupons stack directly on top of the 5%–10% Subscribe & Save discount—verify in checkout before paying."),
+            ("What is Subscribe & Save?", "Amazon sends a product again and again, for example every month, and some products get cheaper that way. You can stop it in your Amazon account."),
+            ("Can I use a coupon with Subscribe & Save?", "Sometimes. You see the final price at checkout before you pay."),
         ],
     },
     "beauty.html": {
-        "heading": "Skincare, Grooming & Fragrance Deals Checklist (India)",
-        "intro": (
-            "Save meaningfully on dermatologist-favourite cleansers, sunscreens, serums, body lotions, and men's grooming combos across verified "
-            "marketplaces and official brand partners (including Plum Goodness). Always verify manufacturing/expiry dates on delivery and compare "
-            "price per ml across single bottles versus combo packs."
-        ),
-        "links": [
-            ("/compare/best-plum-skincare-beauty-india-2026.html", "Plum Skincare Guide"),
-            ("/brand/cetaphil.html", "Cetaphil Deals"),
-            ("/brand/beardo.html", "Beardo Grooming Deals"),
-        ],
+        "heading": "Before you buy skincare",
+        "intro": "Check the size in ml, the expiry date when the parcel arrives, and the list of ingredients if your skin is sensitive.",
+        "links": [("/compare/best-plum-skincare-beauty-india-2026.html", "Skincare guide"), ("/brand/cetaphil.html", "Cetaphil"), ("/brand/beardo.html", "Beardo")],
         "faqs": [
-            ("How do I avoid counterfeit skincare when buying online?", "Stick to authorized brand storefronts or top-rated fulfilled sellers, inspect sealed tamper bands on arrival, and cross-check batch codes."),
-            ("Which Indian festivals bring the best skincare gift hamper offers?", "Valentine's Week (Feb), Holi skin-prep (Mar), Raksha Bandhan (Aug), Diwali gifting (Oct), and Black Friday (Nov) deliver the deepest beauty combo savings."),
+            ("How do I avoid fake products?", "Buy from the brand or a seller with many good ratings, and check the seal when the parcel arrives. Send it back if the seal is broken."),
+            ("How do I test a new cream?", "Put a little on the inside of your arm and wait a day. If your skin turns red, do not use it. Ask a doctor if you have a skin problem."),
         ],
     },
     "under-99.html": {
-        "heading": "Smart Budget Finds & Cart Fillers Under ₹99",
-        "intro": (
-            "Under-₹99 picks are ideal for topping up an order past free-delivery thresholds, picking up spare kitchen helpers, cables, "
-            "stationery, and personal-care minis. Check shipping fees on standalone single orders below ₹499 so delivery charges do not erase your savings."
-        ),
-        "links": [
-            ("/under-199.html", "Deals Under ₹199"),
-            ("/under-299.html", "Deals Under ₹299"),
-            ("/guides/best-amazon-deals-under-99-299-499-india.html", "Budget Strategy Guide"),
-        ],
-        "faqs": [
-            ("Why do standalone orders under ₹99 sometimes show delivery charges?", "Non-member carts below free-shipping thresholds (typically ₹499) often incur ₹40 delivery—pair items or use member free delivery to keep the real price under ₹99."),
-        ],
+        "heading": "Small things, and the delivery charge",
+        "intro": "For a very small order the delivery can cost more than the product. Look at the total at checkout, or add it to a bigger order.",
+        "links": [("/under-199.html", "Under \u20b9199"), ("/under-299.html", "Under \u20b9299"), ("/guides/best-amazon-deals-under-99-299-499-india.html", "Shopping on a small budget")],
+        "faqs": [("Why is there a delivery charge?", "Amazon charges for delivery on small orders, unless you have Prime or the product ships free. You see it at checkout before you pay.")],
     },
     "under-199.html": {
-        "heading": "Curated Daily Essentials & Mini Gifts Under ₹199",
-        "intro": (
-            "Find practical kitchen gadgets, grooming refills, travel pouches, and everyday essentials priced strictly under ₹199—handy for "
-            "college hostels, office desk kits, and bulk festival return gifting."
-        ),
-        "links": [
-            ("/under-99.html", "Deals Under ₹99"),
-            ("/under-499.html", "Deals Under ₹499"),
-            ("/sales/index.html", "Festival Gift Calendar"),
-        ],
-        "faqs": [
-            ("What are the best practical items to grab under ₹199?", "Perfume discovery packs, durable cables, pantry jars, microfiber cleaning cloths, and grooming refills consistently deliver the best quality-per-rupee under ₹199."),
-        ],
+        "heading": "Useful things for little money",
+        "intro": "Soap, cables, kitchen helpers and small gifts. Compare the size of the pack as well as the price.",
+        "links": [("/under-99.html", "Under \u20b999"), ("/under-499.html", "Under \u20b9499"), ("/sales/index.html", "Festival sales 2027")],
+        "faqs": [("Is the product still under \u20b9199?", "It was when we last saw it. Prices change, so look at the price on Amazon before you order.")],
     },
     "under-299.html": {
-        "heading": "Value Packs, Skincare & Home Helpers Under ₹299",
-        "intro": (
-            "The ₹199–₹299 sweet spot captures full-sized personal care combos, stainless utensils, insulated tumblers, and budget accessories "
-            "with far better build quality than rock-bottom novelty items."
-        ),
-        "links": [
-            ("/under-199.html", "Deals Under ₹199"),
-            ("/under-499.html", "Deals Under ₹499"),
-            ("/coupons.html", "Clip-On Coupons"),
-        ],
-        "faqs": [
-            ("Is ₹299 better than ₹99 for everyday essentials?", "Yes—per-gram value and build durability jump noticeably between ₹199 and ₹299, making this the best tier for regular home restocks and return gifts."),
-        ],
+        "heading": "Everyday things under \u20b9299",
+        "intro": "Full-size personal care, kitchen tools and accessories. For packs, compare the price per piece or per 100 g.",
+        "links": [("/under-199.html", "Under \u20b9199"), ("/under-499.html", "Under \u20b9499"), ("/coupons.html", "Coupons")],
+        "faqs": [("Is the product still under \u20b9299?", "It was when we last saw it. Prices change, so look at the price on Amazon before you order.")],
     },
     "under-499.html": {
-        "heading": "Best Gifts & Everyday Upgrades Under ₹499 (₹500 Budget)",
-        "intro": (
-            "Whether you need office Secret Santa gifts, Rakhi/Diwali return gifts under ₹500, or reliable home upgrades like dry irons, "
-            "smart LED bulbs, and stainless flasks, this hub surfaces verified deals priced under ₹499 with historical context."
-        ),
+        "heading": "Gifts and useful things under \u20b9499",
+        "intro": "Bottles, grooming kits, small appliances and perfume. If it is a gift, check the delivery date on Amazon first.",
         "links": [
-            ("/compare/best-secret-santa-christmas-gifts-under-500-1000-india.html", "Gifts Under ₹500 vs ₹1,000"),
-            ("/sales/valentines-day-gifts-india-2027.html", "Valentine's Gifts 2027"),
-            ("/sales/diwali-dhanteras-festive-sale-2027.html", "Diwali Corporate Gifts"),
+            ("/compare/best-secret-santa-christmas-gifts-under-500-1000-india.html", "Gifts under \u20b9500 and \u20b91,000"),
+            ("/sales/valentines-day-gifts-india-2027.html", "Valentine's Day"), ("/sales/diwali-dhanteras-festive-sale-2027.html", "Diwali"),
         ],
-        "faqs": [
-            ("What are the most popular gifts under ₹500 in India?", "Insulated stainless bottles, smart Wi-Fi LED bulbs, leak-proof tiffins, grooming kits, perfume combos, and skincare sets consistently outperform generic gift boxes."),
-        ],
+        "faqs": [("Can Amazon wrap a gift?", "For some products. If it is possible, you can choose it in the cart or at checkout.")],
     },
     "under-999.html": {
-        "heading": "Top Gadgets, Audio, Watches & Footwear Under ₹999",
-        "intro": (
-            "Sub-₹1,000 deals unlock wireless earbuds, calling smartwatches, percussion massagers, sling bags, non-stick cookware, and branded "
-            "sneakers. Check warranty duration and tracked price logs to separate genuine markdowns from routine ₹999 listings."
-        ),
-        "links": [
-            ("/under-499.html", "Deals Under ₹499"),
-            ("/guides/best-earbuds-headphones-deals-india.html", "Earbuds Guide"),
-            ("/compare/best-lunch-boxes-thermosteel-flasks-india.html", "Flasks & Lunch Boxes"),
-        ],
-        "faqs": [
-            ("Can I find durable branded tech and footwear under ₹999?", "Yes—during major seasonal clearances and flash coupon windows, entry-level TWS earbuds, laptop backpacks, dry irons, and casual sneakers regularly drop under ₹999."),
-        ],
+        "heading": "Before you spend up to \u20b9999",
+        "intro": "In this range the warranty starts to matter. Check how long it is and who gives it: the brand or the seller.",
+        "links": [("/under-499.html", "Under \u20b9499"), ("/guides/best-earbuds-headphones-deals-india.html", "Earbuds"), ("/compare/best-lunch-boxes-thermosteel-flasks-india.html", "Flasks and lunch boxes")],
+        "faqs": [("How do I use the warranty?", "Keep the invoice from your Amazon account. Most brands ask for it when you need a repair.")],
     },
     "coupons.html": {
-        "heading": "How to Stack Hidden Checkbox Coupons & Bank Offers in India",
-        "intro": (
-            "Hidden on-page checkbox coupons (₹50 to ₹1,000+ off) do not show up inside sitewide banners. Tick the green coupon box right below "
-            "the price before adding to cart, then combine eligible bank instant discounts or 5% co-branded cashback cards at checkout."
-        ),
-        "links": [
-            ("/guides/amazon-india-hidden-coupon-price-error-tricks.html", "Hidden Coupon Tricks Guide"),
-            ("/credit-cards.html", "Best Cashback Cards India"),
-            ("/sales/index.html", "2027 Festival Bank Offers"),
-        ],
+        "heading": "How coupons on Amazon work",
+        "intro": "Some products have a small coupon box next to the price. Tick it before you add the product to your cart. The discount appears at checkout.",
+        "links": [("/guides/amazon-india-hidden-coupon-price-error-tricks.html", "More about coupons"), ("/credit-cards.html", "Credit cards"), ("/sales/index.html", "Festival sales 2027")],
         "faqs": [
-            ("Why didn't my clipped coupon apply at checkout?", "Coupons are typically single-use per account, expire quickly when budgets run out, or apply only to the specific fulfilled seller listed on the product page."),
-            ("Do clip-on coupons stack with instant bank card discounts?", "Often yes—the coupon reduces the cart subtotal first, and the bank instant discount checks whether the remaining cart value still meets the minimum spend threshold."),
+            ("Why did my coupon not work?", "A coupon can usually be used once per account. It can also end early, or work only with one seller."),
+            ("Can I use a coupon and a bank offer together?", "Often, but not always. Check the total at checkout before you pay."),
         ],
     },
 }
@@ -2064,7 +1984,7 @@ def render_page_editorial_section(page_cfg: dict) -> str:
         f'<p style="color:#cbd5e1;font-size:0.92rem;line-height:1.68;margin:0 0 14px;">{html_lib.escape(spec["intro"])}</p>'
         f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">{links_html}</div>'
         f'<div style="display:grid;gap:10px;">{faqs_html}</div>'
-        f'<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>'
+        f'<script type="application/ld+json">{json_for_script(faq_ld)}</script>'
         f'</section>'
     )
 
@@ -2846,7 +2766,7 @@ def render_product_page_html(
             faq_ld,
         ]
     }
-    schema_json = json.dumps(schema_data, indent=2, ensure_ascii=False)
+    schema_json = json_for_script(schema_data, indent=2)
     robots_content = (
         "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         if (is_indexable and not is_expired)
@@ -3690,7 +3610,8 @@ def rerender_orphan_deal_pages(
     stats: Dict[str, Any],
 ) -> int:
     """Re-render /deal/*.html pages that are not in the live feed (no file deletions)."""
-    related = sorted(live_deals, key=visitor_rank, reverse=True)[:12]
+    from dealbot.shop_design import render_product_page
+    related = sorted(live_deals, key=visitor_rank, reverse=True)
     count = 0
     for page in sorted(deal_dir.glob("*.html")):
         asin = page.stem.upper()
@@ -3701,7 +3622,7 @@ def rerender_orphan_deal_pages(
         except Exception:
             continue
         if (
-            'data-bb-orphan="2"' in old_html
+            'data-bb-orphan="3"' in old_html
             and 'bb-fresh-only" hidden' not in old_html
             and '"reviewRating"' not in old_html
             and '<html lang="en-IN"' in old_html
@@ -3724,9 +3645,9 @@ def rerender_orphan_deal_pages(
                 page.write_text(patched, encoding="utf-8")
                 count += 1
             continue
-        new_html = render_product_page_html(deal, related, stats, is_indexable=False)
+        new_html = render_product_page(deal, related, stats, is_indexable=False)
         ref_price = int(round(float(deal.get("effective_price") or 0)))
-        new_html = new_html.replace("<body>", f'<body data-bb-orphan="2" data-bb-ref-price="{ref_price}">', 1)
+        new_html = new_html.replace("<body ", f'<body data-bb-orphan="3" data-bb-ref-price="{ref_price}" ', 1)
         page.write_text(new_html, encoding="utf-8")
         count += 1
     return count
@@ -3753,8 +3674,6 @@ def pre_render_all_pages(
         logger.warning(f"Base index.html not found at {base_index_path}")
         return
 
-    base_html = base_index_path.read_text(encoding="utf-8")
-    resolved_campaigns = campaigns if campaigns is not None else load_cuelinks_campaigns(root_dir)
 
     # 1. Generate festival sale hubs, brand hubs & today's daily digest first so index.html links all of them
     extra_urls: List[str] = []
@@ -3792,19 +3711,18 @@ def pre_render_all_pages(
     except Exception as e:
         logger.error(f"Failed to generate credit-cards.html: {e}", exc_info=True)
 
-    # 2. Pre-render core landing pages (Home + Categories + Price Stores + Collections)
+    # 2. Pre-render core landing pages (Home + Categories + Price Stores + Collections) in the shop design
+    from dealbot.shop_design import render_list_page, render_product_page
+    from dealbot.shop_finders import write_finder_pages
+    today_slug = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+    try:
+        write_finder_pages(deals, root_dir)
+    except Exception as e:
+        logger.error(f"Failed to generate the finder pages: {e}", exc_info=True)
     for page_cfg in PAGE_CONFIGS:
         try:
             page_deals = filter_deals_for_page(page_cfg, deals)
-            page_html = generate_page_html(
-                base_html,
-                page_cfg,
-                page_deals,
-                deals,
-                stats,
-                campaigns=resolved_campaigns,
-                active_brands=active_brands,
-            )
+            page_html = render_list_page(page_cfg, page_deals, deals, active_brands=active_brands, today_slug=today_slug)
             dest_file = root_dir / page_cfg["filename"]
             dest_file.parent.mkdir(parents=True, exist_ok=True)
             dest_file.write_text(page_html, encoding="utf-8")
@@ -3831,8 +3749,8 @@ def pre_render_all_pages(
             continue
         try:
             related = [x for x in deals if str(x.get("asin") or "").strip().upper() != asin]
-            related = sorted(related, key=visitor_rank, reverse=True)[:12]
-            prod_html = render_product_page_html(
+            related = sorted(related, key=visitor_rank, reverse=True)
+            prod_html = render_product_page(
                 d,
                 related,
                 stats,

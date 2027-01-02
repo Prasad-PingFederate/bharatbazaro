@@ -1,6 +1,8 @@
 """Ads send visitors to these guides: products and buttons come first, and links are direct with our tag."""
+import html
 import json
 import re
+from urllib.parse import parse_qs, urlparse
 
 import pytest
 
@@ -37,3 +39,36 @@ def test_only_purifiers_mention_water_facts_and_have_a_table():
         rows = cfg.get("compare_rows", [])
         assert bool(rows) == (cfg["subtag"] == "bb-guide-ro")
         assert all(len(values) == len(cfg["products"]) == len(cfg["compare_heads"]) for _, values in rows)
+
+
+@pytest.mark.parametrize("cfg", GUIDES, ids=lambda c: c["subtag"])
+def test_photo_and_name_open_the_same_amazon_page_as_the_button(tmp_path, cfg):
+    page = html.unescape(_page(tmp_path, cfg))
+    for p in cfg["products"]:
+        url = f"https://www.amazon.in/dp/{p['asin']}?tag=dammaiprasad-21&linkCode=ll1&ascsubtag={cfg['subtag']}"
+        for css in ("pk-img", "pk-name", "pk-btn"):
+            assert re.search(rf'<a href="{re.escape(url)}" target="_blank" rel="sponsored nofollow noopener" class="{css}"', page)
+    assert page.count('class="pk-img" tabindex="-1" aria-hidden="true"') == len(cfg["products"])
+
+
+def test_purifier_page_offers_budgets_and_brands_before_the_products(tmp_path):
+    cfg = next(c for c in GUIDES if c.get("find"))
+    page = html.unescape(_page(tmp_path, cfg))
+    links = re.findall(r'<a href="([^"]*)"[^>]*class="(pk-find-budget|pk-find-brand)">([^<]*)</a>', page)
+    assert len(links) == len(cfg["find"]["budgets"]) + len(cfg["find"]["brands"])
+    for url, css, label in links:
+        query = parse_qs(urlparse(url).query)
+        assert query["tag"] == ["dammaiprasad-21"] and query["ascsubtag"] == ["bb-guide-ro-find"]
+        limit = re.sub(r"[^0-9]", "", label) if css == "pk-find-budget" else None
+        assert query.get("high-price") == ([limit] if limit else None)
+    assert page.index("Find yours on Amazon") < page.index('class="pk-card"')
+    assert page.count('class="bar pk-bar"') == 1
+
+
+def test_only_ad_visitors_get_the_ads_subtag(tmp_path):
+    page = _page(tmp_path, GUIDES[0])
+    script = page[page.index("if (/[?&](gclid"):]
+    script = script[:script.index("</script>")]
+    assert "'ascsubtag=bb-guide-', 'ascsubtag=bb-gads-'" in script
+    assert "innerHTML" not in script and "tag=dammaiprasad" not in script
+    assert "ascsubtag=bb-gads-" not in page.replace(script, "")

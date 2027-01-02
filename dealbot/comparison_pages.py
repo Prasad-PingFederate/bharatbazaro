@@ -67,7 +67,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
             ("Is a 10L or 15L storage geyser better for a 3-person Indian family?", "A 15L storage geyser is the safest choice for 3–4 people using a shower, because it delivers a full hot shower without waiting 15 minutes for reheating. A 10L tank works well for 1–2 people or bucket baths."),
             ("Do Havells storage water heaters include free installation and flexi pipes?", "Most Havells storage geysers sold by Cloudtail/Appario-tier Amazon sellers include complimentary brand installation, though inlet/outlet braided pipes are sometimes billed separately (₹300–₹500). Check the 'In the Box' section on Amazon before checkout."),
             ("How much electricity does a 2000W 15L geyser consume in India?", "A 2000W geyser consumes 2 units (kWh) per hour of active heating. Heating a 15L tank from 18°C to 55°C takes ~22 minutes (~0.73 units, or roughly ₹5–₹7 per bath depending on your state tariff)."),
-            ("Are winter geyser prices lower in December or January on Amazon India?", "Early-to-mid December typically brings the deepest verified drops before peak January cold waves trigger stockouts on popular 15L 5-Star models."),
+            ("Are winter geyser prices lower in December or January on Amazon India?", "Early-to-mid December often brings lower prices before peak January cold waves trigger stockouts on popular 15L 5-Star models."),
         ],
     },
     {
@@ -101,7 +101,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-winter-room-heaters-blankets-india-2026",
         "short_label": "Winter Electric Blankets & Humidifiers",
-        "category_badge": "Winter Comfort · 2026–27 Verified Drops",
+        "category_badge": "Winter Comfort · 2026–27 Picks",
         "title": "Best Electric Blankets & Humidifiers 2027 | BharatBazaro",
         "h1": "Best Electric Blankets, Humidifiers & Winter Gear in India (2027)",
         "meta_desc": "Compare German electric underblankets, cool mist humidifiers & winter essentials in India. Overheat safety, wattage cost & live price drops.",
@@ -429,7 +429,7 @@ COMPARISON_HUBS: List[Dict[str, Any]] = [
     {
         "slug": "best-earbuds-headphones-speakers-india-2027",
         "short_label": "ANC Earbuds, Headphones & Speakers",
-        "category_badge": "Audio & Entertainment · Verified Drops",
+        "category_badge": "Audio & Entertainment · Curated Picks",
         "title": "Best Earbuds, Headphones & Speakers 2027 | BharatBazaro",
         "h1": "Best ANC Earbuds, Wireless Headphones & Soundbars in India (2027)",
         "meta_desc": "Compare Sony WF-C710NSA, JBL Tune 780NC, Portronics over-ear headphones, boAt Stone 1200 Pro & Zebronics 5.2 Dolby soundbars with live prices.",
@@ -618,116 +618,87 @@ def _render_quick_find_html(hub: Dict[str, Any], subtag: str) -> str:
     )
 
 
+def _strip_emoji(text: str) -> str:
+    """Remove decorative emoji/symbols while keeping normal text and ₹."""
+    return re.sub(r"[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u23FF\u2460-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+", "", str(text or "")).strip()
+
+
+def _short_lead(text: str) -> str:
+    """Keep the first 1-2 clean sentences for the top intro (no 'verified drop' claims)."""
+    cleaned = re.sub(r"verified (?:amazon india )?price drops?", "Amazon India options", str(text or ""), flags=re.I)
+    cleaned = re.sub(r"verified drops?", "current listings", cleaned, flags=re.I)
+    parts = re.split(r"(?<=[.!?])\s+", cleaned.strip())
+    return " ".join(parts[:2]).strip()
+
+
+def _plum_guide_box_html(slug: str) -> str:
+    """G15: link the skincare guide from gift-relevant comparison pages (never call it a deal)."""
+    if slug not in {"best-secret-santa-christmas-gifts-under-500-1000-india"}:
+        return ""
+    return (
+        '<aside class="hub-plum-box" aria-label="Skincare guide">'
+        '<p>Looking for skincare or fragrance gift sets? Browse our skincare guide.</p>'
+        '<a href="/compare/best-plum-skincare-beauty-india-2026.html">Skincare guide</a>'
+        '</aside>'
+    )
+
+
 def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str, Any]]) -> str:
+    from dealbot.shop_design import (
+        DISCLOSURE,
+        _faq_html,
+        _page,
+        card,
+        footer,
+        header,
+    )
+
     slug = hub["slug"]
     canonical = f"https://bharatbazaro.com/compare/{slug}.html"
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     today_human = datetime.now(timezone.utc).strftime("%d %B %Y")
     subtag = f"bb-cmp-{slug[:18]}"
     quick_find_html = _render_quick_find_html(hub, subtag)
-
-    # Pick 3 verdict heroes
-    best_overall = matched_deals[0] if matched_deals else None
-    best_value = min(matched_deals, key=lambda d: float(d.get("effective_price") or d.get("list_price") or 999999)) if matched_deals else None
-    deepest_drop = max(matched_deals, key=lambda d: float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)) if matched_deals else None
+    lead_text = _short_lead(hub.get("intro", ""))
+    short_label_clean = _strip_emoji(hub["short_label"])
+    h1_clean = _strip_emoji(hub["h1"])
+    title_clean = _strip_emoji(hub["title"])
+    meta_desc_clean = _strip_emoji(hub["meta_desc"])
 
     def _aff_url(asin: str) -> str:
         return f"https://www.amazon.in/dp/{asin}?tag={PARTNER_TAG}&linkCode=ll1&ascsubtag={subtag}"
 
-    # Verdict cards HTML
-    verdict_items = []
-    for label, badge_color, deal in [
-        ("🏆 Best Overall Pick", "#f59e0b", best_overall),
-        ("💰 Best Budget Value", "#10b981", best_value),
-        ("⚡ Deepest Verified Drop", "#38bdf8", deepest_drop),
-    ]:
-        if not deal:
-            continue
-        asin = str(deal.get("asin") or "").strip().upper()
-        p = int(round(float(deal.get("effective_price") or deal.get("list_price") or 0)))
-        mrp = int(round(float(deal.get("mrp") or deal.get("original_price") or 0)))
-        disc = int(round(float(deal.get("effective_discount_pct") or deal.get("discount_pct") or 0)))
-        name = _short_name(str(deal.get("title") or ""), 52)
-        mrp_s = f'<span style="text-decoration:line-through;color:#64748b;font-size:0.86rem;margin-left:6px;">₹{mrp:,}</span>' if mrp > p else ""
-        disc_s = f'<span style="background:rgba(239,68,68,0.18);color:#fca5a5;padding:2px 7px;border-radius:6px;font-size:0.75rem;font-weight:700;margin-left:6px;">{disc}% OFF</span>' if disc > 0 else ""
-        verdict_items.append(f"""
-        <div class="cmp-verdict-card"{fresh_scope_attr(deal)} style="border-top:3px solid {badge_color};">
-          <div class="cmp-verdict-label" style="color:{badge_color};">{label}</div>
-          <div class="cmp-verdict-name">{html_lib.escape(name)}</div>
-          {f'<div class="cmp-verdict-price bb-fresh-only">₹{p:,}{mrp_s}{disc_s}</div>' + price_asof_html(deal) if price_is_fresh(deal) else ''}
-          <a href="{_aff_url(asin)}" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-sm">Check Live Price on Amazon ↗</a>
-        </div>""")
+    # Product cards (shop_design.card handles 24h price freshness + Amazon link + rel + subtag)
+    cards_html = "".join(card(d, subtag, eager=(i < 2)) for i, d in enumerate(matched_deals))
 
-    # Comparison table rows & deep-dive cards
+    # Comparison table rows & structured data
     table_rows = []
-    detail_cards = []
     item_list_ld = []
-
     for idx, d in enumerate(matched_deals, start=1):
         asin = str(d.get("asin") or "").strip().upper()
         full_title = _clean_title(str(d.get("title") or ""))
         short_t = _short_name(full_title, 58)
-        img = str(d.get("image_url") or "")
-        if not img or "/images/P/" in img:
-            img = "/fallback-deal.svg"
         p = int(round(float(d.get("effective_price") or d.get("list_price") or 0)))
-        mrp = int(round(float(d.get("mrp") or d.get("original_price") or 0)))
-        disc = int(round(float(d.get("effective_discount_pct") or d.get("discount_pct") or 0)))
-        savings = max(0, mrp - p) if mrp > p else 0
         highlights = _extract_highlights(full_title)
         aff = _aff_url(asin)
-        role_tag = "Best Overall" if idx == 1 else ("Top Value" if d is best_value else (f"{disc}% Price Drop" if disc >= 50 else "Verified Pick"))
-
         fresh = price_is_fresh(d)
-        if fresh:
+        if fresh and p > 0:
+            asof = html_lib.escape(price_asof_label(price_epoch(d)))
             price_cell = (
-                f'<span class="bb-fresh-only"><strong style="color:#34d399;font-size:1.02rem;">₹{p:,}</strong>'
-                + (f'<div style="font-size:0.76rem;color:#64748b;text-decoration:line-through;">MRP ₹{mrp:,}</div>' if mrp > p else '')
-                + f'<div style="font-size:0.7rem;color:#94a3b8;">as of {html_lib.escape(price_asof_label(price_epoch(d)))}</div></span>'
-                + '<span class="bb-stale-only" hidden>See price on Amazon</span>'
-            )
-            disc_cell = (
-                f'<span class="bb-fresh-only"><span style="color:#fbbf24;font-weight:700;">{disc}% Off</span><div style="font-size:0.75rem;color:#94a3b8;">Save ₹{savings:,}</div></span>'
-                if savings > 0 else '—'
+                f'<span class="bb-fresh-only"><strong>₹{p:,}</strong><br>'
+                f'<small>Price as of {asof}</small></span>'
+                '<span class="bb-stale-only" hidden>See price on Amazon</span>'
             )
         else:
             price_cell = "See price on Amazon"
-            disc_cell = "—"
-        table_rows.append(f"""
-          <tr{fresh_scope_attr(d)} data-sort-idx="{idx}" data-sort-name="{html_lib.escape(short_t.lower(), quote=True)}" data-sort-price="{p if fresh else 9999999}" data-sort-disc="{disc if (fresh and savings > 0) else 0}">
-            <td><strong>#{idx} {html_lib.escape(short_t)}</strong><div style="font-size:0.78rem;color:#94a3b8;margin-top:3px;">{html_lib.escape(role_tag)}</div></td>
-            <td style="white-space:nowrap;">{price_cell}</td>
-            <td style="white-space:nowrap;">{disc_cell}</td>
-            <td style="font-size:0.84rem;color:#cbd5e1;">{html_lib.escape(highlights)}</td>
-            <td style="white-space:nowrap;"><a href="{aff}" target="_blank" rel="sponsored nofollow noopener" class="cmp-table-btn">View on Amazon ↗</a></td>
-          </tr>""")
-
-        detail_cards.append(f"""
-        <article class="cmp-pick-card" id="pick-{idx}"{fresh_scope_attr(d)}>
-          <div class="cmp-pick-media">
-            <a href="{aff}" target="_blank" rel="sponsored nofollow noopener" title="{html_lib.escape(full_title)}">
-              <img src="{html_lib.escape(img)}" alt="{html_lib.escape(short_t)}" width="200" height="200" loading="{'eager' if idx <= 2 else 'lazy'}" decoding="async" onerror="this.onerror=null;this.src='/fallback-deal.svg';">
-            </a>
-          </div>
-          <div class="cmp-pick-body">
-            <div class="cmp-pick-kicker">#{idx} · {html_lib.escape(role_tag)}</div>
-            <h3><a href="{aff}" target="_blank" rel="sponsored nofollow noopener">{html_lib.escape(full_title)}</a></h3>
-            {f'''<div class="cmp-pick-pricing bb-fresh-only">
-              <span class="cmp-price-now">₹{p:,}</span>
-              {f'<span class="cmp-price-mrp">₹{mrp:,}</span>' if mrp > p else ''}
-              {f'<span class="cmp-price-badge">{disc}% OFF · Save ₹{savings:,}</span>' if savings > 0 else ''}
-            </div>{price_asof_html(d)}''' if fresh else ''}
-            <div class="cmp-pros-cons">
-              <div class="cmp-pro"><strong>✅ Why it’s worth buying:</strong> {html_lib.escape(highlights)}. {html_lib.escape(hub['pick_angle'])}</div>
-              <div class="cmp-con"><strong>⚠️ Who should skip:</strong> {html_lib.escape(hub['skip_angle'])}</div>
-            </div>
-            <div class="cmp-pick-actions">
-              <a href="{aff}" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-primary">🛒 Open Deal in Amazon App ↗</a>
-              <a href="/deal/{asin}.html" class="cmp-cta-secondary">📈 Tracked Price Breakdown</a>
-            </div>
-          </div>
-        </article>""")
-
+        table_rows.append(
+            f'<tr{fresh_scope_attr(d) if (fresh and p > 0) else ""}>'
+            f'<td><a href="/deal/{asin}.html">{html_lib.escape(short_t)}</a></td>'
+            f'<td>{price_cell}</td>'
+            f'<td>{html_lib.escape(highlights)}</td>'
+            f'<td><a href="{html_lib.escape(aff, quote=True)}" target="_blank" rel="sponsored nofollow noopener" class="hub-table-btn">See price on Amazon</a></td>'
+            f'</tr>'
+        )
         item_list_ld.append({
             "@type": "ListItem",
             "position": idx,
@@ -735,42 +706,37 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
             "url": f"https://bharatbazaro.com/deal/{asin}.html",
         })
 
-    # Buying checklist HTML
-    checklist_html = "\n".join(
-        f"""
-        <div class="cmp-check-item">
-          <h3>{html_lib.escape(head)}</h3>
-          <p>{html_lib.escape(body)}</p>
-        </div>"""
+    # Checklist
+    checklist_html = "".join(
+        f'<article class="hub-check"><h3>{html_lib.escape(_strip_emoji(head))}</h3>'
+        f'<p>{html_lib.escape(_strip_emoji(body))}</p></article>'
         for head, body in hub["buying_checklist"]
     )
 
-    # FAQs HTML
-    faq_html = "\n".join(
-        f"""
-        <details class="cmp-faq-item" {'open' if i == 0 else ''}>
-          <summary>{html_lib.escape(q)}</summary>
-          <p>{html_lib.escape(a)}</p>
-        </details>"""
-        for i, (q, a) in enumerate(hub["faqs"])
+    # FAQs (strip any stray "verified drop" phrasing)
+    clean_faqs = [
+        (
+            _strip_emoji(re.sub(r"verified drops?", "current listings", q, flags=re.I)),
+            _strip_emoji(re.sub(r"verified drops?", "current listings", a, flags=re.I)),
+        )
+        for q, a in hub["faqs"]
+    ]
+    faq_html = _faq_html(clean_faqs, title="Questions")
+
+    # Cross-links to sibling hubs
+    other_links_html = "".join(
+        f'<a href="/compare/{h["slug"]}.html" class="hub-link-chip">{html_lib.escape(_strip_emoji(h["short_label"]))}</a>'
+        for h in COMPARISON_HUBS if h["slug"] != slug
     )
 
-    # Cross-links to ALL sibling comparison hubs (eliminates orphan hubs in topic cluster)
-    other_hubs = [h for h in COMPARISON_HUBS if h["slug"] != slug]
-    other_links_html = "\n".join(
-        f'<a href="/compare/{h["slug"]}.html" class="cmp-related-chip">{html_lib.escape(h["short_label"])} →</a>'
-        for h in other_hubs
-    )
-
-    # Clean Schema: Article + ItemList + FAQPage + BreadcrumbList (ZERO synthetic Review spam!)
     schema_graph = {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "Article",
                 "@id": f"{canonical}#article",
-                "headline": hub["h1"],
-                "description": hub["meta_desc"],
+                "headline": h1_clean,
+                "description": meta_desc_clean,
                 "datePublished": "2026-12-08",
                 "dateModified": today_iso,
                 "inLanguage": "en-IN",
@@ -792,13 +758,13 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bharatbazaro.com/"},
-                    {"@type": "ListItem", "position": 2, "name": "Comparison Guides", "item": "https://bharatbazaro.com/#comparisonHubs"},
-                    {"@type": "ListItem", "position": 3, "name": hub["short_label"], "item": canonical},
+                    {"@type": "ListItem", "position": 2, "name": "Comparison Guides", "item": "https://bharatbazaro.com/compare/index.html"},
+                    {"@type": "ListItem", "position": 3, "name": short_label_clean, "item": canonical},
                 ],
             },
             {
                 "@type": "ItemList",
-                "name": hub["h1"],
+                "name": h1_clean,
                 "numberOfItems": len(item_list_ld),
                 "itemListElement": item_list_ld,
             },
@@ -810,21 +776,20 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
                         "name": q,
                         "acceptedAnswer": {"@type": "Answer", "text": a},
                     }
-                    for q, a in hub["faqs"]
+                    for q, a in clean_faqs
                 ],
             },
         ],
     }
 
-    return f"""<!DOCTYPE html>
-<html lang="en-IN" data-theme="dark">
-<head>
+    head = f"""<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#064e5b">
   {_get_analytics_tags()}
-  <title>{html_lib.escape(hub['title'])}</title>
-  <meta name="description" content="{html_lib.escape(hub['meta_desc'])}">
+  <title>{html_lib.escape(title_clean)}</title>
+  <meta name="description" content="{html_lib.escape(meta_desc_clean)}">
   <meta name="geo.region" content="IN">
   <link rel="canonical" href="{canonical}">
   <link rel="alternate" hreflang="en-IN" href="{canonical}">
@@ -835,280 +800,84 @@ def render_comparison_hub_html(hub: Dict[str, Any], matched_deals: List[Dict[str
   <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="BharatBazaro">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:title" content="{html_lib.escape(hub['title'])}">
-  <meta property="og:description" content="{html_lib.escape(hub['meta_desc'])}">
+  <meta property="og:title" content="{html_lib.escape(title_clean)}">
+  <meta property="og:description" content="{html_lib.escape(meta_desc_clean)}">
   <meta property="og:image" content="https://bharatbazaro.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{html_lib.escape(hub['title'])}">
-  <meta name="twitter:description" content="{html_lib.escape(hub['meta_desc'])}">
+  <meta name="twitter:title" content="{html_lib.escape(title_clean)}">
+  <meta name="twitter:description" content="{html_lib.escape(meta_desc_clean)}">
   <meta name="twitter:image" content="https://bharatbazaro.com/og-banner.png">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/shop-hub.css">
   <script type="application/ld+json">{json.dumps(schema_graph, ensure_ascii=False)}</script>
   {_get_speculation_rules()}
   {PRICE_GUARD_SNIPPET}
-  <style>
-    .cmp-wrap {{ max-width: 1080px; margin: 28px auto 64px; padding: 0 18px; }}
-    .cmp-crumb {{ font-size: 0.84rem; color: #94a3b8; margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; }}
-    .cmp-crumb a {{ color: #cbd5e1; text-decoration: none; }}
-    .cmp-hero {{ background: linear-gradient(145deg, rgba(15,23,42,0.9), rgba(30,41,59,0.72)); border: 1px solid rgba(148,163,184,0.22); border-radius: 20px; padding: 28px; margin-bottom: 24px; }}
-    .cmp-badge {{ display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fbbf24; margin-bottom: 10px; }}
-    .cmp-hero h1 {{ font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.2; color: #f8fafc; margin: 0 0 12px; }}
-    .cmp-hero p {{ font-size: 1rem; line-height: 1.68; color: #cbd5e1; margin: 0; max-width: 82ch; }}
-    .cmp-byline {{ margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(148,163,184,0.16); font-size: 0.82rem; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }}
-    .cmp-byline a {{ color: #38bdf8; text-decoration: none; font-weight: 600; }}
-    .cmp-verdict-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 28px; }}
-    .cmp-verdict-card {{ background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }}
-    .cmp-verdict-label {{ font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }}
-    .cmp-verdict-name {{ font-size: 0.96rem; font-weight: 700; color: #f8fafc; line-height: 1.35; }}
-    .cmp-verdict-price {{ font-size: 1.25rem; font-weight: 800; color: #34d399; }}
-    .cmp-cta-sm {{ display: inline-block; text-align: center; padding: 9px 12px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; font-weight: 800; font-size: 0.84rem; text-decoration: none; }}
-    .cmp-section-title {{ font-size: 1.32rem; font-weight: 800; color: #f8fafc; margin: 28px 0 14px; }}
-    .cmp-table-wrap {{ overflow-x: auto; border-radius: 14px; border: 1px solid rgba(148,163,184,0.2); background: rgba(15,23,42,0.75); margin-bottom: 28px; }}
-    .cmp-table {{ width: 100%; border-collapse: collapse; font-size: 0.88rem; }}
-    .cmp-table th {{ text-align: left; padding: 12px 14px; background: rgba(30,41,59,0.9); color: #fbbf24; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }}
-    .cmp-table td {{ padding: 12px 14px; border-top: 1px solid rgba(148,163,184,0.14); color: #f1f5f9; vertical-align: middle; }}
-    .cmp-table-btn {{ display: inline-block; padding: 7px 12px; border-radius: 8px; background: #16a34a; color: #fff; font-weight: 700; font-size: 0.8rem; text-decoration: none; }}
-    .cmp-pick-card {{ display: grid; grid-template-columns: 200px 1fr; gap: 22px; background: rgba(15,23,42,0.72); border: 1px solid rgba(148,163,184,0.2); border-radius: 16px; padding: 20px; margin-bottom: 18px; align-items: center; }}
-    @media (max-width: 700px) {{ .cmp-pick-card {{ grid-template-columns: 1fr; }} }}
-    .cmp-pick-media {{ background: #fff; border-radius: 12px; padding: 14px; display: flex; align-items: center; justify-content: center; height: 200px; }}
-    .cmp-pick-media img {{ max-height: 172px; max-width: 100%; object-fit: contain; }}
-    .cmp-pick-kicker {{ font-size: 0.76rem; font-weight: 800; color: #fbbf24; text-transform: uppercase; margin-bottom: 6px; }}
-    .cmp-pick-body h3 {{ font-size: 1.08rem; line-height: 1.38; margin: 0 0 10px; }}
-    .cmp-pick-body h3 a {{ color: #f8fafc; text-decoration: none; }}
-    .cmp-pick-pricing {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; }}
-    .cmp-price-now {{ font-size: 1.45rem; font-weight: 800; color: #34d399; }}
-    .cmp-price-mrp {{ font-size: 0.96rem; color: #64748b; text-decoration: line-through; }}
-    .cmp-price-badge {{ font-size: 0.8rem; font-weight: 700; color: #fca5a5; background: rgba(239,68,68,0.18); padding: 3px 9px; border-radius: 7px; }}
-    .cmp-pros-cons {{ display: grid; gap: 8px; margin-bottom: 14px; font-size: 0.89rem; line-height: 1.55; color: #cbd5e1; }}
-    .cmp-pick-actions {{ display: flex; flex-wrap: wrap; gap: 10px; }}
-    .cmp-cta-primary {{ padding: 10px 16px; border-radius: 10px; background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; font-weight: 800; font-size: 0.88rem; text-decoration: none; }}
-    .cmp-cta-secondary {{ padding: 10px 14px; border-radius: 10px; background: rgba(30,41,59,0.85); border: 1px solid rgba(148,163,184,0.28); color: #e2e8f0; font-weight: 600; font-size: 0.86rem; text-decoration: none; }}
-    .cmp-checklist-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 28px; }}
-    .cmp-check-item {{ background: rgba(15,23,42,0.68); border: 1px solid rgba(148,163,184,0.18); border-radius: 14px; padding: 18px; }}
-    .cmp-check-item h3 {{ font-size: 0.98rem; color: #fbbf24; margin: 0 0 8px; }}
-    .cmp-check-item p {{ font-size: 0.88rem; color: #cbd5e1; line-height: 1.62; margin: 0; }}
-    .cmp-faq-item {{ background: rgba(15,23,42,0.68); border: 1px solid rgba(148,163,184,0.18); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }}
-    .cmp-faq-item summary {{ cursor: pointer; font-weight: 700; color: #f8fafc; font-size: 0.95rem; }}
-    .cmp-faq-item p {{ margin: 10px 0 0; font-size: 0.9rem; color: #cbd5e1; line-height: 1.65; }}
-    .cmp-related-grid {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }}
-    .cmp-related-chip {{ padding: 9px 14px; border-radius: 10px; background: rgba(30,41,59,0.8); border: 1px solid rgba(148,163,184,0.22); color: #e2e8f0; font-size: 0.85rem; font-weight: 600; text-decoration: none; }}
-    .cmp-toc {{ position: sticky; top: 8px; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; margin: 0 0 20px; border-radius: 12px; background: rgba(15,23,42,0.92); backdrop-filter: blur(8px); border: 1px solid rgba(148,163,184,0.22); }}
-    .cmp-toc a {{ font-size: 0.82rem; font-weight: 700; color: #cbd5e1; text-decoration: none; padding: 5px 10px; border-radius: 8px; background: rgba(30,41,59,0.7); }}
-    .cmp-toc a:hover {{ color: #fbbf24; }}
-    .cmp-method-strip {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(16,185,129,0.08); border: 1px solid rgba(52,211,153,0.26); font-size: 0.8rem; color: #cbd5e1; }}
-    .cmp-method-strip a {{ color: #34d399; font-weight: 700; text-decoration: none; }}
-    .cmp-sort-btn {{ all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: inherit; font-weight: inherit; text-transform: inherit; }}
-    .cmp-sort-btn:hover {{ color: #fff; }}
-    .cmp-share-btn {{ background: rgba(30,41,59,0.9); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }}
-    .cmp-find-bar {{ margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.22); }}
-    .cmp-find-title {{ font-size: 0.8rem; font-weight: 700; color: #e2e8f0; margin: 0 0 8px; line-height: 1.3; }}
-    .cmp-find-chips {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-    .cmp-find-chip {{ display: inline-block; padding: 5px 10px; border-radius: 999px; background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.28); color: #f8fafc; font-size: 0.76rem; font-weight: 700; text-decoration: none; white-space: nowrap; }}
-    .cmp-find-chip:hover {{ border-color: #fbbf24; color: #fbbf24; }}
-    .cmp-find-budget {{ background: rgba(245,158,11,0.16); border-color: rgba(251,191,36,0.45); color: #fde68a; }}
-    @media (max-width: 700px) {{
-      .cmp-wrap {{ margin: 8px auto 48px; padding: 0 12px; }}
-      .cmp-crumb {{ margin-bottom: 6px; font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-      .cmp-hero {{ padding: 12px 14px; margin-bottom: 8px; border-radius: 14px; }}
-      .cmp-badge {{ font-size: 0.66rem; margin-bottom: 3px; }}
-      .cmp-hero h1 {{ font-size: 1.22rem; line-height: 1.18; margin: 0 0 5px; }}
-      .cmp-hero p {{ font-size: 0.8rem; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }}
-      .cmp-byline {{ margin-top: 6px; padding-top: 6px; gap: 6px 10px; font-size: 0.72rem; }}
-      .cmp-method-strip {{ display: none; }}
-      .cmp-toc {{ margin: 0 0 8px; padding: 6px 8px; gap: 6px; position: static; flex-wrap: nowrap; overflow-x: auto; }}
-      .cmp-toc a {{ font-size: 0.72rem; padding: 4px 8px; white-space: nowrap; flex: 0 0 auto; }}
-      .cmp-find-bar {{ margin: 0 0 10px; padding: 8px 10px; }}
-      .cmp-find-title {{ font-size: 0.74rem; margin: 0 0 6px; }}
-      .cmp-find-chips {{ flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }}
-      .cmp-find-chip {{ padding: 5px 9px; font-size: 0.73rem; flex: 0 0 auto; }}
-      .cmp-verdict-card {{ padding: 12px; gap: 7px; }}
-    }}
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner container">
-      <a href="/" class="brand-logo" aria-label="BharatBazaro Home">
-        <span class="brand-icon">⚡</span>
-        <div class="brand-text">
-          <span class="brand-name">Bharat<span class="brand-accent">Bazaro</span></span>
-          <span class="brand-badge">INDIA</span>
-        </div>
-      </a>
-      <div class="header-actions">
-        <a href="/compare/index.html" class="btn" style="background:rgba(30,41,59,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.28);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">⚖️ All Comparisons</a>
-        <a href="/deals.html" class="btn" style="background:rgba(30,41,59,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.28);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🔥 Live Deals</a>
-        <a href="/tools/savings-calculators.html" class="btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.86rem;">🧮 Calculators</a>
-      </div>
+</head>"""
+
+    body = f"""{header()}
+{DISCLOSURE}
+<main id="main" class="wrap">
+  <nav class="hub-crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span>/</span>
+    <a href="/compare/index.html">Comparisons</a> <span>/</span>
+    <span>{html_lib.escape(short_label_clean)}</span>
+  </nav>
+
+  <div class="hub-head">
+    <h1>{html_lib.escape(h1_clean)}</h1>
+    <p class="hub-lead">{html_lib.escape(lead_text)}</p>
+    <p class="hub-byline"><span>By <a href="/about.html">Prasad D.</a></span><span>Updated {today_human}</span><a href="/editorial-policy.html">How we choose</a></p>
+  </div>
+
+  {quick_find_html}
+
+  <section class="shelf" aria-label="Products">
+    <h2>Picks to compare</h2>
+    <div class="grid">{cards_html}</div>
+  </section>
+
+  {_plum_guide_box_html(slug)}
+
+  <section class="hub-section" aria-label="Comparison table">
+    <h2>Side by side</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparison table">
+      <table class="hub-table">
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Price</th>
+            <th scope="col">From the title</th>
+            <th scope="col">Amazon</th>
+          </tr>
+        </thead>
+        <tbody>{"".join(table_rows)}</tbody>
+      </table>
     </div>
-  </header>
-  <div class="bb-ssr-disclosure" style="background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(148,163,184,0.18);padding:6px 16px;text-align:center;font-size:0.78rem;color:#cbd5e1;">#ad As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at no extra cost to you.</div>
+    <p class="hub-note">{html_lib.escape(PRICE_NOTE)}</p>
+  </section>
 
-  <main class="cmp-wrap">
-    <nav class="cmp-crumb" aria-label="Breadcrumb">
-      <a href="/">Home</a> <span>›</span>
-      <a href="/compare/index.html">Buyer Comparisons</a> <span>›</span>
-      <span>{html_lib.escape(hub['short_label'])}</span>
-    </nav>
+  <section class="hub-section" aria-label="Buying checklist">
+    <h2>{html_lib.escape(_strip_emoji(hub["buying_checklist_title"]))}</h2>
+    <div class="hub-checklist">{checklist_html}</div>
+  </section>
 
-    <section class="cmp-hero">
-      <span class="cmp-badge">{html_lib.escape(hub['category_badge'])}</span>
-      <h1>{html_lib.escape(hub['h1'])}</h1>
-      <p>{html_lib.escape(hub['intro'])}</p>
-      <div class="cmp-byline">
-        <span>By <a href="/about.html">Prasad D., Lead Deal Editor</a></span>
-        <span>·</span>
-        <span>Page updated: <strong>{today_human}</strong> (confirm live price on Amazon)</span>
-        <span>·</span>
-        <a href="/editorial-policy.html">How we verify deals</a>
-        <span>·</span>
-        <a href="/affiliate-disclosure.html">#ad Disclosure</a>
-        {_get_share_button(canonical, hub['title'])}
-      </div>
-      <div class="cmp-method-strip">
-        <span>🛡️ <strong>Methodology:</strong> Real observed prices, zero paid placements, synthetic MRPs stripped automatically.</span>
-        <a href="/editorial-policy.html">Read full verification policy →</a>
-      </div>
-    </section>
+  {faq_html}
 
-    <nav class="cmp-toc" aria-label="Jump to section">
-      <a href="#verdicts">Top Verdicts</a>
-      <a href="#compare-table">Comparison Table</a>
-      <a href="#picks">Detailed Picks</a>
-      <a href="#checklist">Buying Checklist</a>
-      <a href="#faq">FAQs</a>
-      <a href="#more-guides">More Guides</a>
-    </nav>
+  <section class="hub-section" aria-label="More comparison guides">
+    <h2>More comparison guides</h2>
+    <div class="hub-links">{other_links_html}</div>
+  </section>
+</main>
+{footer()}"""
 
-    {quick_find_html}
-
-    <section id="verdicts" aria-label="Quick Top Verdicts">
-      <div class="cmp-verdict-grid">
-        {"".join(verdict_items)}
-      </div>
-    </section>
-
-    <section id="compare-table" aria-label="Side-by-Side Comparison Table">
-      <h2 class="cmp-section-title">⚖️ Quick Side-by-Side Price &amp; Feature Comparison</h2>
-      <div class="cmp-table-wrap">
-        <table class="cmp-table" data-bb-sortable="1">
-          <thead>
-            <tr>
-              <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="name">Product ↕</button></th>
-              <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="price">Live Price ↕</button></th>
-              <th aria-sort="none"><button type="button" class="cmp-sort-btn" data-sort-col="disc">Verified Savings ↕</button></th>
-              <th>Key Highlights</th>
-              <th>Buy Direct</th>
-            </tr>
-          </thead>
-          <tbody>
-            {"".join(table_rows)}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="picks" aria-label="Detailed Product Breakdown">
-      <h2 class="cmp-section-title">🔍 Detailed Breakdown: Pros, Cons &amp; Who Should Buy</h2>
-      {"".join(detail_cards)}
-    </section>
-
-    <section id="checklist" aria-label="India Buying Checklist">
-      <h2 class="cmp-section-title">🧭 {html_lib.escape(hub['buying_checklist_title'])}</h2>
-      <div class="cmp-checklist-grid">
-        {checklist_html}
-      </div>
-    </section>
-
-    <section id="faq" aria-label="Frequently Asked Questions">
-      <h2 class="cmp-section-title">❓ Frequently Asked Questions</h2>
-      {faq_html}
-    </section>
-
-    <section aria-label="Unlock Amazon India Deals and Coupons" style="margin-top:28px;padding:22px;border-radius:16px;background:linear-gradient(135deg,rgba(22,163,74,0.12),rgba(15,23,42,0.88));border:1px solid rgba(74,222,128,0.34);">
-      <h2 style="font-size:1.08rem;color:#f8fafc;margin:0 0 8px;">🛒 Shopping for anything else on Amazon India today?</h2>
-      <p style="font-size:0.88rem;color:#cbd5e1;margin:0 0 14px;">Open Amazon's live Lightning Deals or Free Clip Coupon Hub directly in your Amazon Shopping App before checkout:</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a href="https://www.amazon.in/gp/goldbox?tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-goldbox-cmp" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-primary">⚡ Amazon Today's Lightning Deals ↗</a>
-        <a href="https://www.amazon.in/b?node=15325111031&amp;tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-coupons-cmp" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-secondary">🎟️ Clip Free Amazon Coupons ↗</a>
-        <a href="https://www.amazon.in/s?k=best+sellers+india&amp;tag={PARTNER_TAG}&amp;linkCode=ll1&amp;ascsubtag=bb-top-cmp" target="_blank" rel="sponsored nofollow noopener" class="cmp-cta-secondary">🔥 Top Bestsellers on Amazon ↗</a>
-      </div>
-    </section>
-
-    <section id="more-guides" aria-label="More Buyer Comparison Guides" style="margin-top:24px;padding:22px;border-radius:16px;background:rgba(15,23,42,0.65);border:1px solid rgba(148,163,184,0.18);">
-      <h2 style="font-size:1.08rem;color:#f8fafc;margin:0 0 8px;">📚 More Verified Indian Buyer Comparison Guides</h2>
-      <div class="cmp-related-grid">
-        {other_links_html}
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-links" style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;">
-        <a href="/compare/index.html" class="footer-link">All Comparisons</a>
-        <a href="/guides/index.html" class="footer-link">Buying Guides</a>
-        <a href="/tools/savings-calculators.html" class="footer-link">Savings Calculators</a>
-        <a href="/about.html" class="footer-link">About Us</a>
-        <a href="/editorial-policy.html" class="footer-link">Editorial Policy</a>
-        <a href="/affiliate-disclosure.html" class="footer-link">Affiliate Disclosure</a>
-        <a href="/contact.html" class="footer-link">Contact</a>
-        <a href="/privacy-policy.html" class="footer-link">Privacy Policy</a>
-        <a href="/terms-of-service.html" class="footer-link">Terms of Service</a>
-        <a href="{TELEGRAM_URL}" target="_blank" rel="noopener noreferrer" class="footer-link">📲 Telegram Alerts</a>
-        <a href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="footer-link">💬 WhatsApp Deals</a>
-      </div>
-      <div class="footer-disclosure">
-        <p><i>#ad Affiliate Disclosure: As an Amazon Associate I earn from qualifying purchases. We also participate in affiliate partner programs (including Cuelinks) and may earn a commission at zero extra cost to you. Prices and stock on Amazon.in change frequently—always verify final checkout price in the Amazon Shopping App.</i></p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 BharatBazaro India · Independent Amazon Price Verification &amp; Buyer Comparison Guides</p>
-      </div>
-    </div>
-  </footer>
-  {_get_cuelinks_tags()}
-  <script>
-  (function(){{
-    var tbl = document.querySelector('table[data-bb-sortable="1"]');
-    if (!tbl || !tbl.tBodies[0]) return;
-    var tbody = tbl.tBodies[0];
-    var btns = tbl.querySelectorAll('.cmp-sort-btn');
-    var state = {{ col: '', dir: 1 }};
-    btns.forEach(function(btn){{
-      btn.addEventListener('click', function(){{
-        var col = btn.getAttribute('data-sort-col');
-        state.dir = (state.col === col) ? -state.dir : 1;
-        state.col = col;
-        var rows = Array.prototype.slice.call(tbody.rows);
-        rows.sort(function(a, b){{
-          if (col === 'name') {{
-            return String(a.getAttribute('data-sort-name')||'').localeCompare(String(b.getAttribute('data-sort-name')||'')) * state.dir;
-          }}
-          var av = Number(a.getAttribute('data-sort-' + col) || 0);
-          var bv = Number(b.getAttribute('data-sort-' + col) || 0);
-          return (av - bv) * state.dir;
-        }});
-        rows.forEach(function(r){{ tbody.appendChild(r); }});
-        tbl.querySelectorAll('th').forEach(function(th){{ th.setAttribute('aria-sort', 'none'); }});
-        if (btn.parentElement) btn.parentElement.setAttribute('aria-sort', state.dir === 1 ? 'ascending' : 'descending');
-      }});
-    }});
-  }})();
-  </script>
-  <script src="/affiliate_autopilot.js" defer></script>
-</body>
-</html>
-"""
-
+    return _page(head, body, "hub")
 
 def generate_comparison_pages(deals: List[Dict[str, Any]], root_dir: Path) -> List[str]:
     """Generate all 10 high-commission comparison guides in /compare/*.html and return their canonical URLs."""

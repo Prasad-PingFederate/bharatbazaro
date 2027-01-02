@@ -1,7 +1,24 @@
 {
   "engine": "BharatBazaro Self-Hosted Keepa Radar (₹0/mo)",
-  "updated_at": "2027-01-02T09:11:11.624150+00:00",
-  "tracked_asins": 38,
-  "drops_detected": 0,
-  "drops": []
+  "updated_at": "2027-01-02T10:09:18.228656+00:00",
+  "tracked_asins": 43,
+  "drops_detected": 1,
+  "drops": [
+    {
+      "asin": "B0D4QWY4S4",
+      "title": "SLEEP REVOLUTION: CareFoam Orthopedic Pillow!",
+      "category": "Home & Kitchen",
+      "current_price": 466,
+      "previous_price": 879,
+      "tracked_median": 672,
+      "tracked_min": 466,
+      "mrp": 879,
+      "drop_vs_tracked_pct": 47,
+      "discount_pct": 47,
+      "is_all_time_low": true,
+      "tracked_days": 2,
+      "affiliate_url": "https://www.amazon.in/dp/B0D4QWY4S4?tag=dammaiprasad-21&linkCode=ll1",
+      "detected_at": "2027-01-02T10:09:18.228634+00:00"
+    }
+  ]
 }
